@@ -1,6 +1,6 @@
 # Ranking of the three proposals: what follows the step-1 stop
 
-**Firewall.** I did not open anything under `runs/train/` or `runs/phase/`, did not run the checker, and did not read `decisions/2026-11-26.md` lines 164–184. I read lines 1–163 and 185–274; line 185 begins "Code standards pass", a different heading. To check two proposals' claims about the `code-standards` merge, I also read the uncommitted worktree's `experiments/check_dev_protocol.py` (lines 60–348) and `experiments/train_agent.py:94-97`. The worktree is at `C:\Users\soumi\AppData\Local\Temp\claude\56127e9efb711afe\3161ddb6-cc92-4b37-95d1-4781a2e2b497\scratchpad\wt-code-standards\`. That is code, not run output.
+**Firewall.** I did not open anything under `runs/train/` or `runs/phase/`, did not run the checker, and did not read `decisions/2026-11-26.md` lines 164–184. I read lines 1–163 and 185–274; line 185 begins "Code standards pass", a different heading. To check two proposals' claims about the `code-standards` merge, I also read the uncommitted worktree's `experiments/check_dev_protocol.py` (lines 60–348) and `experiments/train_agent.py:94-97`. The worktree is at `~\AppData\Local\Temp\claude\56127e9efb711afe\3161ddb6-cc92-4b37-95d1-4781a2e2b497\scratchpad\wt-code-standards\`. That is code, not run output.
 
 ## 1. Gate (criterion 1)
 

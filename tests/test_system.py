@@ -410,7 +410,11 @@ def test_step2_holds_learned_temperatures_to_their_clamp_target_and_settling():
     assert protocol.step2([_step2_report([3.0] * 4, 3.0, 0.0, fixed=3.0)])[1]["widen_upward"]  # class entropy 0.05 < 0.9 log 2
 
 
-REPORTS_WITH_A_HOME_PATH = {  # committed before paths were recorded relative to the repository; runs/ is never edited
+REPORTS_WITH_A_HOME_PATH = {  # reports that recorded an absolute path; runs/ is never edited, so each is pinned by its hash
+    "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/primary.json": "98afdd0fb88eaeaba4be55b526127ecbd3f734857074c395800c7a362851c578",
+    "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/secondary.json": "b52f009d07551f9101ed870bd40d2f1ab008a95733c95849f4917b3bb976ba88",
+    "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/primary.json": "f253bfc4de27cae50ffcc23cd3134f4ab25e549ce821112c62700cc43ff4f381",
+    "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/secondary.json": "79344edb3d7587bbb26b1cbe0699a0438494a8f74ff54efa606283a5e848c5af",
     "runs/phase/phase_20261123_184302_13496.json": "d89bc092d7eeed6b3519904eec858530d3d8d4e27158182a61b980fe9e44c345",
     "runs/phase/phase_20261123_190013_15752.json": "b1bda038b5aaa3bd780265e10f36f3e4836e1cbc8e4c2822048f6785207891fd",
     "runs/train/train_20261116_190634_8365.json": "2549945dff723963c918f747ddbb68c7d8bf6677ee2a610b28b418907a3c1dca",
@@ -421,14 +425,15 @@ REPORTS_WITH_A_HOME_PATH = {  # committed before paths were recorded relative to
     "runs/train/train_20261123_190717_20498.json": "2ea2673aaa33e3220465407fca3e833a46ff913d52808851c3fc62ec86d93785",
     "runs/train/train_20261123_190750_20538.json": "bacadf036cf15d0f635b46a6e293716feac200cfa4959205ccb7c6a5f545fa89",
     "runs/train/train_20261123_194806_29133.json": "3e658011cf5c6e6bfea147afe0eeeea3601c8875a0fbc1bf6104e5862b1d5a06",
+    "runs/train/train_20261124_155259_10168.json": "a23fe6bdf78c69195aef8e7281ccb24f02ea25937e315edfff4b362380d8d55b",
 }
 
 
 def test_no_file_carries_a_home_directory_path_beyond_the_known_reports():
-    # a home directory names its owner; both the path form and the dashed form a tool may record are caught
+    # a home directory names its owner; the forward-slash, backslash (also JSON-escaped) and dashed forms a tool may record are caught
     import re
 
-    pattern = re.compile(r"(/Users/|/home/)[A-Za-z0-9._-]+/|-Users-[A-Za-z0-9._]+-")
+    pattern = re.compile(r"(/Users/|/home/)[A-Za-z0-9._-]+/|\\+Users\\+[A-Za-z0-9._-]+\\+|-Users-[A-Za-z0-9._]+-")
     listed = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True)
     offending = []
     for name in listed.stdout.split():

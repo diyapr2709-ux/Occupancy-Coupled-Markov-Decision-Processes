@@ -199,15 +199,15 @@ On compute, it is the reference option. It adds four things:
 - ledger counts after 19:06 on 26 November.
 
 **Files used:**
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\arena\2026-11-26-after-step1-stop-criteria.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\inbox\2026-11-26-claimA-B1-B2-prior-art-2.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\arena\2026-11-23-scope-outcome.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\decisions\2026-11-26.md (lines 1-163 and 185-256 only)
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\check_dev_protocol.py
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\train_agent.py
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\sweep_phase_diagram.py
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\repro\weaver2024\VERDICT.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\arena\2026-11-25-step1-outcome.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\budget.yaml
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\seeds.yaml
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\.git\refs\heads\code-standards
+- arena\2026-11-26-after-step1-stop-criteria.md
+- inbox\2026-11-26-claimA-B1-B2-prior-art-2.md
+- arena\2026-11-23-scope-outcome.md
+- decisions\2026-11-26.md (lines 1-163 and 185-256 only)
+- experiments\check_dev_protocol.py
+- experiments\train_agent.py
+- experiments\sweep_phase_diagram.py
+- experiments\repro\weaver2024\VERDICT.md
+- arena\2026-11-25-step1-outcome.md
+- budget.yaml
+- seeds.yaml
+- .git\refs\heads\code-standards

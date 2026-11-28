@@ -254,16 +254,16 @@ The figures come from criteria:84-91.
 
 ## Files relied on
 
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\arena\2026-11-26-after-step1-stop-criteria.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\inbox\2026-11-26-claimA-B1-B2-prior-art-2.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\check_dev_protocol.py
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\train_agent.py
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\decisions\2026-11-26.md (verdict section not read)
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\arena\2026-11-25-step1-outcome.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\experiments\repro\weaver2024\VERDICT.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\CLAUDE.md
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\budget.yaml
-- c:\Users\soumi\Occupancy-Coupled-Markov-Decision-Processes\seeds.yaml
+- arena\2026-11-26-after-step1-stop-criteria.md
+- inbox\2026-11-26-claimA-B1-B2-prior-art-2.md
+- experiments\check_dev_protocol.py
+- experiments\train_agent.py
+- decisions\2026-11-26.md (verdict section not read)
+- arena\2026-11-25-step1-outcome.md
+- experiments\repro\weaver2024\VERDICT.md
+- CLAUDE.md
+- budget.yaml
+- seeds.yaml
 
 Sources:
 - [Sequential design approaches for bioequivalence studies with crossover designs (Bohrium record)](https://www.bohrium.com/paper-details/sequential-design-approaches-for-bioequivalence-studies-with-crossover-designs/811968577555922944-12039)
