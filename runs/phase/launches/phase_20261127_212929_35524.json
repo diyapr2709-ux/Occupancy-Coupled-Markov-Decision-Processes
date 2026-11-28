@@ -1,0 +1,51 @@
+{
+  "launch_id": "phase_20261127_212929_35524",
+  "started": "2026-11-27T21:29:29-0500",
+  "tier": "test",
+  "platform": "rtx-1",
+  "backend": "local",
+  "prereg_slug": "2026-11-27-claim-a-boundary-kappa-3",
+  "prereg_sha256": "6bc9484561cb03baf17448f9831db1f2118efee19f8a2684c0713d5420858afe",
+  "git": {
+    "commit": "32485a9566378da0eafa58925a1524fa6059666d",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "args": {
+    "tier": "test",
+    "prereg": "preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml",
+    "platform": "rtx-1",
+    "delays": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "lams": [
+      0.0,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "sigmas": [
+      0.0,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "class_sizes": [
+      2,
+      2
+    ],
+    "horizon": 40,
+    "kappa": 0.2,
+    "delta": null,
+    "episodes": 100,
+    "seeds_file": "seeds.yaml",
+    "workers": 20,
+    "backend": "local",
+    "out": "runs/phase"
+  }
+}

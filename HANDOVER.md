@@ -2,11 +2,22 @@
 
 Written for the collaborator and the Claude Code session on the claim platform (rtx-1, Windows, Git Bash, CPU only). It says what is in the tree, what runs next, in which order, what each step must print before the next may start, and what is reported on the morning of 29 November. Everything here is derived from committed files; where a number is derived rather than measured, it says so.
 
+## 0. Status at 00:55 on 28 November
+
+- **The preregistrations.** The `-kappa-2`/`-delta-2` pair is superseded by `preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml` and `-delta-3.yaml` (commit `32485a9`), after the `-kappa-2` launch from a Git Bash window was lost to interrupts. No launch is made under `-2`. The approvals are `approvals/2026-11-27-claim-a-boundary-kappa-3.ok` and `-delta-3.ok`.
+- **The launch route.** Every guarded launch goes by the hidden detached route of the `-3` files' run_order step 0: one Claude Bash call that starts Git's `bash.exe` through PowerShell `Start-Process -WindowStyle Hidden`.
+- **Run 1, at `32485a9`:** EXITED 0. Its report is `runs/phase/phase_20261127_195120_15916.json`. `claim_a_gate.py after-run1` printed `GATE PASS` under both `-3` files.
+- **Kappa-3:** EXITED 0 at 00:47:56 on 28 November. Its report is `runs/phase/phase_20261127_212929_35524.json`, and it took 3 h 18 min at W = 20.
+- **Delta-3:** launched at 00:53:31 on 28 November at W = 20, guard `guard_20261128_005336_1019`, launch `phase_20261128_005336_31040`. It was running when this was written. Its report will be `runs/phase/phase_20261128_005336_31040.json`.
+- **Next:** section 7, scoring under the `-3` slugs, after the owner is asked.
+- **Full record:** `decisions/2026-11-27.md` and `decisions/2026-11-28.md`.
+- Sections 2 to 7 below name the `-3` files. The procedure is otherwise unchanged.
+
 ## 1. What changed on `main`
 
 - The `step1-readiness` branch is merged into `main` (a merge, not a rebase; the branch on GitHub can be deleted once the merge is pushed). Conflicts and their resolutions: `decisions/2026-11-27.md`, "Merge of the collaborator's branch". Both sessions' 26 November logs are kept whole in `decisions/2026-11-26.md`; where they conflict, `decisions/2026-11-27.md` names the line that governs.
 - B1 (OC-SAC against SAC) is **paused for the deadline** under the arena outcome of 26 November and a PRE-EMPTS hit. No step 2, no val, no training launch of any kind before 29 November. The literature pass of 27 November (`inbox/2026-11-27-arxiv-claim-a-and-strategies.md`) could not read the pre-empting paper's full text, so the pause stands.
-- Claim A's decision rule is fixed by arena (`arena/2026-11-27-claim-a-rule-outcome.md`) and written into two preregistration files, one launch each: `preregistrations/2026-11-27-claim-a-boundary-kappa-2.yaml` and `-delta-2.yaml`. They supersede the `-kappa.yaml` / `-delta.yaml` pair committed earlier on 27 November, whose gate could not pass; **no launch is made under the older pair, and its approval files are not used.** They are frozen from the owner's commit; a changed rule means a new dated file.
+- Claim A's decision rule is fixed by arena (`arena/2026-11-27-claim-a-rule-outcome.md`) and written into two preregistration files, one launch each. First came the `-kappa-2` and `-delta-2` files, which superseded the `-kappa.yaml` / `-delta.yaml` pair committed earlier on 27 November, whose gate could not pass. Those in turn are superseded by `-kappa-3` and `-delta-3` (section 0). **No launch is made under an older pair, and its approval files are not used.** The files are frozen from the owner's commit; a changed rule means a new dated file.
 - New scripts, all on Claim A's path and all pinned by SHA-256 in the preregistrations: `experiments/claim_a_filter_predictions.py`, `experiments/claim_a_episode_count.py`, `experiments/claim_a_gate.py`. `experiments/score_phase_predictions.py` gained `verdict_vs_null` and two refusals; E and its interval are unchanged.
 - The hook `.claude/hooks/guard-seeds.sh` blocked every test-tier sweep (the sweep has no `--seeds`). The owner applies `guard-seeds-sweep-episodes.patch`, which makes the hook read `--episodes` as a sweep's explicit count. **Until that patch is in the commit you pull, step 5 below is refused by the hook.** Check: `grep -c sweep_phase_diagram .claude/hooks/guard-seeds.sh` prints 1.
 
@@ -18,13 +29,13 @@ git status --short -- ocmdp experiments pyproject.toml seeds.yaml preregistratio
 # runs/ledger.txt gains a line every time the hook sees a launch command (even --help), and runs/phase gains the reports;
 # those are expected to show in git status and do not block a launch
 .venv/Scripts/python -m pytest -q          # 390 passed on the owner's machine
-.venv/Scripts/python experiments/claim_a_gate.py pins --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-2.yaml
-.venv/Scripts/python experiments/claim_a_gate.py pins --prereg preregistrations/2026-11-27-claim-a-boundary-delta-2.yaml
+.venv/Scripts/python experiments/claim_a_gate.py pins --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml
+.venv/Scripts/python experiments/claim_a_gate.py pins --prereg preregistrations/2026-11-27-claim-a-boundary-delta-3.yaml
 ```
 
 `pins` must print sixteen PASS lines per file: seven value pins (dev-map hash, held-out settings hash, predictions hash, filtered-predictions content hash, null content hash, episodes 100, sign +1) and the SHA-256 of each of the nine pinned scripts. A FAIL means the tree is not the one the preregistration describes: stop and report. Also: `jq` must be on PATH (the guard refuses without it), and any pytest failure on this host is a stop.
 
-Check the approvals exist before step 5 and 6: `ls approvals/2026-11-27-claim-a-boundary-kappa-2.ok approvals/2026-11-27-claim-a-boundary-delta-2.ok`. **Only the owner creates these files.** Never create, copy or rename one, and never ask an agent to.
+Check the approvals exist before step 5 and 6: `ls approvals/2026-11-27-claim-a-boundary-kappa-3.ok approvals/2026-11-27-claim-a-boundary-delta-3.ok`. **Only the owner creates these files.** Never create, copy or rename one, and never ask an agent to.
 
 Read the admitted worker count and record it: `bash tools/rtx_guard.sh check 20` refuses (exit 2) unless 20 workers are safe now; lower W until it passes. Write W and the time into `decisions/2026-11-28.md` (one line per launch). The ten-hour budget of the preregistration covers the two held-out launches: 487.5 min at W = 20, and more than 600 min once W is below 17, so at W below 17 stop and the owner decides (n is never recomputed). Run 1 adds about 97.5 min on top, so the whole of sections 4 to 6 is about 9 h 45 at W = 20 and more than 10 h at any W of 19 or less; that is a calendar fact to plan around, not a stop.
 
@@ -41,10 +52,10 @@ Read the admitted worker count and record it: `bash tools/rtx_guard.sh check 20`
 bash tools/rtx_guard.sh launch W -- .venv/Scripts/python experiments/sweep_phase_diagram.py --tier dev --platform rtx-1 --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.1 0.2 0.4 --class-sizes 2 2 --horizon 40 --episodes 40 --workers W --backend local --out runs/phase
 ```
 
-About 97.5 minutes at W = 20 (derived from the 65-minute, 30-worker rerun of 26 November; not measured). **A guarded launch runs for hours: start it from its own Git Bash window, or as a background command, never as a foreground tool call that can time out and be killed.** The guard's shell may die without killing the run; poll `bash tools/rtx_guard.sh status` and treat a report with 480 results as complete even under a LOST entry. The report path is `runs/phase/<launch id>.json`, the launch id being what the guard prints. Then the gate:
+About 97.5 minutes at W = 20 (derived from the 65-minute, 30-worker rerun of 26 November; not measured). **A guarded launch runs for hours. Start it by the hidden detached route of the `-3` files' run_order step 0, never from an interactive window and never as a foreground tool call that can time out and be killed.** The `-kappa-2` launch from a Git Bash window was lost to interrupts. The guard's shell may die without killing the run; poll `bash tools/rtx_guard.sh status` and treat a report with 480 results as complete even under a LOST entry. There is also a false LOST. For up to about 30 s after the sweep ends, the guard is still asleep and has not yet written `exit`, and in that window `status` reads LOST. Check again after 60 s before treating it as a loss. The report path is `runs/phase/<launch id>.json`, the launch id being what the guard prints. Then the gate:
 
 ```
-.venv/Scripts/python experiments/claim_a_gate.py after-run1 runs/phase/<run 1 report>.json --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-2.yaml
+.venv/Scripts/python experiments/claim_a_gate.py after-run1 runs/phase/<run 1 report>.json --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml
 ```
 
 It must end with `GATE PASS: the held-out launches may go ahead`, after eight PASS lines: the preregistration committed and unmodified; the pinned map's hash; run 1 a dev-tier report from a clean commit whose tree holds the preregistration byte for byte (so neither 26 November map can stand in for it); run 1 not the pinned map itself; run 1 reproducing the pinned map bitwise under `tools/compare_phase_reports.py`, which compares every value and every setup field and skips only the launch arguments `out` and `workers`; the null rebuilt from run 1 with the pinned content hash; the episode count recomputed on run 1 equal to 100. Run it under the delta file too; both must pass. **Any FAIL is a stop for the owner**, never an arena question. Do not relaunch, do not try another worker count, do not score. Record the gate's output lines in `decisions/2026-11-28.md` (or `2026-11-27.md` if launching tonight).
@@ -52,7 +63,7 @@ It must end with `GATE PASS: the held-out launches may go ahead`, after eight PA
 ## 5. Launch 1: kappa 0.2 (test tier; needs the approval file and the hook patch)
 
 ```
-bash tools/rtx_guard.sh launch W -- .venv/Scripts/python experiments/sweep_phase_diagram.py --tier test --platform rtx-1 --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-2.yaml --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.1 0.2 0.4 --class-sizes 2 2 --horizon 40 --kappa 0.2 --episodes 100 --workers W --backend local --out runs/phase
+bash tools/rtx_guard.sh launch W -- .venv/Scripts/python experiments/sweep_phase_diagram.py --tier test --platform rtx-1 --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.1 0.2 0.4 --class-sizes 2 2 --horizon 40 --kappa 0.2 --episodes 100 --workers W --backend local --out runs/phase
 ```
 
 About 243.75 minutes at W = 20 (derived). One guarded launch at a time: wait for its report before step 6. The scripts refuse the launch unless the preregistration is committed and unmodified, the tree is clean, the approval exists and no earlier test launch used this slug; a refusal is a stop, not something to work around.
@@ -60,7 +71,7 @@ About 243.75 minutes at W = 20 (derived). One guarded launch at a time: wait for
 ## 6. Launch 2: delta 0.1 (test tier; its own approval file)
 
 ```
-bash tools/rtx_guard.sh launch W -- .venv/Scripts/python experiments/sweep_phase_diagram.py --tier test --platform rtx-1 --prereg preregistrations/2026-11-27-claim-a-boundary-delta-2.yaml --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.1 0.2 0.4 --class-sizes 2 2 --horizon 40 --delta 0.1 --episodes 100 --workers W --backend local --out runs/phase
+bash tools/rtx_guard.sh launch W -- .venv/Scripts/python experiments/sweep_phase_diagram.py --tier test --platform rtx-1 --prereg preregistrations/2026-11-27-claim-a-boundary-delta-3.yaml --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.1 0.2 0.4 --class-sizes 2 2 --horizon 40 --delta 0.1 --episodes 100 --workers W --backend local --out runs/phase
 ```
 
 About 243.75 minutes at W = 20 (derived). Steps 4 to 6 take about 9 h 45 in all at W = 20. The preregistration's calendar (the last report before 09:00 host time on 29 November; run 1 by about 10:00 on 28 November, or the evening of 27 November) follows from the owner's push deadline below: **Everything must be pushed to GitHub by the night of 28 November** (section 13), so run 1 starts as early as possible on 28 November and no later than about 10:00 host time; starting it on the evening of 27 November, as soon as the owner's commit and the two approval files are pulled, is better.
@@ -70,15 +81,15 @@ If the host reboots or a launch is LOST (`bash tools/rtx_guard.sh status`), appl
 ## 7. Scoring (once both reports exist)
 
 ```
-.venv/Scripts/python experiments/claim_a_gate.py score runs/phase/<kappa report>.json runs/phase/<delta report>.json --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-2.yaml
+.venv/Scripts/python experiments/claim_a_gate.py score runs/phase/<kappa report>.json runs/phase/<delta report>.json --prereg preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml
 ```
 
-It checks the inputs against the pins and the two reports against the preregistration (test tier, launched under the committed file naming their setting, 480 results, 100 episodes, every value finite; the reports are matched to the settings by their recorded instance, so their order does not matter), writes `runs/claim_a/2026-11-27-claim-a-boundary-kappa-2/` (the filtered predictions, the null, `primary.json`, `secondary.json`) and ends with one line: `verdict_vs_null`, the interval of E − E_null, E with its interval, E_null, and `not_predicted` (must be 0). If it prints `NOT COMPLETED` there is no verdict, and the preregistered `sentence_not_completed` is the only sentence; a report written after 09:00 host time on 29 November counts as missing. Run it once more with `--prereg ...-delta-2.yaml`; it must print the same verdict. Commit nothing; the owner commits `runs/claim_a/` and the two reports.
+It checks the inputs against the pins and the two reports against the preregistration (test tier, launched under the committed file naming their setting, 480 results, 100 episodes, every value finite; the reports are matched to the settings by their recorded instance, so their order does not matter), writes `runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/` (the filtered predictions, the null, `primary.json`, `secondary.json`) and ends with one line: `verdict_vs_null`, the interval of E − E_null, E with its interval, E_null, and `not_predicted` (must be 0). If it prints `NOT COMPLETED` there is no verdict, and the preregistered `sentence_not_completed` is the only sentence; a report written after 09:00 host time on 29 November counts as missing. Run it once more with `--prereg ...-delta-3.yaml`; it must print the same verdict. Commit nothing; the owner commits `runs/claim_a/` and the two reports.
 
 Then the descriptive quantities the preregistration lists beside the verdict, once per slug:
 
 ```
-.venv/Scripts/python experiments/claim_a_descriptives.py runs/claim_a/2026-11-27-claim-a-boundary-kappa-2 runs/phase/<kappa report>.json runs/phase/<delta report>.json --dev-map runs/phase/phase_20261126_184038_27744.json
+.venv/Scripts/python experiments/claim_a_descriptives.py runs/claim_a/2026-11-27-claim-a-boundary-kappa-3 runs/phase/<kappa report>.json runs/phase/<delta report>.json --dev-map runs/phase/phase_20261126_184038_27744.json
 ```
 
 It writes `descriptives.json` (censoring sides and counts for measured, theory and null crossings; the lines whose error is 0 by same-side censoring; the 160 cell intervals, unadjusted; the bracket change Δ per line and Δ_min; the share of held-out cells with SD above the dev map's largest). It carries no verdict and is read only after the verdict is printed.
