@@ -1,0 +1,573 @@
+{
+ "binomial_any_false_withhold_28": 7.909933105176847e-05,
+ "binomial_detection": {
+  "0.0125": 2.8250838511933554e-06,
+  "0.025": 0.4624803004526355,
+  "0.03125": 0.9421839674789197,
+  "0.0375": 0.9988192083180519,
+  "0.05": 0.9999999876361358
+ },
+ "boot": {
+  "resamples": 10000,
+  "seed": 0
+ },
+ "calibration_seed": 1,
+ "complete": true,
+ "conditioning_note": "report A is a fresh resample of R40 here; the analysis holds R40 fixed at its point",
+ "configurations": [
+  {
+   "coupling": "independent",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.008914927994426471,
+     0.019581403564759903
+    ],
+    "U_count": 27,
+    "U_rate": 0.0135,
+    "clopper_pearson_95": [
+     0.00030944294931255266,
+     0.004377320104544882
+    ],
+    "count": 3,
+    "rate": 0.0015,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 0.5,
+   "rho_obs_median": 0.4999969241041948,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.5,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.03543624464675993,
+     0.0539304616977227
+    ],
+    "U_count": 88,
+    "U_rate": 0.044,
+    "clopper_pearson_95": [
+     0.04086426771825312,
+     0.060481722083228995
+    ],
+    "count": 100,
+    "rate": 0.05,
+    "withholds": true
+   }
+  },
+  {
+   "coupling": "partial",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.01014271829127714,
+     0.02134466751111533
+    ],
+    "U_count": 30,
+    "U_rate": 0.015,
+    "clopper_pearson_95": [
+     0.00012112759055689154,
+     0.0036076285698378795
+    ],
+    "count": 2,
+    "rate": 0.001,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 0.5,
+   "rho_obs_median": 0.4986658151003294,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.5235,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.03588694450453163,
+     0.05447801135754937
+    ],
+    "U_count": 89,
+    "U_rate": 0.0445,
+    "clopper_pearson_95": [
+     0.05182954876235468,
+     0.0734764477429784
+    ],
+    "count": 124,
+    "rate": 0.062,
+    "withholds": true
+   }
+  },
+  {
+   "coupling": "same",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.008105230838878798,
+     0.018397493413979907
+    ],
+    "U_count": 25,
+    "U_rate": 0.0125,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 0.5,
+   "rho_obs_median": 0.4994123443158288,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.5165,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.03453580435973708,
+     0.05283441782909204
+    ],
+    "U_count": 86,
+    "U_rate": 0.043,
+    "clopper_pearson_95": [
+     0.12889345293822096,
+     0.1601581724829722
+    ],
+    "count": 288,
+    "rate": 0.144,
+    "withholds": true
+   }
+  },
+  {
+   "coupling": "independent",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.01602964716984956,
+     0.029422409482771708
+    ],
+    "U_count": 44,
+    "U_rate": 0.022,
+    "clopper_pearson_95": [
+     0.0017284495734767274,
+     0.007866303828569201
+    ],
+    "count": 8,
+    "rate": 0.004,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 0.7071067811865476,
+   "rho_obs_median": 0.7054815596843218,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.024729285378136706,
+     0.04068131915865987
+    ],
+    "U_count": 64,
+    "U_rate": 0.032,
+    "clopper_pearson_95": [
+     0.019477617245196567,
+     0.033957034721666446
+    ],
+    "count": 52,
+    "rate": 0.026,
+    "withholds": true
+   }
+  },
+  {
+   "coupling": "partial",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.010555158919958271,
+     0.021929389189666554
+    ],
+    "U_count": 31,
+    "U_rate": 0.0155,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 0.7071067811865476,
+   "rho_obs_median": 0.7049722419039847,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.02649708965656561,
+     0.04290588488312015
+    ],
+    "U_count": 68,
+    "U_rate": 0.034,
+    "clopper_pearson_95": [
+     0.020346857848833083,
+     0.035083640581490064
+    ],
+    "count": 54,
+    "rate": 0.027,
+    "withholds": true
+   }
+  },
+  {
+   "coupling": "same",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.011384358380235913,
+     0.023094698323867957
+    ],
+    "U_count": 33,
+    "U_rate": 0.0165,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 0.7071067811865476,
+   "rho_obs_median": 0.7071032464623326,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.03724090203436886,
+     0.05611883054350705
+    ],
+    "U_count": 92,
+    "U_rate": 0.046,
+    "clopper_pearson_95": [
+     0.15378042347829568,
+     0.18719307884144049
+    ],
+    "count": 340,
+    "rate": 0.17,
+    "withholds": true
+   }
+  },
+  {
+   "coupling": "independent",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.016886932427212925,
+     0.0305606378653214
+    ],
+    "U_count": 46,
+    "U_rate": 0.023,
+    "clopper_pearson_95": [
+     0.004959135021781566,
+     0.01357454619976782
+    ],
+    "count": 17,
+    "rate": 0.0085,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 1.0,
+   "rho_obs_median": 1.0004747038341475,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.021218680819089827,
+     0.03620772910595371
+    ],
+    "U_count": 56,
+    "U_rate": 0.028,
+    "clopper_pearson_95": [
+     0.006511085658164313,
+     0.016005794878738176
+    ],
+    "count": 21,
+    "rate": 0.0105,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "partial",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.019911905907976202,
+     0.03452066078766129
+    ],
+    "U_count": 53,
+    "U_rate": 0.0265,
+    "clopper_pearson_95": [
+     0.005729035522964323,
+     0.014795832172326925
+    ],
+    "count": 19,
+    "rate": 0.0095,
+    "withholds": false
+   },
+   "replicates": 2000,
+   "rho": 1.0,
+   "rho_obs_median": 1.0009038119991152,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.016457868212595823,
+     0.029991932577346322
+    ],
+    "U_count": 45,
+    "U_rate": 0.0225,
+    "clopper_pearson_95": [
+     0.003465381208667602,
+     0.011089549271688422
+    ],
+    "count": 13,
+    "rate": 0.0065,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "independent",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.026940219567645418,
+     0.04346087145233392
+    ],
+    "U_count": 69,
+    "U_rate": 0.0345,
+    "clopper_pearson_95": [
+     0.019911905907976202,
+     0.03452066078766129
+    ],
+    "count": 53,
+    "rate": 0.0265,
+    "withholds": true
+   },
+   "replicates": 2000,
+   "rho": 1.4142135623730951,
+   "rho_obs_median": 1.4212886891328038,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0005,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.007703343370219419,
+     0.01780273135636601
+    ],
+    "U_count": 24,
+    "U_rate": 0.012,
+    "clopper_pearson_95": [
+     0.00030944294931255266,
+     0.004377320104544882
+    ],
+    "count": 3,
+    "rate": 0.0015,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "partial",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.04041037792654907,
+     0.059937316158503506
+    ],
+    "U_count": 99,
+    "U_rate": 0.0495,
+    "clopper_pearson_95": [
+     0.029162462412266332,
+     0.046229338801534264
+    ],
+    "count": 74,
+    "rate": 0.037,
+    "withholds": true
+   },
+   "replicates": 2000,
+   "rho": 1.4142135623730951,
+   "rho_obs_median": 1.420751647243986,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.0038320939003745886,
+     0.011716945770564587
+    ],
+    "U_count": 14,
+    "U_rate": 0.007,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "same",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.06476435964264299,
+     0.0884965278210828
+    ],
+    "U_count": 152,
+    "U_rate": 0.076,
+    "clopper_pearson_95": [
+     0.31186121012305656,
+     0.3536309697908383
+    ],
+    "count": 665,
+    "rate": 0.3325,
+    "withholds": true
+   },
+   "replicates": 2000,
+   "rho": 1.4142135623730951,
+   "rho_obs_median": 1.41443400507223,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.0,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.0024002197556660487,
+     0.009175895070051048
+    ],
+    "U_count": 10,
+    "U_rate": 0.005,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "independent",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.07174347448524437,
+     0.09649369993192702
+    ],
+    "U_count": 167,
+    "U_rate": 0.0835,
+    "clopper_pearson_95": [
+     0.075010597578417,
+     0.1002155928265192
+    ],
+    "count": 174,
+    "rate": 0.087,
+    "withholds": true
+   },
+   "replicates": 2000,
+   "rho": 2.0,
+   "rho_obs_median": 2.0083286665527065,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.5135,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.0005451931252111711,
+     0.005112808605367608
+    ],
+    "U_count": 4,
+    "U_rate": 0.002,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "partial",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.07781577715468083,
+     0.10340103460046507
+    ],
+    "U_count": 180,
+    "U_rate": 0.09,
+    "clopper_pearson_95": [
+     0.12555558892919294,
+     0.1565066021760324
+    ],
+    "count": 281,
+    "rate": 0.1405,
+    "withholds": true
+   },
+   "replicates": 2000,
+   "rho": 2.0,
+   "rho_obs_median": 2.0066451254102255,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.5145,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     0.00012112759055689154,
+     0.0036076285698378795
+    ],
+    "U_count": 2,
+    "U_rate": 0.001,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   }
+  },
+  {
+   "coupling": "same",
+   "larger": {
+    "U_clopper_pearson_95": [
+     0.09567273684433153,
+     0.12348530019887027
+    ],
+    "U_count": 218,
+    "U_rate": 0.109,
+    "clopper_pearson_95": [
+     0.4688673108452933,
+     0.5131591108740257
+    ],
+    "count": 982,
+    "rate": 0.491,
+    "withholds": true
+   },
+   "replicates": 2000,
+   "rho": 2.0,
+   "rho_obs_median": 2.000202450414112,
+   "rho_obs_replicates": 2000,
+   "rho_obs_share_outside_gate": 0.5,
+   "smaller": {
+    "U_clopper_pearson_95": [
+     1.2658823868577553e-05,
+     0.0027826398346661525
+    ],
+    "U_count": 1,
+    "U_rate": 0.0005,
+    "clopper_pearson_95": [
+     0.0,
+     0.0018427397934210822
+    ],
+    "count": 0,
+    "rate": 0.0,
+    "withholds": false
+   }
+  }
+ ],
+ "git": {
+  "commit": "4a606343062df6c4d43dde7cd7e8abaa3caedbbb",
+  "script": "figures/ablation_horizon_shift.py",
+  "script_sha256": "5f786eefea2319f558a51905cabe9887a8b7439117377f813947431c2fd78883",
+  "script_status": "?? figures/ablation_horizon_shift.py"
+ },
+ "inputs": {
+  "R40": {
+   "path": "runs/phase/phase_20261127_195120_15916.json",
+   "sha256": "23f4eba01de5bcef4d65f7a5550f4ae30ad8130c6282b1e8f74245c688ee3f2b"
+  },
+  "scorer_sha256": "53c2f6ca5d4ce115d09a984bcc6395f8f158df59fcce361abbafdbd86ae65624"
+ },
+ "label": "ablation, exploratory, dev tier, not preregistered",
+ "replicates": 2000,
+ "rule": "decisions/2026-11-28.md, the analysis rule, revision 4 (adopted)",
+ "withhold": {
+  "larger": true,
+  "smaller": true
+ },
+ "withhold_rule": "a direction is withheld at both horizons if its count exceeds 50 of 2000 in any configuration",
+ "workers": 28
+}
