@@ -1,0 +1,1035 @@
+{
+ "null_as_theory": {
+  "E": 8.182518853903506e-05,
+  "E_ci95": [
+   0.0007372096965888664,
+   0.05429324374265129
+  ],
+  "E_minus_E_null_ci95": [
+   0.0,
+   0.0
+  ],
+  "E_null": 8.182518853903506e-05,
+  "contrast": "planned_once_minus_greedy",
+  "directions": [],
+  "lines": [
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": null,
+    "predicted_crossing": null
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.06196441633572928,
+    "predicted_crossing": 0.05073993947736068
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.07319927043372682,
+    "predicted_crossing": 0.08848181278016187
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05090209510754301,
+    "predicted_crossing": 0.05875100647360779
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.0561373881045619,
+    "predicted_crossing": 0.0425786558035701
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.08498471713987049,
+    "predicted_crossing": 0.09000097652050791
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.08800001026837011,
+    "predicted_crossing": 0.09798429932667997
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05228568093659659,
+    "predicted_crossing": 0.05768704459272474
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.07849228629851208,
+    "predicted_crossing": 0.058285669659781235
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.09483110015045002,
+    "predicted_crossing": 0.08844127727628832
+   },
+   {
+    "error": 0.00016365037707807012,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.10270668573921471,
+    "predicted_crossing": 0.10272349510245617
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05367880465198436,
+    "predicted_crossing": 0.05533910201359756
+   },
+   {
+    "error": 0.03326036398094474,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.10916580108025842,
+    "predicted_crossing": 0.11285775284207276
+   },
+   {
+    "error": 0.039714249153966805,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.11093215029879415,
+    "predicted_crossing": 0.10661289884333613
+   },
+   {
+    "error": 0.11428116589328462,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.12301386490924361,
+    "predicted_crossing": 0.1097292431907467
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05559827845008438,
+    "predicted_crossing": 0.05478438565908095
+   },
+   {
+    "error": 0.1821113577342288,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.14139517474197044,
+    "predicted_crossing": 0.11785408249887244
+   },
+   {
+    "error": 0.31391331217715496,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.14923795648204985,
+    "predicted_crossing": 0.10903061815101792
+   },
+   {
+    "error": 0.06893852166726686,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.11976865789131716,
+    "predicted_crossing": 0.1117901563082949
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.06563699256887062,
+    "predicted_crossing": 0.08214472888652428
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": null,
+    "predicted_crossing": null
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.09843128534703968,
+    "predicted_crossing": 0.05073993947736068
+   },
+   {
+    "error": 0.1575321245429966,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.11706183629576027,
+    "predicted_crossing": 0.08848181278016187
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07373069309842313,
+    "predicted_crossing": 0.05875100647360779
+   },
+   {
+    "error": 0.1339169643174132,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.11432978811830974,
+    "predicted_crossing": 0.0425786558035701
+   },
+   {
+    "error": 0.293265188615036,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.13407983077362984,
+    "predicted_crossing": 0.09000097652050791
+   },
+   {
+    "error": 0.3348097933824949,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.13976745129964502,
+    "predicted_crossing": 0.09798429932667997
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07675787453151821,
+    "predicted_crossing": 0.05768704459272474
+   },
+   {
+    "error": 0.3535195697022746,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.1424070855321336,
+    "predicted_crossing": 0.058285669659781235
+   },
+   {
+    "error": 0.44102177045465907,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.15542945396727803,
+    "predicted_crossing": 0.08844127727628832
+   },
+   {
+    "error": 0.3808151919605287,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.1503334845715837,
+    "predicted_crossing": 0.10272349510245617
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07938082550058354,
+    "predicted_crossing": 0.05533910201359756
+   },
+   {
+    "error": 0.45941854952263006,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.17867111167005623,
+    "predicted_crossing": 0.11285775284207276
+   },
+   {
+    "error": 0.5584857799547178,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.1863618635534809,
+    "predicted_crossing": 0.10661289884333613
+   },
+   {
+    "error": 0.522684897134394,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.18506383194371606,
+    "predicted_crossing": 0.1097292431907467
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07484936252443221,
+    "predicted_crossing": 0.05478438565908095
+   },
+   {
+    "error": 0.8286157599271935,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.2699031066125535,
+    "predicted_crossing": 0.11785408249887244
+   },
+   {
+    "error": 0.9052528102680844,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.2695844106910762,
+    "predicted_crossing": 0.10903061815101792
+   },
+   {
+    "error": 0.49038450782541315,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.1825470626547523,
+    "predicted_crossing": 0.1117901563082949
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.09105320885998242,
+    "predicted_crossing": 0.08214472888652428
+   }
+  ],
+  "margin": 0.3465735902799727,
+  "not_predicted": [],
+  "predictions": "C:\\Users\\soumi\\Occupancy-Coupled-Markov-Decision-Processes\\runs\\claim_a\\2026-11-27-claim-a-boundary-kappa-3\\null.json",
+  "reports": [
+   "runs\\phase\\phase_20261127_212929_35524.json",
+   "runs\\phase\\phase_20261128_005336_31040.json"
+  ],
+  "verdict": "pass",
+  "verdict_vs_null": "fail"
+ },
+ "setting_0.1_0.1": {
+  "E": 0.0,
+  "E_ci95": [
+   0.0,
+   0.0
+  ],
+  "E_minus_E_null_ci95": [
+   0.0,
+   0.0
+  ],
+  "E_null": 0.0,
+  "contrast": "planned_once_minus_greedy",
+  "directions": [],
+  "lines": [
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": null,
+    "predicted_crossing": null
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.06196441633572928,
+    "predicted_crossing": 0.0602
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.07319927043372682,
+    "predicted_crossing": 0.0762
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05090209510754301,
+    "predicted_crossing": 0.0494
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.0561373881045619,
+    "predicted_crossing": 0.0518
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.08498471713987049,
+    "predicted_crossing": 0.089
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.08800001026837011,
+    "predicted_crossing": 0.0901
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05228568093659659,
+    "predicted_crossing": 0.0511
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.07849228629851208,
+    "predicted_crossing": 0.0906
+   },
+   {
+    "error": 0.08892620919440143,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.09483110015045002,
+    "predicted_crossing": 0.1093
+   },
+   {
+    "error": 0.039080712010234886,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.10270668573921471,
+    "predicted_crossing": 0.1068
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05367880465198436,
+    "predicted_crossing": 0.0516
+   },
+   {
+    "error": 0.16306106699531325,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.10916580108025842,
+    "predicted_crossing": 0.1285
+   },
+   {
+    "error": 0.16780412066176056,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.11093215029879415,
+    "predicted_crossing": 0.1312
+   },
+   {
+    "error": 0.05440579885329922,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.12301386490924361,
+    "predicted_crossing": 0.1165
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 4,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.05559827845008438,
+    "predicted_crossing": 0.0497
+   },
+   {
+    "error": 0.11545699953214081,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.14139517474197044,
+    "predicted_crossing": 0.1587
+   },
+   {
+    "error": 0.13084444397261302,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.14923795648204985,
+    "predicted_crossing": 0.1701
+   },
+   {
+    "error": 0.09496457756925185,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.11976865789131716,
+    "predicted_crossing": 0.1317
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 8,
+     "delta": 0.1,
+     "horizon": 40,
+     "kappa": 0.1,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.06563699256887062,
+    "predicted_crossing": 0.0658
+   }
+  ],
+  "margin": 0.3465735902799727,
+  "not_predicted": [],
+  "predictions": "C:\\Users\\soumi\\Occupancy-Coupled-Markov-Decision-Processes\\runs\\claim_a\\2026-11-27-claim-a-boundary-kappa-3\\predictions_0.1_0.1.json",
+  "reports": [
+   "runs\\phase\\phase_20261128_005336_31040.json"
+  ],
+  "verdict": "pass",
+  "verdict_vs_null": "fail"
+ },
+ "setting_0.2_0.05": {
+  "E": 0.020377441554269835,
+  "E_ci95": [
+   0.009391994270057843,
+   0.0783594375599951
+  ],
+  "E_minus_E_null_ci95": [
+   -0.35168488496743755,
+   -0.15339906458469074
+  ],
+  "E_null": 0.31403749099876543,
+  "contrast": "planned_once_minus_greedy",
+  "directions": [],
+  "lines": [
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": null,
+    "predicted_crossing": null
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.09843128534703968,
+    "predicted_crossing": 0.0946
+   },
+   {
+    "error": 0.013896991084534299,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.11706183629576027,
+    "predicted_crossing": 0.1187
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 0,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07373069309842313,
+    "predicted_crossing": 0.0701
+   },
+   {
+    "error": 0.02685789202400537,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.11432978811830974,
+    "predicted_crossing": 0.1113
+   },
+   {
+    "error": 0.06090662510557771,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.13407983077362984,
+    "predicted_crossing": 0.1425
+   },
+   {
+    "error": 0.006649984749756966,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.13976745129964502,
+    "predicted_crossing": 0.1407
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 1,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07675787453151821,
+    "predicted_crossing": 0.0718
+   },
+   {
+    "error": 0.07826284672326304,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.1424070855321336,
+    "predicted_crossing": 0.154
+   },
+   {
+    "error": 0.07538823160523218,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.15542945396727803,
+    "predicted_crossing": 0.1676
+   },
+   {
+    "error": 0.003098398720389294,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.1503334845715837,
+    "predicted_crossing": 0.1508
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 2,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07938082550058354,
+    "predicted_crossing": 0.0731
+   },
+   {
+    "error": 0.09613297455147743,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.17867111167005623,
+    "predicted_crossing": 0.1967
+   },
+   {
+    "error": 0.07511698517190947,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.1863618635534809,
+    "predicted_crossing": 0.2009
+   },
+   {
+    "error": 0.0772843977700899,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.18506383194371606,
+    "predicted_crossing": 0.1713
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 4,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.07484936252443221,
+    "predicted_crossing": 0.0741
+   },
+   {
+    "error": 0.058369344069881285,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.0
+    },
+    "measured_crossing": 0.2699031066125535,
+    "predicted_crossing": 0.2546
+   },
+   {
+    "error": 0.11416146397431655,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.5
+    },
+    "measured_crossing": 0.2695844106910762,
+    "predicted_crossing": 0.2405
+   },
+   {
+    "error": 0.07770119352437559,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.8
+    },
+    "measured_crossing": 0.1825470626547523,
+    "predicted_crossing": 0.1689
+   },
+   {
+    "error": 0.0,
+    "line": {
+     "delay": 8,
+     "delta": 0.05,
+     "horizon": 40,
+     "kappa": 0.2,
+     "lam": 0.95
+    },
+    "measured_crossing": 0.09105320885998242,
+    "predicted_crossing": 0.0896
+   }
+  ],
+  "margin": 0.3465735902799727,
+  "not_predicted": [],
+  "predictions": "C:\\Users\\soumi\\Occupancy-Coupled-Markov-Decision-Processes\\runs\\claim_a\\2026-11-27-claim-a-boundary-kappa-3\\predictions_0.2_0.05.json",
+  "reports": [
+   "runs\\phase\\phase_20261127_212929_35524.json"
+  ],
+  "verdict": "pass",
+  "verdict_vs_null": "pass"
+ }
+}

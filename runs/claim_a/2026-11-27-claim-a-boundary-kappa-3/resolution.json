@@ -1,0 +1,14 @@
+{
+ "constant": 0.707,
+ "constant_source": "preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml sentence_inconclusive",
+ "delta_min": 0.017736850685697983,
+ "delta_min_lines": 20,
+ "delta_min_source": "descriptives.json delta.delta_min",
+ "descriptives_sha256": "cadc644593a6e484d77b871cb9bfff4693fa0b706a78aed0fe3ec51dd4afc9b6",
+ "formula": "r = constant * SD* / Delta_min",
+ "kind": "upper bound on the resolution of D under the preregistration's assumptions, not a measured interval width",
+ "prereg_sha256": "6bc9484561cb03baf17448f9831db1f2118efee19f8a2684c0713d5420858afe",
+ "r": 4.115610602937499,
+ "sd_star": 0.1032503122274086,
+ "sd_star_source": "descriptives.json spread_transfer.dev_map_largest_cell_sd"
+}

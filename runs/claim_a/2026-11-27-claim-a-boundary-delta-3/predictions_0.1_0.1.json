@@ -1,0 +1,191 @@
+{
+ "contrast": "planned_once_minus_greedy",
+ "directions": [],
+ "filtered_from": {
+  "directions": 1,
+  "lines": 60
+ },
+ "lines": [
+  {
+   "delay": 0,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.0,
+   "sigma_star": null,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 0,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.5,
+   "sigma_star": 0.0602,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 0,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.8,
+   "sigma_star": 0.0762,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 0,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.95,
+   "sigma_star": 0.0494,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 1,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.0,
+   "sigma_star": 0.0518,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 1,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.5,
+   "sigma_star": 0.089,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 1,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.8,
+   "sigma_star": 0.0901,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 1,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.95,
+   "sigma_star": 0.0511,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 2,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.0,
+   "sigma_star": 0.0906,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 2,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.5,
+   "sigma_star": 0.1093,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 2,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.8,
+   "sigma_star": 0.1068,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 2,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.95,
+   "sigma_star": 0.0516,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 4,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.0,
+   "sigma_star": 0.1285,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 4,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.5,
+   "sigma_star": 0.1312,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 4,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.8,
+   "sigma_star": 0.1165,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 4,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.95,
+   "sigma_star": 0.0497,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 8,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.0,
+   "sigma_star": 0.1587,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 8,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.5,
+   "sigma_star": 0.1701,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 8,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.8,
+   "sigma_star": 0.1317,
+   "sign_at_max_sigma": 1
+  },
+  {
+   "delay": 8,
+   "delta": 0.1,
+   "horizon": 40,
+   "kappa": 0.1,
+   "lam": 0.95,
+   "sigma_star": 0.0658,
+   "sign_at_max_sigma": 1
+  }
+ ],
+ "sign_beyond_crossing": 1
+}
