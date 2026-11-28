@@ -4,7 +4,10 @@
     python experiments/sweep_phase_diagram.py --tier dev --backend modal
 
 A job is a call `module.function(job)` into one of SCRIPTS, and each runs in its own
-one-CPU container. The image pins numpy, torch (CPU build) and gymnasium to the versions
+one-CPU container; a launch runs up to MAX_CONTAINERS of them at once (the environment
+variable OCMDP_MODAL_MAX_CONTAINERS, default 500, inside the workspace's own limit), so a
+step's wall time approaches its longest job. The workspace is the active Modal profile or
+the one MODAL_PROFILE names, and the report's backend description records it. The image pins numpy, torch (CPU build) and gymnasium to the versions
 installed locally, and the ocmdp package and the scripts are added from the working
 tree when the app starts, so a remote run executes the code the report's git state
 describes. Containers are x86-64 Linux: floating-point results need not match a local
@@ -13,6 +16,7 @@ report runs on the same backend.
 """
 
 import importlib
+import os
 import platform
 from importlib.metadata import version
 from pathlib import Path
@@ -23,7 +27,8 @@ HERE = Path(__file__).resolve().parent
 SCRIPTS = ("train_agent", "sweep_phase_diagram")
 PYTHON = ".".join(platform.python_version_tuple()[:2])
 PINNED = {name: version(name) for name in ("numpy", "torch", "gymnasium")}
-JOB_TIMEOUT = 4 * 3600  # seconds; a 12 000-quarter training run with its evaluation has taken up to about 15 minutes
+JOB_TIMEOUT = 24 * 3600  # seconds; a 96 000-decision pair of agents took up to about 14.8 h at the contended host rate of the 26 November reports
+MAX_CONTAINERS = int(os.environ.get("OCMDP_MODAL_MAX_CONTAINERS", "500"))  # containers one launch may run at once; the workspace's own limit caps it
 
 # Containers land on different x86 CPUs, and torch and MKL pick SIMD kernels per CPU, which changes
 # rounding and, in a chaotic training run, the outcome. Both are pinned to their portable paths, but
@@ -43,7 +48,7 @@ for script in SCRIPTS:
 app = modal.App("ocmdp-experiments", image=image)
 
 
-@app.function(cpu=1.0, timeout=JOB_TIMEOUT)
+@app.function(cpu=1.0, timeout=JOB_TIMEOUT, max_containers=MAX_CONTAINERS)
 def run_job(module: str, function: str, job: tuple):
     return getattr(importlib.import_module(module), function)(job)
 
@@ -58,4 +63,5 @@ def run_jobs(calls: list[tuple[str, str, tuple]]) -> list:
 
 
 def description() -> dict:
-    return {"name": "modal", "python": PYTHON, "packages": PINNED, "cpu_per_job": 1.0, "environment": ARITHMETIC}
+    return {"name": "modal", "python": PYTHON, "packages": PINNED, "cpu_per_job": 1.0, "environment": ARITHMETIC,
+            "max_containers": MAX_CONTAINERS, "job_timeout_s": JOB_TIMEOUT, "profile": os.environ.get("MODAL_PROFILE")}  # fmt: skip

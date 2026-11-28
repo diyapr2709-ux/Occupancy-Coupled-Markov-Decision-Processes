@@ -1,0 +1,69 @@
+{
+ "fixed": "2026-11-28, after the first held-out test's inconclusive verdict and before any run or prediction at these settings; revised the same day to drop the two horizon settings whose dev-tier maps had been read",
+ "purpose": "candidate settings for a second Claim A held-out family; the family is chosen afterwards by a pre-run gate on the count of lines where the blind theory and the theory-free null disagree by more than log sqrt 2, computed by a script from the predictions and the pinned dev map, never by a person who has read a map value",
+ "base": {
+  "kappa": 0.1,
+  "delta": 0.05,
+  "horizon": 40
+ },
+ "settings": [
+  {
+   "kappa": 0.3,
+   "delta": 0.05,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.4,
+   "delta": 0.05,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.02,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.025,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.1,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.4,
+   "delta": 0.025,
+   "horizon": 40
+  }
+ ],
+ "class_sizes": [
+  2,
+  2
+ ],
+ "delays": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ],
+ "lams": [
+  0.0,
+  0.5,
+  0.8,
+  0.95
+ ],
+ "sigmas": [
+  0.0,
+  0.025,
+  0.05,
+  0.1,
+  0.2,
+  0.4,
+  0.8
+ ],
+ "note": "the sigma grid is extended below 0.1 so that lines placed at the old floor can resolve, and above 0.4 so that a crossing beyond the old ceiling can too; the base setting is listed for the derivation's own calibration and is never scored; the family is chosen afterwards by the gate on the theory-null disagreement count, never by a person who has read a map value",
+ "rule": "the dev map's instance with its rates scaled: kappa tripled or quadrupled; delta halved or taken to 0.4 of its value at doubled kappa; both rates doubled; kappa quadrupled with delta at half. No setting has a measured map. Horizon stays 40: the horizon-20 and horizon-80 maps of 28 November were read before this file was revised, so they cannot found a blind family."
+}

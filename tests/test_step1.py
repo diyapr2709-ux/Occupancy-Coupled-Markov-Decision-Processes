@@ -393,7 +393,7 @@ def test_step1_needs_the_reference_and_the_six_report_design(protocol):
         protocol.step1(old, PLANNER)
     warm = _six()
     warm[0]["sac_config"]["sac"] = {**warm[0]["sac_config"]["sac"], "alpha": 0.1}
-    with pytest.raises(ValueError, match="temperature-0"):
+    with pytest.raises(ValueError, match="temperature settings"):
         protocol.step1(warm, PLANNER)
 
 

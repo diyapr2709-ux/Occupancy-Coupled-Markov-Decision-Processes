@@ -3,26 +3,35 @@
     python experiments/check_dev_protocol.py step1 --planner runs/planner/<report>.json runs/train/<report>.json ...   # the six step-1 reports
     python experiments/check_dev_protocol.py step2 runs/train/<report>.json ...   # every dev-check report, step-1 temperature-0 ones included
 
-Step 1 (arena/2026-11-25-step1-outcome.md §3-4, with the owner's six-launch design of
-2026-11-26: c-given only, dev seeds 0-4, one report per instance and length, no second
-seed stage and no 96 000 extension) takes six launches from one clean commit at fixed
-temperature 0, noise 0, default delay and lam and one agent configuration: class sizes
-(2, 2) and (8, 5, 4, 2, 1), each at 12 000, 24 000 and 48 000 decisions. It decides, in
-this order:
+Step 1 reads its design (instances, lengths, seeds, the agent configurations it trains
+and the platform rule) from the committed table step1_designs.json, by name (--design).
+The 2026-11-26 design is the owner's six launches (arena/2026-11-25-step1-outcome.md §3-4:
+c-given only, dev seeds 0-4, fixed temperature 0, class sizes (2, 2) and (8, 5, 4, 2, 1)
+at 12 000, 24 000 and 48 000 decisions, one platform fingerprint for every job). The
+2026-11-30 design (arena/2026-11-28-step1-redesign-outcome.md) trains every val
+candidate on dev seeds 0-39 at four lengths on (8, 5, 4, 2, 1), on Modal, where jobs
+land on different CPUs: its platform rule is that every job's fingerprint lies in the set
+a probe report (--probe, one per workspace) recorded for that workspace. Every report is
+from one clean commit at noise 0 with the default delay and lam. It decides, in this
+order:
   1. Reference: the planner-restart report at (8, 5, 4, 2, 1), from the same code, at
      the planner's own steps and random starts and at least 5 planner seeds, must plan a
      gain over uniform and put the spread over planner seeds below 0.02 of it; otherwise
      REFERENCE NOT ESTABLISHED. It measures the planned-once prediction from the nominal
      start, a proxy for the replanner's restart error on the evaluation episodes.
-  2. DEFECT, a stop with no fallback, on any of: (a) the two agents of a seed differ in a
-     weight hash (the first differing stage is named) or in whether, where and how they
-     diverged; (b) a (variant, seed, instance) differs across lengths at initialisation or
-     after the first window, or diverges in one length without diverging at the same
-     decision in every length that reaches it; a pair not trained in one process one job
-     after the other; a replanner that does not fail less than uniform mixing; jobs with
-     different platform fingerprints, a fingerprint not matching its launch, or a canary
-     that is not the full one; baselines or evaluation episodes that differ between the
-     reports of an instance; different seed sets; different commits or code diffs.
+  2. DEFECT, a stop with no fallback, on any of: (a) at fixed temperature 0, where the
+     two agents are identical by construction, the two agents of a seed differ in a weight
+     hash (the first differing stage is named) or in whether, where and how they diverged;
+     (b) a (variant, seed, instance) differs across lengths at initialisation, or after
+     the first window where the two lengths ran on one platform fingerprint (on different
+     fingerprints the first-window hashes are reported, not compared), or, at a fixed
+     temperature, where a shorter run is a prefix of a longer one, diverges in one length
+     without diverging at the same decision in every length that reaches it; a pair not
+     trained in one process one job after the other; a replanner that does not fail less
+     than uniform mixing; a platform-rule breach (one fingerprint for all, or a job outside
+     its workspace's probe set) or a canary that is not the full one; baselines or
+     evaluation episodes that differ between the reports of an instance; different seed
+     sets; different commits or code diffs.
   3. Convergence. Per seed, g = (U - A) / (U - R), with U uniform mixing and R the
      every-quarter replanner on the report's own episodes, from OC-SAC (equal to SAC once
      (a) holds). A diverged run gets g = min(0, the lowest g of the other runs of its
@@ -33,8 +42,10 @@ this order:
      INCONCLUSIVE otherwise. A step passes when it is EQUIV, the learned counts differ by
      at most a(n), at least half the runs learned at L, and at most a(n) runs diverged at
      each length. An instance converges at 12 000 when 12->24, 24->48 and 12->48 all
-     pass, otherwise at 24 000 when 24->48 passes, and otherwise not at all. L* is the
-     larger of the two instances' lengths.
+     pass, otherwise at 24 000 when 24->48 passes, and otherwise not at all; in general
+     the shortest length such that every step between lengths at or above it passes, which
+     is the same rule. With temperatures above 0 the two agents differ, so each agent is
+     checked on its own g. L* is the maximum over configurations, agents and instances.
 An instance that does not converge stops the work for the owner, with the reason read
 from its 24->48 step, first that applies: DIVERGING (more than a(n) diverged runs),
 DECLINING (an interval or a learned count that falls by more than a(n)),
@@ -71,17 +82,16 @@ import numpy as np
 from stats import t_quantile
 from train_agent import CONDITIONS, REPLANNER, REPORT_SCHEMA, VARIANTS, pairing_defects
 
-INSTANCES = ((2, 2), (8, 5, 4, 2, 1))
-LENGTHS = (12_000, 24_000, 48_000)
+DESIGNS = Path(__file__).resolve().parent / "step1_designs.json"
+DEFAULT_DESIGN = "2026-11-26"
 DELTA = 0.05  # equivalence margin on the change in g, from the operations outcome
 REFERENCE_INSTANCE = (8, 5, 4, 2, 1)
-SEEDS = [0, 1, 2, 3, 4]  # the owner's step-1 seeds
-CONDITION = "c-given"  # the owner's step-1 condition
 MIN_PLANNER_SEEDS = 5
 SPREAD_LIMIT = 0.02  # planner-restart spread, as a share of the gain over uniform
 BASELINE_TOLERANCE = 1e-12
 CLAMP_MARGIN = 0.1  # nats inside each clamp edge a learned temperature's window mean must stay
 HASH_STAGES = ("initial", "after_first_window", "final")
+CONFIG_KEYS = ("condition", "temperature", "alpha", "target_fraction")
 
 
 class _Parser(argparse.ArgumentParser):
@@ -89,6 +99,42 @@ class _Parser(argparse.ArgumentParser):
         self.print_usage(sys.stderr)
         print(f"{self.prog}: error: {message}", file=sys.stderr)
         sys.exit(1)
+
+
+def load_design(name: str, path: Path = DESIGNS) -> dict:
+    """One named step-1 design from the committed design table, with its instances and cell keys as tuples."""
+    designs = json.loads(path.read_text(encoding="utf-8"))
+    if name not in designs:
+        raise ValueError(f"unknown step-1 design {name!r}; known: {sorted(designs)}")
+    design = dict(designs[name])
+    design["name"] = name
+    design["instances"] = [tuple(sizes) for sizes in design["instances"]]
+    design["lengths"] = [int(length) for length in design["lengths"]]
+    cells = []
+    for cell in design["cells"]:
+        cell = dict(cell)
+        cell.setdefault("condition", design.get("condition"))
+        cells.append(cell)
+    design["cells"] = cells
+    return design
+
+
+def _cell_key(cell: dict) -> tuple:
+    """(condition, temperature, alpha or None, target_fraction or None) identifies an agent configuration."""
+    if cell.get("temperature") == "fixed":
+        return (cell.get("condition"), "fixed", float(cell.get("alpha", 0.0)), None)
+    return (cell.get("condition"), "auto", None, float(cell.get("target_fraction")))
+
+
+def _report_cell_key(report: dict) -> tuple:
+    cfg = report["sac_config"]["oc-sac"]
+    return _cell_key({"condition": report.get("condition"), "temperature": cfg["temperature"], "alpha": cfg.get("alpha"),
+                      "target_fraction": cfg.get("target_fraction")})  # fmt: skip
+
+
+def _cell_label(key: tuple) -> str:
+    condition, temperature, alpha, fraction = key
+    return f"{condition} fixed {alpha:g}" if temperature == "fixed" else f"{condition} learned c={fraction:g}"
 
 
 def _load(paths: list[Path]) -> list[dict]:
@@ -136,39 +182,50 @@ def _code_state(report: dict):
     return git.get("commit"), git.get("code_diff_sha256")
 
 
-def _step1_cells(reports: list[dict]) -> dict[tuple, dict]:
-    """(instance, length) -> its one report, after checking the six reports are the step-1 design."""
+def _step1_cells(reports: list[dict], design: dict) -> dict[tuple, dict]:
+    """(cell key, instance, length) -> its one report, after checking the reports are exactly the design."""
+    wanted = {_cell_key(cell) for cell in design["cells"]}
     cells = {}
     for report in reports:
         if report.get("report_schema") != REPORT_SCHEMA:
             raise ValueError(f"{_name(report)} has report schema {report.get('report_schema')}, not {REPORT_SCHEMA}")
-        if any(report["sac_config"][v]["temperature"] != "fixed" or report["sac_config"][v]["alpha"] != 0.0 for v in VARIANTS):
-            raise ValueError(f"{_name(report)} is not a fixed-temperature-0 launch")
+        key = _report_cell_key(report)
+        if key not in wanted:
+            raise ValueError(f"{_name(report)} is a {_cell_label(key)} launch, which design {design['name']} does not include "
+                             f"(its configurations: {', '.join(_cell_label(k) for k in sorted(wanted, key=str))})")  # fmt: skip
+        if report["sac_config"]["sac"]["temperature"] != report["sac_config"]["oc-sac"]["temperature"] or \
+                report["sac_config"]["sac"].get("alpha") != report["sac_config"]["oc-sac"].get("alpha") or \
+                report["sac_config"]["sac"].get("target_fraction") != report["sac_config"]["oc-sac"].get("target_fraction"):
+            raise ValueError(f"{_name(report)}: the two agents have different temperature settings")
         if report["args"]["tier"] != "dev" or report["args"]["sigmas"] != [0.0]:
             raise ValueError(f"{_name(report)} must be a dev-tier launch at noise 0 only")
-        if report["args"]["seeds"] != SEEDS or report["condition"] != CONDITION:
-            raise ValueError(f"{_name(report)} must be a {CONDITION} launch on dev seeds {SEEDS}")
+        if report["args"]["seeds"] != design["seeds"] or report["condition"] != key[0]:
+            raise ValueError(f"{_name(report)} must be a {key[0]} launch on dev seeds {design['seeds']}")
         if report["args"]["delay"] is not None or report["args"]["lam"] is not None:
             raise ValueError(f"{_name(report)} must use the default delay and lam")
         if report["git"]["dirty"] is not False:
             raise ValueError(f"{_name(report)} ran from uncommitted code")
-        key = (_instance(report), _quarters(report))
-        if key in cells:
-            raise ValueError(f"two reports for instance {list(key[0])} at {key[1]} decisions: {_name(cells[key])} and {_name(report)}")
-        cells[key] = report
-    expected = {(sizes, length) for sizes in INSTANCES for length in LENGTHS}
+        slot = (key, _instance(report), _quarters(report))
+        if slot in cells:
+            raise ValueError(f"two reports for {_cell_label(key)} on instance {list(slot[1])} at {slot[2]} decisions: {_name(cells[slot])} and {_name(report)}")
+        cells[slot] = report
+    expected = {(key, sizes, length) for key in wanted for sizes in design["instances"] for length in design["lengths"]}
     if set(cells) != expected:
-        missing = sorted(expected - set(cells))
-        extra = sorted(set(cells) - expected)
-        raise ValueError(f"step 1 needs exactly one report per instance in {[list(s) for s in INSTANCES]} and length in {list(LENGTHS)}; "
-                         f"missing {missing}, unexpected {extra}")  # fmt: skip
+        missing = sorted((_cell_label(k), list(s), l) for k, s, l in expected - set(cells))
+        extra = sorted((_cell_label(k), list(s), l) for k, s, l in set(cells) - expected)
+        raise ValueError(f"step 1 design {design['name']} needs exactly one report per configuration in {[_cell_label(k) for k in sorted(wanted)]}, "
+                         f"instance in {[list(s) for s in design['instances']]} and length in {design['lengths']}; missing {missing}, unexpected {extra}")  # fmt: skip
+
     def config(report: dict) -> list:
         return [{k: v for k, v in report["sac_config"][variant].items() if k not in ("total_quarters", "alpha_lr", "entropy")} for variant in VARIANTS]
 
-    first = reports[0]
-    for report in reports[1:]:
-        if config(report) != config(first) or report["args"]["set"] != first["args"]["set"]:
-            raise ValueError(f"{_name(report)} and {_name(first)} differ in agent configuration beyond the run length")
+    by_cell: dict[tuple, list[dict]] = {}
+    for (key, _, _), report in cells.items():
+        by_cell.setdefault(key, []).append(report)
+    for key, members in by_cell.items():
+        for report in members[1:]:
+            if config(report) != config(members[0]) or report["args"]["set"] != members[0]["args"]["set"]:
+                raise ValueError(f"{_name(report)} and {_name(members[0])} differ in agent configuration beyond the run length")
     for report in reports:
         if report["sac_config"]["sac"]["total_quarters"] != _quarters(report):
             raise ValueError(f"{_name(report)}: the two agents trained for different lengths")
@@ -211,69 +268,113 @@ def _first_difference(a: dict, b: dict) -> str | None:
     return next((stage for stage in HASH_STAGES if a["parameter_sha256"].get(stage) != b["parameter_sha256"].get(stage)), None)
 
 
-def _defects(cells: dict[tuple, dict]) -> list[str]:
-    defects = []
+def probe_fingerprints(probes: list[dict]) -> dict[str, set[str]]:
+    """platform label -> the set of job fingerprints its probe report recorded (the probe-set platform rule)."""
+    sets: dict[str, set[str]] = {}
+    for probe in probes:
+        label = probe.get("platform")
+        if not label:
+            raise ValueError(f"probe {_name(probe)} records no platform label")
+        sets.setdefault(label, set()).update(r["host"]["fingerprint"]["platform_fingerprint"] for r in probe["runs"] if "fingerprint" in r.get("host", {}))
+    return sets
+
+
+def _fingerprint_defects(reports: list[dict], design: dict, probes: dict[str, set[str]]) -> tuple[list[str], list[str]]:
+    """Defects and notes from the platform rule: 'one' fingerprint for all, or each report's jobs inside its workspace's probe set."""
+    defects, notes = [], []
+    if design["platform_rule"] == "one":
+        fingerprints = {r["host"]["fingerprint"]["platform_fingerprint"] for report in reports for r in report["runs"]}
+        fingerprints |= {report["platform_fingerprint"] for report in reports}
+        if len(fingerprints) != 1:
+            defects.append(f"jobs and launches carry {len(fingerprints)} platform fingerprints, not one")
+    else:
+        for report in reports:
+            label = report.get("platform")
+            if label not in probes:
+                defects.append(f"{_name(report)} ran on platform {label!r}, for which no probe report was given")
+                continue
+            own = {r["host"]["fingerprint"]["platform_fingerprint"] for r in report["runs"]}
+            outside = own - probes[label]
+            if outside:
+                defects.append(f"{_name(report)}: {len(outside)} job fingerprint(s) outside the probe set of {label}")
+            notes.append(f"{_name(report)}: {len(own)} fingerprint(s) on {label}, probe set of {len(probes[label])}")
+    if any(not r["fingerprint_matches_launch"] for report in reports for r in report["runs"]) and design["platform_rule"] == "one":
+        defects.append("a job's platform fingerprint does not match its launch's")
+    if any(r["host"]["fingerprint"]["arithmetic_canary"]["size"] != "full" for report in reports for r in report["runs"]):
+        defects.append("a job ran with a reduced arithmetic canary")
+    return defects, notes
+
+
+def _defects(cells: dict[tuple, dict], design: dict, probes: dict[str, set[str]]) -> tuple[list[str], list[str]]:
+    """Defects, and notes that are reported without failing (first-window hashes across differently placed jobs)."""
+    defects, notes = [], []
     reports = list(cells.values())
+    lengths = design["lengths"]
     seeds = {f"{_name(r)} {v}": sorted(_all_runs(r, v)) for r in reports for v in VARIANTS}
     if len({tuple(s) for s in seeds.values()}) != 1:
         defects.append(f"seed sets differ between reports or variants: {seeds}")
-    for (sizes, length), report in sorted(cells.items()):
+    for (key, sizes, length), report in sorted(cells.items(), key=lambda kv: (str(kv[0][0]), kv[0][1], kv[0][2])):
         base = report["baselines"]["0.0"]
         if not np.mean(base["uniform"]["expected_failure_rate"]) > np.mean(base[REPLANNER]["expected_failure_rate"]):
             defects.append(f"{_name(report)}: the replanner does not fail less than uniform mixing, so g has no scale")
-        oc, sac = _all_runs(report, "oc-sac"), _all_runs(report, "sac")
-        for seed in sorted(set(oc) & set(sac)):
-            stage = _first_difference(oc[seed], sac[seed])
-            if stage:
-                defects.append(f"(a) {list(sizes)} at {length}, seed {seed}: OC-SAC and SAC first differ at {stage}")
+        if key[1] == "fixed" and key[2] == 0.0:  # at temperature 0 the two agents are identical by construction
+            oc, sac = _all_runs(report, "oc-sac"), _all_runs(report, "sac")
+            for seed in sorted(set(oc) & set(sac)):
+                stage = _first_difference(oc[seed], sac[seed])
+                if stage:
+                    defects.append(f"(a) {list(sizes)} at {length}, seed {seed}: OC-SAC and SAC first differ at {stage}")
         defects += [f"pairing in {_name(report)}: {d}" for d in sorted(set(pairing_defects(report["runs"])) | set(report["pairing_defects"]))]
-    for sizes in INSTANCES:
-        for variant in VARIANTS:
-            # at a fixed temperature a shorter run is a prefix of a longer one: a divergence before L appears, at the same
-            # decision, in every longer run, and none appears in a run of length L at a decision beyond L
-            for seed in SEEDS:
-                runs = {length: _all_runs(cells[(sizes, length)], variant).get(seed) for length in LENGTHS}
-                diverged = {length: run["diverged_at_decision"] for length, run in runs.items() if run and "diverged" in run}
-                for length in LENGTHS:
-                    earlier = [d for d in diverged.values() if d <= length]
-                    if earlier and diverged.get(length) != min(earlier):
-                        defects.append(f"(b) {list(sizes)} {variant} seed {seed}: diverged at decision {min(earlier)} in one length "
-                                       f"but not at the same decision in the {length} run")  # fmt: skip
-            by_seed: dict[int, set] = {}
-            for length in LENGTHS:
-                for seed, run in _runs(cells[(sizes, length)], variant).items():
-                    by_seed.setdefault(seed, set()).add((run["parameter_sha256"]["initial"], run["parameter_sha256"]["after_first_window"]))
-            for seed, hashes in sorted(by_seed.items()):
-                if len(hashes) != 1:
-                    defects.append(f"(b) {list(sizes)} {variant} seed {seed}: initial or first-window weights differ across lengths")
-        first = cells[(sizes, LENGTHS[0])]
-        for length in LENGTHS[1:]:
-            other = cells[(sizes, length)]
-            for name in ("uniform", REPLANNER):
-                a = np.asarray(first["baselines"]["0.0"][name]["expected_failure_rate"])
-                b = np.asarray(other["baselines"]["0.0"][name]["expected_failure_rate"])
-                if a.shape != b.shape or np.max(np.abs(a - b)) > BASELINE_TOLERANCE:
-                    defects.append(f"baseline {name} on {list(sizes)} differs between {_name(first)} and {_name(other)}")
+    cell_keys = sorted({key for key, _, _ in cells}, key=str)
+    for key in cell_keys:
+        prefix = key[1] == "fixed"  # at a fixed temperature a shorter run is a prefix of a longer one; a learned temperature's alpha_lr depends on the length
+        for sizes in design["instances"]:
+            for variant in VARIANTS:
+                if prefix:
+                    # a divergence before L appears, at the same decision, in every longer run, and none appears in a run of length L beyond L
+                    for seed in design["seeds"]:
+                        runs = {length: _all_runs(cells[(key, sizes, length)], variant).get(seed) for length in lengths}
+                        diverged = {length: run["diverged_at_decision"] for length, run in runs.items() if run and "diverged" in run}
+                        for length in lengths:
+                            earlier = [d for d in diverged.values() if d <= length]
+                            if earlier and diverged.get(length) != min(earlier):
+                                defects.append(f"(b) {list(sizes)} {variant} seed {seed}: diverged at decision {min(earlier)} in one length "
+                                               f"but not at the same decision in the {length} run")  # fmt: skip
+                initial: dict[int, set] = {}
+                first_window: dict[int, dict[str, set]] = {}  # seed -> fingerprint -> first-window hashes
+                for length in lengths:
+                    for seed, run in _runs(cells[(key, sizes, length)], variant).items():
+                        initial.setdefault(seed, set()).add(run["parameter_sha256"]["initial"])
+                        fp = run["host"]["fingerprint"]["platform_fingerprint"] if design["platform_rule"] != "one" else "one"
+                        first_window.setdefault(seed, {}).setdefault(fp, set()).add(run["parameter_sha256"]["after_first_window"])
+                for seed, hashes in sorted(initial.items()):
+                    if len(hashes) != 1:
+                        defects.append(f"(b) {list(sizes)} {variant} seed {seed}: initial weights differ across lengths")
+                for seed, by_fp in sorted(first_window.items()):
+                    if any(len(h) != 1 for h in by_fp.values()):
+                        defects.append(f"(b) {list(sizes)} {variant} seed {seed}: first-window weights differ across lengths on one platform fingerprint")
+                    elif len(by_fp) > 1:
+                        notes.append(f"(b) {_cell_label(key)} {list(sizes)} {variant} seed {seed}: lengths ran on {len(by_fp)} fingerprints; first-window hashes not comparable")
+            first = cells[(key, sizes, lengths[0])]
+            for length in lengths[1:]:
+                other = cells[(key, sizes, length)]
+                for name in ("uniform", REPLANNER):
+                    a = np.asarray(first["baselines"]["0.0"][name]["expected_failure_rate"])
+                    b = np.asarray(other["baselines"]["0.0"][name]["expected_failure_rate"])
+                    if a.shape != b.shape or np.max(np.abs(a - b)) > BASELINE_TOLERANCE:
+                        defects.append(f"baseline {name} on {list(sizes)} differs between {_name(first)} and {_name(other)}")
     if len({tuple(r["evaluation_episode_seeds"]) for r in reports}) != 1:
         defects.append("evaluation episodes differ between reports")
     if len({(r["git"]["commit"], r["git"]["code_diff_sha256"]) for r in reports}) != 1:
         defects.append("the reports ran from different commits or code diffs")
-    fingerprints = {r["host"]["fingerprint"]["platform_fingerprint"] for report in reports for r in report["runs"]}
-    fingerprints |= {report["platform_fingerprint"] for report in reports}
-    if len(fingerprints) != 1:
-        defects.append(f"jobs and launches carry {len(fingerprints)} platform fingerprints, not one")
-    if any(not r["fingerprint_matches_launch"] for report in reports for r in report["runs"]):
-        defects.append("a job's platform fingerprint does not match its launch's")
-    if any(r["host"]["fingerprint"]["arithmetic_canary"]["size"] != "full" for report in reports for r in report["runs"]):
-        defects.append("a job ran with a reduced arithmetic canary")
-    return defects
+    fp_defects, fp_notes = _fingerprint_defects(reports, design, probes)
+    return defects + fp_defects, notes + fp_notes
 
 
-def _gain_shares(report: dict) -> tuple[dict[int, float], set[int]]:
-    """Per seed g = (U - A) / (U - R) from OC-SAC, a diverged run given min(0, the lowest other g); and the diverged seeds."""
+def _gain_shares(report: dict, variant: str = "oc-sac") -> tuple[dict[int, float], set[int]]:
+    """Per seed g = (U - A) / (U - R) for one agent, a diverged run given min(0, the lowest other g); and the diverged seeds."""
     base = report["baselines"]["0.0"]
     uniform, replanner = np.mean(base["uniform"]["expected_failure_rate"]), np.mean(base[REPLANNER]["expected_failure_rate"])
-    runs = _all_runs(report, "oc-sac")
+    runs = _all_runs(report, variant)
     g = {seed: float((uniform - np.mean(r["expected_failure_rate"])) / (uniform - replanner)) for seed, r in runs.items() if "diverged" not in r}
     diverged = {seed for seed, r in runs.items() if "diverged" in r}
     imputed = min(0.0, min(g.values(), default=0.0))
@@ -297,9 +398,9 @@ def _classify(d: list[float]) -> tuple[str, float, float]:
     return label, lo, hi
 
 
-def _step(short: dict, long: dict) -> dict:
-    """Whether one step L -> L' passes, and if not, why: the first of DIVERGING, DECLINING, FLAT_BELOW_MAJORITY, RISING, UNDECIDED."""
-    (g_short, div_short), (g_long, div_long) = _gain_shares(short), _gain_shares(long)
+def _step(short: dict, long: dict, variant: str = "oc-sac") -> dict:
+    """Whether one step L -> L' passes for one agent, and if not, why: the first of DIVERGING, DECLINING, FLAT_BELOW_MAJORITY, RISING, UNDECIDED."""
+    (g_short, div_short), (g_long, div_long) = _gain_shares(short, variant), _gain_shares(long, variant)
     seeds = sorted(g_short)
     n = len(seeds)
     allowed, half = max(1, n // 10), math.ceil(n / 2)
@@ -324,41 +425,67 @@ def _step(short: dict, long: dict) -> dict:
             "passes": passes, "reason": reason}  # fmt: skip
 
 
-def step1(reports: list[dict], planner: dict) -> tuple[list[str], dict]:
-    cells = _step1_cells(reports)
-    condition = reports[0]["condition"]
+def converged_length(steps: dict[tuple[int, int], dict], lengths: list[int]) -> int | None:
+    """The shortest length L such that every step between lengths at or above L passes; None if none does.
+
+    For lengths (12k, 24k, 48k) this is the 26 November rule exactly: 12k needs 12->24, 24->48
+    and 12->48; 24k needs 24->48. The longest length is never returned: nothing above it was
+    measured, so convergence at it cannot be shown.
+    """
+    for candidate in lengths[:-1]:
+        above = [length for length in lengths if length >= candidate]
+        if all(steps[(a, b)]["passes"] for i, a in enumerate(above) for b in above[i + 1:]):
+            return candidate
+    return None
+
+
+def step1(reports: list[dict], planner: dict, design: dict | None = None, probes: list[dict] | None = None) -> tuple[list[str], dict]:
+    design = design or load_design(DEFAULT_DESIGN)
+    probe_sets = probe_fingerprints(probes or [])
+    if design["platform_rule"] != "one" and not probe_sets:
+        raise ValueError(f"design {design['name']} uses the probe-set platform rule and needs --probe reports")
+    cells = _step1_cells(reports, design)
+    lengths = design["lengths"]
+    pairs = sorted(((a, b) for i, a in enumerate(lengths) for b in lengths[i + 1:]), key=lambda ab: (ab[1] - ab[0] != lengths[1] - lengths[0] and ab[0] == lengths[0], ab))
+    pairs = [(a, b) for a, b in zip(lengths, lengths[1:])] + [ab for ab in pairs if ab not in set(zip(lengths, lengths[1:]))]  # adjacent steps first, then the spans
+    conditions = sorted({key[0] for key, _, _ in cells})
+    condition = conditions[0] if len(conditions) == 1 else "+".join(conditions)
     lines = []
     ok, line = _reference(planner, reports[0]["git"])
     lines.append(line)
+    out = {"design": design["name"], "condition": condition}
     if not ok:
-        return lines, {"verdict": "REFERENCE NOT ESTABLISHED", "length": None, "failed": True, "condition": condition}
-    defects = _defects(cells)
+        return lines, {"verdict": "REFERENCE NOT ESTABLISHED", "length": None, "failed": True, **out}
+    defects, notes = _defects(cells, design, probe_sets)
     lines += [f"DEFECT {d}" for d in defects] or ["defects: none ((a), (b), pairing, fingerprints, baselines, seeds, commits)"]
+    lines += [f"note {n}" for n in notes]
     if defects:
-        return lines, {"verdict": "DEFECT", "length": None, "failed": True, "condition": condition, "defects": defects}
-    lengths, detail = {}, {}
-    for sizes in INSTANCES:
-        steps = {f"{a}->{b}": _step(cells[(sizes, a)], cells[(sizes, b)]) for a, b in ((12_000, 24_000), (24_000, 48_000), (12_000, 48_000))}
-        for name, s in steps.items():
-            lines.append(f"{list(sizes)} {name}: mean d {s['mean']:+.4f}, SD {s['sd']:.4f}, 95% interval [{s['interval'][0]:+.4f}, {s['interval'][1]:+.4f}] "
-                         f"{s['class']}, learned {s['learned'][0]} -> "
-                         f"{s['learned'][1]} of {s['n']}, diverged {s['diverged'][0]} and {s['diverged'][1]} -> {'PASS' if s['passes'] else 'FAIL'}")  # fmt: skip
-        if all(steps[k]["passes"] for k in ("12000->24000", "24000->48000", "12000->48000")):
-            lengths[sizes] = 12_000
-        elif steps["24000->48000"]["passes"]:
-            lengths[sizes] = 24_000
-        else:
-            lengths[sizes] = None
-        detail[str(list(sizes))] = {"length": lengths[sizes], "steps": steps}
-    failing = {sizes: detail[str(list(sizes))]["steps"]["24000->48000"]["reason"] for sizes, length in lengths.items() if length is None}
+        return lines, {"verdict": "DEFECT", "length": None, "failed": True, "defects": defects, **out}
+    single = len(design["cells"]) == 1 and design["cells"][0].get("temperature") == "fixed" and float(design["cells"][0].get("alpha", 0.0)) == 0.0
+    variants = ("oc-sac",) if single else tuple(VARIANTS)  # at temperature 0 SAC equals OC-SAC once (a) holds
+    chosen, detail, failing = {}, {}, {}
+    for key in sorted({k for k, _, _ in cells}, key=str):
+        for sizes in design["instances"]:
+            for variant in variants:
+                steps = {(a, b): _step(cells[(key, sizes, a)], cells[(key, sizes, b)], variant) for a, b in pairs}
+                tag = f"{list(sizes)}" if single else f"{_cell_label(key)} {variant} {list(sizes)}"
+                for (a, b), s in steps.items():
+                    lines.append(f"{tag} {a}->{b}: mean d {s['mean']:+.4f}, SD {s['sd']:.4f}, 95% interval [{s['interval'][0]:+.4f}, {s['interval'][1]:+.4f}] "
+                                 f"{s['class']}, learned {s['learned'][0]} -> "
+                                 f"{s['learned'][1]} of {s['n']}, diverged {s['diverged'][0]} and {s['diverged'][1]} -> {'PASS' if s['passes'] else 'FAIL'}")  # fmt: skip
+                length = converged_length(steps, lengths)
+                name = str(list(sizes)) if single else f"{_cell_label(key)} | {variant} | {list(sizes)}"
+                detail[name] = {"length": length, "steps": {f"{a}->{b}": s for (a, b), s in steps.items()}}
+                chosen[name] = length
+                if length is None:
+                    failing[name] = steps[(lengths[-2], lengths[-1])]["reason"]
     if failing:
-        for sizes, reason in failing.items():
-            lines.append(f"{list(sizes)} does not converge by 48000: {reason}. STOP for the owner.")
-        return lines, {"verdict": "STOP", "length": None, "failed": True, "condition": condition, "reasons": {str(list(s)): r for s, r in failing.items()},
-                       "instances": detail}  # fmt: skip
-    chosen = max(lengths.values())
-    lines.append(f"L* = {chosen}, qualified for condition {condition} only (provisional until recorded in decisions/)")
-    return lines, {"verdict": "CONVERGED", "length": chosen, "failed": False, "condition": condition, "instances": detail}
+        for name, reason in failing.items():
+            lines.append(f"{name} does not converge by {lengths[-1]}: {reason}. STOP for the owner.")
+        return lines, {"verdict": "STOP", "length": None, "failed": True, "reasons": failing, "instances": detail, **out}
+    length = max(chosen.values())
+    lines.append(f"L* = {length}, qualified for condition {condition} only (provisional until recorded in decisions/)")
+    return lines, {"verdict": "CONVERGED", "length": length, "failed": False, "instances": detail, **out}
 
 
 def _own_entropy(run: dict, variant: str) -> float:
@@ -435,12 +562,14 @@ def main() -> int:
     parser.add_argument("step", choices=("step1", "step2"))
     parser.add_argument("reports", type=Path, nargs="+")
     parser.add_argument("--planner", type=Path, help="planner-restart report at (8, 5, 4, 2, 1); required for step1")
+    parser.add_argument("--design", default=DEFAULT_DESIGN, help=f"step-1 design name in {DESIGNS.name} (default {DEFAULT_DESIGN})")
+    parser.add_argument("--probe", type=Path, nargs="*", default=[], help="probe reports, one per workspace, for a design with the probe-set platform rule")
     args = parser.parse_args()
     if args.step == "step1" and args.planner is None:
         parser.error("step1 needs --planner")
     try:
         if args.step == "step1":
-            lines, result = step1(_load(args.reports), json.loads(args.planner.read_text(encoding="utf-8")))
+            lines, result = step1(_load(args.reports), json.loads(args.planner.read_text(encoding="utf-8")), load_design(args.design), _load(args.probe))
         else:
             lines, result = step2(_load(args.reports))
     except (KeyError, ValueError) as exc:

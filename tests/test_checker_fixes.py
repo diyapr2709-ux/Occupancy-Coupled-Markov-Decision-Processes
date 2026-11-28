@@ -311,3 +311,23 @@ def test_descriptives_count_censoring_sides_and_bracket_deltas(tmp_path):
     assert out["censoring"]["lines_with_zero_error_by_same_side_censoring"] == {"theory": 0, "null": 20}
     assert out["delta"]["lines_with_interior_crossing"] == 20 and out["delta"]["delta_min"] == pytest.approx(0.1, abs=1e-9)
     assert len(out["cells"]) == 160 and all(c["half_width_95"] >= 0 for c in out["cells"])
+
+
+def test_family_gate_counts_discriminating_lines_and_chooses_by_count():
+    gate = _module("claim_a_family_gate")
+    spec = {"base": {"kappa": 0.1, "delta": 0.05, "horizon": 40}, "sigmas": [0.0, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8],
+            "settings": [{"kappa": 0.3, "delta": 0.05, "horizon": 40}, {"kappa": 0.4, "delta": 0.05, "horizon": 40}, {"kappa": 0.2, "delta": 0.1, "horizon": 40}]}  # fmt: skip
+    dev = _phase_report({(d, lam): 0.03 for d in (0, 1, 2, 4, 8) for lam in (0.0, 0.5, 0.8, 0.95)}, sigmas=tuple(spec["sigmas"]))
+    def rows(setting, crossing):
+        return [{**setting, "delay": d, "lam": lam, "sigma_star": crossing, "sign_at_max_sigma": 1} for d in (0, 1, 2, 4, 8) for lam in (0.0, 0.5, 0.8, 0.95)]
+    s1, s2, s3 = spec["settings"]
+    theory = {"contrast": "planned_once_minus_greedy", "sign_beyond_crossing": 1, "lines": rows(s1, 0.3) + rows(s2, 0.03) + rows(s3, 0.5)}
+    counts = gate.discriminating_counts(theory, dev, spec)
+    assert counts == {(0.3, 0.05, 40): (20, 20), (0.4, 0.05, 40): (0, 20), (0.2, 0.1, 40): (20, 20)}
+    order = [(s["kappa"], s["delta"], s["horizon"]) for s in spec["settings"]]
+    family, ok = gate.choose_family(counts, order)
+    assert family == [(0.3, 0.05, 40), (0.2, 0.1, 40)] and ok
+    assert gate.choose_family({**counts, (0.2, 0.1, 40): (14, 20)}, order) == ([(0.3, 0.05, 40), (0.2, 0.1, 40)], False)
+    coarse = _phase_report({(d, lam): 0.15 for d in (0, 1, 2, 4, 8) for lam in (0.0, 0.5, 0.8, 0.95)}, sigmas=(0.0, 0.1, 0.2, 0.4))
+    with pytest.raises(ValueError, match="does not contain the candidate grid"):
+        gate.discriminating_counts(theory, coarse, spec)
