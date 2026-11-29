@@ -1,0 +1,28 @@
+kappa 0.05, delta 0.0125, horizon 40: 2 of 20 lines discriminating
+kappa 0.05, delta 0.025, horizon 40: 3 of 20 lines discriminating
+kappa 0.05, delta 0.05, horizon 40: 5 of 20 lines discriminating
+kappa 0.05, delta 0.1, horizon 40: 6 of 20 lines discriminating
+kappa 0.05, delta 0.2, horizon 40: 9 of 20 lines discriminating
+kappa 0.1, delta 0.0125, horizon 40: 5 of 20 lines discriminating
+kappa 0.1, delta 0.025, horizon 40: 0 of 20 lines discriminating
+kappa 0.1, delta 0.2, horizon 40: 5 of 20 lines discriminating
+kappa 0.2, delta 0.0125, horizon 40: 15 of 20 lines discriminating
+kappa 0.2, delta 0.2, horizon 40: 13 of 20 lines discriminating
+kappa 0.4, delta 0.0125, horizon 40: 14 of 20 lines discriminating
+kappa 0.4, delta 0.1, horizon 40: 16 of 20 lines discriminating
+kappa 0.4, delta 0.2, horizon 40: 15 of 20 lines discriminating
+kappa 0.8, delta 0.0125, horizon 40: 14 of 20 lines discriminating
+kappa 0.8, delta 0.025, horizon 40: 15 of 20 lines discriminating
+kappa 0.8, delta 0.05, horizon 40: 17 of 20 lines discriminating
+kappa 0.8, delta 0.1, horizon 40: 17 of 20 lines discriminating
+kappa 0.8, delta 0.2, horizon 40: 16 of 20 lines discriminating
+kappa 0.2, delta 0.0125, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+kappa 0.4, delta 0.1, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+kappa 0.4, delta 0.2, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+kappa 0.8, delta 0.025, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+kappa 0.8, delta 0.05, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+kappa 0.8, delta 0.1, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+kappa 0.8, delta 0.2, horizon 40: pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+family [[0.8, 0.05, 40], [0.8, 0.1, 40]]: joint pass probability 1.0000 (Monte Carlo SE 0.0000; 400 of 400 data sets)
+null true: false-pass share 0.0000 (Monte Carlo SE 0.0000; 0 of 400 data sets)
+FAMILY LAUNCHES: family [[0.8, 0.05, 40], [0.8, 0.1, 40]], needing joint power at least 0.8 and a false-pass share at most 0.0125 plus two Monte Carlo standard errors at that level, 0.0236

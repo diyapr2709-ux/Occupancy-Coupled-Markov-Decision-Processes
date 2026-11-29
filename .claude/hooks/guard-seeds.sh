@@ -6,7 +6,7 @@ launches_experiment || exit 0
 [ "$(tier_of_command)" = "test" ] || exit 0
 
 MIN=10
-if printf '%s' "$CMD" | grep -qE 'experiments/sweep_phase_diagram\.py'; then
+if printf '%s' "$CMD" | grep -qE 'experiments/sweep_phase_(diagram|offset)\.py'; then
   # a planner-only sweep trains nothing; its confirmatory count is the evaluation episodes it is paired on
   SEEDS=$(printf '%s' "$CMD" | sed -nE 's/.*--episodes[= ]+([0-9]+).*/\1/p')
   if [ -z "$SEEDS" ]; then

@@ -1,0 +1,565 @@
+# Preregistration: Claim A's second held-out test, the blind phase boundary of planned_once_minus_greedy at kappa 0.8, delta 0.05
+#
+# One of two files that together make Claim A's second test. This file licenses one test-tier
+# launch: the held-out setting (kappa, delta) = (0.8, 0.05). Its twin,
+# preregistrations/2026-11-29-claim-a-second-family-k08-d01.yaml, licenses the launch at
+# (0.8, 0.1). The decision rule is one test on the two reports together and is stated
+# identically in both files. The verdict is computed once, after both reports exist, by the
+# scoring commands in run_order, which are the same in both files. Neither file is amended
+# after it is committed: a changed rule means a new dated file.
+#
+# The design is arena/2026-11-29-claim-a-second-test-outcome.md (committed in 1b80594), as
+# amended by arena/2026-11-29-claim-a-second-test-amendment.md (committed in 1edd9ff). The
+# family was chosen at 1edd9ff by the gate and power runs in predictions/claim-a-2026-11-29/.
+# Nothing here supersedes the first test's files, 2026-11-27-claim-a-boundary-kappa-3.yaml and
+# -delta-3.yaml, which stay as committed. Its verdict stands, and the only new reading of it
+# is the multiplicity accounting below.
+#
+# Drafted uncommitted in pending/. The owner fills the fields marked OPEN, moves this file to
+# preregistrations/, and freezes it by committing.
+
+slug: 2026-11-29-claim-a-second-family-k08-d005
+supersedes: none
+written: 2026-11-29
+claim: A
+rung: planner-only; no learned agent is trained or evaluated
+
+hypothesis: >
+  OPEN (owner): the claim's wording. Below is what the decision rule tests, stated
+  operationally and not as a claim. On the 40 held-out (delay, lam) lines, 20 at (kappa,
+  delta) = (0.8, 0.05) and 20 at (0.8, 0.1), horizon 40, is the upper bound of the [1.25,
+  98.75] percentile bootstrap interval of D = E - E_null below 0? Here E is the stage-3 blind
+  predictions' median |log(sigma_hat / sigma_pred)| error in placing the sign change of
+  planned_once_minus_greedy, and E_null is the same median for the theory-free null, which
+  carries each base-map line's measured crossing to the held-out settings unchanged.
+
+# ---------------------------------------------------------------- primary decision rule
+primary_quantity: >
+  D = E - E_null. E is the median over the 40 held-out lines of |log(sigma_hat / sigma_pred)|
+  for the stage-3 predictions (predictions/claim-a-2026-11-29/predictions.json filtered to
+  the family). E_null is the same median for the theory-free null built by
+  experiments/null_phase_predictions.py from the pinned base map. Both are computed by
+  experiments/claim_a2_score.py, with score_phase_predictions.py's functions and draws, on
+  the same joint episode resamples. Measured and predicted crossings are censored to [0.025,
+  0.8], the smallest positive and the largest sigma of the grid, as that scorer documents.
+primary_test: the [1.25, 98.75] percentile interval of D, claim_a2_score.py's field D_interval, with its verdict in the field verdict_d5
+primary_margin: 0
+alpha_one_sided: 0.0125
+resamples: 10000
+seed: 0
+verdict_pass: the upper bound of the [1.25, 98.75] interval of D is below 0
+verdict_fail: the lower bound of the interval is at or above 0 (a tie with the null, lower bound exactly 0, is a fail)
+verdict_inconclusive: the lower bound is below 0 and the upper bound is at or above 0
+decision_rule_d5_verbatim: >
+  "Primary: D = E - E_null over all 40 lines, one-sided at 0.0125: pass if the upper bound of
+  D's [1.25, 98.75] percentile interval is below 0, fail if the lower bound is at or above 0,
+  otherwise inconclusive; 10 000 resamples, seed 0; computed by a new
+  experiments/claim_a2_score.py that reuses score_phase_predictions' draws and functions
+  unchanged (the pinned scorer's bytes, and test 1's reproduction, stay as they are), with a
+  test that its 95% fields equal the scorer's bit for bit. E against the margin: secondary,
+  descriptive. Multiplicity: the two Claim A tests form one family, Bonferroni 0.0125 +
+  0.0125; this is a new reading of test 1, disclosed as such (its preregistration said no
+  correction); its verdict cannot change, because its 95% interval already contains 0."
+  (arena/2026-11-29-claim-a-second-test-outcome.md, D5; unchanged by the amendment)
+joint_reading_verbatim: >
+  "Joint reading, fixed now: test 2 passes, "the second of two preregistered held-out tests
+  passed; the first was inconclusive"; test 2 fails, "refuted at the second family"; test 2
+  inconclusive, "not upheld in two preregistered tests". The sentence always states that the
+  family was chosen from 18 candidates for theory-null disagreement. The tests are never
+  pooled." (arena/2026-11-29-claim-a-second-test-outcome.md, D5)
+joint_reading_printed: >
+  claim_a2_score.py prints the joint reading in its field `sentence`, capitalised as
+  sentences and followed by "The second family was chosen from 18 candidate settings for
+  theory-null disagreement." The wording is the D5 text above.
+sentence_pass: OPEN (owner)
+sentence_fail: OPEN (owner)
+sentence_inconclusive: OPEN (owner)
+sentence_not_completed: >
+  "The test did not complete." This is stated, with no verdict, when any of the following
+  holds:
+  - a report is missing;
+  - a report is not of the test tier;
+  - a report was not launched under the committed preregistration that names its setting:
+    its args.prereg must be that file and its prereg_sha256 that file's committed blob;
+  - a report has fewer than 840 results;
+  - a report has other than 200 evaluation episodes, or episodes other than eval_seed(1100 +
+    e) for e in 0..199;
+  - a report has any non-finite value;
+  - the run-1 gate (run_order step 2) did not print PASS on every line before the test
+    launches;
+  - a scoring pin does not match (the filtered predictions or the null);
+  - claim_a2_score.py refuses its inputs;
+  - E, E_null or a bound of D_interval is not finite.
+  The one exception is a line the predictions leave out. That makes E infinite and the
+  verdict fail (severity below); all 40 lines are predicted. Report deadline: OPEN (owner).
+  The design sets none, and the first test's 09:00 deadline of 29 November does not apply.
+inference_scope: >
+  The bootstrap resamples episodes, not lines. Every sentence therefore holds for these 40
+  lines at these two settings and claims nothing about other lines or settings. The two
+  settings were chosen from 18 for theory-null disagreement, so they are not a sample of the
+  lattice.
+severity: >
+  The null scored as if it were the theory gives D identically 0 on every resample, so the
+  rule classes it as fail whatever the data. A theory that leaves out 20 or more of the 40
+  lines has E infinite (score_phase_predictions.py gives an unpredicted line infinite error)
+  and fails.
+
+# ---------------------------------------------------------------- equivalence margin
+equivalence_margin: >
+  None on the primary rule. Its margin is 0, and a null primary result is stated as "not
+  better than the theory-free null", never as equivalence of theory and null. The margin log
+  sqrt 2 = 0.34657 on E is kept for the secondary, descriptive clause "median error within
+  the margin". That clause carries no verdict and is reported only beside E_null's own
+  verdict against the margin (secondary_quantities).
+
+# ---------------------------------------------------------------- episodes and power
+episodes: 200
+first_episode: 1100
+training_seeds: >
+  None, because no agent is trained. This file has no `seeds:` line. That line is what
+  experiments/train_agent.py's check_test_seeds reads for training launches, and the sweep
+  never calls it. Listing evaluation-episode indices there would let a training launch match
+  them.
+episode_rule: >
+  n = 200 is fixed by the design (D6, "n fixed at 200"). It is not computed by
+  experiments/claim_a_episode_count.py, which set the first test's n. The power that n gives
+  was simulated before this file by experiments/claim_a_power.py (detectable_effect).
+episode_seeds: >
+  The test tier of seeds.yaml is [1000, 1299]. This file uses its evaluation episodes
+  eval_seed(1100 + e) for e in 0..199, the last 200 of the tier, shared by every policy and
+  every cell of both held-out reports. They are disjoint from the first test's eval_seed(1000
+  + e), e in 0..99, which were also the episodes of the lost -kappa-2 launch.
+  experiments/sweep_phase_offset.py runs the pinned sweep unchanged, with its tier narrowed to
+  start at --first-episode. Its range check admits only --first-episode 1100 with --episodes
+  200, and the seed-file check is still made against the full tier. The sweep records the
+  episodes used in the report's evaluation_episode_seeds. It does not record --first-episode
+  in the report's or the launch record's args, so the episodes are checked from
+  evaluation_episode_seeds (run_order step 5). After this test every evaluation episode of
+  the test tier has been used by Claim A, so a third Claim A test would have no fresh
+  test-tier episodes; the design already rules one out.
+detectable_effect: >
+  Simulated before this file, under the theory, by experiments/claim_a_power.py.
+  - Method (D2(b) and (c) as amended): n = 200; 400 data sets; 2 000 inner resamples, the
+    first 2 000 of the test's 10 000 draws; seed 0. Stage 3's contrast C(sigma) is taken as
+    the true curve, and the base map's per-episode residuals of the same cell as the noise.
+  - Output (predictions/claim-a-2026-11-29/power.txt):
+    - each of the seven eligible settings, this family's two included, passed 400 of 400
+      data sets;
+    - the family's joint 40-line pass probability: 400 of 400 data sets;
+    - with the null true: 0 false passes in 400, against a limit of 0.0236 (0.0125 plus two
+      binomial standard errors at 0.0125 over 400 data sets, at most 9 of 400).
+  - The Monte Carlo standard errors printed as 0.0000 are those of shares of exactly 1 and
+    0, where the binomial standard error vanishes. They do not mean the probabilities are
+    known exactly. The exact Clopper-Pearson 95% intervals from the same counts (computed
+    as in clopper_pearson_command) are [0.9908, 1] for 400 of 400 and [0, 0.0092] for 0 of
+    400. Both lie on the required side of 0.80 and 0.0125.
+  - This is power under the theory's own curve and the base map's noise. It is not
+    evidence that the theory is right, and it says nothing about power if the held-out
+    noise differs from the base map's (assumptions).
+clopper_pearson_command: >
+  .venv/bin/python -I -c 'n=400; b=0.025**(1/n); print(f"400 of 400: [{b:.4f}, 1]; 0 of 400:
+  [0, {1-b:.4f}]")'
+assumptions: >
+  P1: a held-out cell's per-episode noise is like the base map's residuals of the same
+  (delay, lam, sigma) cell; the simulated power rests on it. P2: the simulation draws one
+  set of episodes for every cell of both settings, as the real reports share their episodes.
+  Neither is checked before the test. The share of held-out cells whose paired SD exceeds
+  the base map's largest cell SD is reported after the verdict (claim_a_descriptives.py,
+  spread_transfer).
+rho_assumed: >
+  Not a between-agent paired design. The pairing is of policies within a cell on shared
+  episodes, and the bootstrap carries that dependence without assuming a correlation.
+
+# ---------------------------------------------------------------- instance grid
+instance_grid: >
+  One instance family at two held-out settings, each 140 cells (840 results of 6 policies):
+  - K = 4 drugs, M = 2 mechanisms, class sizes [2, 2], imbalance KL = 0 nats;
+  - horizon 40 quarters;
+  - delays {0, 1, 2, 4, 8};
+  - lams {0.0, 0.5, 0.8, 0.95};
+  - sigmas {0.0, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8} (D4).
+  This file: kappa 0.8, delta 0.05. Its twin: kappa 0.8, delta 0.1. Both come from
+  experiments/claim_a_candidate_settings_2026-11-29.json, an 18-setting lattice fixed and
+  committed (1b80594, final bytes in 1edd9ff) before any prediction for it existed. The two
+  were chosen from it by the gate and power rule. They are listed in
+  experiments/claim_a_family_settings_2026-11-29.json.
+setting: 0.8/0.05
+entropy_target_rule: not applicable; no entropy-regularised agent takes part (planner and heuristics only)
+entropy_constant_c: not applicable
+
+# ---------------------------------------------------------------- exclusions
+floor_exclusion: none; no line, cell or episode is excluded
+ceiling_exclusion: none
+censoring: >
+  The scorer censors measured and predicted crossings to [0.025, 0.8], as it is written:
+  - a line positive at every positive sigma crosses "below" and is placed at 0.025;
+  - a line not positive at the largest sigma crosses "above" and is placed at 0.8;
+  - two crossings censored on the same side agree.
+  Reported after the test (claim_a_descriptives.py): the counts of lines censored below,
+  inside and above, for the measured, theory and null crossings, and the number of lines
+  whose error is 0 only because both sides are censored alike. If that number is 21 or more
+  of 40, the median is 0 by construction, and that is then stated. The theory's own
+  placements are fixed now, from predictions.json alone (disclosures, kappa_08_and_censoring).
+zero_contrast_lines: >
+  A base line whose contrast mean is exactly 0 at every sigma would give the null a line with
+  sign 0, which score_phase_predictions.load_predictions refuses. Before this file was
+  written, a script that prints only counts found 0 of the null's 40 lines with a sign other
+  than +1 or -1 (disclosures, blindness). Held-out zero-width series are kept, scored as the
+  scorer defines, and counted.
+multiplicity: >
+  The two Claim A tests form one family, with familywise one-sided alpha 0.025 split
+  Bonferroni 0.0125 + 0.0125 (D5). This test is read at one-sided 0.0125, which is the [1.25,
+  98.75] interval of D.
+  New reading of test 1, disclosed as such:
+  - Test 1's preregistrations (2026-11-27-claim-a-boundary-kappa-3.yaml and -delta-3.yaml,
+    field multiplicity) said "One primary test on one scalar; no correction" and read the 95%
+    interval of E - E_null.
+  - In this family, test 1's level is one-sided 0.0125. On the same 10 000 resamples, its
+    [1.25, 98.75] interval contains its [2.5, 97.5] interval. The recorded verdict of that
+    interval is inconclusive, so it already contains 0, the wider one does too, and test 1's
+    verdict cannot change.
+  - Test 1's records are not re-scored, edited or re-read for this:
+    runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/primary.json (SHA-256
+    f253bfc4de27cae50ffcc23cd3134f4ab25e549ce821112c62700cc43ff4f381) and
+    runs/claim_a/2026-11-27-claim-a-boundary-delta-3/primary.json (SHA-256
+    98afdd0fb88eaeaba4be55b526127ecbd3f734857074c395800c7a362851c578).
+  - Test 1's [1.25, 98.75] interval is not computed.
+  The tests are never pooled. This family covers Claim A only; Claim B has its own level. The
+  95% fields claim_a2_score.py prints beside the primary (E_ci95, E_minus_E_null_ci95,
+  verdict_vs_null), the 40 per-line errors and the 280 cell intervals are labelled "95%
+  marginal, unadjusted, descriptive".
+shared_episodes: >
+  Every cell of both reports uses the same 200 test episodes. The bootstrap resamples
+  episodes jointly, so the replication unit is 200 episodes, not 40 independent lines, and
+  the paper says so in those words.
+
+# ---------------------------------------------------------------- metrics
+primary_metric: D = E - E_null with its [1.25, 98.75] percentile interval and verdict_d5 (claim_a2_score.py)
+secondary_quantities: >
+  All descriptive, none with a verdict:
+  - E and E_ci95, with claim_a2_score.py's verdict against log sqrt 2, worded only as "median
+    error E = x, 95% interval [lo, hi], against the margin log sqrt 2".
+  - E_null, E_minus_E_null_ci95 and verdict_vs_null (95%).
+  - The null scored as if it were the theory: its own E and its verdict against the margin.
+    If the null also "passes" the margin, the margin sentence is stated to carry no
+    predictive content.
+  - E per held-out setting, each from its own report with the predictions and the null
+    restricted to that setting.
+  - claim_a_descriptives.py's outputs: the censoring counts above; the 280 cell intervals
+    (exact Student-t); the achieved held-out Delta_min; and the share of held-out cells with
+    SD above the base map's largest cell SD. Its label text was written for the first test
+    and says "160 cells"; here its cells are 280.
+  - The theory's clamp share, fixed before the test (disclosures).
+  Only the point values sigma_star and sign_at_max_sigma of the predictions file are scored.
+  No line is excluded, reweighted or excused by any column of stage3_table.json or by the
+  confidence letters of stage3.md. All of these are computed after the verdict, by the
+  commands in run_order step 7. If the primary verdict is fail or inconclusive, nothing
+  secondary, per-setting or exploratory is worded as the theory against the null or as
+  agreement with a predicted direction. Such quantities are then described, not
+  interpreted.
+
+# ---------------------------------------------------------------- disclosures
+disclosures: >
+  selection. The family was chosen from 18 candidate settings for theory-null
+  disagreement. The gate (experiments/claim_a_family_gate.py, discriminating_counts) found 17
+  of 20 discriminating lines at each of (0.8, 0.05) and (0.8, 0.1). Seven settings were
+  eligible at 15 or more, and every one had simulated power 400 of 400. Power therefore
+  ranked nothing, and the rule's tie-break on count chose these two. Every sentence about
+  this test states the selection (D5).
+  kappa_08_and_censoring. Both settings sit at kappa 0.8, beyond every setting stage3.md
+  assessed: it was written for the 2026-11-28 candidates, which reach kappa 0.4. There it
+  calls (0.4, 0.025) "the setting on which my model is least reliable" (section 4). It also
+  says that where a crossing is above 0.4 or absent, the placement rests on C(0.8) inside the
+  closure's error and "is a statement that the crossing is high, not where it is" (section
+  6b). The kappa 0.8 predictions were computed by the unchanged stage-3 scripts
+  (predictions/claim-a-2026-11-29/README.md); no stage-3 text assesses them. Shared censoring
+  at the 0.8 clamp could give agreement by construction. Computed from predictions.json
+  alone by clamp_share_script, the theory places:
+  - at (0.8, 0.05): 9 of 20 lines at the 0.8 clamp, all 9 with no crossing by 0.8, and 0 of
+    20 at the 0.025 floor;
+  - at (0.8, 0.1): 6 of 20 at the clamp, all with no crossing by 0.8, and 0 at the floor;
+  - over the family: 15 of 40 at the clamp (0.375), 0 of 40 at the floor, and 25 of 40
+    inside.
+  Fifteen is below 21, so the theory's clamped lines alone cannot make E 0 by construction.
+  The measured and null placements are not computed before the test.
+  monte_carlo. The Monte Carlo errors of 0 in power.txt are those of shares of 0 and 1
+  (detectable_effect).
+  gate_txt. gate.txt's last line, "GATE PASS: family ...", applies the 2026-11-28 rule of
+  claim_a_family_gate.py (the top two by count). The 2026-11-29 rule takes only the
+  per-setting counts from gate.txt, and its decision is power.txt's last line, "FAMILY
+  LAUNCHES" (predictions/claim-a-2026-11-29/README.md says so).
+  after_test_1. This second test was designed after the first test's outcome (inconclusive)
+  and after the 2026-11-28 family gate failed. It is a second attempt under a new design, and
+  the design bars a third.
+  rule_before_predictions. The rule was committed before any prediction for a new candidate
+  existed: the outcome and the candidate lattice in 1b80594 (2026-11-29T13:47:53-05:00), and
+  the amendment, the candidate file's final bytes, the amended power script and the offset
+  wrapper in 1edd9ff (2026-11-29T14:35:26-05:00). The predictions, gate and power were run
+  at 1edd9ff between 19:39Z and 19:45Z (14:39 to 14:45 -05:00), by deterministic scripts,
+  without anyone reading a measured map (README). The amendment struck D2(c)'s E_null
+  coverage clause before any computation. The false-pass limit's two standard errors are
+  taken at the level 0.0125 (at most 9 of 400), the stricter of the two readings. That
+  choice is the implementer's, recorded in decisions/2026-11-29.md, and the amendment's
+  text does not settle it.
+  test_tier_budget. From the outcome, verbatim: "Claim A uses test-tier numbers as
+  evaluation-episode seeds on the (2, 2) instance; line B uses them as training seeds on (8,
+  5, 4, 2, 1). train_agent.py's reuse check covers earlier training launches only, so
+  neither blocks the other, and the uses are statistically unrelated; disclosed in both
+  preregistrations."
+  blindness. No measured map value was read in writing this file. The pinned base map was
+  opened only by scripts. They printed its launch arguments and git fields, for the run-1
+  command; the null's SHA-256 (both forms below); and the null's line count (40) and the
+  count of its lines with a sign other than +1 or -1 (0). No held-out run exists.
+clamp_share_command: >
+  The block clamp_share_script below, saved as a file (its SHA-256 is then
+  47227937ad2ccce249acd856df692f548ad9869c4c9321cab117c52ef5acc62e) and run from the
+  repository root as `.venv/bin/python -I <that file>
+  predictions/claim-a-2026-11-29/predictions.json
+  experiments/claim_a_family_settings_2026-11-29.json`. It reads nothing else. It places each
+  line as score_phase_predictions.line_error does, on the family file's grid.
+clamp_share_script: |
+  import json, sys
+  spec = json.load(open(sys.argv[1]))
+  fam = json.load(open(sys.argv[2]))
+  grid = sorted(fam["sigmas"])
+  low, high = min(s for s in grid if s > 0), max(grid)
+  beyond = spec["sign_beyond_crossing"]
+  wanted = [(s["kappa"], s["delta"], s["horizon"]) for s in fam["settings"]]
+  def place(at, sign):
+      if at is None:
+          return low if sign == beyond else high
+      return min(max(at, low), high)
+  total = {"ceiling": 0, "floor": 0, "inside": 0, "lines": 0}
+  for setting in wanted:
+      rows = [r for r in spec["lines"] if (r["kappa"], r["delta"], r["horizon"]) == setting]
+      placed = [place(r["sigma_star"], r["sign_at_max_sigma"]) for r in rows]
+      ceiling, floor = sum(p == high for p in placed), sum(p == low for p in placed)
+      none_above = sum(r["sigma_star"] is None and r["sign_at_max_sigma"] != beyond for r in rows)
+      none_below = sum(r["sigma_star"] is None and r["sign_at_max_sigma"] == beyond for r in rows)
+      print(f"kappa {setting[0]}, delta {setting[1]}, horizon {setting[2]}: {len(rows)} lines; at the {high} clamp {ceiling} "
+            f"({none_above} with no crossing by {high}); at the {low} floor {floor} ({none_below} crossed below the grid); "
+            f"inside {len(rows) - ceiling - floor}")
+      for key, n in (("ceiling", ceiling), ("floor", floor), ("inside", len(rows) - ceiling - floor), ("lines", len(rows))):
+          total[key] += n
+  print(f"family: {total['lines']} lines; at the {high} clamp {total['ceiling']}; at the {low} floor {total['floor']}; "
+        f"at either {total['ceiling'] + total['floor']}; inside {total['inside']}")
+clamp_share_output: |
+  kappa 0.8, delta 0.05, horizon 40: 20 lines; at the 0.8 clamp 9 (9 with no crossing by 0.8); at the 0.025 floor 0 (0 crossed below the grid); inside 11
+  kappa 0.8, delta 0.1, horizon 40: 20 lines; at the 0.8 clamp 6 (6 with no crossing by 0.8); at the 0.025 floor 0 (0 crossed below the grid); inside 14
+  family: 40 lines; at the 0.8 clamp 15; at the 0.025 floor 0; at either 15; inside 25
+
+# ---------------------------------------------------------------- pinned inputs
+dev_map: runs/phase/phase_20261128_225704_2057779.json
+dev_map_sha256: e21a49c7ed4cf58b930388007d58d6b314ca4f2658465a4492b1b7a8dbfa29bf
+dev_map_note: >
+  The base map: a dev-tier, planner-only sweep at the base setting (kappa 0.1, delta 0.05,
+  horizon 40, class sizes [2, 2]; kappa and delta left at ToyConfig's defaults), on the grid
+  above with 40 episodes. It ran as cluster job claimA-base on one node of hpc-a at 70
+  workers, from clean commit c6cd08c (decisions/2026-11-28.md). It is the only measured input
+  of the gate, the power check and the null. Its recorded launch arguments are tier dev,
+  prereg null, platform hpc-a, delays [0, 1, 2, 4, 8], lams [0.0, 0.5, 0.8, 0.95], sigmas
+  [0.0, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8], class_sizes [2, 2], horizon 40, kappa null, delta
+  null, episodes 40, seeds_file seeds.yaml, workers 70, backend local and out runs/phase. Run
+  1 repeats them exactly.
+candidate_settings: experiments/claim_a_candidate_settings_2026-11-29.json
+candidate_settings_sha256: c3ae759e64f49fe613fa0ad803642d094ad2f441ad5201cbbb4b3c57d344d927
+heldout_settings: experiments/claim_a_family_settings_2026-11-29.json
+heldout_settings_sha256: c80451533e6f0454c3084f9e8eaa2762487ef9d1bb2c2ce524c3357d11da3f01
+heldout_settings_note: >
+  The two family settings in the candidate file's order, with the base, class sizes and
+  grid. Written with this file, after power.txt named the family. It is the settings input
+  of claim_a_filter_predictions.py and null_phase_predictions.py, which refuse or drop lines
+  outside it.
+predictions: predictions/claim-a-2026-11-29/predictions.json
+predictions_sha256: 648081f3d79a2af3d2e7271a38aa39cb7ab27fbfafe18c9bdf539c35f3908912
+predictions_note: >
+  360 lines, 20 for each of the 18 candidates, written by the unchanged stage-3 scripts at
+  1edd9ff (predictions/claim-a-2026-11-29/README.md and its SHA256SUMS). The base setting's
+  stage-3 output equals the 2026-11-28 run's byte for byte. The 340 lines outside the family
+  are dropped by experiments/claim_a_filter_predictions.py, which changes no value, because
+  the scorer refuses predicted lines no report measures.
+predictions_heldout_sha256: 6c182132d59389373382ba26bbc3b5cd29637fc64bb8ada9021e9cf3cf5a6f46
+predictions_heldout_note: the SHA-256 claim_a_filter_predictions.py prints for the family's 40 lines (indent 1, sorted keys, LF), equal to the content hash in claim_a_gate.py's convention
+stage3_table: predictions/claim-a-2026-11-29/stage3_table.json
+stage3_table_sha256: b25452e73c664326acb007b26a0b1a64a614da3cccfeae1dd171099978903b4b
+gate_output: predictions/claim-a-2026-11-29/gate.txt
+gate_output_sha256: 3a572b8cebe22c14f9e330f5bfebb73f3ccfef03899e0b7b0f2b1164cc70e4dd
+power_output: predictions/claim-a-2026-11-29/power.txt
+power_output_sha256: 4c8d13e760fe1f7c273976a57bdf22ab65599a6adfce0a554dce2aebc564a19c
+predictions_readme_sha256: c1f0a0935b45d2725af401361965178e28089f46fcb689515cf94415c16c39e4
+predictions_sha256sums_sha256: 876da10ca0886b5742bf8cde1ebe42c78fc6e918f6cbc483ee13d0946e06cbb8
+rule_outcome: arena/2026-11-29-claim-a-second-test-outcome.md
+rule_outcome_sha256: f533a373ba2421da48c5e6ed00cc32ffcd7c5c33f44378ac05708c8617463dbe
+rule_amendment: arena/2026-11-29-claim-a-second-test-amendment.md
+rule_amendment_sha256: ebe8c582d43b37f946196052101243a9556bcb4ebbaa6cc3c71c9e63253fde5a
+seeds_file_sha256: ad00d8727f99045a2d64280dd881e2df8a12579b4a39e17fc4597a44dab777bf
+sign_beyond_crossing: 1
+contrast: planned_once_minus_greedy
+null_sha256: 4826f126f5723607fae49d131fada8218dc628fefa27e922aa1acfce3a987a8f
+null_file_sha256: c4be4b0da8fe3056871ec454cd1e945ca774353a2492cf5ea1993c1c2e1b61f8
+null_note: >
+  The null is experiments/null_phase_predictions.py applied to the pinned base map and the
+  family settings file, with --contrast planned_once_minus_greedy --sign-beyond-crossing 1.
+  It has 40 lines. null_sha256 is its content hash in claim_a_gate.py's convention (SHA-256
+  of json.dumps(..., indent=1, sort_keys=True) plus a newline). null_file_sha256 is the
+  SHA-256 of the bytes the script prints, which is what the commands in run_order check. The
+  null rebuilt from run 1 must have the same hashes.
+test1_preregistration_sha256: >
+  preregistrations/2026-11-27-claim-a-boundary-kappa-3.yaml 6bc9484561cb03baf17448f9831db1f2118efee19f8a2684c0713d5420858afe;
+  preregistrations/2026-11-27-claim-a-boundary-delta-3.yaml e568d34670ed654836008ed4c91576e746bfa9029535b6be1b1ada514e77f45c;
+code_sha256: >
+  experiments/sweep_phase_offset.py 546149ddaea0114f74c2d07242f1081267172752f61c5c9c54a8eed3341ac80a;
+  experiments/sweep_phase_diagram.py 5d964989fe715cc63ed30ea4a5bc22775e5c2fa093c1b826db41f497ac423bb8;
+  experiments/claim_a2_score.py 00878c5e04bf9be6481efe4244ed67f975d7bb08e89017568a377b7582dc505e;
+  experiments/score_phase_predictions.py 53c2f6ca5d4ce115d09a984bcc6395f8f158df59fcce361abbafdbd86ae65624;
+  experiments/null_phase_predictions.py 6facc4c8a1a5722e9f002cb919269fbd7e91cfba0f8d76eaed36cf0ba18a0503;
+  experiments/claim_a_filter_predictions.py bfa463d32e5c2dac837446d3afb47c730e52c2014304f4fce9e76890b771c2a6;
+  experiments/claim_a_descriptives.py cd4892f3dd43c5c168447859ba04e46525c56315b8fab0476542ba77addfcb54;
+  experiments/stats.py 5ec070fdedfbecc8b3bf373b339b682b0c7bc769b0b8e60df26465793e285d04;
+  experiments/claim_a_family_gate.py 489473e77f2fd96945f0ba693ea9251f3619d45a46fe2d6621ec92ddb3c5d8b4;
+  experiments/claim_a_power.py e14f88e2eb3cd87fbe68b7a1d88451c4042098c5308edaa63c356b882baabcdc;
+  experiments/claim_a_candidate_lattice.py 6f2149d39987949707d74a7333e785ca18c701d10326aa640b7d384b314b8b1c;
+  predictions/claim-a-2026-11-28/stage3/stage3_compute.py b977fb336d434916eeb64bc8c7549878b4487a0e8dff61d810650d2391b4d240;
+  predictions/claim-a-2026-11-28/stage3/stage3_predict.py 09163207d3171675b27043bda4b9289f62f36e11dc9e59ae6257647c62a08ef7;
+  tools/compare_phase_reports.py a1ec31b1d1f823cca841d1f404bc2f73a523c4c7d75ac28b79fea7d6a1b2e35a;
+code_note: >
+  The sweep's guards, seed tiers, environment arguments and launch record come from
+  experiments/train_agent.py and the ocmdp package at the launch commit, as in the first
+  test, and are not pinned by hash. Instead, every launch's commit must have the same code
+  paths (ocmdp, experiments, pyproject.toml, seeds.yaml) as the commit that froze this file
+  (run_order steps 2 and 5). tests/test_claim_a_second_test.py (20 tests, synthetic
+  fixtures) passed at the tree this file was written from.
+
+# ---------------------------------------------------------------- platform and launches
+platform: hpc-a
+workers: 70, the base map's count, in every launch; each job runs in its own process with one thread, so the count changes no value
+run_order: |
+  Every command is for bash, run from the repository root. Commands on hpc-a run in the
+  cluster clone. The rest run in the main checkout on the Mac where the predictions were
+  computed, with its .venv. FREEZE is the commit that adds this file, its twin and the family
+  settings file:
+    FREEZE=$(git log -n 1 --diff-filter=A --format=%H -- preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml)
+
+  0. Where and how. Each launch is one Slurm job on one node of hpc-a, with the node feature
+     of the base map's job (claimA-base) and the environment lines of its job script, the
+     same for all three launches. The job runs from a clone whose HEAD's code paths equal
+     FREEZE's, with an unmodified tree. The clone holds approvals/<slug>.ok for each test
+     launch. The Slurm time limit is at least 12 hours. A launch writes its launch record
+     before any job starts, so a launch killed by the limit spends its slug, as the first
+     test's -kappa-2 launch did.
+     The job's Slurm output file lies outside runs/ (slurm-logs/). Nobody reads it, or any
+     report, before the verdict: the sweep prints every cell's contrast mean there. On a
+     non-zero exit, only lines matching Error or Traceback are read.
+     Each report and its runs/phase/launches/<id>.json record are copied unchanged into the
+     main checkout's runs/phase as soon as they exist.
+     At each submission, the main checkout's runs/ledger.txt gets one line,
+     "<date>T<time>|dev|" for run 1 or "<date>T<time>|test|<slug>" for a test launch, as
+     tools/launch_step1_slurm.sh does for its reports. The tier hook sees no command that
+     runs on the cluster.
+  1. Run 1, dev tier: the base map rerun at FREEZE, on hpc-a, with the base map's arguments
+     exactly. One run serves both files.
+       "$OCMDP_VENV"/bin/python experiments/sweep_phase_diagram.py --tier dev --platform hpc-a \
+         --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.025 0.05 0.1 0.2 0.4 0.8 \
+         --class-sizes 2 2 --horizon 40 --episodes 40 --workers 70 --backend local --out runs/phase
+     Here OCMDP_VENV is the virtual environment the base map's job ran with, as its job
+     script names it. --kappa and --delta are not passed, as in the base map.
+  2. Gate, on the Mac. Every command must print what its comment says. Any other output is
+     a stop for the owner, and nothing launches. The run-1 report is named by its launch id:
+       R=runs/phase/phase_YYYYMMDD_HHMMSS_PID.json   # run 1's report
+       C=$(.venv/bin/python -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["git"]["commit"])' "$R")
+       git ls-files --error-unmatch preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml \
+         && git diff --quiet HEAD -- preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml && echo PASS   # PASS
+       shasum -a 256 runs/phase/phase_20261128_225704_2057779.json   # dev_map_sha256
+       .venv/bin/python -I -c 'import json,sys; r=json.load(open(sys.argv[1])); print(r["args"]["tier"], r["git"]["dirty"], r["launch_id"] != "phase_20261128_225704_2057779")' "$R"   # dev False True
+       git show "$C":preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml | cmp - preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml && echo PASS   # PASS
+       git diff --quiet "$FREEZE" "$C" -- ocmdp experiments pyproject.toml seeds.yaml && echo PASS   # PASS
+       .venv/bin/python tools/compare_phase_reports.py runs/phase/phase_20261128_225704_2057779.json "$R"
+         # PASS: 840 results, 168000 values compared, 0 mismatched, 0 missing or malformed fields
+       .venv/bin/python experiments/null_phase_predictions.py "$R" experiments/claim_a_family_settings_2026-11-29.json \
+         --contrast planned_once_minus_greedy --sign-beyond-crossing 1 | shasum -a 256   # null_file_sha256
+     Then shasum -a 256 of every path in code_sha256, in test1_preregistration_sha256 and in
+     the pinned inputs above must equal its pin. No launch argument is ignored in the
+     comparison: run 1 uses the base map's 70 workers.
+  3. This launch, test tier, on hpc-a, after the gate passes, once the owner has committed
+     this file and created approvals/2026-11-29-claim-a-second-family-k08-d005.ok:
+       "$OCMDP_VENV"/bin/python experiments/sweep_phase_offset.py --first-episode 1100 --tier test --platform hpc-a \
+         --prereg preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml \
+         --delays 0 1 2 4 8 --lams 0.0 0.5 0.8 0.95 --sigmas 0.0 0.025 0.05 0.1 0.2 0.4 0.8 \
+         --class-sizes 2 2 --horizon 40 --kappa 0.8 --delta 0.05 --episodes 200 --workers 70 --backend local --out runs/phase
+  4. The twin launch, at (0.8, 0.1), under its own file and approval. It may run before,
+     after or at the same time as this one, each on its own node.
+  5. Report checks, on the Mac, once both reports exist. Each report is found from its
+     launch record by its slug:
+       A=runs/phase/$(basename "$(grep -l '"prereg_slug": "2026-11-29-claim-a-second-family-k08-d005"' runs/phase/launches/*.json)")
+       B=runs/phase/$(basename "$(grep -l '"prereg_slug": "2026-11-29-claim-a-second-family-k08-d01"' runs/phase/launches/*.json)")
+     Then, for S in 2026-11-29-claim-a-second-family-k08-d005 with REPORT="$A", and for S
+     in 2026-11-29-claim-a-second-family-k08-d01 with REPORT="$B":
+       .venv/bin/python -I -c 'import json, math, sys; from ocmdp.eval.seeds import eval_seed; r = json.load(open(sys.argv[1])); a = r["args"]; i = r["instance"]; v = [x for row in r["results"] for x in row["expected_failure_rate"]]; print(a["tier"], a["prereg"], r["prereg_sha256"], r["platform"], i["kappa"], i["delta"], i["horizon_quarters"], r["git"]["dirty"], len(r["results"]), len(v), all(map(math.isfinite, v)), r["evaluation_episode_seeds"] == [eval_seed(1100 + e) for e in range(200)])' "$REPORT"
+       git show HEAD:preregistrations/$S.yaml | shasum -a 256
+       git diff --quiet "$FREEZE" "$(.venv/bin/python -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["git"]["commit"])' "$REPORT")" -- ocmdp experiments pyproject.toml seeds.yaml && echo PASS
+     The first command must print: test, preregistrations/$S.yaml, the hash the second
+     command prints, hpc-a, 0.8, the file's delta (0.05 or 0.1), 40, False, 840, 168000,
+     True, True. The third must print PASS. Any other output, or a grep that finds other
+     than one record, means NOT COMPLETED, with no verdict.
+  6. Scoring, on the Mac, after step 5, in the same shell (A and B as above):
+       set -o noclobber
+       F=runs/claim_a/2026-11-29-claim-a-second-family
+       mkdir "$F"                                                            # fails if it exists: nothing under runs/ is rewritten
+       .venv/bin/python experiments/claim_a_filter_predictions.py predictions/claim-a-2026-11-29/predictions.json \
+         experiments/claim_a_family_settings_2026-11-29.json --out "$F/predictions_heldout.json"   # prints predictions_heldout_sha256
+       .venv/bin/python experiments/null_phase_predictions.py runs/phase/phase_20261128_225704_2057779.json \
+         experiments/claim_a_family_settings_2026-11-29.json --contrast planned_once_minus_greedy --sign-beyond-crossing 1 > "$F/null.json"
+       shasum -a 256 "$F/null.json"                                          # null_file_sha256
+       .venv/bin/python experiments/claim_a2_score.py "$F/predictions_heldout.json" "$A" "$B" --null "$F/null.json" > "$F/primary.json"
+     If either hash differs from its pin, or the scorer exits non-zero, the result is NOT
+     COMPLETED. Otherwise the verdict is primary.json's verdict_d5, with D_interval and
+     sentence beside it. The same commands in the twin file give the same folder, so they
+     run once.
+  7. Secondary and descriptive, after the verdict has been read, in the same shell:
+       .venv/bin/python experiments/claim_a2_score.py "$F/null.json" "$A" "$B" --null "$F/null.json" > "$F/null_as_theory.json"
+       printf '[{"kappa": 0.8, "delta": 0.05, "horizon": 40}]\n' > "$F/setting_0.8_0.05.json"
+       printf '[{"kappa": 0.8, "delta": 0.1, "horizon": 40}]\n' > "$F/setting_0.8_0.1.json"
+       .venv/bin/python experiments/claim_a_filter_predictions.py predictions/claim-a-2026-11-29/predictions.json \
+         "$F/setting_0.8_0.05.json" --out "$F/predictions_0.8_0.05.json"
+       .venv/bin/python experiments/claim_a_filter_predictions.py predictions/claim-a-2026-11-29/predictions.json \
+         "$F/setting_0.8_0.1.json" --out "$F/predictions_0.8_0.1.json"
+       .venv/bin/python experiments/null_phase_predictions.py runs/phase/phase_20261128_225704_2057779.json \
+         "$F/setting_0.8_0.05.json" --contrast planned_once_minus_greedy --sign-beyond-crossing 1 > "$F/null_0.8_0.05.json"
+       .venv/bin/python experiments/null_phase_predictions.py runs/phase/phase_20261128_225704_2057779.json \
+         "$F/setting_0.8_0.1.json" --contrast planned_once_minus_greedy --sign-beyond-crossing 1 > "$F/null_0.8_0.1.json"
+       .venv/bin/python experiments/claim_a2_score.py "$F/predictions_0.8_0.05.json" "$A" --null "$F/null_0.8_0.05.json" > "$F/score_0.8_0.05.json"
+       .venv/bin/python experiments/claim_a2_score.py "$F/predictions_0.8_0.1.json" "$B" --null "$F/null_0.8_0.1.json" > "$F/score_0.8_0.1.json"
+       .venv/bin/python experiments/claim_a_descriptives.py "$F" "$A" "$B" --dev-map runs/phase/phase_20261128_225704_2057779.json
+     The per-setting files carry claim_a2_score.py's verdict fields, which are not verdicts
+     here. No number from any of these enters a draft before the run-auditor and the
+     adversarial-reviewer pass.
+time_budget: >
+  Derived, nothing measured at these settings. The base map (840 jobs at 40 episodes, 70
+  workers) was launched at about 23:00 on 28 November and read by the gate at about 23:36
+  (decisions/2026-11-28.md). That bounds its wall time at about 40 minutes, so run 1 takes
+  about 40 minutes. Each held-out launch has the same 840 jobs at 200 episodes: about 5 x 40
+  = 200 minutes per launch at 70 workers, if a kappa-0.8 episode costs what a base episode
+  does, which is unknown. Both launches can run at the same time on two nodes. The 12-hour
+  Slurm limit is more than three times the derived need.
+one_launch: >
+  One test-tier launch under this file. A second is refused by sweep_phase_diagram.py's
+  check_test_launch, which sweep_phase_offset.py runs unchanged: any test-tier launch record
+  with this slug under runs/*/launches/ or under --out's launches/ refuses it. It is also
+  refused by the tier hook's ledger check, where the hook sees the launch. Both launches
+  run from one clone, whose runs/phase/launches/ keeps every record.
+
+# ---------------------------------------------------------------- provenance
+git_commit_at_writing: >
+  HEAD 2b431fb, which differs from 1edd9ff only in experiments/check_dev_protocol.py and
+  tools/after_step1_decision.sh, neither pinned; this file uncommitted in pending/;
+  predictions/claim-a-2026-11-29/ and the
+  family settings file are uncommitted too. The launches name the owner's commit that adds
+  them, and the sweep refuses a modified or uncommitted preregistration, or one outside
+  preregistrations/.
+decided_by: >
+  arena/2026-11-29-claim-a-second-test-outcome.md (the adopted composite, D1 to D6), as
+  amended by arena/2026-11-29-claim-a-second-test-amendment.md, under the owner's request of
+  2026-11-29 to strengthen Claim A. The family was chosen by script
+  (predictions/claim-a-2026-11-29/gate.txt and power.txt) under that rule, by no one who had
+  read a measured map. Nothing in the rule was chosen after a held-out value, since none
+  exists. The fields marked OPEN are the owner's.

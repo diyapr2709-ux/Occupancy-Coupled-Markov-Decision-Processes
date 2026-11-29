@@ -1,0 +1,1539 @@
+note train_20261128_224027_1997747.json: 2 job(s) off the most common job fingerprint equal it in every recorded fingerprint field but platform and distributions_sha256, counted as one platform by the probe-set-arithmetic rule: oc-sac seed 22, sac seed 22
+note train_20261128_224027_1623343.json: 4 job(s) off the most common job fingerprint equal it in every recorded fingerprint field but platform and distributions_sha256, counted as one platform by the probe-set-arithmetic rule: oc-sac seed 11, sac seed 11, oc-sac seed 15, sac seed 15
+note train_20261128_224028_3651846.json: 2 job(s) off the most common job fingerprint equal it in every recorded fingerprint field but platform and distributions_sha256, counted as one platform by the probe-set-arithmetic rule: oc-sac seed 8, sac seed 8
+note train_20261128_224026_1678856.json: 2 job(s) off the most common job fingerprint equal it in every recorded fingerprint field but platform and distributions_sha256, counted as one platform by the probe-set-arithmetic rule: oc-sac seed 28, sac seed 28
+note probe-set-arithmetic: 10 job(s) in 4 report(s) counted as one platform with the most common job fingerprint, differing from it in platform and distributions_sha256 alone (1520 jobs on 5 fingerprint(s))
+note probe-set-arithmetic: 1 launch-driver fingerprint(s) recorded by 19 of 19 report(s), not compared, as step 1's probe-set rules compare job fingerprints alone
+train_20261128_224027_1997747.json oc-sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 3: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.044 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 12: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.059 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.054 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.042 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.050 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.060 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.031 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.041 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.053 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.039 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json oc-sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.039 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.048 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.051 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 5: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.047 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.038 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.044 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.037 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.045 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 21: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.038 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.039 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.045 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.052 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.064 nats (limit 1) -> PASS
+train_20261128_224027_1997747.json sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.048 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.039 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.045 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json oc-sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.038 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.083 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.041 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.072 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.041 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.031 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224027_3007256.json sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224028_3495585.json oc-sac seed 0: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 1: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 2: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 3: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 4: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 5: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 6: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 7: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 8: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 9: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 10: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 11: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 12: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 13: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 14: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 15: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 16: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 17: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 18: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 19: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 20: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 21: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 22: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 23: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 24: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 25: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 26: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 27: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 28: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 29: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 30: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 31: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 32: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 33: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 34: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 35: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 36: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 37: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 38: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json oc-sac seed 39: fixed temperature 3.0 held -> PASS
+widening: oc-sac on [8, 5, 4, 2, 1] at alpha 3, mean class entropy 1.597 vs 0.9 log M -> no widening
+train_20261128_224028_3495585.json sac seed 0: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 1: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 2: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 3: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 4: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 5: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 6: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 7: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 8: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 9: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 10: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 11: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 12: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 13: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 14: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 15: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 16: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 17: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 18: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 19: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 20: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 21: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 22: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 23: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 24: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 25: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 26: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 27: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 28: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 29: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 30: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 31: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 32: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 33: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 34: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 35: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 36: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 37: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 38: fixed temperature 3.0 held -> PASS
+train_20261128_224028_3495585.json sac seed 39: fixed temperature 3.0 held -> PASS
+widening: sac on [8, 5, 4, 2, 1] at alpha 3, mean class entropy 1.498 vs 0.9 log M -> no widening
+train_20261128_224027_1623343.json oc-sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 29: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json oc-sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 9: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 12: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 15: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.031 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.027 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224027_1623343.json sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224027_2504711.json oc-sac seed 0: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 1: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 2: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 3: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 4: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 5: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 6: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 7: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 8: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 9: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 10: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 11: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 12: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 13: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 14: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 15: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 16: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 17: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 18: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 19: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 20: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 21: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 22: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 23: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 24: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 25: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 26: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 27: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 28: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 29: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 30: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 31: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 32: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 33: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 34: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 35: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 36: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 37: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 38: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json oc-sac seed 39: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 0: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 1: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 2: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 3: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 4: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 5: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 6: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 7: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 8: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 9: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 10: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 11: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 12: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 13: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 14: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 15: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 16: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 17: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 18: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 19: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 20: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 21: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 22: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 23: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 24: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 25: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 26: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 27: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 28: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 29: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 30: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 31: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 32: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 33: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 34: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 35: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 36: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 37: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 38: fixed temperature 0.03 held -> PASS
+train_20261128_224027_2504711.json sac seed 39: fixed temperature 0.03 held -> PASS
+train_20261128_224028_1623342.json oc-sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.008 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json oc-sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.006 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.007 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.006 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.008 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.005 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.005 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.006 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.006 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.008 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.007 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.005 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.006 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.008 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.008 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224028_1623342.json sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.006 nats (limit 1) -> PASS
+train_20261128_224028_2141132.json oc-sac seed 0: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 1: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 2: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 3: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 4: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 5: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 6: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 7: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 8: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 9: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 10: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 11: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 12: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 13: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 14: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 15: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 16: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 17: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 18: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 19: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 20: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 21: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 22: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 23: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 24: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 25: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 26: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 27: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 28: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 29: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 30: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 31: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 32: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 33: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 34: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 35: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 36: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 37: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 38: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json oc-sac seed 39: fixed temperature 0.01 held -> PASS
+widening: oc-sac on [8, 5, 4, 2, 1] at alpha 0.01, mean class entropy 0.021 vs 0.1 log M -> no widening
+train_20261128_224028_2141132.json sac seed 0: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 1: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 2: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 3: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 4: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 5: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 6: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 7: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 8: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 9: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 10: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 11: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 12: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 13: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 14: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 15: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 16: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 17: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 18: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 19: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 20: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 21: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 22: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 23: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 24: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 25: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 26: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 27: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 28: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 29: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 30: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 31: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 32: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 33: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 34: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 35: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 36: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 37: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 38: fixed temperature 0.01 held -> PASS
+train_20261128_224028_2141132.json sac seed 39: fixed temperature 0.01 held -> PASS
+widening: sac on [8, 5, 4, 2, 1] at alpha 0.01, mean class entropy 0.021 vs 0.1 log M -> no widening
+train_20261128_224026_501481.json oc-sac seed 0: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 1: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 2: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 3: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 4: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 5: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 6: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 7: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 8: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 9: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 10: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 11: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 12: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 13: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 14: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 15: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 16: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 17: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 18: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 19: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 20: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 21: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 22: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 23: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 24: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 25: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 26: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 27: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 28: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 29: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 30: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 31: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 32: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 33: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 34: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 35: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 36: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 37: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 38: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json oc-sac seed 39: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 0: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 1: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 2: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 3: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 4: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 5: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 6: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 7: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 8: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 9: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 10: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 11: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 12: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 13: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 14: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 15: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 16: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 17: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 18: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 19: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 20: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 21: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 22: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 23: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 24: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 25: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 26: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 27: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 28: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 29: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 30: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 31: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 32: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 33: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 34: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 35: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 36: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 37: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 38: fixed temperature 0.1 held -> PASS
+train_20261128_224026_501481.json sac seed 39: fixed temperature 0.1 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 0: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 1: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 2: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 3: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 4: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 5: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 6: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 7: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 8: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 9: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 10: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 11: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 12: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 13: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 14: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 15: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 16: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 17: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 18: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 19: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 20: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 21: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 22: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 23: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 24: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 25: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 26: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 27: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 28: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 29: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 30: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 31: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 32: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 33: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 34: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 35: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 36: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 37: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 38: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json oc-sac seed 39: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 0: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 1: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 2: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 3: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 4: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 5: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 6: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 7: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 8: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 9: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 10: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 11: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 12: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 13: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 14: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 15: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 16: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 17: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 18: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 19: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 20: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 21: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 22: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 23: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 24: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 25: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 26: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 27: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 28: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 29: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 30: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 31: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 32: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 33: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 34: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 35: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 36: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 37: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 38: fixed temperature 0.3 held -> PASS
+train_20261128_224028_3651846.json sac seed 39: fixed temperature 0.3 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 0: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 1: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 2: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 3: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 4: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 5: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 6: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 7: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 8: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 9: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 10: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 11: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 12: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 13: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 14: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 15: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 16: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 17: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 18: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 19: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 20: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 21: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 22: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 23: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 24: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 25: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 26: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 27: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 28: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 29: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 30: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 31: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 32: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 33: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 34: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 35: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 36: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 37: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 38: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json oc-sac seed 39: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 0: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 1: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 2: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 3: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 4: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 5: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 6: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 7: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 8: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 9: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 10: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 11: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 12: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 13: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 14: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 15: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 16: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 17: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 18: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 19: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 20: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 21: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 22: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 23: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 24: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 25: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 26: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 27: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 28: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 29: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 30: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 31: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 32: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 33: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 34: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 35: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 36: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 37: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 38: fixed temperature 1.0 held -> PASS
+train_20261128_224045_2092888.json sac seed 39: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 0: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 1: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 2: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 3: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 4: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 5: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 6: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 7: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 8: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 9: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 10: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 11: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 12: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 13: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 14: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 15: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 16: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 17: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 18: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 19: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 20: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 21: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 22: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 23: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 24: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 25: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 26: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 27: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 28: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 29: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 30: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 31: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 32: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 33: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 34: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 35: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 36: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 37: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 38: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json oc-sac seed 39: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 0: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 1: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 2: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 3: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 4: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 5: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 6: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 7: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 8: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 9: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 10: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 11: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 12: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 13: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 14: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 15: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 16: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 17: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 18: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 19: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 20: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 21: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 22: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 23: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 24: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 25: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 26: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 27: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 28: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 29: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 30: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 31: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 32: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 33: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 34: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 35: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 36: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 37: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 38: fixed temperature 1.0 held -> PASS
+train_20261128_224027_106475.json sac seed 39: fixed temperature 1.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 0: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 1: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 2: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 3: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 4: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 5: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 6: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 7: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 8: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 9: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 10: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 11: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 12: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 13: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 14: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 15: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 16: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 17: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 18: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 19: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 20: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 21: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 22: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 23: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 24: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 25: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 26: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 27: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 28: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 29: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 30: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 31: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 32: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 33: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 34: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 35: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 36: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 37: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 38: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json oc-sac seed 39: fixed temperature 3.0 held -> PASS
+widening: oc-sac on [8, 5, 4, 2, 1] at alpha 3, mean class entropy 1.596 vs 0.9 log M -> no widening
+train_20261128_224049_2602121.json sac seed 0: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 1: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 2: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 3: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 4: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 5: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 6: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 7: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 8: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 9: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 10: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 11: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 12: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 13: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 14: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 15: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 16: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 17: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 18: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 19: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 20: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 21: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 22: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 23: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 24: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 25: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 26: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 27: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 28: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 29: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 30: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 31: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 32: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 33: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 34: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 35: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 36: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 37: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 38: fixed temperature 3.0 held -> PASS
+train_20261128_224049_2602121.json sac seed 39: fixed temperature 3.0 held -> PASS
+widening: sac on [8, 5, 4, 2, 1] at alpha 3, mean class entropy 1.509 vs 0.9 log M -> no widening
+train_20261128_224044_3290894.json oc-sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.078 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.051 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.155 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.043 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.055 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.045 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.172 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json oc-sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.020 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.009 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.010 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.011 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.013 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.026 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.016 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_224044_3290894.json sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_224026_1678856.json oc-sac seed 0: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 1: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 2: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 3: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 4: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 5: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 6: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 7: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 8: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 9: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 10: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 11: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 12: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 13: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 14: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 15: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 16: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 17: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 18: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 19: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 20: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 21: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 22: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 23: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 24: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 25: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 26: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 27: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 28: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 29: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 30: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 31: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 32: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 33: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 34: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 35: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 36: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 37: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 38: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json oc-sac seed 39: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 0: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 1: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 2: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 3: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 4: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 5: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 6: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 7: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 8: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 9: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 10: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 11: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 12: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 13: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 14: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 15: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 16: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 17: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 18: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 19: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 20: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 21: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 22: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 23: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 24: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 25: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 26: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 27: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 28: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 29: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 30: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 31: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 32: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 33: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 34: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 35: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 36: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 37: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 38: fixed temperature 0.0 held -> PASS
+train_20261128_224026_1678856.json sac seed 39: fixed temperature 0.0 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 0: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 1: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 2: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 3: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 4: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 5: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 6: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 7: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 8: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 9: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 10: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 11: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 12: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 13: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 14: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 15: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 16: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 17: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 18: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 19: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 20: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 21: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 22: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 23: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 24: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 25: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 26: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 27: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 28: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 29: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 30: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 31: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 32: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 33: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 34: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 35: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 36: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 37: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 38: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json oc-sac seed 39: fixed temperature 0.01 held -> PASS
+widening: oc-sac on [8, 5, 4, 2, 1] at alpha 0.01, mean class entropy 0.023 vs 0.1 log M -> no widening
+train_20261128_224027_1678855.json sac seed 0: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 1: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 2: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 3: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 4: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 5: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 6: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 7: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 8: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 9: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 10: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 11: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 12: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 13: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 14: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 15: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 16: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 17: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 18: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 19: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 20: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 21: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 22: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 23: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 24: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 25: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 26: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 27: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 28: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 29: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 30: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 31: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 32: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 33: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 34: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 35: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 36: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 37: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 38: fixed temperature 0.01 held -> PASS
+train_20261128_224027_1678855.json sac seed 39: fixed temperature 0.01 held -> PASS
+widening: sac on [8, 5, 4, 2, 1] at alpha 0.01, mean class entropy 0.022 vs 0.1 log M -> no widening
+train_20261128_224026_3891846.json oc-sac seed 0: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 1: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 2: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 3: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 4: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 5: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 6: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 7: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 8: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 9: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 10: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 11: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 12: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 13: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 14: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 15: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 16: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 17: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 18: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 19: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 20: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 21: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 22: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 23: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 24: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 25: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 26: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 27: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 28: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 29: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 30: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 31: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 32: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 33: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 34: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 35: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 36: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 37: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 38: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json oc-sac seed 39: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 0: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 1: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 2: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 3: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 4: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 5: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 6: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 7: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 8: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 9: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 10: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 11: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 12: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 13: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 14: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 15: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 16: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 17: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 18: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 19: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 20: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 21: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 22: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 23: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 24: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 25: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 26: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 27: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 28: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 29: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 30: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 31: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 32: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 33: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 34: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 35: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 36: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 37: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 38: fixed temperature 0.03 held -> PASS
+train_20261128_224026_3891846.json sac seed 39: fixed temperature 0.03 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 0: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 1: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 2: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 3: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 4: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 5: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 6: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 7: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 8: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 9: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 10: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 11: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 12: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 13: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 14: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 15: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 16: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 17: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 18: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 19: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 20: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 21: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 22: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 23: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 24: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 25: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 26: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 27: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 28: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 29: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 30: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 31: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 32: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 33: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 34: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 35: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 36: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 37: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 38: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json oc-sac seed 39: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 0: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 1: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 2: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 3: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 4: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 5: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 6: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 7: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 8: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 9: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 10: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 11: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 12: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 13: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 14: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 15: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 16: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 17: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 18: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 19: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 20: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 21: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 22: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 23: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 24: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 25: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 26: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 27: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 28: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 29: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 30: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 31: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 32: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 33: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 34: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 35: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 36: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 37: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 38: fixed temperature 0.1 held -> PASS
+train_20261128_224027_3891847.json sac seed 39: fixed temperature 0.1 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 0: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 1: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 2: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 3: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 4: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 5: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 6: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 7: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 8: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 9: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 10: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 11: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 12: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 13: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 14: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 15: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 16: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 17: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 18: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 19: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 20: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 21: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 22: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 23: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 24: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 25: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 26: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 27: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 28: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 29: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 30: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 31: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 32: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 33: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 34: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 35: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 36: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 37: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 38: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json oc-sac seed 39: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 0: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 1: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 2: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 3: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 4: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 5: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 6: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 7: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 8: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 9: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 10: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 11: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 12: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 13: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 14: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 15: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 16: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 17: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 18: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 19: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 20: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 21: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 22: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 23: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 24: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 25: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 26: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 27: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 28: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 29: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 30: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 31: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 32: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 33: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 34: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 35: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 36: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 37: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 38: fixed temperature 0.3 held -> PASS
+train_20261128_224027_1560373.json sac seed 39: fixed temperature 0.3 held -> PASS
+train_20261128_223913_1560279.json oc-sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.053 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 3: off the clamp True, distance from target 0.001 of the range (limit 0.1), log-temperature range over the last quarter 0.060 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.046 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.041 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.031 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.045 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.038 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.072 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.024 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.029 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.023 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.080 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.077 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.042 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.035 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.031 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.071 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.149 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.039 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.098 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.057 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.082 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.033 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.064 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json oc-sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.030 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 0: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.034 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 1: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.019 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 2: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.120 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 3: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.062 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 4: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.063 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 5: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.082 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 6: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.046 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 7: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 8: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.107 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 9: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.028 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 10: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.017 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 11: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.014 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 12: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.066 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 13: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.054 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 14: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.040 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 15: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.064 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 16: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.057 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 17: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.018 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 18: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.038 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 19: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.022 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 20: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.107 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 21: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.025 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 22: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.032 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 23: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.059 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 24: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.015 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 25: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.120 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 26: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.054 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 27: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.070 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 28: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.041 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 29: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.021 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 30: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.076 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 31: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.036 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 32: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.046 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 33: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.073 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 34: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.054 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 35: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.060 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 36: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.012 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 37: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.056 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 38: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.049 nats (limit 1) -> PASS
+train_20261128_223913_1560279.json sac seed 39: off the clamp True, distance from target 0.000 of the range (limit 0.1), log-temperature range over the last quarter 0.037 nats (limit 1) -> PASS
+floor (reported, not gating): oc-sac on [8, 5, 4, 2, 1] (c-given), lowest entropy reached sits 0.005 of the range above the computed floor
+floor (reported, not gating): sac on [8, 5, 4, 2, 1] (c-given), lowest entropy reached sits 0.283 of the range above the computed floor
+floor (reported, not gating): oc-sac on [8, 5, 4, 2, 1] (no-c), lowest entropy reached sits 0.875 of the range above the computed floor
+floor (reported, not gating): sac on [8, 5, 4, 2, 1] (no-c), lowest entropy reached sits 0.871 of the range above the computed floor
+{"failed": false, "widen_upward": false, "widen_downward": false, "design": "2026-11-30b", "lengths": [48000], "reports": [{"name": "train_20261128_224027_1997747.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given learned c=0.77 critic-entropy 0"}, {"name": "train_20261128_224027_3007256.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given learned c=0.89 critic-entropy 0"}, {"name": "train_20261128_224028_3495585.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 3 critic-entropy 0"}, {"name": "train_20261128_224027_1623343.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given learned c=0.77"}, {"name": "train_20261128_224027_2504711.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.03 critic-entropy 0"}, {"name": "train_20261128_224028_1623342.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given learned c=0.89"}, {"name": "train_20261128_224028_2141132.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.01 critic-entropy 0"}, {"name": "train_20261128_224026_501481.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.1 critic-entropy 0"}, {"name": "train_20261128_224028_3651846.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.3 critic-entropy 0"}, {"name": "train_20261128_224045_2092888.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 1"}, {"name": "train_20261128_224027_106475.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 1 critic-entropy 0"}, {"name": "train_20261128_224049_2602121.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 3"}, {"name": "train_20261128_224044_3290894.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "no-c learned c=0.89"}, {"name": "train_20261128_224026_1678856.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0"}, {"name": "train_20261128_224027_1678855.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.01"}, {"name": "train_20261128_224026_3891846.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.03"}, {"name": "train_20261128_224027_3891847.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.1"}, {"name": "train_20261128_224027_1560373.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "c-given fixed 0.3"}, {"name": "train_20261128_223913_1560279.json", "length": 48000, "instance": [8, 5, 4, 2, 1], "configuration": "no-c learned c=0.89 critic-entropy 0"}]}

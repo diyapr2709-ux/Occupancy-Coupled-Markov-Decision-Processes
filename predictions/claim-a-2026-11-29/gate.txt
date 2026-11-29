@@ -1,0 +1,19 @@
+kappa 0.05, delta 0.0125, horizon 40: 2 of 20 lines discriminating
+kappa 0.05, delta 0.025, horizon 40: 3 of 20 lines discriminating
+kappa 0.05, delta 0.05, horizon 40: 5 of 20 lines discriminating
+kappa 0.05, delta 0.1, horizon 40: 6 of 20 lines discriminating
+kappa 0.05, delta 0.2, horizon 40: 9 of 20 lines discriminating
+kappa 0.1, delta 0.0125, horizon 40: 5 of 20 lines discriminating
+kappa 0.1, delta 0.025, horizon 40: 0 of 20 lines discriminating
+kappa 0.1, delta 0.2, horizon 40: 5 of 20 lines discriminating
+kappa 0.2, delta 0.0125, horizon 40: 15 of 20 lines discriminating
+kappa 0.2, delta 0.2, horizon 40: 13 of 20 lines discriminating
+kappa 0.4, delta 0.0125, horizon 40: 14 of 20 lines discriminating
+kappa 0.4, delta 0.1, horizon 40: 16 of 20 lines discriminating
+kappa 0.4, delta 0.2, horizon 40: 15 of 20 lines discriminating
+kappa 0.8, delta 0.0125, horizon 40: 14 of 20 lines discriminating
+kappa 0.8, delta 0.025, horizon 40: 15 of 20 lines discriminating
+kappa 0.8, delta 0.05, horizon 40: 17 of 20 lines discriminating
+kappa 0.8, delta 0.1, horizon 40: 17 of 20 lines discriminating
+kappa 0.8, delta 0.2, horizon 40: 16 of 20 lines discriminating
+GATE PASS: family [[0.8, 0.05, 40], [0.8, 0.1, 40]], needing 15 of 20 per setting

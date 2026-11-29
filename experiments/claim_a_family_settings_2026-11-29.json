@@ -1,0 +1,47 @@
+{
+ "fixed": "2026-11-29, by the rule of arena/2026-11-29-claim-a-second-test-outcome.md (D2) as amended by arena/2026-11-29-claim-a-second-test-amendment.md, applied by experiments/claim_a_family_gate.py and experiments/claim_a_power.py at commit 1edd9ff (predictions/claim-a-2026-11-29/gate.txt and power.txt), before any run at these settings",
+ "rule": "the two settings of experiments/claim_a_candidate_settings_2026-11-29.json that power.txt names as the family; power saturated for every eligible setting, so the rule's tie-break by discriminating count chose them; in that file's order",
+ "base": {
+  "kappa": 0.1,
+  "delta": 0.05,
+  "horizon": 40
+ },
+ "settings": [
+  {
+   "kappa": 0.8,
+   "delta": 0.05,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.1,
+   "horizon": 40
+  }
+ ],
+ "class_sizes": [
+  2,
+  2
+ ],
+ "delays": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ],
+ "lams": [
+  0.0,
+  0.5,
+  0.8,
+  0.95
+ ],
+ "sigmas": [
+  0.0,
+  0.025,
+  0.05,
+  0.1,
+  0.2,
+  0.4,
+  0.8
+ ]
+}
