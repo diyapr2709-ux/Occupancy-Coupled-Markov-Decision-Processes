@@ -79,6 +79,18 @@ def test_step2_asks_to_widen_downward_when_either_agent_keeps_class_entropy_at_t
     assert result["widen_upward"] and not result["widen_downward"]  # OC-SAC's class entropy 0 is below 0.9 log 2
 
 
+def test_step2_result_prints_as_json_with_both_widening_flags_computed():
+    """The flags come from numpy means; the checker prints the result with json.dumps, which refuses numpy booleans."""
+    import json
+
+    protocol = _module("check_dev_protocol")
+    limit = 0.1 * math.log(2)
+    for fixed, stored in ((3.0, 3.0), (0.01, float(np.float32(0.01)))):
+        _, result = protocol.step2([_step2_report([stored] * 4, stored, fixed=fixed, sac_entropy=1.1 * limit)])
+        assert type(result["widen_upward"]) is bool and type(result["widen_downward"]) is bool
+        json.dumps(result)
+
+
 def test_step2_lists_every_report_it_checked_with_its_length_and_configuration():
     reports = [_step2_report([1.0] * 4, 1.0, fixed=1.0, quarters=24_000), _step2_report([0.2, 0.15, 0.12, 0.11], 0.11, quarters=24_000)]
     _, result = _module("check_dev_protocol").step2(reports)

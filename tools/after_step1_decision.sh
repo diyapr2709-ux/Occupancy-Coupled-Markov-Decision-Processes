@@ -182,7 +182,10 @@ check_a() {
   require_clean_head
   require_design
   local out list probe verdict design length status at count cells failed up down checked
-  for out in "$STEP1_OUT" "$STEP2_OUT"; do [ ! -e "$out" ] || refuse "$out exists; each printout is written once"; done
+  [ ! -e "$STEP2_OUT" ] || refuse "$STEP2_OUT exists; each printout is written once"
+  # step 1's printout, once written, is reused and never rewritten: a later run (after a fix to step 2 alone) only runs step 2
+  local step1_done=false
+  if [ -e "$STEP1_OUT" ]; then step1_done=true; fi
   [ -f "$DEFECT_PRINTOUT" ] || refuse "no $DEFECT_PRINTOUT, the check whose report set 2026-11-30b checks"
   if ! git ls-files --error-unmatch "$PLANNER" >/dev/null 2>&1 || ! git diff --quiet HEAD -- "$PLANNER"; then
     refuse "the planner reference $PLANNER is not committed unchanged"
@@ -196,8 +199,12 @@ check_a() {
   echo "$FINAL: $(printf '%s\n' "$list" | wc -l | tr -d ' ') original reports, no rerun"
   probe=$(awk -v name="$PROBE" '$1 == name {print $2}' "$FINAL")
   status=0
-  # shellcheck disable=SC2046  # final_list admits only runs/train/train_<id>.json paths, which split safely
-  run_checker "$STEP1_OUT" step1 --design "$DESIGN" --planner "$PLANNER" $(awk '{print $2}' "$FINAL") --probe "$probe" || status=$?
+  if [ "$step1_done" = true ]; then
+    echo "step 1: reusing $STEP1_OUT, written once earlier"
+  else
+    # shellcheck disable=SC2046  # final_list admits only runs/train/train_<id>.json paths, which split safely
+    run_checker "$STEP1_OUT" step1 --design "$DESIGN" --planner "$PLANNER" $(awk '{print $2}' "$FINAL") --probe "$probe" || status=$?
+  fi
   IFS='|' read -r verdict design length <<<"$(result_of "$STEP1_OUT" verdict design length)"
   echo "step 1 under $design: $verdict, exit $status; printout $STEP1_OUT"
   if [ "$verdict" != CONVERGED ] || [ "$design" != "$DESIGN" ] || ! [[ $length =~ ^[1-9][0-9]*$ ]]; then

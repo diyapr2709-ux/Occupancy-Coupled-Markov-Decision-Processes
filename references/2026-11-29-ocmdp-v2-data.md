@@ -92,49 +92,19 @@ noise) are tagged RELATED.
   Table 3.
 
 ### Nichol et al. 2019, Antibiotic collateral sensitivity is contingent on the repeatability of evolution. Nat Commun 10:334
-- Tag: DATA
+- Tag: RELATED (one matrix row; it cannot set a matrix by this file's scope rule)
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC6338734
 - Organism: E. coli. 60 cefotaxime-evolved replicate populations; 8 second-line drugs
   (CIP, SAM, GNT, TIC, PMC, CFT, PIP, CFZ).
 - Measured: MIC by CLSI agar dilution in triplicate, log2 collateral response, likelihood
   ratio test with Bonferroni threshold p < 0.05/540.
-- Exact claims: CFZ and CFT show near-universal cross-resistance; PIP and GNT have high
-  probability of no change or CS. Per-drug replicate counts are in Supplementary
+- Exact claims: CFZ and CFT show near-universal cross-resistance. Per-drug replicate counts are in Supplementary
   Dataset 1, not in text.
-- Classes: all beta-lactams except CIP, GNT, PMC (fosfomycin). Class sizes from these 9
-  drugs (cefotaxime included): (6, 1, 1, 1).
 - Data: Supplementary Dataset 1 MIC (.xls); SRA PRJNA515080. Licence: CC BY 4.0.
 - Mapping: replicate distribution of a single matrix row; bears on matrix uncertainty,
   not on the quarterly resistance noise sigma.
 
-### German et al. 2018, Canadian recommendations for laboratory interpretation of multiple or extensive drug resistance. Can Commun Dis Rep 44(1):29-34
-- Tag: RELATED
-- URL: https://www.canada.ca/en/public-health/services/reports-publications/canada-communicable-disease-report-ccdr/monthly-issue/2018-44/ccdr-volume-44-1-january-4-2018/laboratory-interpretation-drug-resistant-gram-negative-pathogens.html
-- Exact claims: Enterobacteriaceae, 6 groups: aminoglycosides (tobramycin or gentamicin),
-  piperacillin-tazobactam, carbapenems (imipenem or meropenem), third-generation
-  cephalosporins (cefotaxime, ceftriaxone or ceftazidime), ciprofloxacin,
-  trimethoprim-sulfamethoxazole. Group sizes (3, 2, 2, 1, 1, 1). Adapted from Magiorakos
-  et al. 2012 "with modifications to better reflect the Canadian context".
-- Licence: none stated on page. Groups are reporting categories, not mechanism classes.
-- Note: Magiorakos et al. 2012 (Clin Microbiol Infect 18:268-281) full tables could not
-  be retrieved (publisher 403); category counts not verified.
-
----
-
 ## 1. Acquisition and reversion rates (kappa, delta)
-
-### Austin, Kristinsson and Anderson 1999, PNAS 96(3):1152-1156
-- Tag: RELATED
-- URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC15366
-- Exact claims: M. catarrhalis, Finland, "rapid rise in resistance from 0% (n = 53) in
-  1978 to 57% (n = 115) in 1983"; Iceland penicillin-resistant pneumococci "resistance
-  peaked in 1993 at 19.8% (n = 1296) and has since declined" after consumption reduced by
-  12.7% (1992-1995); fitted transmission fitness R0'/R0 1.29 (1.20-1.8) Finland, 1.44
-  (1.28-1.56) Iceland; carriage duration 1.1 months (0.8-5.3) Finland, 2.6 (0.9-2.9)
-  Iceland; "the time scale for emergence of resistance under a constant selective
-  pressure is typically much shorter" than decay. Licence: PNAS copyright 1999, no open
-  licence stated.
-- Mapping: rise and decline series bound kappa and delta only through a model fit.
 
 ### Dunai et al. 2019, Rapid decline of bacterial drug-resistance in an antibiotic-free environment through phenotypic reversion. eLife 8:e47088
 - Tag: RELATED
@@ -147,37 +117,6 @@ noise) are tagged RELATED.
   SRA PRJNA529335.
 - Mapping: per-class ordering of delta (in vitro, per generation, not per quarter).
 
-### Sundqvist et al. 2010, J Antimicrob Chemother 65(2):350-360
-- Tag: RELATED
-- URL: https://academic.oup.com/jac/article-abstract/65/2/350/684204
-- Exact claims (abstract): 24-month voluntary trimethoprim restriction, Kronoberg,
-  Sweden; use "decreased by 85%"; "A marginal but statistically significant effect on
-  the increase in trimethoprim resistance"; "no measurable fitness cost". Fitted model
-  parameters behind paywall. Licence: paywalled.
-- Mapping: evidence that delta can be near zero for co-selected, cost-free mechanisms.
-
-### Enne et al. 2001, Lancet 357:1325-1328 (search-summary only)
-- Tag: RELATED
-- URL: https://research-information.bris.ac.uk/en/publications/persistence-of-sulphonamide-resistance-in-iescherichia-colii-in-t/
-- Claims as summarised: E. coli sulphonamide resistance 39.7% (1991) and 46.0% (1999)
-  while UK prescriptions fell from 320,000 to 7,000 per year. Not verified.
-
-### Seppala et al. 1997, NEJM 337:441-446 (search-summary only)
-- Tag: RELATED
-- URL: https://www.ovid.com/journals/nejm/pdf/10.1056/nejm199708143370701~the-effect-of-changes-in-the-consumption-of-macrolide
-- Claims as summarised: macrolide use 2.40 to 1.38 DDD/1000 inhabitants/day (1991 to
-  1992); group A streptococcal erythromycin resistance 16.5% (1992) to 8.6% (1996).
-  Not verified.
-
-### Gottesman et al. 2009, Clin Infect Dis 49:869-875 (search-summary only)
-- Tag: RELATED
-- URL: https://www.nature.com/articles/461015c
-- Claims as summarised: national ciprofloxacin restriction, Israel; E. coli urinary
-  quinolone non-susceptibility mean 12% to 9%; "average decrease in resistance of 1.16%
-  ... for each decrease of 1000 DDDs"; rebound after restriction ended. Not verified.
-
----
-
 ## 2. Lags between use and resistance (d, lam)
 
 ### Laffont-Lozes et al. 2023, Antimicrob Resist Infect Control 12:100 (correction 2024, 13:33)
@@ -189,19 +128,6 @@ noise) are tagged RELATED.
   Licence: CC BY 4.0.
 - Mapping: d. At quarterly resolution 2-4 months is about one quarter.
 
-### Monnet et al. 2004, Emerg Infect Dis 10(8):1432-1441
-- Tag: RELATED
-- URL: https://wwwnc.cdc.gov/eid/article/10/8/02-0694_article
-- Exact claims: Aberdeen, monthly 1996-2000; macrolide lags 1 to 3 months, a rise of 10
-  DDD/1,000 patient-days raised %MRSA by 2.84 after 8 months; third-generation
-  cephalosporin lags 4 to 7 months, 4.99 after 12 months; fluoroquinolone lags 4 and 5
-  months, 4.40 after 11 months; from the 4th month no direct macrolide effect, only
-  "ever-decreasing indirect effects that would practically disappear after 8 months";
-  R2 = 0.902. Annual %MRSA 0.6, 5.0, 14.9, 24.1, 31.9 (1996-2000). Licence: EID content,
-  no licence statement on page.
-- Mapping: per-class d (1-7 months) and a decaying response over about 8-12 months,
-  which bears on lam.
-
 ### Kousovista et al. 2021, Pathogens 10(4):480
 - Tag: RELATED
 - URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC8071258/
@@ -211,28 +137,25 @@ noise) are tagged RELATED.
   monthly detection count, not a percentage. Source inconsistencies (cefepime 0.865 vs
   0.856; 1 vs 2 month lag). Licence: CC BY 4.0. Data "contained within the article".
 
-### Poku et al. 2023, JAC-Antimicrob Resist (search-summary only)
-- Tag: RELATED
-- URL: https://eprints.whiterose.ac.uk/195279/7/dlad001.pdf
-- Claim as summarised: resistance "tends to occur over 0 to 6 months following exposure
-  within European hospitals". PDF text not extractable here. Not verified.
-
----
-
 ## 4. Variability of resistance trajectories (sigma)
-
-### ECDC EARS-Net and Surveillance Atlas
-- Tag: RELATED
-- URLs: https://atlas.ecdc.europa.eu/public/disclaimer.htm ;
-  https://www.ecdc.europa.eu/en/publications-data/antimicrobial-resistance-eueea-ears-net-annual-epidemiological-report-2024
-- Exact claims: Atlas terms, "downloading and reproduction of published ... ECDC data ...
-  are authorised provided appropriate acknowledgement is given to ECDC as the source";
-  TESSy extracts not to be redistributed without written consent. Per-country annual
-  percentages with confidence intervals are in the Atlas; no trajectory numbers were
-  retrieved in this pass. Resolution annual, invasive isolates only.
-- Mapping: country-year series could bound year-to-year spread; annual, not quarterly.
 
 ### Replicate spread in evolution experiments
 - See Maltas and Wood 2019 (4 replicates per drug, drug-dependent variability), Nichol et
   al. 2019 (60 replicates), Lazar et al. 2013 ("very similar" patterns across replicates).
   These bear on matrix uncertainty, not on quarterly drift sigma.
+
+## Promotion, 2026-11-29
+
+Promoted from inbox/ under the owner's delegation, after an independent check of every entry against its page (decisions/2026-11-29.md). Supplementary data files carry no licence of their own and are used under their article's licence. No promoted source measures kappa, lam, sigma or a quarterly delta; a design relying on this file sweeps them over ranges fixed in advance.
+
+**Not promoted** (struck at promotion):
+
+- German et al. 2018, Canadian recommendations for laboratory interpretation of multiple or extensive drug resistance. Can Commun Dis Rep 44(1):29-34: verified, but no reuse licence stated.
+- Austin, Kristinsson and Anderson 1999, PNAS 96(3):1152-1156: verified, but no reuse licence stated.
+- Sundqvist et al. 2010, J Antimicrob Chemother 65(2):350-360: verified, but no reuse licence stated.
+- Enne et al. 2001, Lancet 357:1325-1328 (search-summary only): search-summary entry; the stated numbers are not on its page.
+- Seppala et al. 1997, NEJM 337:441-446 (search-summary only): search-summary entry; the page returned HTTP 402.
+- Gottesman et al. 2009, Clin Infect Dis 49:869-875 (search-summary only): search-summary entry; the URL is a different item behind a login.
+- Monnet et al. 2004, Emerg Infect Dis 10(8):1432-1441: the quote used for lam is not in the source, and the page states no licence.
+- Poku et al. 2023, JAC-Antimicrob Resist (search-summary only): search-summary entry; its PDF text could not be extracted.
+- ECDC EARS-Net and Surveillance Atlas: the reuse sentence belongs to another atlas's terms; the Surveillance Atlas forbids redistribution without written consent.

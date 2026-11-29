@@ -698,13 +698,13 @@ def step2(reports: list[dict], design: dict | None = None) -> tuple[list[str], d
                 failed |= not ok
             if cfg["temperature"] == "fixed" and cfg["alpha"] == 3.0:
                 class_entropy = np.mean([r["policy_entropy"]["action"] - r["policy_entropy"]["within_class"] for r in _runs(report, variant).values()])
-                below = class_entropy < 0.9 * math.log(len(report["class_structure"]["class_sizes"]))
+                below = bool(class_entropy < 0.9 * math.log(len(report["class_structure"]["class_sizes"])))  # a Python bool, so the result prints as JSON
                 widen |= below
                 lines.append(f"widening: {variant} on {list(_instance(report))} at alpha 3, mean class entropy {class_entropy:.3f} "
                              f"vs 0.9 log M -> {'widen the grid upward (owner)' if below else 'no widening'}")  # fmt: skip
             if cfg["temperature"] == "fixed" and cfg["alpha"] == 0.01:
                 class_entropy = np.mean([r["policy_entropy"]["action"] - r["policy_entropy"]["within_class"] for r in _runs(report, variant).values()])
-                above = class_entropy > 0.1 * math.log(len(report["class_structure"]["class_sizes"]))
+                above = bool(class_entropy > 0.1 * math.log(len(report["class_structure"]["class_sizes"])))  # a Python bool, so the result prints as JSON
                 narrow |= above
                 lines.append(f"widening: {variant} on {list(_instance(report))} at alpha 0.01, mean class entropy {class_entropy:.3f} "
                              f"vs 0.1 log M -> {'widen the grid downward (owner)' if above else 'no widening'}")  # fmt: skip
