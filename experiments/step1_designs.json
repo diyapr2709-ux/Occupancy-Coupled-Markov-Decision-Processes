@@ -1,34 +1,228 @@
 {
  "2026-11-26": {
   "fixed": "2026-11-26, the owner's six-launch design (arena/2026-11-25-step1-outcome.md, decisions/2026-11-26.md)",
-  "instances": [[2, 2], [8, 5, 4, 2, 1]],
-  "lengths": [12000, 24000, 48000],
-  "seeds": [0, 1, 2, 3, 4],
+  "instances": [
+   [
+    2,
+    2
+   ],
+   [
+    8,
+    5,
+    4,
+    2,
+    1
+   ]
+  ],
+  "lengths": [
+   12000,
+   24000,
+   48000
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
   "condition": "c-given",
-  "cells": [{"temperature": "fixed", "alpha": 0.0}],
+  "cells": [
+   {
+    "temperature": "fixed",
+    "alpha": 0.0
+   }
+  ],
   "platform_rule": "one",
   "delta": 0.05
  },
  "2026-11-30": {
-  "fixed": "2026-11-28, before any run of the design (arena/2026-11-28-step1-redesign-outcome.md)",
-  "instances": [[8, 5, 4, 2, 1]],
-  "lengths": [12000, 24000, 48000, 96000],
-  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39],
+  "fixed": "2026-11-28, before any run of the design (arena/2026-11-28-step1-redesign-outcome.md); the decoupled-critic cells (critic_entropy 0) added the same day, before any run, on the owner's decision to include the decoupled discrete SAC",
+  "instances": [
+   [
+    8,
+    5,
+    4,
+    2,
+    1
+   ]
+  ],
+  "lengths": [
+   12000,
+   24000,
+   48000,
+   96000
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
   "condition": null,
   "cells": [
-   {"condition": "c-given", "temperature": "fixed", "alpha": 0.0},
-   {"condition": "c-given", "temperature": "fixed", "alpha": 0.01},
-   {"condition": "c-given", "temperature": "fixed", "alpha": 0.03},
-   {"condition": "c-given", "temperature": "fixed", "alpha": 0.1},
-   {"condition": "c-given", "temperature": "fixed", "alpha": 0.3},
-   {"condition": "c-given", "temperature": "fixed", "alpha": 1.0},
-   {"condition": "c-given", "temperature": "fixed", "alpha": 3.0},
-   {"condition": "c-given", "temperature": "auto", "target_fraction": 0.77},
-   {"condition": "c-given", "temperature": "auto", "target_fraction": 0.89},
-   {"condition": "no-c", "temperature": "auto", "target_fraction": 0.89}
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.01
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.03
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.1
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.3
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 1.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 3.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.77
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.89
+   },
+   {
+    "condition": "no-c",
+    "temperature": "auto",
+    "target_fraction": 0.89
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.01,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.03,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.1,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.3,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 1.0,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 3.0,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.77,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.89,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "no-c",
+    "temperature": "auto",
+    "target_fraction": 0.89,
+    "critic_entropy": 0.0
+   }
   ],
   "platform_rule": "probe-set",
   "delta": 0.05,
-  "power_note": "n = 40 from a TOST at 80% power at a true change of 0 on the largest logged late-step SD (0.059 on (2, 2) 24k->48k) inflated to its 80% upper limit from 4 degrees of freedom (0.092); per-step power is not the joint probability of qualifying L*; a drift of 0.05 per doubling makes EQUIV unreachable; one seed flipping forces UNDECIDED below about n = 54; spreads above temperature 0 are unmeasured"
+  "power_note": "n = 40 from a TOST at 80% power at a true change of 0 on the largest logged late-step SD (0.059 on (2, 2) 24k->48k) inflated to its 80% upper limit from 4 degrees of freedom (0.092); per-step power is not the joint probability of qualifying L*; a drift of 0.05 per doubling makes EQUIV unreachable; one seed flipping forces UNDECIDED below about n = 54; spreads above temperature 0 are unmeasured",
+  "majority_rule": "fixed-0-only",
+  "drop_rule": {
+   "reference": {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.0
+   },
+   "max_dropped": 6
+  },
+  "disclosures": [
+   "changed after the first step 1 (UNDECIDED at both instances), sized from its logged spreads only: seeds 5 -> 40, the 96 000 length added (the (8, 5, 4, 2, 1) 24k->48k interval's upper end was +0.0501, a near miss), and step 1 gated on (8, 5, 4, 2, 1) alone, with (2, 2) kept as the A/A control it is by construction",
+   "dev seeds 0-4 were used by the first step 1, whose outcomes were seen, and are reused here",
+   "n = 40 is sized from (2, 2)'s spread at temperature 0; spreads above temperature 0, which 16 of the 19 configurations train at, are unmeasured",
+   "the decoupled-critic configurations (critic_entropy 0) were added on the owner's decision of 2026-11-28 before any run; they apply to both agents, and the critic construction is a hyperparameter of both agents, tuned by the same rule; an agent whose selected construction is decoupled is described as carrying its entropy in the actor only",
+   "the majority clause (half the runs with g > 0.5) applies at fixed temperature 0 only, because g is measured against the reward-optimal replanner; a configuration with no L* for either agent is dropped from both agents' val candidate sets and disclosed; the line stops if the fixed-0 reference fails or more than 6 of 19 configurations are dropped; all fixed before any run",
+   "the joint verdict is reported with the per-configuration pass count, not as a single verdict alone",
+   "the replay buffer holds min(50 000, length) transitions, so only the 96 000-decision runs evict data: the 48k->96k step changes the replay regime as well as the length, identically for both agents",
+   "a learned temperature's alpha_lr depends on the run length (3e-3, 2e-3, 1e-3, 3e-4 at 12k, 24k, 48k, 96k), so learned cells compare runs that differ in that rate as well as in length"
+  ]
  }
 }

@@ -28,10 +28,15 @@ def test_the_table_holds_both_designs_and_the_default_is_the_first(protocol):
     v1, v2 = protocol.load_design("2026-11-26"), protocol.load_design("2026-11-30")
     assert v1["lengths"] == [12_000, 24_000, 48_000] and v1["seeds"] == [0, 1, 2, 3, 4] and v1["platform_rule"] == "one"
     assert v2["lengths"] == [12_000, 24_000, 48_000, 96_000] and v2["seeds"] == list(range(40)) and v2["platform_rule"] == "probe-set"
-    assert v2["instances"] == [(8, 5, 4, 2, 1)] and len(v2["cells"]) == 10
-    fixed = sorted(c["alpha"] for c in v2["cells"] if c["temperature"] == "fixed")
+    assert v2["instances"] == [(8, 5, 4, 2, 1)] and len(v2["cells"]) == 19
+    coupled = [c for c in v2["cells"] if c.get("critic_entropy", 1.0) == 1.0]
+    decoupled = [c for c in v2["cells"] if c.get("critic_entropy", 1.0) == 0.0]
+    fixed = sorted(c["alpha"] for c in coupled if c["temperature"] == "fixed")
     assert fixed == [0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0]  # every fixed val candidate, 0 included
-    assert sorted((c["condition"], c["target_fraction"]) for c in v2["cells"] if c["temperature"] == "auto") == [("c-given", 0.77), ("c-given", 0.89), ("no-c", 0.89)]
+    assert sorted((c["condition"], c["target_fraction"]) for c in coupled if c["temperature"] == "auto") == [("c-given", 0.77), ("c-given", 0.89), ("no-c", 0.89)]
+    # the decoupled discrete SAC for every candidate but fixed 0, where there is no entropy bonus to remove
+    strip = lambda c: {k: v for k, v in c.items() if k != "critic_entropy"}  # noqa: E731
+    assert sorted(map(str, map(strip, decoupled))) == sorted(map(str, (c for c in coupled if not (c["temperature"] == "fixed" and c["alpha"] == 0.0))))
     assert protocol.DEFAULT_DESIGN == "2026-11-26"
     with pytest.raises(ValueError, match="unknown step-1 design"):
         protocol.load_design("2026-01-01")
@@ -62,7 +67,7 @@ def test_converged_length_is_the_old_rule_on_three_lengths_and_extends_to_four(p
     assert protocol.converged_length(steps({(12, 24), (24, 48), (12, 48)}), four) is None  # the last length is never returned
 
 
-def _run(seed, variant, g, fingerprint, job, length, identical, diverged=False):
+def _run(seed, variant, g, fingerprint, job, length, identical, fixed=True, diverged=False):
     """One run; at fixed temperature 0 (`identical`) both agents end with the same weights, as they do by construction."""
     host = {"pid": 100 + seed, "job_in_process": job, "cpu": "x", "fingerprint": {"platform_fingerprint": fingerprint, "arithmetic_canary": {"size": "full"}}}
     run = {"variant": variant, "sigma": 0.0, "seed": seed, "host": host, "fingerprint_matches_launch": True}
@@ -70,18 +75,21 @@ def _run(seed, variant, g, fingerprint, job, length, identical, diverged=False):
         return run | {"diverged": "critic loss is not finite (nan); training diverged", "diverged_at_decision": 2_000}
     rate = U - g * (U - R)
     return run | {"expected_failure_rate": [rate, rate],
-                  "parameter_sha256": {"initial": f"i{seed}", "after_first_window": f"w{seed}-{fingerprint[:2]}", "final": f"f{seed}-{length}" if identical else f"f{seed}-{variant}-{length}"}}  # fmt: skip
+                  "parameter_sha256": {"initial": f"i{seed}", "after_first_window": f"w{seed}-{fingerprint[:2]}" + ("" if fixed else f"-{length}"),
+                                       "final": f"f{seed}-{length}" if identical else f"f{seed}-{variant}-{length}"}}  # fmt: skip
 
 
 def _report(cell, length, g_oc, g_sac, platform="modal-a", fingerprints=("A" * 64,), n=40):
-    cfg = {"temperature": cell["temperature"], "alpha": cell.get("alpha", 0.0), "target_fraction": cell.get("target_fraction", 0.89), "total_quarters": length}
+    cfg = {"temperature": cell["temperature"], "alpha": cell.get("alpha", 0.0), "target_fraction": cell.get("target_fraction", 0.89),
+           "critic_entropy": cell.get("critic_entropy", 1.0), "total_quarters": length}  # fmt: skip
     runs = []
     identical = cell["temperature"] == "fixed" and cell.get("alpha", 0.0) == 0.0
     for seed in range(n):
         fp = fingerprints[seed % len(fingerprints)]
-        runs.append(_run(seed, "oc-sac", g_oc[seed], fp, 2 * seed + 1, length, identical))
-        runs.append(_run(seed, "sac", g_oc[seed] if identical else g_sac[seed], fp, 2 * seed + 2, length, identical))
-    name = f"train_{cell['condition']}_{cell['temperature']}_{cell.get('alpha', cell.get('target_fraction'))}_{length}.json"
+        fixed = cell["temperature"] == "fixed"  # a learned temperature's alpha_lr, and so its first window, depends on the length
+        runs.append(_run(seed, "oc-sac", g_oc[seed], fp, 2 * seed + 1, length, identical, fixed))
+        runs.append(_run(seed, "sac", g_oc[seed] if identical else g_sac[seed], fp, 2 * seed + 2, length, identical, fixed))
+    name = f"train_{cell['condition']}_{cell['temperature']}_{cell.get('alpha', cell.get('target_fraction'))}_{cell.get('critic_entropy', 1.0)}_{length}.json"
     return {"_path": name, "report_schema": 3, "condition": cell["condition"], "platform": platform, "platform_fingerprint": fingerprints[0],
             "args": {"tier": "dev", "sigmas": [0.0], "seeds": list(range(n)), "delay": None, "lam": None, "set": [f"temperature={cell['temperature']}"]},
             "git": {"commit": "c" * 40, "dirty": False, "code_diff_sha256": None}, "evaluation_episode_seeds": [10_000, 10_001],
@@ -112,7 +120,7 @@ def test_the_2026_11_30_design_converges_at_the_shortest_length_whose_later_step
     design, reports, probes = _design_set(protocol)
     lines, result = protocol.step1(reports, PLANNER, design, probes)
     assert result["verdict"] == "CONVERGED" and result["length"] == 12_000 and result["design"] == "2026-11-30", lines
-    assert result["condition"] == "c-given+no-c" and len(result["instances"]) == 20  # 10 cells x 2 agents
+    assert result["condition"] == "c-given+no-c" and len(result["instances"]) == 38  # 19 cells x 2 agents
     rising = {12_000: [0.3 + 0.001 * (s % 3) for s in range(40)]}  # every seed learns more between 12k and 24k
     design, reports, probes = _design_set(protocol, g_oc=rising, g_sac=rising)
     lines, result = protocol.step1(reports, PLANNER, design, probes)
@@ -155,3 +163,53 @@ def test_the_design_refuses_reports_outside_it(protocol):
     design, reports, probes = _design_set(protocol)
     with pytest.raises(ValueError, match="exactly one report"):
         protocol.step1(reports[:-1], PLANNER, design, probes)
+
+
+def test_the_critic_entropy_weight_leaves_the_published_agent_bit_for_bit_and_changes_it_at_zero():
+    from ocmdp.agents.oc_sac import SACConfig, parameter_sha256, train
+
+    with pytest.raises(ValueError, match="critic_entropy"):
+        SACConfig(critic_entropy=1.5)
+    sys.path.insert(0, str(EXPERIMENTS))
+    try:
+        import train_agent
+    finally:
+        sys.path.remove(str(EXPERIMENTS))
+    tiny = dict(total_quarters=240, learning_starts=48, batch_size=32, hidden_dim=16, dual_update_every=40, entropy="action", temperature="fixed", alpha=0.3)
+
+    def final(**extra):
+        return parameter_sha256(train(train_agent.make_env(0.0), SACConfig(**tiny, **extra), seed=0).agent)
+
+    published = final()
+    assert final(critic_entropy=1.0) == published  # the default weight is the published target, bit for bit
+    assert final(critic_entropy=0.0) != published  # removing the bonus from the critic changes training
+    at_zero_temperature = dict(tiny, alpha=0.0)
+    assert parameter_sha256(train(train_agent.make_env(0.0), SACConfig(**at_zero_temperature), seed=0).agent) == \
+        parameter_sha256(train(train_agent.make_env(0.0), SACConfig(**at_zero_temperature, critic_entropy=0.0), seed=0).agent)  # nothing to remove at alpha 0
+
+
+def test_a_soft_policy_below_the_majority_passes_above_temperature_0_and_a_failing_configuration_is_flagged(protocol):
+    soft = {L: [0.3 + 0.001 * (s % 3) for s in range(40)] for L in (12_000, 24_000, 48_000, 96_000)}  # converged, but every run below g = 0.5
+
+    def with_cells(g_by_cell):
+        design, reports, probes = _design_set(protocol)
+        for r in reports:
+            cfg = r["sac_config"]["oc-sac"]
+            label = (cfg["temperature"], cfg["alpha"] if cfg["temperature"] == "fixed" else cfg["target_fraction"], cfg["critic_entropy"], r["condition"])
+            if label in g_by_cell:
+                g = g_by_cell[label][cfg["total_quarters"]]
+                for run in r["runs"]:
+                    run["expected_failure_rate"] = [U - g[run["seed"]] * (U - R)] * 2
+        return protocol.step1(reports, PLANNER, design, probes)
+
+    lines, result = with_cells({("fixed", 3.0, 1.0, "c-given"): soft})
+    assert result["verdict"] == "CONVERGED" and "unqualified" not in result, lines  # no majority clause at temperature 3
+    lines, result = with_cells({("fixed", 0.0, 1.0, "c-given"): soft})
+    assert result["verdict"] == "STOP" and "reference" in lines[-1]  # at fixed 0 the clause holds, and the reference failing stops the line
+    flip = {L: [0.8] * 40 for L in (12_000, 24_000, 48_000)} | {96_000: [0.8] * 39 + [0.1]}
+    flip[96_000] = [0.8 - 0.3 * (s < 4) for s in range(40)]  # four seeds stop learning at the longest length: not converged
+    lines, result = with_cells({("fixed", 1.0, 1.0, "c-given"): flip})
+    assert result["verdict"] == "CONVERGED" and result["unqualified"] == ["c-given fixed 1"], lines
+    many = {("fixed", a, 0.0, "c-given"): flip for a in (0.01, 0.03, 0.1, 0.3, 1.0, 3.0)} | {("fixed", 1.0, 1.0, "c-given"): flip}
+    lines, result = with_cells(many)
+    assert result["verdict"] == "STOP" and "more than 6" in lines[-1]

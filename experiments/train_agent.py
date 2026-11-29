@@ -305,6 +305,20 @@ def arithmetic_canary() -> dict:
     return _per_process[key]
 
 
+def pin_interop_threads() -> None:
+    """Run torch's inter-op pool at JOB_THREADS, so the host's core count does not enter a job or its fingerprint.
+
+    Jobs run one op at a time, so this changes no result; torch allows it only before the
+    first parallel work of a process, and the fingerprint records the value that holds.
+    """
+    import torch
+
+    try:
+        torch.set_num_interop_threads(JOB_THREADS)
+    except RuntimeError:  # already set, or parallel work has started in this process
+        pass
+
+
 def platform_fields() -> dict:
     """What decides this process's arithmetic, and `platform_fingerprint`, a SHA-256 over all of it except `platform`.
 
@@ -312,6 +326,7 @@ def platform_fields() -> dict:
     hashed: it changes with updates that leave the arithmetic alone. `torch_threads` is
     the count jobs train with. Computed once per process.
     """
+    pin_interop_threads()
     key = ("platform", os.getpid())
     if key in _per_process:
         return _per_process[key]
@@ -543,6 +558,7 @@ def training_jobs(args: argparse.Namespace, overrides: dict, first_episode: int,
 
 def train_and_evaluate_pair(job: tuple) -> list[dict]:
     """Both variants of one (noise level, seed), trained and evaluated one after the other in this process."""
+    pin_interop_threads()
     sigma, seed, *rest = job
     return [train_and_evaluate((variant, sigma, seed, *rest)) for variant in VARIANTS]
 
@@ -656,6 +672,9 @@ def soft_returns(reward: np.ndarray, bonus: np.ndarray, gamma: float) -> np.ndar
 def _continuation_return(snapshot, drug: int, agent, mask_rng: np.random.Generator) -> float:
     """Soft return of giving `drug` for one quarter from `snapshot`, then following the agent's most probable drug.
 
+    The entropy bonus carries the agent's critic_entropy weight, so the return is the one its
+    critic was trained to estimate (none at weight 0, the decoupled discrete SAC).
+
     Runs on a copy of the environment, so with noise every counterfactual meets the same
     shocks (common random numbers) and differences between drugs are paired.
     """
@@ -680,7 +699,8 @@ def _continuation_return(snapshot, drug: int, agent, mask_rng: np.random.Generat
         if not done:
             with torch.no_grad():
                 probs = agent.policy(torch.as_tensor(obs, dtype=torch.float32)[None])
-                bonuses.append(float(agent.temperature() * agent.entropy(probs)[0]))
+                bonus = float(agent.temperature() * agent.entropy(probs)[0])
+                bonuses.append(bonus if cfg.critic_entropy == 1.0 else cfg.critic_entropy * bonus)  # the target the critic was trained on
             drug = int(probs[0].argmax())
     return float(soft_returns(np.array([rewards]), np.array([bonuses]), cfg.gamma)[0, 0])
 

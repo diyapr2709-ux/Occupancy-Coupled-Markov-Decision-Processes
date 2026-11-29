@@ -63,6 +63,7 @@ class SACConfig:
     hidden_dim: int = 128
     reward_scale: float = 10.0  # per-quarter reward is -10 x mean failure probability
     entropy: str = "pushforward"  # or "action"
+    critic_entropy: float = 1.0  # weight of the entropy bonus in the critic's soft target: 1 is SAC as published, 0 the decoupled discrete SAC whose critic carries none
     drug_embedding: str = "mechanism"  # "mechanism": each drug's row of C; "one_hot": one-hot, C not given
     temperature: str = "auto"  # "auto": learned towards the target below; "fixed": alpha throughout
     alpha: float = 0.0  # the temperature when fixed, in scaled reward per nat
@@ -81,6 +82,8 @@ class SACConfig:
             raise ValueError(f"entropy must be 'pushforward' or 'action', got {self.entropy!r}")
         if self.drug_embedding not in ("mechanism", "one_hot"):
             raise ValueError(f"drug_embedding must be 'mechanism' or 'one_hot', got {self.drug_embedding!r}")
+        if not 0.0 <= self.critic_entropy <= 1.0:
+            raise ValueError(f"critic_entropy must lie in [0, 1], got {self.critic_entropy}")
         if self.temperature not in ("auto", "fixed"):
             raise ValueError(f"temperature must be 'auto' or 'fixed', got {self.temperature!r}")
         if not (math.isfinite(self.alpha) and self.alpha >= 0 and self.alpha_init > 0 and 0 < self.target_fraction < 1):
@@ -340,7 +343,10 @@ def _update(agent: Agent, actor_opt, critic_opt, alpha_opt, dual: DualVariable, 
     alpha = agent.temperature()
     with torch.no_grad():
         next_probs = agent.policy(next_obs)
-        soft_next = (next_probs * agent.q(next_obs, target=True)).sum(-1) + alpha * agent.entropy(next_probs)
+        bonus = alpha * agent.entropy(next_probs)
+        if cfg.critic_entropy != 1.0:  # the published weight leaves the target unchanged, bit for bit
+            bonus = cfg.critic_entropy * bonus
+        soft_next = (next_probs * agent.q(next_obs, target=True)).sum(-1) + bonus
         q_target = batch["reward"] + cfg.gamma * (1.0 - batch["done"]) * soft_next
         reserve_target = reserve_td_target(
             batch["cost"], next_probs, agent.reserve_target(next_obs, agent.embeddings), cfg.gamma, batch["done"]

@@ -91,7 +91,6 @@ SPREAD_LIMIT = 0.02  # planner-restart spread, as a share of the gain over unifo
 BASELINE_TOLERANCE = 1e-12
 CLAMP_MARGIN = 0.1  # nats inside each clamp edge a learned temperature's window mean must stay
 HASH_STAGES = ("initial", "after_first_window", "final")
-CONFIG_KEYS = ("condition", "temperature", "alpha", "target_fraction")
 
 
 class _Parser(argparse.ArgumentParser):
@@ -120,21 +119,23 @@ def load_design(name: str, path: Path = DESIGNS) -> dict:
 
 
 def _cell_key(cell: dict) -> tuple:
-    """(condition, temperature, alpha or None, target_fraction or None) identifies an agent configuration."""
+    """(condition, temperature, alpha or None, target_fraction or None, critic_entropy) identifies an agent configuration."""
+    critic = float(cell.get("critic_entropy", 1.0))
     if cell.get("temperature") == "fixed":
-        return (cell.get("condition"), "fixed", float(cell.get("alpha", 0.0)), None)
-    return (cell.get("condition"), "auto", None, float(cell.get("target_fraction")))
+        return (cell.get("condition"), "fixed", float(cell.get("alpha", 0.0)), None, critic)
+    return (cell.get("condition"), "auto", None, float(cell.get("target_fraction")), critic)
 
 
 def _report_cell_key(report: dict) -> tuple:
     cfg = report["sac_config"]["oc-sac"]
     return _cell_key({"condition": report.get("condition"), "temperature": cfg["temperature"], "alpha": cfg.get("alpha"),
-                      "target_fraction": cfg.get("target_fraction")})  # fmt: skip
+                      "target_fraction": cfg.get("target_fraction"), "critic_entropy": cfg.get("critic_entropy", 1.0)})  # fmt: skip
 
 
 def _cell_label(key: tuple) -> str:
-    condition, temperature, alpha, fraction = key
-    return f"{condition} fixed {alpha:g}" if temperature == "fixed" else f"{condition} learned c={fraction:g}"
+    condition, temperature, alpha, fraction, critic = key
+    label = f"{condition} fixed {alpha:g}" if temperature == "fixed" else f"{condition} learned c={fraction:g}"
+    return label if critic == 1.0 else f"{label} critic-entropy {critic:g}"
 
 
 def _load(paths: list[Path]) -> list[dict]:
@@ -193,9 +194,7 @@ def _step1_cells(reports: list[dict], design: dict) -> dict[tuple, dict]:
         if key not in wanted:
             raise ValueError(f"{_name(report)} is a {_cell_label(key)} launch, which design {design['name']} does not include "
                              f"(its configurations: {', '.join(_cell_label(k) for k in sorted(wanted, key=str))})")  # fmt: skip
-        if report["sac_config"]["sac"]["temperature"] != report["sac_config"]["oc-sac"]["temperature"] or \
-                report["sac_config"]["sac"].get("alpha") != report["sac_config"]["oc-sac"].get("alpha") or \
-                report["sac_config"]["sac"].get("target_fraction") != report["sac_config"]["oc-sac"].get("target_fraction"):
+        if any(report["sac_config"]["sac"].get(k) != report["sac_config"]["oc-sac"].get(k) for k in ("temperature", "alpha", "target_fraction", "critic_entropy")):
             raise ValueError(f"{_name(report)}: the two agents have different temperature settings")
         if report["args"]["tier"] != "dev" or report["args"]["sigmas"] != [0.0]:
             raise ValueError(f"{_name(report)} must be a dev-tier launch at noise 0 only")
@@ -350,9 +349,10 @@ def _defects(cells: dict[tuple, dict], design: dict, probes: dict[str, set[str]]
                     if len(hashes) != 1:
                         defects.append(f"(b) {list(sizes)} {variant} seed {seed}: initial weights differ across lengths")
                 for seed, by_fp in sorted(first_window.items()):
-                    if any(len(h) != 1 for h in by_fp.values()):
+                    # a learned temperature's alpha_lr depends on the run length, so its first window differs across lengths by design
+                    if prefix and any(len(h) != 1 for h in by_fp.values()):
                         defects.append(f"(b) {list(sizes)} {variant} seed {seed}: first-window weights differ across lengths on one platform fingerprint")
-                    elif len(by_fp) > 1:
+                    elif prefix and len(by_fp) > 1:
                         notes.append(f"(b) {_cell_label(key)} {list(sizes)} {variant} seed {seed}: lengths ran on {len(by_fp)} fingerprints; first-window hashes not comparable")
             first = cells[(key, sizes, lengths[0])]
             for length in lengths[1:]:
@@ -360,8 +360,13 @@ def _defects(cells: dict[tuple, dict], design: dict, probes: dict[str, set[str]]
                 for name in ("uniform", REPLANNER):
                     a = np.asarray(first["baselines"]["0.0"][name]["expected_failure_rate"])
                     b = np.asarray(other["baselines"]["0.0"][name]["expected_failure_rate"])
-                    if a.shape != b.shape or np.max(np.abs(a - b)) > BASELINE_TOLERANCE:
-                        defects.append(f"baseline {name} on {list(sizes)} differs between {_name(first)} and {_name(other)}")
+                    if a.shape != b.shape:
+                        defects.append(f"baseline {name} on {list(sizes)} differs in shape between {_name(first)} and {_name(other)}")
+                    elif np.max(np.abs(a - b)) > BASELINE_TOLERANCE:
+                        if design["platform_rule"] == "one":
+                            defects.append(f"baseline {name} on {list(sizes)} differs between {_name(first)} and {_name(other)}")
+                        else:  # baseline jobs land on arbitrary CPUs; each report's g uses its own baselines, and the gap is reported
+                            notes.append(f"baseline {name} on {list(sizes)} differs by up to {np.max(np.abs(a - b)):.2e} between {_name(first)} and {_name(other)}")
     if len({tuple(r["evaluation_episode_seeds"]) for r in reports}) != 1:
         defects.append("evaluation episodes differ between reports")
     if len({(r["git"]["commit"], r["git"]["code_diff_sha256"]) for r in reports}) != 1:
@@ -398,8 +403,14 @@ def _classify(d: list[float]) -> tuple[str, float, float]:
     return label, lo, hi
 
 
-def _step(short: dict, long: dict, variant: str = "oc-sac") -> dict:
-    """Whether one step L -> L' passes for one agent, and if not, why: the first of DIVERGING, DECLINING, FLAT_BELOW_MAJORITY, RISING, UNDECIDED."""
+def _step(short: dict, long: dict, variant: str = "oc-sac", majority: bool = True) -> dict:
+    """Whether one step L -> L' passes for one agent, and if not, why: the first of DIVERGING, DECLINING, FLAT_BELOW_MAJORITY, RISING, UNDECIDED.
+
+    `majority` requires at least half the runs to have learned (g > 0.5) at L. g is measured
+    against the reward-optimal replanner, so the clause fits temperature 0 only: a converged
+    soft policy at a high temperature can sit below 0.5 by construction. Designs whose rule
+    is "fixed-0-only" apply it at fixed temperature 0 and nowhere else.
+    """
     (g_short, div_short), (g_long, div_long) = _gain_shares(short, variant), _gain_shares(long, variant)
     seeds = sorted(g_short)
     n = len(seeds)
@@ -408,14 +419,14 @@ def _step(short: dict, long: dict, variant: str = "oc-sac") -> dict:
     k_long = sum(g_long[s] > 0.5 for s in seeds)
     d = [g_long[s] - g_short[s] for s in seeds]
     label, lo, hi = _classify(d)
-    passes = label == "EQUIV" and abs(k_long - k_short) <= allowed and k_short >= half and max(len(div_short), len(div_long)) <= allowed
+    passes = label == "EQUIV" and abs(k_long - k_short) <= allowed and (k_short >= half or not majority) and max(len(div_short), len(div_long)) <= allowed
     if passes:
         reason = None
     elif max(len(div_short), len(div_long)) > allowed:
         reason = "DIVERGING"
     elif label == "DECLINING" or k_long < k_short - allowed:
         reason = "DECLINING"
-    elif label == "EQUIV" and k_short < half and k_long <= k_short + allowed:
+    elif majority and label == "EQUIV" and k_short < half and k_long <= k_short + allowed:
         reason = "FLAT_BELOW_MAJORITY"
     elif label == "RISING" or k_long > k_short + allowed:
         reason = "RISING"
@@ -463,11 +474,13 @@ def step1(reports: list[dict], planner: dict, design: dict | None = None, probes
         return lines, {"verdict": "DEFECT", "length": None, "failed": True, "defects": defects, **out}
     single = len(design["cells"]) == 1 and design["cells"][0].get("temperature") == "fixed" and float(design["cells"][0].get("alpha", 0.0)) == 0.0
     variants = ("oc-sac",) if single else tuple(VARIANTS)  # at temperature 0 SAC equals OC-SAC once (a) holds
-    chosen, detail, failing = {}, {}, {}
+    chosen, detail, failing, configuration = {}, {}, {}, {}
+    fixed_zero_only = design.get("majority_rule") == "fixed-0-only"
     for key in sorted({k for k, _, _ in cells}, key=str):
+        majority = not fixed_zero_only or (key[1] == "fixed" and key[2] == 0.0)
         for sizes in design["instances"]:
             for variant in variants:
-                steps = {(a, b): _step(cells[(key, sizes, a)], cells[(key, sizes, b)], variant) for a, b in pairs}
+                steps = {(a, b): _step(cells[(key, sizes, a)], cells[(key, sizes, b)], variant, majority) for a, b in pairs}
                 tag = f"{list(sizes)}" if single else f"{_cell_label(key)} {variant} {list(sizes)}"
                 for (a, b), s in steps.items():
                     lines.append(f"{tag} {a}->{b}: mean d {s['mean']:+.4f}, SD {s['sd']:.4f}, 95% interval [{s['interval'][0]:+.4f}, {s['interval'][1]:+.4f}] "
@@ -476,13 +489,31 @@ def step1(reports: list[dict], planner: dict, design: dict | None = None, probes
                 length = converged_length(steps, lengths)
                 name = str(list(sizes)) if single else f"{_cell_label(key)} | {variant} | {list(sizes)}"
                 detail[name] = {"length": length, "steps": {f"{a}->{b}": s for (a, b), s in steps.items()}}
+                configuration[name] = _cell_label(key)
                 chosen[name] = length
                 if length is None:
                     failing[name] = steps[(lengths[-2], lengths[-1])]["reason"]
-    if failing:
+    drop = design.get("drop_rule")
+    if failing and drop is None:
         for name, reason in failing.items():
             lines.append(f"{name} does not converge by {lengths[-1]}: {reason}. STOP for the owner.")
         return lines, {"verdict": "STOP", "length": None, "failed": True, "reasons": failing, "instances": detail, **out}
+    if failing:
+        # CLAUDE.md lets the candidate set only widen, so a configuration without an L* for either agent stays a val candidate of both,
+        # trained at the L* of the qualified ones and flagged as not qualified, for both agents alike
+        dropped = sorted({configuration[name] for name in failing})
+        reference = _cell_label(_cell_key(drop["reference"]))
+        for name, reason in failing.items():
+            lines.append(f"{name} does not converge by {lengths[-1]}: {reason}; its configuration is flagged as not qualified for both agents")
+        if reference in dropped or len(dropped) > drop["max_dropped"]:
+            why = f"the reference configuration {reference} failed" if reference in dropped else f"{len(dropped)} configurations not qualified, more than {drop['max_dropped']}"
+            lines.append(f"STOP for the owner: {why}.")
+            return lines, {"verdict": "STOP", "length": None, "failed": True, "reasons": failing, "unqualified": dropped, "instances": detail, **out}
+        kept = {name: length for name, length in chosen.items() if configuration[name] not in dropped}
+        length = max(kept.values())
+        lines.append(f"L* = {length}, qualified for {len({configuration[n] for n in kept})} configurations; not qualified, kept as val candidates of both agents "
+                     f"and flagged: {', '.join(dropped)} (provisional until recorded in decisions/)")  # fmt: skip
+        return lines, {"verdict": "CONVERGED", "length": length, "failed": False, "unqualified": dropped, "instances": detail, **out}
     length = max(chosen.values())
     lines.append(f"L* = {length}, qualified for condition {condition} only (provisional until recorded in decisions/)")
     return lines, {"verdict": "CONVERGED", "length": length, "failed": False, "instances": detail, **out}
@@ -500,7 +531,7 @@ def step2(reports: list[dict]) -> tuple[list[str], dict]:
     seen: dict[tuple, str] = {}
     for report in reports:
         cfg = report["sac_config"]["oc-sac"]
-        key = (_instance(report), report.get("condition"), _quarters(report), cfg["temperature"], cfg["alpha"], cfg.get("target_fraction"))
+        key = (_instance(report), report.get("condition"), _quarters(report), cfg["temperature"], cfg["alpha"], cfg.get("target_fraction"), cfg.get("critic_entropy", 1.0))
         if key in seen:
             raise ValueError(f"two reports of the same instance, length and temperature setting: {seen[key]} and {_name(report)}")
         seen[key] = _name(report)
