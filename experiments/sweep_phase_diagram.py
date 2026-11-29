@@ -3,12 +3,14 @@
     python experiments/sweep_phase_diagram.py --tier dev
     python experiments/sweep_phase_diagram.py --tier dev --delays 0 1 4 --lams 0 0.8 --sigmas 0 0.2 --episodes 10
     python experiments/sweep_phase_diagram.py --tier dev --backend modal
+    python experiments/sweep_phase_diagram.py --tier dev --first-episode 20 --episodes 20
 
 Each cell of the grid is one environment: delay d (quarters before prescribing becomes
 selection pressure), occupancy memory lam (beta = 1 - lam is the weight of the newest
 quarter) and resistance noise sigma, on the instance given by --class-sizes. Every
 policy in a cell is rolled out on the same evaluation episodes of the tier, with the
-starting state jittered as in training, so differences within a cell are paired.
+starting state jittered as in training, so differences within a cell are paired. The
+episodes are the tier's first --episodes, or as many from --first-episode on.
 
 Policies, none of them learned:
   uniform            uniform mixing over drugs
@@ -143,6 +145,10 @@ def main() -> int:
     parser.add_argument("--kappa", type=float, help="acquisition rate under full pressure (ToyConfig's default when omitted)")
     parser.add_argument("--delta", type=float, help="reversion rate (ToyConfig's default when omitted)")
     parser.add_argument("--episodes", type=int, default=20, help="evaluation episodes per cell, shared by every policy")
+    # absent from the namespace unless given, so a launch without it records the arguments it always did and its report
+    # still compares equal to an earlier one under tools/compare_phase_reports.py
+    parser.add_argument("--first-episode", type=int, default=argparse.SUPPRESS,
+                        help="tier seed of the first evaluation episode (default: the tier's first seed)")  # fmt: skip
     parser.add_argument("--seeds-file", type=Path, default=ROOT / "seeds.yaml", help="tier definitions")
     parser.add_argument("--workers", type=int, default=os.cpu_count(), help="local processes (--backend local)")
     parser.add_argument("--backend", choices=("local", "modal"), default="local", help="where the jobs run; see experiments/modal_backend.py")
@@ -171,6 +177,9 @@ def main() -> int:
         parser.error(f"--kappa/--delta: {exc}")
     if not 2 <= args.episodes <= len(tier):
         parser.error(f"--episodes must lie in [2, {len(tier)}]: an interval needs two, and episodes are drawn from the {args.tier} tier")
+    first_episode = getattr(args, "first_episode", tier.start)
+    if not tier.start <= first_episode <= tier.stop - args.episodes:
+        parser.error(f"--first-episode {first_episode} with --episodes {args.episodes} leaves the {args.tier} tier [{tier.start}, {tier.stop - 1}]")
     if args.out.exists() and not args.out.is_dir():
         parser.error(f"--out {args.out} exists and is not a directory")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -188,7 +197,7 @@ def main() -> int:
     sizes = tuple(args.class_sizes)
     cells = list(itertools.product(args.delays, args.lams, args.sigmas))
     instance = (sizes, args.horizon, args.kappa, args.delta)
-    jobs = [(d, lam, s, instance, p, args.episodes, tier.start) for d, lam, s in cells for p in POLICIES]
+    jobs = [(d, lam, s, instance, p, args.episodes, first_episode) for d, lam, s in cells for p in POLICIES]
     if args.backend == "modal":
         import modal_backend
 
@@ -213,7 +222,7 @@ def main() -> int:
         "args": launch_args,
         "git": git,
         "backend": backend,
-        "evaluation_episode_seeds": [eval_seed(tier.start + e) for e in range(args.episodes)],
+        "evaluation_episode_seeds": [eval_seed(first_episode + e) for e in range(args.episodes)],
         "instance": {k: v for k, v in asdict(base).items() if k not in ("delay", "lam", "resistance_noise")},
         "policies": list(POLICIES),
         "contrasts": {name: list(pair) for name, pair in CONTRASTS.items()},

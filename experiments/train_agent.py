@@ -4,6 +4,7 @@
     python experiments/train_agent.py --tier dev --condition no-c --seeds 0 1 --workers 4   # agents not given C
     python experiments/train_agent.py --tier dev --condition c-given --backend modal   # one Modal container per job
     python experiments/train_agent.py --tier val --condition c-given --platform modal-a --set temperature=fixed alpha=0.1   # one temperature candidate
+    python experiments/train_agent.py --tier dev --condition c-given --set-oc-sac temperature=fixed alpha=0.3 --set-sac target_fraction=0.77   # each agent its own
     python experiments/train_agent.py --tier val --condition c-given --platform modal-a --checkpoint-every 3000   # also save each agent at 3000, 6000, 9000
     python experiments/train_agent.py --tier dev --condition c-given --class-sizes 8 5 4 2 1   # 20 drugs in 5 unequal mechanism classes
     python experiments/train_agent.py --tier test --condition c-given --platform rtx-1 --seeds 1000 1001 ... --prereg preregistrations/<file>.yaml
@@ -27,6 +28,13 @@ Only test-tier checkpoints are tracked in git; dev and val ones are archived wit
 hashes, and experiments/verify_checkpoints.py checks any folder against its report.
 Intermediate checkpoints (--checkpoint-every) are for checkpoint choice on val only, at
 most three per agent.
+
+--set applies to both agents; --set-oc-sac and --set-sac then give one agent its own
+PER_AGENT_FIELDS (temperature, alpha, target fraction, critic entropy), so each agent can
+train at its own val-selected configuration while the pair keeps its seed, initial
+network weights, environment resets, replay sampling order and evaluation episodes. Every
+other setting is refused per agent, so it is equal for both, and the report's sac_config
+records each agent's merged configuration.
 
 --condition says what the agents are given. "c-given": every drug-indexed block of the
 observation is mapped through the true cross-resistance matrix C, and each drug enters
@@ -102,6 +110,7 @@ REPORT_SCHEMA = 3  # 3 adds the condition, platform fingerprints and pairing che
 MODAL_ENV = ("MODAL_TASK_ID", "MODAL_REGION", "MODAL_CLOUD_PROVIDER", "MODAL_IMAGE_ID")  # set inside Modal containers
 _jobs_in_process = 0  # jobs this process (a worker, or a reused Modal container) has started
 VARIANTS = {"oc-sac": {"entropy": "pushforward"}, "sac": {"entropy": "action"}}
+PER_AGENT_FIELDS = ("temperature", "alpha", "target_fraction", "critic_entropy")  # the only settings --set-<variant> may give one agent
 PAIRED_DRUGS = (2, 2)  # class sizes of the default instance
 REPLANNER = "oracle[replans every quarter]"  # the planner to compare against under noise, where none is a bound
 CONDITIONS = {"c-given": "mechanism", "no-c": "one_hot"}  # condition -> SACConfig.drug_embedding
@@ -114,6 +123,7 @@ CANARY_SIZES = {
     "tiny": {"total_quarters": 240, "learning_starts": 48, "batch_size": 32, "hidden_dim": 16, "dual_update_every": 40},
 }
 CANARY_SEED = 0  # the first dev seed; main() checks it lies in the dev tier
+DISTRIBUTION_SCANS = 5  # scans of the installed-package list, at most, before disagreeing scans stop the process
 VAL_CODE_PATHS = ("ocmdp", "experiments/train_agent.py", "experiments/stats.py")  # must not change between val and test
 _per_process: dict[tuple[str, int], dict] = {}  # (what, pid) -> value: computed once per process, never inherited by a fork
 
@@ -261,11 +271,35 @@ def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()
 
 
-def installed_distributions() -> list[str]:
-    """Every installed distribution as name==version, sorted: the whole environment a run imports from."""
-    from importlib.metadata import distributions
+def _scan_distributions() -> list[str]:
+    """One fresh scan of the installed distributions as name==version, sorted.
 
+    importlib.metadata caches each path entry's directory listing by its modification
+    time, and a forked worker inherits its driver's cache, so the cache is cleared first
+    and every scan lists the directories and reads each package's metadata itself.
+    """
+    from importlib.metadata import MetadataPathFinder, distributions
+
+    MetadataPathFinder.invalidate_caches()
     return sorted({f"{d.metadata['Name']}=={d.version}" for d in distributions()})
+
+
+def installed_distributions() -> list[str]:
+    """Every installed distribution as name==version, sorted: the whole environment a run imports from.
+
+    A transient read fault of a shared file system can drop or blank one package's metadata
+    in a scan and so change distributions_sha256 while the arithmetic is unchanged
+    (decisions/2026-11-29.md). The list is scanned until two consecutive scans agree, at
+    most DISTRIBUTION_SCANS times; a correct read gives the same list on every scan.
+    """
+    previous = _scan_distributions()
+    for _ in range(DISTRIBUTION_SCANS - 1):
+        current = _scan_distributions()
+        if current == previous:
+            return current
+        previous = current
+    raise RuntimeError(f"the installed-package list differed between every two consecutive scans of {DISTRIBUTION_SCANS}; "
+                       "the file system is failing reads of package metadata, so this process's platform fingerprint cannot be recorded")  # fmt: skip
 
 
 def arithmetic_canary() -> dict:
@@ -545,22 +579,28 @@ def check_test_fingerprint(parser: argparse.ArgumentParser, prereg: Path, fields
         parser.error(f"val_commit {commit.group(1)} is not a commit of this repository")
 
 
-def training_jobs(args: argparse.Namespace, overrides: dict, first_episode: int, instance: tuple, fingerprint: str) -> list[tuple]:
+def training_jobs(args: argparse.Namespace, overrides: dict[str, dict], first_episode: int, instance: tuple, fingerprint: str) -> list[tuple]:
     """One train_and_evaluate_pair job per noise level and seed: both agents of a seed in one process or container.
 
     Containers and workers can differ in arithmetic, and training is chaotic, so a pair
-    split across two of them would differ by more than its entropy space. Each job carries
-    the launch's fingerprint, and on the test tier a job whose own fingerprint differs stops.
+    split across two of them would differ by more than its entropy space. `overrides` maps
+    each variant to its SACConfig overrides (variant_overrides). Each job carries the
+    launch's fingerprint, and on the test tier a job whose own fingerprint differs stops.
     """
     return [(s, seed, args.quarters, args.episodes, overrides, first_episode, instance, args.diagnose_gap, args.checkpoint_every,
              args.condition, fingerprint, args.tier == "test") for s in args.sigmas for seed in args.seeds]  # fmt: skip
 
 
 def train_and_evaluate_pair(job: tuple) -> list[dict]:
-    """Both variants of one (noise level, seed), trained and evaluated one after the other in this process."""
+    """Both variants of one (noise level, seed), trained and evaluated one after the other in this process.
+
+    The job's overrides map each variant to its own; everything else in the job is the same for both.
+    """
     pin_interop_threads()
-    sigma, seed, *rest = job
-    return [train_and_evaluate((variant, sigma, seed, *rest)) for variant in VARIANTS]
+    sigma, seed, quarters, episodes, overrides, *rest = job
+    if set(overrides) != set(VARIANTS):
+        raise ValueError(f"a pair job needs overrides for exactly {sorted(VARIANTS)}, got {sorted(overrides)}")
+    return [train_and_evaluate((variant, sigma, seed, quarters, episodes, overrides[variant], *rest)) for variant in VARIANTS]
 
 
 def launch_arguments(args: argparse.Namespace) -> dict:
@@ -1063,27 +1103,57 @@ def summarise(runs: list[dict], baselines: dict, sigma: float, equivalence_margi
     return out
 
 
-def _parse_overrides(parser: argparse.ArgumentParser, pairs: list[str], quarters: int) -> dict:
-    """--set KEY=VALUE pairs as SACConfig overrides, checked at the run's own length (--quarters, which --set may not change)."""
+def _parse_overrides(parser: argparse.ArgumentParser, pairs: list[str], quarters: int, flag: str = "--set", base: dict | None = None) -> dict:
+    """KEY=VALUE pairs given to `flag` as SACConfig overrides.
+
+    They are checked on top of `base` (the shared overrides, for a per-agent flag) at the
+    run's own length, --quarters, which no override may change.
+    """
     from ocmdp.agents.oc_sac import SACConfig
 
     defaults, overrides = asdict(SACConfig()), {}
     for pair in pairs:
         key, _, value = pair.partition("=")
         if key == "total_quarters":
-            parser.error("--set total_quarters is not accepted: the run length is --quarters")
+            parser.error(f"{flag} total_quarters is not accepted: the run length is --quarters")
         if key in ("entropy", "drug_embedding") or type(defaults.get(key)) not in (int, float, str) or not value:
-            parser.error(f"--set takes KEY=VALUE for a numeric SACConfig field or temperature (entropy is set per variant and "
+            parser.error(f"{flag} takes KEY=VALUE for a numeric SACConfig field or temperature (entropy is set per variant and "
                          f"drug_embedding by --condition), got {pair!r}")  # fmt: skip
         try:
             overrides[key] = type(defaults[key])(value)
         except ValueError:
-            parser.error(f"--set {key} needs a {type(defaults[key]).__name__}, got {value!r}")
+            parser.error(f"{flag} {key} needs a {type(defaults[key]).__name__}, got {value!r}")
     try:
-        SACConfig(**{"total_quarters": quarters, **overrides})
+        SACConfig(**{"total_quarters": quarters, **(base or {}), **overrides})
     except ValueError as exc:
-        parser.error(f"--set: {exc}")
+        parser.error(f"{flag}: {exc}")
     return overrides
+
+
+def variant_overrides(parser: argparse.ArgumentParser, shared: dict, own: dict[str, list[str]], quarters: int) -> dict[str, dict]:
+    """Each variant's SACConfig overrides: the shared --set ones, then its own --set-<variant> pairs.
+
+    Temperature is a per-agent hyperparameter chosen at parity, so each agent of a pair may
+    train at its own val-selected configuration in one job. A per-agent flag takes only
+    PER_AGENT_FIELDS, so every other setting (learning rates, buffer, batch, network,
+    lengths, seeds) is equal for both agents. Each merged configuration is checked as a
+    whole at the run's length, the check --set gets.
+    """
+    from ocmdp.agents.oc_sac import SACConfig
+
+    fields = asdict(SACConfig())
+    out = {}
+    for variant in VARIANTS:
+        flag, pairs = f"--set-{variant}", own.get(variant, [])
+        for pair in pairs:
+            key = pair.partition("=")[0]
+            if key not in fields:
+                parser.error(f"{flag}: {key!r} is not a SACConfig field")
+            if key not in PER_AGENT_FIELDS:
+                parser.error(f"{flag} takes only {', '.join(PER_AGENT_FIELDS)}, the settings each agent is tuned over on its own; {key} must be "
+                             f"equal for both agents (shared settings go in --set, entropy is set per variant and drug_embedding by --condition)")  # fmt: skip
+        out[variant] = {**shared, **_parse_overrides(parser, pairs, quarters, flag, base=shared)}
+    return out
 
 
 def main() -> int:
@@ -1105,6 +1175,9 @@ def main() -> int:
     parser.add_argument("--equivalence-margin", type=float, help="margin of a two one-sided test on the paired difference (none by default)")
     parser.add_argument("--diagnose-gap", action="store_true", help="attribute each agent's gap to the planner (no noise only; about 3 plans per decision)")
     parser.add_argument("--set", nargs="*", default=[], metavar="KEY=VALUE", help="SACConfig overrides, applied to both variants")
+    for variant in VARIANTS:
+        parser.add_argument(f"--set-{variant}", nargs="*", default=[], metavar="KEY=VALUE",
+                            help=f"{variant}'s own {', '.join(PER_AGENT_FIELDS)}, applied after --set to {variant} only")  # fmt: skip
     parser.add_argument("--checkpoint-every", type=int, metavar="Q", help="also save each agent every Q training decisions (the final agent is always saved)")
     parser.add_argument("--out", type=Path, default=Path("runs/train"))
     args = parser.parse_args()
@@ -1134,7 +1207,8 @@ def main() -> int:
         parser.error("--delay must be non-negative and --lam must lie in [0, 1)")
     if args.checkpoint_every is not None and (args.tier != "val" or not args.quarters / 4 <= args.checkpoint_every < args.quarters):
         parser.error("--checkpoint-every is for checkpoint choice on val only, in [--quarters / 4, --quarters): at most three per agent")
-    overrides = _parse_overrides(parser, args.set, args.quarters)
+    shared = _parse_overrides(parser, args.set, args.quarters)
+    overrides = variant_overrides(parser, shared, {"oc-sac": args.set_oc_sac, "sac": args.set_sac}, args.quarters)
     git = git_state()  # read at launch: the tree may change while the run is in progress
     prereg_slug = check_test_launch(parser, args.prereg, git, args.out, args.platform, fingerprinted=True) if args.tier == "test" else None
     if args.tier == "test":
@@ -1161,7 +1235,7 @@ def main() -> int:
     from ocmdp.agents.oc_sac import SACConfig
     from ocmdp.eval.seeds import eval_seed
 
-    config = SACConfig(**{"total_quarters": args.quarters, **overrides})
+    config = SACConfig(**{"total_quarters": args.quarters, **shared})  # read for gamma, which no agent sets on its own
     sizes = tuple(args.class_sizes)
     instance = (sizes, args.delay, args.lam)
     jobs = training_jobs(args, overrides, tier.start, instance, fields["platform_fingerprint"])
@@ -1199,7 +1273,7 @@ def main() -> int:
         "evaluation_episode_seeds": [eval_seed(tier.start + e) for e in range(args.episodes)],
         "instance": {k: v for k, v in asdict(toy.config).items() if k != "resistance_noise"},
         "class_structure": {"class_sizes": list(sizes), "imbalance_kl_nats": imbalance_kl(sizes)},
-        "sac_config": {v: asdict(SACConfig(**{"total_quarters": args.quarters, **overrides, **VARIANTS[v], "drug_embedding": CONDITIONS[args.condition]}))
+        "sac_config": {v: asdict(SACConfig(**{"total_quarters": args.quarters, **overrides[v], **VARIANTS[v], "drug_embedding": CONDITIONS[args.condition]}))
                        for v in VARIANTS},  # fmt: skip
         "pairing_defects": pairing_defects(runs),
         "runs": runs,

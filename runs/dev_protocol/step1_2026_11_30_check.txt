@@ -1,0 +1,102 @@
+reference: planner-restart spread at [8, 5, 4, 2, 1] is 0.0000 of the gain over uniform (limit 0.02) -> PASS
+DEFECT train_20261128_224026_1678856.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_1372596.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_1623343.json: 2 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_1997747.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_276632.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_3489637.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_941090.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224027_941091.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261128_224028_3651846.json: 1 job fingerprint(s) outside the probe set of hpc-a
+DEFECT train_20261129_015952_162862.json: 1 job fingerprint(s) outside the probe set of hpc-a
+note (b) c-given fixed 0 [8, 5, 4, 2, 1] oc-sac seed 28: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0 [8, 5, 4, 2, 1] sac seed 28: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.01 [8, 5, 4, 2, 1] oc-sac seed 24: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.01 [8, 5, 4, 2, 1] sac seed 24: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.03 critic-entropy 0 [8, 5, 4, 2, 1] oc-sac seed 31: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.03 critic-entropy 0 [8, 5, 4, 2, 1] sac seed 31: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.1 critic-entropy 0 [8, 5, 4, 2, 1] oc-sac seed 12: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.1 critic-entropy 0 [8, 5, 4, 2, 1] sac seed 12: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.3 critic-entropy 0 [8, 5, 4, 2, 1] oc-sac seed 8: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 0.3 critic-entropy 0 [8, 5, 4, 2, 1] sac seed 8: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 3 critic-entropy 0 [8, 5, 4, 2, 1] oc-sac seed 37: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 3 critic-entropy 0 [8, 5, 4, 2, 1] sac seed 37: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 3 [8, 5, 4, 2, 1] oc-sac seed 31: lengths ran on 2 fingerprints; first-window hashes not comparable
+note (b) c-given fixed 3 [8, 5, 4, 2, 1] sac seed 31: lengths ran on 2 fingerprints; first-window hashes not comparable
+note train_20261128_223913_1560279.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_223913_2969368.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_223913_3651760.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_223913_4048522.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_223914_245345.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_223914_2567453.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224026_1678856.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224026_211751.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224026_2653541.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224026_3891846.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224026_501481.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_106475.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1232004.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1372596.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1560373.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1623343.json: 3 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1678855.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1687609.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1989795.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_1997747.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_211750.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2471204.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2504711.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2653542.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2754823.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_276632.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2919781.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2919782.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_2970670.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_3007256.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_3489636.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_3489637.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_3891847.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_941090.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224027_941091.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224028_1623342.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224028_2141132.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224028_2471203.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224028_3495585.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224028_3651846.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224028_3844284.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224032_3330286.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224033_2795450.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224034_1452014.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224034_1687703.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224034_215032.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224034_2707984.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224034_300377.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224034_3015575.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224035_3594406.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224044_3290894.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224045_2092888.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224047_1648403.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224047_1807963.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224047_1807964.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224048_1807962.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224048_4058749.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224049_2602121.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224118_2056525.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261128_224149_245426.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015951_1311626.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015951_2478181.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015952_162862.json: 2 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015952_162863.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015952_2478182.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015952_3805377.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015952_3987335.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015952_499743.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015953_1999280.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015953_4147006.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015954_1363206.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015956_1240249.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015956_1315215.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015956_1315216.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_015957_305849.json: 1 fingerprint(s) on hpc-a, probe set of 1
+note train_20261129_020007_3074855.json: 1 fingerprint(s) on hpc-a, probe set of 1
+{"verdict": "DEFECT", "length": null, "failed": true, "defects": ["train_20261128_224026_1678856.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_1372596.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_1623343.json: 2 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_1997747.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_276632.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_3489637.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_941090.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224027_941091.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261128_224028_3651846.json: 1 job fingerprint(s) outside the probe set of hpc-a", "train_20261129_015952_162862.json: 1 job fingerprint(s) outside the probe set of hpc-a"], "design": "2026-11-30", "condition": "c-given+no-c"}

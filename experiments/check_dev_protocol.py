@@ -2,6 +2,7 @@
 
     python experiments/check_dev_protocol.py step1 --planner runs/planner/<report>.json runs/train/<report>.json ...   # the six step-1 reports
     python experiments/check_dev_protocol.py step2 runs/train/<report>.json ...   # every dev-check report, step-1 temperature-0 ones included
+    python experiments/check_dev_protocol.py step2 --design 2026-11-30b runs/train/<report>.json ...   # step-1 reports of a design, under its platform rule
 
 Step 1 reads its design (instances, lengths, seeds, the agent configurations it trains
 and the platform rule) from the committed table step1_designs.json, by name (--design).
@@ -11,7 +12,13 @@ at 12 000, 24 000 and 48 000 decisions, one platform fingerprint for every job).
 2026-11-30 design (arena/2026-11-28-step1-redesign-outcome.md) trains every val
 candidate on dev seeds 0-39 at four lengths on (8, 5, 4, 2, 1), on Modal, where jobs
 land on different CPUs: its platform rule is that every job's fingerprint lies in the set
-a probe report (--probe, one per workspace) recorded for that workspace. Every report is
+a probe report (--probe, one per workspace) recorded for that workspace. The 2026-11-30b
+design is 2026-11-30 with the probe-set-arithmetic platform rule, fixed after 2026-11-30's
+step-1 check returned DEFECT (its disclosures): a job outside the probe set also counts as
+inside when its recorded fingerprint fields, which must reproduce its own fingerprint,
+equal a probe job's in every field but `platform` and `distributions_sha256`, the hash of
+the installed-package list, which a failed read of package metadata changes while the
+arithmetic stays the probe's; each such job is printed as a note. Every report is
 from one clean commit at noise 0 with the default delay and lam. It decides, in this
 order:
   1. Reference: the planner-restart report at (8, 5, 4, 2, 1), from the same code, at
@@ -61,20 +68,35 @@ two reports of the same instance, condition, length and temperature setting:
   clamp for most of a window, hence the margin), ends within 0.1 of the reachable range
   from its target (last entropy window) and settles (log temperature varies by less than 1
   nat over the last quarter of windows); no run diverged; and every job carries the one
-  full-canary platform fingerprint. It also reports, without failing, how far above each
+  full-canary platform fingerprint. Given a design (--design), step 2 refuses reports that
+  are not that design's (configuration, instance and length), and under the
+  probe-set-arithmetic rule the jobs count as one platform when their recorded fingerprint
+  fields, each reproducing its own job's fingerprint, are equal in every field but `platform`
+  and `distributions_sha256`; a report records its launch's fingerprint without the fields,
+  so that fingerprint must be one of the jobs'. The jobs off the most common job fingerprint
+  are printed as notes with their count. Without a design, or under another platform rule,
+  every job and launch carries one fingerprint. It also reports, without failing, how far above each
   agent's computed entropy floor its lowest-entropy run sits (a correct agent whose optimum
   rotates over classes never visits the floor, which is a property of the policy class and
-  is unit-tested), and whether the fixed grid must widen upward (mean class entropy at
-  evaluation below 0.9 log M at temperature 3), which the owner applies.
+  is unit-tested), and whether the fixed grid must widen upward (either agent's mean class
+  entropy at evaluation below 0.9 log M at temperature 3) or downward (either agent's above
+  0.1 log M at temperature 0.01; arena/2026-11-23-temperature-outcome.md and
+  arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D5), which the owner applies.
+  Its result names the design it was given (null without one) and lists every report's
+  name, length, instance and configuration, so the val launcher and
+  experiments/val_selection.py can require step 2 to have checked all 19 step-1
+  configurations at L* and nothing else.
 Prints every check and exits 0 if all pass and 1 otherwise, malformed input included;
 numbers come only from the reports given.
 """
 
 import argparse
+import hashlib
 import inspect
 import json
 import math
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -91,6 +113,7 @@ SPREAD_LIMIT = 0.02  # planner-restart spread, as a share of the gain over unifo
 BASELINE_TOLERANCE = 1e-12
 CLAMP_MARGIN = 0.1  # nats inside each clamp edge a learned temperature's window mean must stay
 HASH_STAGES = ("initial", "after_first_window", "final")
+ARITHMETIC_IGNORED = ("platform", "distributions_sha256")  # the fingerprint fields probe-set-arithmetic lets a job differ from a probe job in
 
 
 class _Parser(argparse.ArgumentParser):
@@ -278,8 +301,36 @@ def probe_fingerprints(probes: list[dict]) -> dict[str, set[str]]:
     return sets
 
 
-def _fingerprint_defects(reports: list[dict], design: dict, probes: dict[str, set[str]]) -> tuple[list[str], list[str]]:
-    """Defects and notes from the platform rule: 'one' fingerprint for all, or each report's jobs inside its workspace's probe set."""
+def _arithmetic_fields(fingerprint: dict) -> dict | None:
+    """A job's recorded fingerprint fields less ARITHMETIC_IGNORED; None unless the recorded fields reproduce its platform_fingerprint.
+
+    train_agent.platform_fields hashes every field but `platform`, as sorted JSON, so fields
+    that reproduce the hash are the whole record: no field left out of it can differ.
+    """
+    hashed = {k: v for k, v in fingerprint.items() if k not in ("platform", "platform_fingerprint")}
+    if hashlib.sha256(json.dumps(hashed, sort_keys=True).encode()).hexdigest() != fingerprint.get("platform_fingerprint"):
+        return None
+    return {k: v for k, v in hashed.items() if k not in ARITHMETIC_IGNORED}
+
+
+def probe_arithmetic_fields(probes: list[dict]) -> dict[str, list[dict]]:
+    """platform label -> the distinct _arithmetic_fields of its probe jobs whose fields reproduce their fingerprint (the probe-set-arithmetic rule)."""
+    fields: dict[str, list[dict]] = {}
+    for probe in probes:
+        known = fields.setdefault(probe.get("platform"), [])
+        for run in probe["runs"]:
+            own = _arithmetic_fields(run["host"]["fingerprint"]) if "fingerprint" in run.get("host", {}) else None
+            if own is not None and own not in known:
+                known.append(own)
+    return fields
+
+
+def _fingerprint_defects(reports: list[dict], design: dict, probes: dict[str, set[str]], probe_fields: dict[str, list[dict]]) -> tuple[list[str], list[str]]:
+    """Defects and notes from the platform rule: 'one' fingerprint for all, or each report's jobs inside its workspace's probe set.
+
+    Under 'probe-set-arithmetic' a job outside the probe set counts as inside when its
+    _arithmetic_fields equal a probe job's of that workspace, and is noted.
+    """
     defects, notes = [], []
     if design["platform_rule"] == "one":
         fingerprints = {r["host"]["fingerprint"]["platform_fingerprint"] for report in reports for r in report["runs"]}
@@ -287,6 +338,8 @@ def _fingerprint_defects(reports: list[dict], design: dict, probes: dict[str, se
         if len(fingerprints) != 1:
             defects.append(f"jobs and launches carry {len(fingerprints)} platform fingerprints, not one")
     else:
+        arithmetic = design["platform_rule"] == "probe-set-arithmetic"
+        admitted_jobs, admitted_reports = 0, 0
         for report in reports:
             label = report.get("platform")
             if label not in probes:
@@ -294,9 +347,21 @@ def _fingerprint_defects(reports: list[dict], design: dict, probes: dict[str, se
                 continue
             own = {r["host"]["fingerprint"]["platform_fingerprint"] for r in report["runs"]}
             outside = own - probes[label]
+            if arithmetic and outside:
+                jobs = [r for r in report["runs"] if r["host"]["fingerprint"]["platform_fingerprint"] in outside]
+                outside = {r["host"]["fingerprint"]["platform_fingerprint"] for r in jobs if _arithmetic_fields(r["host"]["fingerprint"]) not in probe_fields.get(label, [])}
+                admitted = [r for r in jobs if r["host"]["fingerprint"]["platform_fingerprint"] not in outside]
+                if admitted:
+                    admitted_jobs, admitted_reports = admitted_jobs + len(admitted), admitted_reports + 1
+                    notes.append(f"{_name(report)}: {len(admitted)} job(s) outside the probe set of {label} equal a probe job in every recorded fingerprint field "
+                                 f"but {' and '.join(ARITHMETIC_IGNORED)}, counted inside by the probe-set-arithmetic rule: "
+                                 + ", ".join(f"{r['variant']} seed {r['seed']}" for r in admitted))  # fmt: skip
             if outside:
                 defects.append(f"{_name(report)}: {len(outside)} job fingerprint(s) outside the probe set of {label}")
             notes.append(f"{_name(report)}: {len(own)} fingerprint(s) on {label}, probe set of {len(probes[label])}")
+        if arithmetic:
+            notes.append(f"probe-set-arithmetic: {admitted_jobs} job(s) in {admitted_reports} report(s) counted inside, differing from a probe job "
+                         f"in {' and '.join(ARITHMETIC_IGNORED)} alone")  # fmt: skip
     if any(not r["fingerprint_matches_launch"] for report in reports for r in report["runs"]) and design["platform_rule"] == "one":
         defects.append("a job's platform fingerprint does not match its launch's")
     if any(r["host"]["fingerprint"]["arithmetic_canary"]["size"] != "full" for report in reports for r in report["runs"]):
@@ -304,7 +369,7 @@ def _fingerprint_defects(reports: list[dict], design: dict, probes: dict[str, se
     return defects, notes
 
 
-def _defects(cells: dict[tuple, dict], design: dict, probes: dict[str, set[str]]) -> tuple[list[str], list[str]]:
+def _defects(cells: dict[tuple, dict], design: dict, probes: dict[str, set[str]], probe_fields: dict[str, list[dict]]) -> tuple[list[str], list[str]]:
     """Defects, and notes that are reported without failing (first-window hashes across differently placed jobs)."""
     defects, notes = [], []
     reports = list(cells.values())
@@ -371,7 +436,7 @@ def _defects(cells: dict[tuple, dict], design: dict, probes: dict[str, set[str]]
         defects.append("evaluation episodes differ between reports")
     if len({(r["git"]["commit"], r["git"]["code_diff_sha256"]) for r in reports}) != 1:
         defects.append("the reports ran from different commits or code diffs")
-    fp_defects, fp_notes = _fingerprint_defects(reports, design, probes)
+    fp_defects, fp_notes = _fingerprint_defects(reports, design, probes, probe_fields)
     return defects + fp_defects, notes + fp_notes
 
 
@@ -453,6 +518,7 @@ def converged_length(steps: dict[tuple[int, int], dict], lengths: list[int]) -> 
 def step1(reports: list[dict], planner: dict, design: dict | None = None, probes: list[dict] | None = None) -> tuple[list[str], dict]:
     design = design or load_design(DEFAULT_DESIGN)
     probe_sets = probe_fingerprints(probes or [])
+    probe_fields = probe_arithmetic_fields(probes or []) if design["platform_rule"] == "probe-set-arithmetic" else {}
     if design["platform_rule"] != "one" and not probe_sets:
         raise ValueError(f"design {design['name']} uses the probe-set platform rule and needs --probe reports")
     cells = _step1_cells(reports, design)
@@ -467,7 +533,7 @@ def step1(reports: list[dict], planner: dict, design: dict | None = None, probes
     out = {"design": design["name"], "condition": condition}
     if not ok:
         return lines, {"verdict": "REFERENCE NOT ESTABLISHED", "length": None, "failed": True, **out}
-    defects, notes = _defects(cells, design, probe_sets)
+    defects, notes = _defects(cells, design, probe_sets, probe_fields)
     lines += [f"DEFECT {d}" for d in defects] or ["defects: none ((a), (b), pairing, fingerprints, baselines, seeds, commits)"]
     lines += [f"note {n}" for n in notes]
     if defects:
@@ -524,10 +590,59 @@ def _own_entropy(run: dict, variant: str) -> float:
     return spent["action"] if variant == "sac" else spent["action"] - spent["within_class"]  # class entropy with tied drugs
 
 
-def step2(reports: list[dict]) -> tuple[list[str], dict]:
-    lines, failed, widen = [], False, False
+def _require_in_design(reports: list[dict], design: dict) -> None:
+    """Refuse a report whose configuration, instance or length is not one of the design's."""
+    wanted = {_cell_key(cell) for cell in design["cells"]}
+    for report in reports:
+        key = _report_cell_key(report)
+        if key not in wanted or _instance(report) not in design["instances"] or _quarters(report) not in design["lengths"]:
+            raise ValueError(f"{_name(report)} ({_cell_label(key)} on {list(_instance(report))} at {_quarters(report)} decisions) "
+                             f"is not a report of design {design['name']}")  # fmt: skip
+
+
+def _one_platform_arithmetic(reports: list[dict]) -> tuple[bool, list[str]]:
+    """Whether step 2's jobs and launches are one platform under the probe-set-arithmetic rule, and the lines that say so.
+
+    Every job's recorded fields must reproduce its own fingerprint (_arithmetic_fields) and
+    be equal across jobs, so the jobs' fingerprints differ in ARITHMETIC_IGNORED alone. A
+    report stores its launch's fingerprint without the fields, so it must be a job's. The
+    jobs off the most common job fingerprint (ties to the lower hash) are the ones the rule
+    admits, and are noted.
+    """
+    jobs = [run for report in reports for run in report["runs"] if "fingerprint" in run.get("host", {})]
+    fields = [_arithmetic_fields(run["host"]["fingerprint"]) for run in jobs]
+    classes: list[dict] = []
+    for own in fields:
+        if own is not None and own not in classes:
+            classes.append(own)
+    counts = Counter(run["host"]["fingerprint"]["platform_fingerprint"] for run in jobs)
+    unreproduced = sum(own is None for own in fields)
+    unmatched = {report.get("platform_fingerprint") for report in reports} - set(counts)
+    if unreproduced or len(classes) != 1 or unmatched:
+        return False, [f"platform: by the probe-set-arithmetic rule the jobs fall into {len(classes)} platform(s) by their recorded fields, "
+                       f"{unreproduced} job(s) record fields that do not reproduce their fingerprint, and {len(unmatched)} launch "
+                       f"fingerprint(s) are no job's; not one platform -> FAIL"]  # fmt: skip
+    reference = min(counts, key=lambda fingerprint: (-counts[fingerprint], fingerprint))
+    ignored = " and ".join(ARITHMETIC_IGNORED)
+    lines, admitted, where = [], 0, 0
+    for report in reports:
+        off = [run for run in report["runs"] if "fingerprint" in run.get("host", {}) and run["host"]["fingerprint"]["platform_fingerprint"] != reference]
+        if off:
+            admitted, where = admitted + len(off), where + 1
+            lines.append(f"note {_name(report)}: {len(off)} job(s) off the most common job fingerprint equal it in every recorded fingerprint field "
+                         f"but {ignored}, counted as one platform by the probe-set-arithmetic rule: "
+                         + ", ".join(f"{run['variant']} seed {run['seed']}" for run in off))  # fmt: skip
+    lines.append(f"note probe-set-arithmetic: {admitted} job(s) in {where} report(s) counted as one platform with the most common job fingerprint, "
+                 f"differing from it in {ignored} alone ({len(jobs)} jobs on {len(counts)} fingerprint(s))")  # fmt: skip
+    return True, lines
+
+
+def step2(reports: list[dict], design: dict | None = None) -> tuple[list[str], dict]:
+    lines, failed, widen, narrow = [], False, False, False
     lowest: dict[tuple, float] = {}
     _require_one(reports, "commit or code state", _code_state)
+    if design is not None:
+        _require_in_design(reports, design)
     seen: dict[tuple, str] = {}
     for report in reports:
         cfg = report["sac_config"]["oc-sac"]
@@ -535,11 +650,16 @@ def step2(reports: list[dict]) -> tuple[list[str], dict]:
         if key in seen:
             raise ValueError(f"two reports of the same instance, length and temperature setting: {seen[key]} and {_name(report)}")
         seen[key] = _name(report)
-    fingerprints = {report.get("platform_fingerprint") for report in reports}
-    fingerprints |= {r["host"]["fingerprint"]["platform_fingerprint"] for report in reports for r in report["runs"] if "fingerprint" in r.get("host", {})}
-    if len(fingerprints) != 1 or None in fingerprints:
-        lines.append(f"platform: the reports and jobs carry {len(fingerprints)} platform fingerprints, not one -> FAIL")
-        failed = True
+    if design is not None and design["platform_rule"] == "probe-set-arithmetic":
+        one, platform_lines = _one_platform_arithmetic(reports)
+        lines += platform_lines
+        failed |= not one
+    else:
+        fingerprints = {report.get("platform_fingerprint") for report in reports}
+        fingerprints |= {r["host"]["fingerprint"]["platform_fingerprint"] for report in reports for r in report["runs"] if "fingerprint" in r.get("host", {})}
+        if len(fingerprints) != 1 or None in fingerprints:
+            lines.append(f"platform: the reports and jobs carry {len(fingerprints)} platform fingerprints, not one -> FAIL")
+            failed = True
     if any(r["host"]["fingerprint"]["arithmetic_canary"]["size"] != "full" for report in reports for r in report["runs"] if "fingerprint" in r.get("host", {})):
         lines.append("platform: a job ran with a reduced arithmetic canary -> FAIL")
         failed = True
@@ -579,13 +699,22 @@ def step2(reports: list[dict]) -> tuple[list[str], dict]:
                 widen |= below
                 lines.append(f"widening: {variant} on {list(_instance(report))} at alpha 3, mean class entropy {class_entropy:.3f} "
                              f"vs 0.9 log M -> {'widen the grid upward (owner)' if below else 'no widening'}")  # fmt: skip
+            if cfg["temperature"] == "fixed" and cfg["alpha"] == 0.01:
+                class_entropy = np.mean([r["policy_entropy"]["action"] - r["policy_entropy"]["within_class"] for r in _runs(report, variant).values()])
+                above = class_entropy > 0.1 * math.log(len(report["class_structure"]["class_sizes"]))
+                narrow |= above
+                lines.append(f"widening: {variant} on {list(_instance(report))} at alpha 0.01, mean class entropy {class_entropy:.3f} "
+                             f"vs 0.1 log M -> {'widen the grid downward (owner)' if above else 'no widening'}")  # fmt: skip
     for (sizes, condition, variant), reached in sorted(lowest.items()):
         report = next(r for r in reports if _instance(r) == sizes and r["condition"] == condition and _runs(r, variant))
         rng = next(iter(_runs(report, variant).values()))["entropy_range"]
         gap = (reached - rng["floor"]) / (rng["maximum"] - rng["floor"])
         lines.append(f"floor (reported, not gating): {variant} on {list(sizes)} ({condition}), lowest entropy reached sits {gap:.3f} "
                      f"of the range above the computed floor")  # fmt: skip
-    return lines, {"failed": failed, "widen_upward": widen}
+    checked = [{"name": _name(report), "length": _quarters(report), "instance": list(_instance(report)), "configuration": _cell_label(_report_cell_key(report))}
+               for report in reports]  # fmt: skip
+    return lines, {"failed": failed, "widen_upward": widen, "widen_downward": narrow, "design": design["name"] if design else None,
+                   "lengths": sorted({r["length"] for r in checked}), "reports": checked}  # fmt: skip
 
 
 def main() -> int:
@@ -593,16 +722,18 @@ def main() -> int:
     parser.add_argument("step", choices=("step1", "step2"))
     parser.add_argument("reports", type=Path, nargs="+")
     parser.add_argument("--planner", type=Path, help="planner-restart report at (8, 5, 4, 2, 1); required for step1")
-    parser.add_argument("--design", default=DEFAULT_DESIGN, help=f"step-1 design name in {DESIGNS.name} (default {DEFAULT_DESIGN})")
+    parser.add_argument("--design", help=f"step-1 design name in {DESIGNS.name} (step 1's default {DEFAULT_DESIGN}); for step 2, the design whose "
+                                         "step-1 reports it checks, under that design's platform rule (without it, one fingerprint)")  # fmt: skip
     parser.add_argument("--probe", type=Path, nargs="*", default=[], help="probe reports, one per workspace, for a design with the probe-set platform rule")
     args = parser.parse_args()
     if args.step == "step1" and args.planner is None:
         parser.error("step1 needs --planner")
     try:
         if args.step == "step1":
-            lines, result = step1(_load(args.reports), json.loads(args.planner.read_text(encoding="utf-8")), load_design(args.design), _load(args.probe))
+            lines, result = step1(_load(args.reports), json.loads(args.planner.read_text(encoding="utf-8")), load_design(args.design or DEFAULT_DESIGN),
+                                  _load(args.probe))  # fmt: skip
         else:
-            lines, result = step2(_load(args.reports))
+            lines, result = step2(_load(args.reports), load_design(args.design) if args.design else None)
     except (KeyError, ValueError) as exc:
         parser.error(f"{type(exc).__name__}: {exc}")
     print("\n".join(lines))

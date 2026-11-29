@@ -63,6 +63,30 @@ def test_step2_fails_a_learned_temperature_held_near_the_clamp():
     assert not _module("check_dev_protocol").step2([_step2_report([0.2, 0.15, 0.12, 0.11], 0.11)])[1]["failed"]
 
 
+def test_step2_asks_to_widen_downward_when_either_agent_keeps_class_entropy_at_temperature_0_01():
+    protocol = _module("check_dev_protocol")
+    stored = float(np.float32(0.01))  # what the agent logs for a fixed 0.01
+    limit = 0.1 * math.log(2)  # 0.1 log M on (2, 2)
+    lines, result = protocol.step2([_step2_report([stored] * 4, stored, fixed=0.01, sac_entropy=0.9 * limit)])
+    assert {k: result[k] for k in ("failed", "widen_upward", "widen_downward")} == {"failed": False, "widen_upward": False, "widen_downward": False}, lines
+    assert sum(line.startswith("widening:") and "at alpha 0.01" in line and line.endswith("no widening") for line in lines) == 2
+    lines, result = protocol.step2([_step2_report([stored] * 4, stored, fixed=0.01, sac_entropy=1.1 * limit)])  # SAC alone above
+    assert result["widen_downward"] and not result["widen_upward"] and not result["failed"]
+    assert any(line.startswith("widening: sac") and line.endswith("widen the grid downward (owner)") for line in lines)
+    _, result = protocol.step2([_step2_report([0.1] * 4, 0.1, fixed=0.1, sac_entropy=1.1 * limit)])
+    assert not result["widen_downward"]  # the rule reads temperature 0.01 only
+    _, result = protocol.step2([_step2_report([3.0] * 4, 3.0, fixed=3.0, sac_entropy=1.1 * limit)])
+    assert result["widen_upward"] and not result["widen_downward"]  # OC-SAC's class entropy 0 is below 0.9 log 2
+
+
+def test_step2_lists_every_report_it_checked_with_its_length_and_configuration():
+    reports = [_step2_report([1.0] * 4, 1.0, fixed=1.0, quarters=24_000), _step2_report([0.2, 0.15, 0.12, 0.11], 0.11, quarters=24_000)]
+    _, result = _module("check_dev_protocol").step2(reports)
+    assert result["lengths"] == [24_000]
+    assert result["reports"] == [{"name": "train_[2, 2]_1.0.json", "length": 24_000, "instance": [2, 2], "configuration": "c-given fixed 1"},
+                                 {"name": "train_[2, 2]_None.json", "length": 24_000, "instance": [2, 2], "configuration": "c-given learned c=0.89"}]  # fmt: skip
+
+
 def test_step2_refuses_duplicates_and_mixed_code():
     protocol = _module("check_dev_protocol")
     with pytest.raises(ValueError, match="same instance, length and temperature"):

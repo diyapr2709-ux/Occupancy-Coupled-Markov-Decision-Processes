@@ -1,0 +1,655 @@
+# DRAFT, not a preregistration. Line B (Claim B, the B1 test): OC-SAC (entropy over resistance
+# classes) against SAC (entropy over drugs). Assembled on 2026-11-28 from decided material only.
+# Every field is either decided, with its source, or OPEN, with the real alternatives and what each
+# would change. Nothing here was chosen by the assembler. No report under runs/ was opened; no value
+# below comes from a run. Freezing is the owner's act: a frozen copy goes into preregistrations/
+# under a new dated name and is committed by the owner; approvals/<slug>.ok is created by the owner only.
+#
+# "blocks" on an OPEN field says the latest point by which it must be settled:
+#   val launch     before any val job is submitted (code freeze, candidate set, cells)
+#   val selection  before the val printout is read (CLAUDE.md:57, exclusions and selection rules)
+#   test only      before the frozen file is committed; val can run without it
+#
+# The lines experiments/train_agent.py parses at test (seeds, platform_fingerprint, val_commit) are
+# nested here on purpose, so that no line of this draft matches the parser's column-0 patterns.
+#
+# Line numbers in experiments/train_agent.py are those at HEAD ff58980. The working-tree copy is
+# being changed tonight (the per-agent override, uncommitted), so its line numbers have moved.
+#
+# Updated 2026-11-29 with the arena's adopted composite (arena/2026-11-28-line-b-prereg-open-fields-outcome.md,
+# "the outcome" below, fields D1-D7): every field it decided cites it under decided_by; the four items it
+# left to the owner stay OPEN, marked "owner". Fields that wait on val data stay OPEN as before. Still no
+# report under runs/ was opened.
+#
+# Updated again on 2026-11-29 with the decisions of the adversarial review before val (decisions/2026-11-29.md ("Adversarial review of the line-B design, before val"), "the review" below): owner items 2 and 3 are decided there under the owner's delegation of design
+# decisions; the bias bound, the noise-0 selection, the resolution rider, the pins, the step-2 tie to L*, the
+# fingerprint check, the refused equivalences, the matched-reading gate, the reference rows and the fixed verdict
+# sentences are in the code. Items 1 and 4 and class-uniform mixing stay the owner's. No report under runs/ was opened.
+
+draft_status:
+  value: >
+    Draft for the owner. Not frozen, not committed, not under preregistrations/. The hypothesis and the
+    primary decision rule are decided (the outcome, D6; the review). It cannot be frozen until the owner
+    items still open are settled (the three-file arrangement, matched_arm; the claim's wording,
+    equal_treatment_cost and wording_constraints; class-uniform mixing, planner_normalisation) and the val
+    printout fills the fields that wait on it (the selections, matched alphas, the bias bound, n and seed
+    lists, platform_fingerprint, val_commit, score_line_b_sha256).
+  source: task brief of 2026-11-28; CLAUDE.md:13-14 (freezing is the owner's), CLAUDE.md:26-27; the outcome
+
+git_commit_at_writing:
+  value: >
+    ff58980be5a74222c322e259be6293af4b4ad13f (HEAD, 2026-11-28 21:28:51 -0500). The working tree
+    holds uncommitted line-B tooling: experiments/val_selection.py, experiments/score_line_b.py, the
+    step-2 downward widening test in experiments/check_dev_protocol.py, the per-agent override in
+    experiments/train_agent.py, tests/test_val_selection.py, tests/test_score_line_b.py,
+    tests/test_per_agent_overrides.py, tools/launch_val_selection.sh, tools/launch_step1_slurm.sh.
+    c6cd08c (the step-1 code) and ff58980 have no diff under ocmdp, experiments, pyproject.toml, seeds.yaml.
+  source: git rev-parse HEAD; git diff --stat c6cd08c HEAD over those paths (empty); git status
+  note: The frozen file records the commit at the owner's freeze, which is not this one.
+
+# ---------------------------------------------------------------------------------------------
+# Claim and hypothesis
+# ---------------------------------------------------------------------------------------------
+
+claim_text_in_repository:
+  value: >
+    "entropy over resistance mechanisms preserves drug efficacy better than entropy over drugs, at
+    equal treatment cost"
+  source: CLAUDE.md:3-5
+
+which_b1:
+  value: >
+    The tuned-at-parity B1 on (8, 5, 4, 2, 1): "main's B1 design (instance, primary metric, wording)
+    ... is the design any resumed B1 uses, and it answers open item P2-5". Its wording: a check of
+    the mean-field prediction of the gap, "claimed as nothing new", run on a self-built toy, tuned at
+    parity, rungs 1-3 not stood on.
+  source: decisions/2026-11-26.md:350 and :449-452; arena/2026-11-26-after-step1-stop-outcome.md:39 (P2-5)
+  conflict: >
+    The scope outcome's B1 (arena/2026-11-23-scope-outcome.md:8) is the same check but "at
+    temperatures fixed in advance", which per-agent tuning at parity (CLAUDE.md:41-52) and
+    decisions/2026-11-26.md:452 ("tuned at parity") supersede. The step-1 redesign and val tooling
+    implement the tuned version. The quantity B1 tests is decided below (hypothesis, the outcome D6).
+
+hypothesis:
+  value: >
+    H-tuned. On class sizes (8, 5, 4, 2, 1) at noise 0, the per-seed paired difference d = OC-SAC minus
+    SAC in the stochastic policy's expected failure rate, each agent at its own val selection, 10
+    evaluation episodes, a diverged run taking the pooled worst over both agents. Noise 0.2 is a
+    secondary with intervals and no verdict word, L* being qualified at noise 0 only. The H-pred
+    alternative (equivalence to the mean-field prediction) is not the primary; the prediction is
+    reported as in mean_field_prediction below.
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6 (proposal 2)
+  source: CLAUDE.md:3-5; arena/2026-11-24-design-outcome.md:9-26
+  note: >
+    Wording must still carry "claimed as nothing new" (wording_constraints); the claim's wording is
+    the owner's (equal_treatment_cost).
+
+mean_field_prediction:
+  value: >
+    Descriptive only: computed by experiments/predict_entropy_gap.py, pinned by SHA-256 in the frozen
+    file, if the selection is coupled; "not computed" if decoupled (the predictor does not model a
+    critic without entropy).
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6
+  implementation_gap: experiments/score_line_b.py does not compute it; no code yet reports it beside the score.
+
+equal_treatment_cost:
+  value: >
+    Stated as not tested: every policy gives one drug per quarter by construction and no drug cost is
+    modelled. experiments/score_line_b.py prints this line with every score.
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6 (treatment-cost line from proposal 3)
+  OPEN:
+    owner: >
+      The claim's wording, including "at equal treatment cost" (the outcome, items for the owner, 4).
+      CLAUDE.md:5 keeps the phrase; the scope outcome drops it (arena/2026-11-23-scope-outcome.md:9);
+      wording a claim is the owner's (CLAUDE.md:13-14).
+
+# ---------------------------------------------------------------------------------------------
+# Primary decision rule, margin, power
+# ---------------------------------------------------------------------------------------------
+
+primary_metric:
+  value: >
+    The stochastic policy's expected failure rate (mean over the report's evaluation episodes of
+    `expected_failure_rate`), lower is better. The argmax policy's rate is secondary.
+  source: decisions/2026-11-26.md:451; experiments/val_selection.py:23-24 (the val selection uses it)
+  note: The val selection must use the preregistration's primary metric (CLAUDE.md:49); it already does.
+
+primary_decision_rule:
+  value: >
+    R-tuned on the primary arm's test seeds at noise 0. Per seed, one value per agent from the same
+    evaluation episodes (paired, CLAUDE.md:39-40); a diverged run is never dropped: in the paired
+    comparison it takes the pooled worst over both agents, in an agent's own statistics max(uniform,
+    that agent's own worst completed run) (decisions/2026-11-26.md:207 and :224, revised imputation).
+    On the two-sided 95% t-interval of mean d = OC-SAC minus SAC: "lower" if its upper end is below 0,
+    "higher" if its lower end is above 0; otherwise "equivalent" if the 90% interval lies inside
+    (-0.01, 0.01); otherwise "inconclusive"; "lower" or "higher" with the 90% interval inside the
+    margin reads "by less than m". "Equivalent" is refused unless the val selection's bias bound passed
+    (not_tested_rule; otherwise "not tested") and unless both agents diverged on at most a(n) = max(1,
+    floor(n / 10)) of the n test seeds (otherwise "inconclusive", since the pooled-worst imputation sets
+    d = 0 on such a seed); the count is printed. If the two agents' selections differ in critic
+    construction, the verdict says so. Each verdict is stated by its fixed sentence (verdict_sentences),
+    with the resolution rider where it applies (resolution_rider). Beside it: the IQM of d, the
+    probability of improvement, runs learned per agent (Clopper-Pearson), each agent's mean with its
+    interval, and the tuned-cycling and myopic-greedy reference rows (planner_normalisation).
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6 (proposal 2) and D3; the review (the refused equivalences)
+  pooling_over_noise: noise 0 primary; noise 0.2 secondary with intervals and no verdict word (the outcome, D6)
+  interval_method: >
+    t-interval over per-seed values (the outcome, D6; experiments/stats.py:50-63); the two-level
+    bootstrap stays in each report's own summary and is not the decision.
+  scorer: >
+    experiments/score_line_b.py (uncommitted; tests in tests/test_score_line_b.py), outside
+    VAL_CODE_PATHS, committed in the val commit and pinned by SHA-256 in the frozen file; it prints its
+    own SHA-256 and refuses unless it equals the frozen file's score_line_b_sha256 line and the val
+    selection's pin, the frozen file's val_commit line names the val reports' commit, and the primary
+    arm's report ran under the frozen file (its SHA-256); it checks the D4 floor on the test baselines
+    first, refuses until every launched arm's report is present, and applies the pooled-worst imputation
+    that train_agent.py summarise does not (train_agent.py:1017, :1048-1057).
+  scorer_source: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6 ("Code" of proposals 2 and 3)
+
+equivalence_margin:
+  value: >
+    m = 0.01 in expected failure rate, also reported as a share of the gap between uniform mixing and
+    the reference (the every-quarter replanner; no DP reference exists).
+  source: arena/2026-11-24-design-outcome.md:30 (and :105, 0.01 adopted over 0.1 x the gap); DP cut, decisions/2026-11-26.md:62-64
+  note: The design outcome records that no proposal tied the margin to clinical relevance (arena/2026-11-24-design-outcome.md:114).
+
+not_tested_rule:
+  value: >
+    For each agent, B_i = alpha_i (H_max,i - H_floor,i) / reward_scale in expected-failure-rate
+    units. If max_i B_i < m, the entropy-space comparison is "not tested", decided on val before any
+    test launch, and no test seeds are spent. If min_i B_i < m <= max_i B_i, the tuned comparison is
+    reported as "entropy against effectively none" and the entropy-space reading comes only from the
+    matched arm. The realised share alpha (mean evaluation entropy - H_floor) / reward_scale is
+    reported descriptively. reward_scale is 10.0 (the SACConfig default).
+  source: arena/2026-11-24-design-outcome.md:9-14; ocmdp/agents/oc_sac.py:64
+  decided: >
+    The bound applies unchanged to coupled and decoupled selections: one symmetric rule, computed from
+    each agent's selected temperature and its own entropy range, with no outcome input (owner item 3 of
+    the outcome, decided in the review under the owner's delegation of design decisions). For a learned
+    temperature alpha_i is the matched-arm value (median of the last training window).
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val")
+  implemented: >
+    experiments/val_selection.py (bias_bound), for each agent at its selection: alpha_i its matched
+    alpha; H_floor,i and H_max,i the reachable entropy range every completed c-given val run records
+    (entropy_range, one range per agent, refused if the records disagree); reward_scale its SACConfig's.
+    If max_i B_i < m it prints "not tested" for the test arms, proposes no test launch and exits 1; if
+    min_i B_i < m <= max_i B_i the primary arm carries "entropy against effectively none". The realised
+    share is printed beside it. experiments/score_line_b.py refuses "equivalent" unless this check passed.
+
+seed_count:
+  value_rule: >
+    From the noise-0 per-seed val values of the two selected rows (pooled-worst imputation):
+    sigma_d is the larger of the paired SD and sqrt(s_OC^2 + s_SAC^2), each inflated to its 80%
+    upper limit (factor sqrt(9 / chi2_0.20,9) = 1.293); n is the smallest n >= 10 with
+    n >= ((t_0.95,n-1 + t_0.90,n-1) sigma_d / m)^2 (TOST, 80% power at a true difference of 0),
+    capped so that 2n + 2 jobs fit one node's 128 cores (n <= 63), with the planned power stated
+    when capped; rho is printed descriptively. Seeds 1000 to 1000 + n - 1 for the primary, the next
+    n for the companion at OC-SAC's selection and the n after for the companion at SAC's; a block
+    whose arm is not launched stays unused. At least 10 distinct test seeds inside [1000, 1299],
+    disjoint from every earlier test-tier training launch (the ledger's three test lines are Claim A
+    sweeps, not training launches).
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D7 (proposal 2, imputation from 3)
+  source: arena/2026-11-24-design-outcome.md:30; experiments/train_agent.py:100 and :497-521; .claude/hooks/guard-seeds.sh (MIN=10); seeds.yaml:4; decisions/2026-11-24.md:107; runs/ledger.txt (test lines only)
+  implemented: experiments/val_selection.py (sizing; its "sizing" and "test launch" lines)
+  OPEN:
+    blocks: test only
+    pending: n, sigma_d, rho and the seed lists are printed by the val selection; not measured now.
+
+# ---------------------------------------------------------------------------------------------
+# Instance grid, condition, agents
+# ---------------------------------------------------------------------------------------------
+
+instance_grid:
+  value:
+    - class_sizes: [8, 5, 4, 2, 1]
+      K: 20
+      M: 5
+      imbalance_KL_nats: 0.1944
+      noise_levels: [0.0, 0.2]
+      delay: 1
+      lam: 0.8
+      horizon_quarters: 40
+  source: >
+    decisions/2026-11-26.md:450 (instance and noise levels, fixed before any val data);
+    experiments/val_selection.py:104-109 (default delay and lam required); ocmdp/envs/toy.py:77-78, :82
+    (defaults). KL computed at drafting from the code's formula log M - H(n/K)
+    (experiments/train_agent.py:192-195); it is an instance constant, not a run result, and each
+    report's class_structure records it.
+  excluded: >
+    (2, 2): drug entropy equals class entropy plus a constant, so the two agents train identically
+    (an A/A control), kept in the dev check only (decisions/2026-11-26.md:450).
+
+test_condition:
+  value: c-given (C enters through the mechanism embedding), B1's arm
+  source: arena/2026-11-23-scope-outcome.md:12; experiments/train_agent.py:29-35 (conditions)
+
+no_c_cells_in_val:
+  value: >
+    The two no-c configurations (learned c = 0.89, coupled and decoupled critic) are trained in val and
+    printed as descriptive within-agent rows (condition against condition for one agent, since OC-SAC
+    still receives C through its regulariser): never selectable, never run at test.
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D2 (proposal 3; 2 equivalent)
+  source: decisions/2026-11-28.md:1805-1806; arena/2026-11-28-step1-redesign-outcome.md:17
+  implemented: experiments/val_selection.py (rows marked selectable false; no chosen line, matched alpha or curve point)
+
+comparators:
+  value: >
+    One comparator: drug-entropy discrete SAC. The critic construction (critic_entropy 1, the
+    published soft target, or 0, decoupled: entropy in the actor only) is a hyperparameter of both
+    agents, tuned by the same rule. The two agents differ only in their entropy space.
+  source: decisions/2026-11-28.md:1768-1771 and :1786 (owner's decision and confirmation; supersedes :970); decisions/2026-11-28.md:1785 (settings audit); experiments/val_selection.py:115-118
+  not_compared: >
+    MinRed with a learned inverse model, MNSE, the correction of the 26 November report, mechanism-level
+    and two-level SAC, the class-size-corrected variant, PPO, DQN, No Prior Mask and the other
+    comparators of inbox/2026-11-26-existing-work-comparison.md; named as not compared
+    (arena/2026-11-26-after-step1-stop-outcome.md:35; decisions/2026-11-26.md:425-430). At known
+    classes MinRed's known-class form coincides with OC-SAC's class entropy (decisions/2026-11-26.md:430).
+  not_compared_added: >
+    (1) Behaviour cloning of the planner ("Behavioral Cloning Outperforms Entropy-Regularized RL:
+    Critic-Driven Failure of Actor-Critic Methods on Adaptive Tumor Treatment", arXiv 2609.06667, 2026;
+    inbox/2026-11-28-next-round-baselines.md, tagged RELATED): not compared, because it imitates the
+    planner, which is the reference the gain share is measured against, rather than allocating entropy, so
+    it does not bear on entropy over classes against entropy over drugs; it is continuous tumour dosing,
+    not drug choice; and adding a comparator is the owner's call. It is the precedent a reviewer can raise
+    against a SAC-family treatment result, which the planner-normalised gap and runs learned answer in part.
+    (2) CEE ("Reducing Action Space for Deep Reinforcement Learning via Causal Effect Estimation", arXiv
+    2501.14543; inbox/2026-11-26-existing-work-comparison.md and inbox/2026-11-28-next-round-baselines.md,
+    tagged BASELINE): not compared, because it is PPO-based, so running it beside two SAC-family agents is a
+    scope decision for the owner; its code would be external code to install (the owner's, CLAUDE.md); and
+    no tuned configuration for a task like (8, 5, 4, 2, 1) is reported. Neither is added weak.
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Claim generality")
+  decoupled_construction_source: >
+    Disclosed: the decoupled critic (critic_entropy 0) rests on an unpromoted inbox source, arXiv
+    2509.09838 ("Dissecting Discrete Soft Actor-Critic: Limitations and Principled Alternatives";
+    inbox/2026-11-26-discrete-sac-target-entropy.md and inbox/2026-11-28-next-round-baselines.md, tagged
+    BASELINE), which recommends a critic entropy coefficient of zero. Its hyperparameter table was not
+    extracted and no code was found, so no published tuned configuration is used: the construction is
+    tuned here like the temperature, for both agents alike (critic_construction_in_tuned_contrast). Not
+    cited until the owner promotes it (CLAUDE.md, Gathered material).
+  decoupled_source_decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Claim generality")
+
+critic_construction_in_tuned_contrast:
+  value: >
+    Each agent takes its lowest val mean over all 17 c-given candidates, the critic construction
+    treated like temperature; the matched arms match construction too. If the two agents'
+    constructions differ, the tuned verdict says so.
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D3 (proposal 3; 1 equivalent)
+  implemented: experiments/val_selection.py (selection and the "differ in critic construction" line); experiments/score_line_b.py (verdict flag)
+  decided: >
+    decisions/2026-11-28.md:1769 ("the paired contrast is always made at matched construction") governs
+    the matched arms only; each agent's tuned selection is free over the 17 c-given candidates (the
+    outcome, D3). Owner item 2 of the outcome, decided in the review under the owner's delegation of
+    design decisions.
+  owner_item_decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Choices otherwise left until after outcomes, fixed now")
+
+# ---------------------------------------------------------------------------------------------
+# Temperature, candidates, selection
+# ---------------------------------------------------------------------------------------------
+
+entropy_target_rule:
+  value: >
+    Learned scalar temperature with target H_floor + c (H_max - H_floor), H_floor and H_max the least
+    and greatest entropy the agent's own policy class can reach in its own entropy space; the loss is
+    taken on the raw scalar with a reflecting mask at the clamp; alpha_lr is the smallest of
+    {1, 2, 3, 5} x 10^k with alpha_lr x updates >= 3 x the distance from log alpha_init to the
+    farther clamp edge, so it depends on the run length. A target outside (H_floor, H_max) or a
+    gradient stopped at a clamp is a bug.
+  source: CLAUDE.md:44-54; arena/2026-11-23-temperature-outcome.md:9-11; arena/2026-11-24-operations-outcome.md:45-50; experiments/step1_designs.json:225
+
+entropy_constant_c:
+  value_rule: c in {0.77, 0.89}; the value is whichever the val selection chooses for each agent, or not applicable if it chooses a fixed temperature
+  source: CLAUDE.md:45-46; experiments/val_selection.py (select)
+  OPEN:
+    blocks: test only (filled from the val printout, never chosen by hand)
+
+candidate_set:
+  value: >
+    c-given, both agents alike: fixed temperatures {0, 0.01, 0.03, 0.1, 0.3, 1, 3} and learned
+    c in {0.77, 0.89}, each with the coupled critic, plus the decoupled critic (critic_entropy 0) for
+    every candidate but fixed 0: 17 candidates per agent. The full table of all 17 per agent goes into
+    the frozen file; one matched-temperature curve per critic construction is reported; val compute is
+    budgeted at twice; the best-of-17 val score is inflated and is never evidence.
+  source: CLAUDE.md:44-52; experiments/step1_designs.json:99-203; decisions/2026-11-28.md:1771
+  unqualified_configurations: >
+    A configuration with no L* for either agent stays a val candidate of both, trained at the L* of
+    the qualified ones and flagged wherever reported; the line stops if fixed 0 fails or more than 6
+    of 19 are not qualified.
+  unqualified_source: decisions/2026-11-28.md:1780 (supersedes "dropped" at :1774); experiments/check_dev_protocol.py:496-516
+  conflict: experiments/step1_designs.json:222 (committed, at c6cd08c) still says "dropped"; the code and the later decision say "flagged".
+
+fixed_grid_widening:
+  value: >
+    Entropy only, on dev, identical for every agent: if at the largest fixed temperature either agent's
+    mean class entropy at evaluation is below 0.9 log M, append half-decade points; if at 0.01 either
+    is above 0.1 log M, prepend them. experiments/check_dev_protocol.py step2 sets widen_upward (at
+    alpha 3) and widen_downward (at alpha 0.01), and the val launcher refuses on either. If widening
+    fires, there is no val under this file: new points need a new dated design, and Claim B is not
+    measured by the deadline.
+  source: arena/2026-11-23-temperature-outcome.md:12; CLAUDE.md:47-48; tools/launch_val_selection.sh (require_verdicts)
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D5 (proposal 3)
+  implemented: experiments/check_dev_protocol.py (step2; tests in tests/test_checker_fixes.py); tools/launch_val_selection.sh
+
+step2_before_val:
+  value: >
+    experiments/check_dev_protocol.py step2 checks the 19 step-1 reports at L* (dev seeds 0-39, every
+    candidate), its rules unchanged while step 1 runs (a diverged run still fails it); its result lists
+    each report's name, length, instance and configuration. The val launcher and the val selection
+    (--step2, whose printout's SHA-256 the selection prints) both require a step-2 result that passed
+    with neither widening flag set, on exactly the 19 configurations of design 2026-11-30 at L* on
+    (8, 5, 4, 2, 1), once each and nothing else (experiments/val_selection.py, check_step2).
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D5 (proposal 3); decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") (the tie to L*)
+  source: tools/launch_val_selection.sh (require_verdicts); arena/2026-11-24-operations-outcome.md:31-41
+
+selection_rule:
+  value: >
+    Each agent takes the c-given candidate with the lowest mean of the primary metric at noise 0 over the
+    10 val seeds, over all 17 (the outcome, D3; the no-c rows are never selectable, D2), every run
+    counted, a diverged run at max(uniform, that agent's own worst completed run of that report and noise
+    level); reported beside it: the two-sided 95% t-interval over the 10 seeds, the interquartile mean,
+    runs learned, runs diverged and the step-1 flag; noise 0.2 is printed as a descriptive row with the
+    same statistics and never decides. Ties go to the configuration earlier in the design table.
+    Configurations step 1 flagged as not qualified stay selectable and carry the flag.
+  source: CLAUDE.md:48-51 (mean, superseding the IQM of arena/2026-11-23-temperature-outcome.md:13 by the owner's patch, decisions/2026-11-24.md:114-115); experiments/val_selection.py (row, select)
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Noise in the selection"), selection on noise 0 only, matching the noise-0 primary
+  status_note: These choices are in uncommitted tooling and are "open to review before the val commit" (decisions/2026-11-28.md:1805).
+  val_protocol:
+    value: val seeds 100-109 (the first 10 of the val tier), noise 0 and 0.2, 10 evaluation episodes per policy, one job per configuration, final checkpoints only
+    source: tools/launch_val_selection.sh:13-17 and :53-56; seeds.yaml:3; CLAUDE.md:49
+
+training_length:
+  value: >
+    L* from step 1, design 2026-11-30: one L* for every configuration and both agents, the maximum
+    over configurations; no default length is ever returned, so a step 1 that is not CONVERGED stops
+    line B. Both agents of the test train at L*.
+  source: arena/2026-11-28-step1-redesign-outcome.md:12-19; experiments/check_dev_protocol.py:48-54; experiments/val_selection.py:80-87 and :121-122
+  disclosures: >
+    L* is qualified at noise 0 only, and val and test also run at 0.2 (decisions/2026-11-28.md:1806,
+    blocker (3); arena/2026-11-25-step1-outcome.md:47); step 1 was changed after the first step 1
+    and sized from its logged spreads; seeds 0-4 reused with seen outcomes; spreads above temperature
+    0 unmeasured; the replay buffer holds min(50 000, length), so only 96 000-decision runs evict;
+    alpha_lr depends on length (experiments/step1_designs.json:217-226). Settings that would change
+    results and were not applied (buffer of at least 96 000, Adam's epsilon, target-update rate,
+    pair-layer re-association) are listed in decisions/2026-11-28.md:1785.
+
+# ---------------------------------------------------------------------------------------------
+# Exclusions
+# ---------------------------------------------------------------------------------------------
+
+floor_exclusion:
+  value_runs: none; non-learning runs are never excluded, diverged runs are imputed, not dropped
+  source_runs: arena/2026-11-24-design-outcome.md:23-26; decisions/2026-11-26.md:207, :224
+  value: >
+    At noise 0, uniform mixing minus the every-quarter replanner (U - R, from baselines only) must be
+    at least 2m = 0.02. It is checked on the val baselines before any agent row is printed (below it,
+    a replanner that fails no less than uniform mixing included, line B is "not tested", the val
+    printout stops with exit 1 and no test seed is spent) and on the test baselines by the scorer before
+    any difference (below it, "not tested"). Where the replanner does not fail less than uniform mixing
+    at noise 0.2, runs learned and shares there are printed as not computed; nothing is refused for it.
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D4 (proposal 2); decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") (noise 0.2 printed, not refused)
+  implemented: experiments/val_selection.py (floor_check); experiments/score_line_b.py
+
+ceiling_exclusion:
+  value: >
+    None. A verdict whose 90% interval lies inside the margin, where both agents' lower 95% bounds on
+    their mean share of the replanner's gain at noise 0 reach 0.9, must say "both near the reference".
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D4 (proposal 2)
+  implemented: experiments/score_line_b.py
+  note: >
+    The outcome attaches the wording to "an equivalence verdict"; the scorer attaches it to every
+    verdict whose 90% interval lies inside the margin, so "lower, by less than m" and "higher, by less
+    than m" carry it as well as "equivalent" (decisions/2026-11-29.md).
+
+resolution_rider:
+  value: >
+    The val selection prints 0.05 (U - R) / m at noise 0 from baselines only: step 1's convergence
+    margin on g (0.05 of the replanner's gain, experiments/check_dev_protocol.py DELTA) in units of m.
+    When it exceeds 1, every verdict sentence carries the fixed rider "at L*, whose convergence is
+    resolved to 0.05 of the replanner's gain, coarser than m" in place of "at L*".
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Step-1 resolution against m")
+  implemented: experiments/val_selection.py (resolution, RIDER); experiments/score_line_b.py (sentence)
+
+# ---------------------------------------------------------------------------------------------
+# Matched arm, normalisation, reporting
+# ---------------------------------------------------------------------------------------------
+
+matched_curve:
+  value: >
+    The val table is the matched-temperature curve, one per critic construction (fixed 0, with no
+    entropy bonus, in both): for each of the 17 c-given candidates and each noise level, the paired
+    OC-SAC minus SAC difference on val seeds 100-109, a diverged run at the pooled worst, with its
+    two-sided 95% t-interval and its interquartile mean, labelled "selection seeds, descriptive".
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D1 (proposal 2)
+  implemented: experiments/val_selection.py (the "matched-temperature curve" lines and result["curve"])
+  note: Printed per noise level, not pooled (decisions/2026-11-29.md).
+
+matched_arm:
+  value: >
+    Two companion arms on test seeds, each run once on its own disjoint test-seed block (seed_count):
+    in each, both agents train at one agent's whole selected configuration (temperature and critic
+    construction), a learned selection replaced by a fixed alpha equal to the median last-window
+    alpha the val selection prints; the arguments are one --set for both agents, printed by the val
+    selection. An arm whose matched alpha is 0 is not launched (the agents are identical there, so
+    its contrast is 0) and the attribution reads from the other arm alone; if both agents select the
+    same configuration, no companion runs. A learned selection with no completed run gives no matched
+    alpha and stops the val selection for the owner. Verdicts (arena/2026-11-24-design-outcome.md:15-21),
+    read only after a "lower" or "higher" tuned verdict (its "by less than m" forms included; otherwise
+    the matched arms are printed as descriptive and no attribution is read): each launched arm's
+    two-sided paired t-test enters Holm's step-down at 5%; "due to the entropy space, including its
+    range" if every launched arm is rejected with the tuned contrast's sign; otherwise "equivalent in the
+    entropy space, including its range" if every launched arm's 90% interval lies inside (-m, m);
+    otherwise "the entropy space, including its range, and the temperature level not separated". A
+    matched arm whose configuration step 1 flagged as not qualified carries the flag into its verdict
+    line; nothing else changes.
+  decided_by: >
+    arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D1 (proposal 2, whole-configuration matching
+    from 1 and 3) and "Missed by all three, resolved here"; decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Attribution from a non-significant
+    sign": the gate on the tuned verdict and the wording)
+  source: arena/2026-11-24-design-outcome.md:15-21; CLAUDE.md:52-53
+  implemented: experiments/val_selection.py (matched alphas, arms, arguments); experiments/score_line_b.py (Holm reading)
+  OPEN:
+    owner: >
+      Three preregistrations (the primary and two companions, frozen in one commit, each with its own
+      approvals/<slug>.ok) keep "one test run per preregistration" literal; the fallback is a
+      multi-arm single launch, a training-code change before the val commit (the outcome, items for
+      the owner, 1).
+    blocks: test only (the multi-arm fallback would block the val launch)
+    also_open: >
+      Whether the mandatory alpha = 0 control (arena/2026-11-23-scope-outcome.md:11) runs on test
+      seeds (at fixed 0 the two agents are identical by construction); the outcome does not say.
+
+per_agent_configuration:
+  value: >
+    The test trains each agent at its own selected configuration with --set-oc-sac and --set-sac,
+    which the val selection prints. The override is in the working tree (uncommitted); training
+    without a per-agent override was shown bit-identical to c6cd08c (tests/test_per_agent_overrides.py),
+    and tools/launch_val_selection.sh now refuses unless the training library (ocmdp, pyproject.toml,
+    seeds.yaml) equals c6cd08c's and the only changed paths under experiments/ are train_agent.py,
+    val_selection.py, check_dev_protocol.py and score_line_b.py. The override must be in the val
+    commit, since the test requires the training code to equal val's (train_agent.py, check_test_fingerprint).
+  source: CLAUDE.md:41-52; decisions/2026-11-28.md:1806, blocker (1); decisions/2026-11-29.md ("Before the val commit")
+
+planner_normalisation:
+  value: >
+    At noise 0 the planner is an upper bound and gain shares are against it; at noise 0.2 shares are
+    against the every-quarter replanner, and the once-planned oracle is called the noise-free planner.
+    "Learned" means more than half the every-quarter replanner's gain over uniform on the report's own
+    episodes, at both noise levels.
+  source: CLAUDE.md:55-56; experiments/train_agent.py:1028-1029; experiments/val_selection.py:30-32; arena/2026-11-24-design-outcome.md:24
+  disclosure: >
+    Uniform mixing over drugs, the zero of the gain share, is SAC's maximum-entropy limit; class-uniform
+    mixing (OC-SAC's) is not computed. The primary d is in failure rate and unaffected. The scorer prints
+    the tuned-cycling and myopic-greedy policies every report already evaluates, beside each agent at
+    each noise level, with the same interval (over the evaluation episodes, one deterministic policy)
+    and runs-learned summary.
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Normaliser")
+  OPEN:
+    owner: Adding class-uniform mixing as a reference is a new baseline and stays the owner's (the review).
+    blocks: test only
+
+secondary_metrics:
+  value:
+    - the argmax policy's expected failure rate (decisions/2026-11-26.md:451)
+    - per agent, runs learned with a Clopper-Pearson interval; exact McNemar test as a secondary (arena/2026-11-24-design-outcome.md:25-26)
+    - the contrast among seeds where both agents learned, descriptive only (arena/2026-11-24-design-outcome.md:26)
+    - the realised entropy share alpha (mean evaluation entropy - H_floor) / reward_scale, descriptive (arena/2026-11-24-design-outcome.md:13)
+    - the difference as a share of the uniform-to-replanner gap (arena/2026-11-24-design-outcome.md:30)
+    - the noise-0.2 contrast with its 95% and 90% intervals and no verdict word, and each agent's share of the every-quarter replanner's gain there (the outcome, D6)
+    - the matched-temperature curve, one per critic construction, from the val table (matched_curve; the outcome, D1)
+    - the mean-field prediction, descriptive (mean_field_prediction; the outcome, D6)
+    - diagnostics, descriptive only, never a comparison: critic, gap_attribution, policy_entropy, alpha_path, entropy_path (HANDOVER.md:132)
+
+reported_beside_every_mean:
+  value: >
+    The interquartile mean or the probability of improvement, and the number of runs that learned;
+    intervals always, never a point estimate alone; uncertainty only in this file's terms, with no
+    non-significant gap called a trend, promising or directionally supportive.
+  source: CLAUDE.md:65-69; experiments/train_agent.py:1049-1057 (probability_oc_sac_fails_less, iqm_of_difference, intervals)
+
+test_evaluation_episodes:
+  value: 10 per policy in every arm, as at val, so the sizing spread applies to the test
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D7 (proposal 2)
+  source: tools/launch_val_selection.sh:15; experiments/val_selection.py (TEST_EPISODES)
+  note: Evaluation episodes follow the tier (decisions/2026-11-24.md:107); the Claim A test sweeps evaluated planners on test-tier episodes, but no tuning code for line B has touched them.
+
+# ---------------------------------------------------------------------------------------------
+# Platform and the lines experiments/train_agent.py parses at test
+# ---------------------------------------------------------------------------------------------
+
+platform_label:
+  value: >
+    Label hpc-a: one Slurm CPU cluster, every job pinned to one node feature (one CPU type), Python
+    3.12.13 with torch 2.14.1 CPU, numpy 2.5.4, gymnasium 1.4.0; all 76 step-1 reports there at
+    c6cd08c; val and test on the same node feature, virtual environment and job environment, nothing
+    installed between val and test; Modal is not a val platform. If the platform is lost between val
+    and test, a new dated preregistration reruns val first.
+  source: decisions/2026-11-28.md:1790 and :1799-1803; tools/launch_val_selection.sh:18-25 and :59-64; tools/launch_step1_slurm.sh:25; arena/2026-11-24-operations-outcome.md:73-75
+  note: The val selection must run on the platform whose arithmetic the step-1 reports share, or disclose the change (decisions/2026-11-28.md:1803).
+  fingerprint_check: >
+    The val selection refuses unless the val reports' platform fingerprint equals the job fingerprint of
+    the step-1 probe report it is given (--probe): the test must match val's fingerprint, and L* was
+    qualified on step 1's.
+  fingerprint_check_decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val")
+
+lines_the_test_launch_parses:
+  # Required by experiments/train_agent.py on the test tier. Written nested here; in the frozen file
+  # each named line stands alone at column 0.
+  seeds_line:
+    value_rule: exactly one line "seeds:" followed by integers (spaces or commas, brackets allowed) equal as a set to --seeds; at least 10 distinct; inside [1000, 1299]; none used by an earlier test-tier training launch
+    source: experiments/train_agent.py:497-521 and :100; .claude/hooks/guard-seeds.sh
+    block_rule: each arm's file lists its own block (seed_count; the outcome, D7), as the val selection's "test launch" lines print it
+    OPEN: the lists themselves, from the val printout (test only)
+  platform_fingerprint_line:
+    value_rule: one line "platform_fingerprint:" with 64 lower-case hex digits, the fingerprint every val job carried; the test launch's own fingerprint must equal it, and each test job's must equal the launch's
+    source: experiments/train_agent.py:533-540 and :862; arena/2026-11-25-step1-outcome.md:129-135
+    OPEN: the value is printed by experiments/val_selection.py once val has run; not known now (test only)
+  val_commit_line:
+    value_rule: one line "val_commit:" with 7-40 hex digits; ocmdp, experiments/train_agent.py and experiments/stats.py must not differ between it and HEAD
+    source: experiments/train_agent.py:117 and :534-545
+    OPEN: the value is printed by experiments/val_selection.py once val has run (test only)
+  platform_line:
+    value_rule: one line "platform:" naming the label (hpc-a)
+    source: arena/2026-11-24-operations-outcome.md:74; experiments/val_selection.py (select)
+    note: With fingerprinted=True (train_agent.py:1139) the label is not compared at launch (train_agent.py:470-475); the fingerprint decides.
+  score_line_b_sha256_line:
+    value_rule: one line "score_line_b_sha256:" with 64 lower-case hex digits, the SHA-256 the val selection prints for experiments/score_line_b.py at the val commit
+    parsed_by: experiments/score_line_b.py (check_prereg), not by train_agent.py; the scorer refuses on a mismatch with its own SHA-256, with the val selection's pin, or of val_commit with the val reports' commit
+    OPEN: the value is printed by experiments/val_selection.py once val has run (test only)
+  other_launch_conditions:
+    - the file lies in preregistrations/, is tracked and unmodified against HEAD, and is not a link (train_agent.py:454-469; .claude/hooks/guard-tier.sh)
+    - approvals/<file stem>.ok exists, created by the owner only (train_agent.py:481-482; guard-tier.sh; CLAUDE.md:10-12)
+    - a clean, committed tree (train_agent.py:476-477)
+    - no earlier test launch record or ledger line for this slug (train_agent.py:478-480; guard-tier.sh)
+    - --seeds given explicitly, no --seeds-file, the repository's seeds.yaml (guard-seeds.sh; guard-tier.sh; train_agent.py:427)
+    - the full arithmetic canary, OCMDP_CANARY unset (train_agent.py:537-538)
+    - --platform given (train_agent.py:1143-1144); --out a folder directly under runs/ (train_agent.py:486-494)
+    - today's ledger under budget.yaml's max_training_runs (guard-tier.sh; budget.yaml:3); one confirmatory run per preregistration (budget.yaml:5)
+
+# ---------------------------------------------------------------------------------------------
+# Prior art, wording, run order
+# ---------------------------------------------------------------------------------------------
+
+prior_art_disclosure:
+  value: >
+    Two PRE-EMPTS hits bear on B1, neither promoted from inbox/ and neither cited until promoted.
+    (1) MinRed, tagged PRE-EMPTS and BASELINE on 16 November for the method half (entropy on the
+    pushforward onto action-equivalence classes, motivated by the same unequal-class failure); answered
+    by B1 being "claimed as nothing new". (2) A report filed on 26 November, tagged "PRE-EMPTS
+    (partial; B1 theory component only)", read at abstract level only; its full text could not be
+    read by any agent. B1 was paused on 26 November under it; the owner lifted the pause on 28
+    November with the question unresolved. Under the 26 November rule for a lifted pause, B1 claims
+    only the sequential test with learned agents, cites OC-SAC's objective to that report and to
+    MinRed, and names both, and MNSE, as not compared.
+  source: inbox/2026-11-16-prior-art-pushforward-entropy.md:9-22; inbox/2026-11-26-claimA-B1-B2-prior-art-2.md:21-25; inbox/2026-11-27-arxiv-pass-2.md; arena/2026-11-26-after-step1-stop-outcome.md:13-35; decisions/2026-11-26.md:302-304 and :416-418; decisions/2026-11-28.md:967-969
+  conflict: HANDOVER.md:19, :108, :149 and :164 still say B1 is paused with no training launch; decisions/2026-11-28.md:967-969 is later and governs.
+
+wording_constraints:
+  value: >
+    "Claimed as nothing new"; run on a self-built toy, tuned at parity; rungs 1-3 not stood on; any
+    comparative claim is bounded to "than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*",
+    with the known-class MinRed equivalence disclosed (comparators.not_compared); the chosen val means
+    are biased low by the choice and are not evidence; an agent whose selected construction is decoupled
+    is described as carrying its entropy in the actor only; the claim's wording at freeze is the owner's.
+  struck: >
+    "outperforms the strongest baselines that could be constructed, tuned at parity" (CLAUDE.md, claims
+    ladder): with one comparator it is false here.
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Claim generality")
+  source: decisions/2026-11-26.md:452 and :60; CLAUDE.md claims ladder; experiments/val_selection.py:44-46; decisions/2026-11-28.md:1769; CLAUDE.md:13-14
+  OPEN:
+    owner: The claim's wording at freeze (the outcome, items for the owner, 4).
+    blocks: test only
+
+verdict_sentences:
+  value:
+    lower: "OC-SAC's stochastic policy fails less than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*: the 95% interval of the mean paired difference in expected failure rate lies below 0."
+    lower_by_less_than_m: "OC-SAC's stochastic policy fails less than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*, by less than m = 0.01: the 95% interval of the mean paired difference in expected failure rate lies below 0 and its 90% interval inside (-0.01, 0.01)."
+    higher: "OC-SAC's stochastic policy fails more than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*: the 95% interval of the mean paired difference in expected failure rate lies above 0."
+    higher_by_less_than_m: "OC-SAC's stochastic policy fails more than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*, by less than m = 0.01: the 95% interval of the mean paired difference in expected failure rate lies above 0 and its 90% interval inside (-0.01, 0.01)."
+    equivalent: "OC-SAC and drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*, are equivalent within m = 0.01 in the stochastic policy's expected failure rate: the 90% interval of the mean paired difference lies inside (-0.01, 0.01) and its 95% interval contains 0."
+    inconclusive: "OC-SAC against drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L* is inconclusive: the 95% interval of the mean paired difference in expected failure rate contains 0 and its 90% interval is not inside (-0.01, 0.01), or an equivalence was refused."
+    not_tested: "OC-SAC against drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L* is not tested: a preregistered condition for the test does not hold (U - R at least 2m at noise 0 on the val and the test baselines; max_i B_i at least m at the val selections)."
+  rider: >
+    Where the val selection found 0.05 (U - R) / m above 1 (resolution_rider), "at L*" in each sentence
+    reads "at L*, whose convergence is resolved to 0.05 of the replanner's gain, coarser than m".
+  flags: >
+    The verdict line also carries, where they apply, "both near the reference", the selections' critic
+    construction difference, a selection step 1 did not qualify, "entropy against effectively none", and
+    the reason an equivalence was refused. These sentences are fixed now; the owner's final wording
+    applies only at freeze.
+  decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Choices otherwise left until after outcomes, fixed now")
+  implemented: experiments/score_line_b.py (VERDICT_SENTENCES, sentence), the same text
+
+run_order:
+  value: >
+    Step 1 (design 2026-11-30, hpc-a, c6cd08c) checked by experiments/check_dev_protocol.py step1
+    with the hpc-a probe f0:24000 -> step 2 on the 19 step-1 reports at L* passes with neither
+    widening flag -> val (19 jobs) at L* from a clean, locked commit holding the per-agent override,
+    experiments/val_selection.py and experiments/score_line_b.py -> the val selection printout, at that
+    commit with clean code, once per L* (floor, resolution, table, curve, choices, matched alphas, bias
+    bound, n, the arms' arguments and seed blocks, the pins) -> this file
+    completed, and its companions if the owner keeps three files -> run-auditor and
+    adversarial-reviewer pass -> the owner freezes and commits them and creates each approvals/<slug>.ok
+    -> one test launch per file -> experiments/score_line_b.py, pinned by SHA-256, on every launched
+    arm's report.
+  source: tools/launch_val_selection.sh:27-42; decisions/2026-11-28.md:1799-1806; CLAUDE.md:51-52 (table and choices before any test run); CLAUDE.md:96-104 (authority); the outcome, D1, D5-D7
+
+deadline_feasibility:
+  value: >
+    No test run is possible before every OPEN field marked "test only" and above is closed, the val
+    printout exists, and the owner has committed the frozen file and created the approval. The
+    decisions file's projections for one report's slowest pair on this cluster (derived from smoke
+    timings, not measured) are about 51 min at 12 000 decisions, 93 min at 24 000, 2.9 h at 48 000 and
+    5.7 h at 96 000, plus up to about 30% on a full node; val at L* and the test at L* each take about
+    one such span, after the 96 000-decision step-1 reports finish. The step-1 cluster reports were
+    submitted at about 22:35-22:50 on 28 November and 16 of the 12 000-decision reports after
+    midnight. By that arithmetic (derived, not measured) val and test both finish before 11:00 only
+    if L*, the maximum over all configurations, is 12 000 or 24 000 and every owner act follows at
+    once; at 48 000 or 96 000 they cannot. The outcome states the same for val and three test arms:
+    otherwise Claim B is reported as not measured in the deadline write-up.
+  deadline_source: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, "Missed by all three, resolved here"
+  hard_blockers_before_any_test:
+    - step 1 CONVERGED for design 2026-11-30, and step 2 passed with neither widening flag (training_length, step2_before_val)
+    - the per-agent override, experiments/val_selection.py, experiments/score_line_b.py, the step-2 downward test and tools/launch_val_selection.sh committed by the owner; the launcher refuses untracked code under experiments/
+    - the owner items still open (matched_arm, the three-file arrangement; equal_treatment_cost and wording_constraints, the claim's wording; planner_normalisation, class-uniform mixing); not_tested_rule and critic_construction_in_tuned_contrast are decided (the review)
+    - n and the seed blocks from the val printout (seed_count)
+    - the owner's freeze, commit and an approvals/<slug>.ok per file
+  source: decisions/2026-11-28.md:1797-1804; the outcome

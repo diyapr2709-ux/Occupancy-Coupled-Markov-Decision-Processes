@@ -224,5 +224,201 @@
    "the replay buffer holds min(50 000, length) transitions, so only the 96 000-decision runs evict data: the 48k->96k step changes the replay regime as well as the length, identically for both agents",
    "a learned temperature's alpha_lr depends on the run length (3e-3, 2e-3, 1e-3, 3e-4 at 12k, 24k, 48k, 96k), so learned cells compare runs that differ in that rate as well as in length"
   ]
+ },
+ "2026-11-30b": {
+  "fixed": "2026-11-29, after design 2026-11-30's step-1 check returned DEFECT on its platform rule and before any convergence outcome of step 1 was read (decisions/2026-11-29.md): design 2026-11-30 with the probe-set-arithmetic platform rule, nothing else changed",
+  "instances": [
+   [
+    8,
+    5,
+    4,
+    2,
+    1
+   ]
+  ],
+  "lengths": [
+   12000,
+   24000,
+   48000,
+   96000
+  ],
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "condition": null,
+  "cells": [
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.01
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.03
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.1
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.3
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 1.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 3.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.77
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.89
+   },
+   {
+    "condition": "no-c",
+    "temperature": "auto",
+    "target_fraction": 0.89
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.01,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.03,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.1,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.3,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 1.0,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 3.0,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.77,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "c-given",
+    "temperature": "auto",
+    "target_fraction": 0.89,
+    "critic_entropy": 0.0
+   },
+   {
+    "condition": "no-c",
+    "temperature": "auto",
+    "target_fraction": 0.89,
+    "critic_entropy": 0.0
+   }
+  ],
+  "platform_rule": "probe-set-arithmetic",
+  "delta": 0.05,
+  "power_note": "n = 40 from a TOST at 80% power at a true change of 0 on the largest logged late-step SD (0.059 on (2, 2) 24k->48k) inflated to its 80% upper limit from 4 degrees of freedom (0.092); per-step power is not the joint probability of qualifying L*; a drift of 0.05 per doubling makes EQUIV unreachable; one seed flipping forces UNDECIDED below about n = 54; spreads above temperature 0 are unmeasured",
+  "majority_rule": "fixed-0-only",
+  "drop_rule": {
+   "reference": {
+    "condition": "c-given",
+    "temperature": "fixed",
+    "alpha": 0.0
+   },
+   "max_dropped": 6
+  },
+  "disclosures": [
+   "changed after the first step 1 (UNDECIDED at both instances), sized from its logged spreads only: seeds 5 -> 40, the 96 000 length added (the (8, 5, 4, 2, 1) 24k->48k interval's upper end was +0.0501, a near miss), and step 1 gated on (8, 5, 4, 2, 1) alone, with (2, 2) kept as the A/A control it is by construction",
+   "dev seeds 0-4 were used by the first step 1, whose outcomes were seen, and are reused here",
+   "n = 40 is sized from (2, 2)'s spread at temperature 0; spreads above temperature 0, which 16 of the 19 configurations train at, are unmeasured",
+   "the decoupled-critic configurations (critic_entropy 0) were added on the owner's decision of 2026-11-28 before any run; they apply to both agents, and the critic construction is a hyperparameter of both agents, tuned by the same rule; an agent whose selected construction is decoupled is described as carrying its entropy in the actor only",
+   "the majority clause (half the runs with g > 0.5) applies at fixed temperature 0 only, because g is measured against the reward-optimal replanner; a configuration with no L* for either agent is dropped from both agents' val candidate sets and disclosed; the line stops if the fixed-0 reference fails or more than 6 of 19 configurations are dropped; all fixed before any run",
+   "the joint verdict is reported with the per-configuration pass count, not as a single verdict alone",
+   "the replay buffer holds min(50 000, length) transitions, so only the 96 000-decision runs evict data: the 48k->96k step changes the replay regime as well as the length, identically for both agents",
+   "a learned temperature's alpha_lr depends on the run length (3e-3, 2e-3, 1e-3, 3e-4 at 12k, 24k, 48k, 96k), so learned cells compare runs that differ in that rate as well as in length",
+   "fixed on 2026-11-29, after the step-1 check of design 2026-11-30 returned DEFECT (runs/dev_protocol/step1_2026_11_30_check.txt) and before any convergence outcome of step 1 was read: a DEFECT stops the check before any g is computed, and no step-1 report was checked under this design before the owner accepted it; the rule was chosen knowing which jobs the DEFECT named",
+   "the DEFECT: 22 run records from 11 worker processes, in 10 of the 76 reports (nc0.89 at 12 000; f0.03d, f0.1d, f3 and f3d at 24 000; c0.77d, c0.77, f0.3d and f0 at 48 000; f0.01 at 96 000), carry a platform fingerprint outside the hpc-a probe set (the f0 report at 24 000 decisions, one fingerprint); in all 11 processes the only recorded fingerprint field that differs from the probe's is distributions_sha256, the SHA-256 of the installed-package list read through importlib.metadata (5 distinct values), while the arithmetic canary, CPU, SIMD level, torch and numpy builds and configs, threads and environment equal the probe's; the 14 such runs at fixed temperatures have first-window weight hashes equal to the same seed's runs at other lengths on the probe fingerprint (decisions/2026-11-29.md)",
+   "reruns of those reports, judged by the rule fixed at 08:25 on 2026-11-29 before any rerun landed: by 10:55 four (nc0.89 at 12 000; f3, f3d and f0.1d at 24 000) had every job inside the probe set and all 80 runs' initial, first-window and final weight hashes and run records equal to the original's; the rerun of f0.03d at 24 000 equalled its original in the same terms in all 80 runs, yet seed 30's two runs (in the original, seed 31's) again differed from the probe in distributions_sha256 alone; the field therefore changes independently of what a run computes, most likely through a transient read failure of the shared file system while package metadata is listed, and a rerun cannot reliably clear it",
+   "the rule: a job outside its workspace's probe set counts as inside when its recorded fingerprint fields reproduce its platform_fingerprint and equal, in every field but distributions_sha256 and platform (the operating system's description, never hashed), the recorded fields of a probe job of that workspace that reproduce its own; each such report's jobs are printed as a note with their count, and the total as one more; a job that differs from every probe job in any other field, the arithmetic canary included, is still a DEFECT; every other check is design 2026-11-30's",
+   "the first-window comparison across lengths still groups jobs by their full platform fingerprint, so a seed with such a job has its first-window hashes across lengths noted as not comparable rather than compared",
+   "step 2 (experiments/check_dev_protocol.py step2 --design 2026-11-30b), on the step-1 reports at L*, applies the same rule in place of its one-fingerprint check: the jobs count as one platform when their recorded fingerprint fields reproduce their own platform_fingerprint and are equal in every field but distributions_sha256 and platform; a launch's fingerprint, which a report stores without its fields, must be one of the jobs'; the jobs off the most common job fingerprint are printed as notes with their count; every other step-2 check is unchanged",
+   "design 2026-11-30 and its DEFECT stay in this table and in the record unchanged; this design widens the platform rule by the one field the DEFECT involved and by nothing else"
+  ]
  }
 }

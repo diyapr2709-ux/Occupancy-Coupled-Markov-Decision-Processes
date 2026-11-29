@@ -386,7 +386,8 @@ def _protocol():
 
 def _step2_report(alpha_path, alpha_eval, entropy_last, fixed=None):
     rng = {"floor": 0.0, "maximum": math.log(2), "target": 0.89 * math.log(2)}
-    cfg = {"temperature": "fixed" if fixed is not None else "auto", "alpha": fixed or 0.0, "log_alpha_range": [-12.0, 2.0], "total_quarters": 12_000}
+    cfg = {"temperature": "fixed" if fixed is not None else "auto", "alpha": fixed or 0.0, "log_alpha_range": [-12.0, 2.0], "total_quarters": 12_000,
+           "target_fraction": 0.89}  # fmt: skip
     host = {"fingerprint": {"platform_fingerprint": "f" * 64, "arithmetic_canary": {"size": "full"}}}
     runs = [{"variant": v, "sigma": 0.0, "seed": 0, "host": host, "alpha_path": alpha_path, "alpha_at_evaluation": alpha_eval, "entropy_path": [entropy_last],
              "entropy_range": rng, "policy_entropy": {"action": 0.05 + math.log(2), "within_class": math.log(2)}} for v in ("oc-sac", "sac")]  # fmt: skip
@@ -401,7 +402,7 @@ def test_step2_holds_learned_temperatures_to_their_clamp_target_and_settling():
     protocol = _protocol()
     target = 0.89 * math.log(2)
     settled = protocol.step2([_step2_report([0.2, 0.15, 0.12, 0.11], 0.11, target)])[1]
-    assert settled == {"failed": False, "widen_upward": False}
+    assert {k: settled[k] for k in ("failed", "widen_upward", "widen_downward")} == {"failed": False, "widen_upward": False, "widen_downward": False}
     assert protocol.step2([_step2_report([0.2, 0.15, 0.12, math.exp(-12.0)], 0.11, target)])[1]["failed"]  # reached the clamp
     assert protocol.step2([_step2_report([0.2, 0.15, 0.12, 0.11], 0.11, 0.3)])[1]["failed"]  # far from its target
     assert protocol.step2([_step2_report([0.2, 0.15, 0.12, 0.11, 0.11, 0.11, 2.0, 0.11], 0.11, target)])[1]["failed"]  # swinging in the last quarter
@@ -523,14 +524,14 @@ def test_training_jobs_keep_both_agents_of_a_seed_in_one_job():
     script = _training_script()
     args = SimpleNamespace(quarters=200, episodes=2, diagnose_gap=False, checkpoint_every=None, sigmas=[0.0, 0.2], seeds=[0, 1],
                            condition="no-c", tier="dev")  # fmt: skip
-    jobs = script.training_jobs(args, {}, 0, ((2, 2), None, None), "fingerprint")
+    jobs = script.training_jobs(args, {"oc-sac": {}, "sac": {}}, 0, ((2, 2), None, None), "fingerprint")
     assert [(job[0], job[1]) for job in jobs] == [(s, seed) for s in (0.0, 0.2) for seed in (0, 1)]
     assert all(job[-3:] == ("no-c", "fingerprint", False) for job in jobs)
     calls = []
     original = script.train_and_evaluate
     script.train_and_evaluate = lambda job: calls.append(job[:3]) or {"variant": job[0]}
     try:
-        runs = script.train_and_evaluate_pair((0.2, 7, 200, 2, {}, 0, ((2, 2), None, None), False, None, "c-given", "fingerprint", False))
+        runs = script.train_and_evaluate_pair((0.2, 7, 200, 2, {"oc-sac": {}, "sac": {}}, 0, ((2, 2), None, None), False, None, "c-given", "fingerprint", False))
     finally:
         script.train_and_evaluate = original
     assert calls == [("oc-sac", 0.2, 7), ("sac", 0.2, 7)] and [r["variant"] for r in runs] == ["oc-sac", "sac"]
