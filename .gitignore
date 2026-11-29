@@ -8,3 +8,5 @@ wandb/
 .claude/settings.local.json
 .claude/worktrees/
 CLAUDE.local.md
+# Modal driver logs: they carry the workspace's app URL, which names its account
+runs/train/launches/step1_2026_11_30/*.log
