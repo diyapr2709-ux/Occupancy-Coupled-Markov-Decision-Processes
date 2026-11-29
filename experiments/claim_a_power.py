@@ -3,14 +3,17 @@
     python experiments/claim_a_power.py <predictions.json> <stage3_table.json> runs/phase/<base map>.json \\
         experiments/claim_a_candidate_settings_2026-11-29.json
 
-The rule (arena/2026-11-29-claim-a-second-test-outcome.md, D2):
+The rule (arena/2026-11-29-claim-a-second-test-outcome.md, D2, as amended by arena/2026-11-29-claim-a-second-test-amendment.md):
   (a) a candidate setting is eligible if claim_a_family_gate.discriminating_counts, unchanged, finds at least 15 of its
       20 lines on which the theory and the theory-free null differ by more than log sqrt 2;
   (b) each eligible setting's pass probability under the theory is simulated at n = 200 episodes per cell, and the family
       is the two most probable, ties by count, then by the settings file's order;
   (c) the family launches only if its joint 40-line simulated pass probability is at least 0.80 and, with the null true,
-      its false-pass share is at most 0.0125 and its E_null coverage at least 0.95.
+      its false-pass share is at most 0.0125 plus two Monte Carlo standard errors (false_pass_limit).
 Fewer than two eligible settings, or a failed (c), means no test. Exit code 0 when the family launches, 1 otherwise.
+The amendment struck (c)'s clause "E_null coverage at least 0.95 when the null is true": E_null's true value is then 0,
+the lowest it can take, so its interval contains it only when most lines are censored like the null's, and the clause
+failed by construction whenever most lines cross inside the grid.
 
 The simulation. A world gives each held-out line its true mean contrast on the grid: under the theory, stage 3's contrast
 C(sigma) from stage3_table.json (written beside the predictions by stage3_predict.py); with the null true, the base map's
@@ -24,13 +27,14 @@ the two equal), and the resampled means are taken through resample counts, equal
 data sets come from a stream of their own keyed by the seed, so they are independent of the resampling draws and the
 same in every world and setting.
 
-A data set passes when the upper bound of D's [1.25, 98.75] percentile interval is below 0. E_null's coverage is the
-share of data sets whose 95% percentile interval of E_null contains E_null on the true means, which is 0 when the null
-is true.
+A data set passes when the upper bound of D's [1.25, 98.75] percentile interval is below 0. The Monte Carlo standard
+error of a share is binomial; in false_pass_limit it is taken at the level 0.0125 itself, so the limit is fixed by the
+number of data sets before any simulation runs.
 """
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -49,7 +53,6 @@ SEED = 0
 DATA_STREAM = 1  # the data sets' generator is seeded with (SEED, DATA_STREAM), apart from the resampling draws'
 POWER = 0.80
 FALSE_PASS = ALPHA
-COVERAGE = 0.95
 
 
 def placements(grid: np.ndarray, means: np.ndarray, beyond: int) -> np.ndarray:
@@ -112,22 +115,31 @@ def resampled_errors(values: np.ndarray, counts: np.ndarray, grid: np.ndarray, t
 
 def simulate(curves: np.ndarray, residuals: np.ndarray, theory: np.ndarray, null: np.ndarray, grid: np.ndarray, beyond: int,
              n: int, datasets: int, resamples: int, seed: int) -> dict:  # fmt: skip
-    """Pass and coverage counts over simulated data sets of one world.
+    """Pass counts over simulated data sets of one world.
 
     curves (lines, sigmas): the true mean contrast; residuals (lines, sigmas, base episodes); theory, null (lines,): the
     placed predicted crossings.
     """
     counts = resample_counts(n, resamples, seed)
-    true_e_null = float(np.median(np.abs(np.log(placements(grid, curves, beyond) / null))))
     rng = np.random.default_rng((seed, DATA_STREAM))
-    passes = covered = 0
+    passes = 0
     for _ in range(datasets):
         drawn = rng.integers(residuals.shape[-1], size=n)
         e, e_null = resampled_errors(curves[..., None] + residuals[..., drawn], counts, grid, theory, null, beyond)
         passes += _percentiles(e - e_null, PERCENTILES)[1] < 0
-        low, high = _percentiles(e_null, [2.5, 97.5])
-        covered += low <= true_e_null <= high
-    return {"datasets": datasets, "passes": int(passes), "covered": int(covered)}
+    return {"datasets": datasets, "passes": int(passes)}
+
+
+def false_pass_limit(datasets: int) -> float:
+    """The largest false-pass share, with the null true, at which the family still launches: FALSE_PASS plus two binomial
+    Monte Carlo standard errors at that level over `datasets` data sets (arena/2026-11-29-claim-a-second-test-amendment.md)."""
+    return FALSE_PASS + 2.0 * math.sqrt(FALSE_PASS * (1.0 - FALSE_PASS) / datasets)
+
+
+def launches(joint: dict, null_true: dict) -> bool:
+    """D2(c) as amended: joint simulated power at least POWER, and a false-pass share with the null true at most false_pass_limit."""
+    return (joint["passes"] / joint["datasets"] >= POWER
+            and null_true["passes"] / null_true["datasets"] <= false_pass_limit(null_true["datasets"]))  # fmt: skip
 
 
 def base_cells(base_map: dict, grid: np.ndarray) -> dict[tuple[int, float], tuple[np.ndarray, np.ndarray]]:
@@ -214,11 +226,11 @@ def main() -> int:
     joint = run(family, stage3)
     null_true = run(family, {(*s, *line): cell[0] for s in family for line, cell in base.items()})
     print(f"family {[list(s) for s in family]}: joint pass probability {_share(joint['passes'], DATASETS)}")
-    print(f"null true: false-pass share {_share(null_true['passes'], DATASETS)}; E_null coverage {_share(null_true['covered'], DATASETS)}")
-    ok = (joint["passes"] / DATASETS >= POWER and null_true["passes"] / DATASETS <= FALSE_PASS
-          and null_true["covered"] / DATASETS >= COVERAGE)  # fmt: skip
-    print(("FAMILY LAUNCHES" if ok else "NO TEST") + f": family {[list(s) for s in family]}, needing joint power at least {POWER}, "
-          f"false-pass share at most {FALSE_PASS} and E_null coverage at least {COVERAGE}")  # fmt: skip
+    limit = false_pass_limit(DATASETS)
+    print(f"null true: false-pass share {_share(null_true['passes'], DATASETS)}")
+    ok = launches(joint, null_true)
+    print(("FAMILY LAUNCHES" if ok else "NO TEST") + f": family {[list(s) for s in family]}, needing joint power at least {POWER} and a "
+          f"false-pass share at most {FALSE_PASS} plus two Monte Carlo standard errors at that level, {limit:.4f}")  # fmt: skip
     return 0 if ok else 1
 
 

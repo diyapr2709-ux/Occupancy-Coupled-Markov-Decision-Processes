@@ -1,4 +1,5 @@
-"""Line B's test scorer on synthetic test reports: the primary verdicts and their fixed sentences, the pooled worst, the floor,
+"""Line B's test scorer on synthetic test reports: the primary verdicts and their fixed sentences, the sign-flip test a "lower" or
+"higher" also needs, the pooled worst, the floor,
 the refused equivalences, "both near the reference", the noise-0.2 secondary, the reference rows, the matched arms' Holm reading,
 the flags, the preregistration pins, the refusals and the command line."""
 
@@ -118,6 +119,72 @@ def test_the_primary_verdict_follows_the_95_and_90_percent_intervals(sc, base, s
     assert "the two selections differ" not in line  # the selection's flags only
     assert f"verdict sentence: {sc.VERDICT_SENTENCES[verdict].format(than=sc.COMPARATOR + ', at L*')}" in lines
     assert result["sentence"] == sc.sentence(verdict, False) and "drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*" in result["sentence"]
+
+
+@pytest.mark.parametrize("base, spread, verdict", [(-0.03, 0.002, "lower"), (-0.005, 0.001, "lower, by less than m"), (0.03, 0.002, "higher"),
+                                                   (0.005, 0.001, "higher, by less than m"), (0.0, 0.002, "equivalent"), (0.0, 0.05, "inconclusive")])  # fmt: skip
+def test_where_the_sign_flip_test_agrees_with_the_t_interval_the_verdicts_are_unchanged(sc, base, spread, verdict):
+    selection = _selection()
+    lines, result = _score(sc, selection, _reports(selection, _shifted(base, spread)))
+    flip = result["primary"]["sign_flip"]
+    assert result["verdict"] == verdict == sc.tuned_verdict(result["primary"])
+    assert flip["method"] == "exact over all 2^10 sign vectors" and flip["vectors"] == 1024
+    if base != 0.0:  # every seed's d has the one sign: only the all-plus and all-minus vectors are as extreme
+        assert flip["p"] == 2 / 1024
+    else:  # d alternates +-spread with mean exactly 0, so every sign vector is as extreme; equivalence and inconclusive do not read it
+        assert flip["p"] == 1.0
+    assert not any("refused" in flag for flag in result["flags"])
+    (line,) = [line for line in lines if line.startswith("primary (noise 0")]
+    assert f"; paired sign-flip test p = {flip['p']:.4g} (exact over all 2^10 sign vectors) -> {verdict}" in line
+
+
+@pytest.mark.parametrize("word, side", [("lower", "below"), ("higher", "above")])
+def test_a_skewed_d_whose_t_interval_excludes_0_where_the_sign_flip_test_does_not_reject_is_inconclusive(sc, word, side):
+    """The skew pooled-worst imputation gives: the comparator diverged on 4 of 10 seeds, d = 0.03 there, +-0.001 elsewhere."""
+    worse = "sac" if word == "lower" else "oc-sac"
+
+    def rate(variant, sigma, k):
+        if k < 4:
+            return None if variant == worse and sigma == 0.0 else 0.37  # the diverged run takes the pooled worst, uniform's 0.40
+        if variant == worse:
+            return 0.33
+        return 0.329 if k < 7 else 0.331
+
+    selection = _selection()
+    lines, result = _score(sc, selection, _reports(selection, rate, {"matched-oc-sac": _shifted(-0.03, 0.002), "matched-sac": _shifted(-0.02, 0.002)}))
+    sign = -1.0 if word == "lower" else 1.0
+    d = np.array([0.03] * 4 + [0.001] * 3 + [-0.001] * 3) * sign
+    np.testing.assert_allclose(result["primary"]["d"], d, atol=1e-12)
+    assert sc.tuned_verdict(result["primary"]) == word  # the t-interval alone excludes 0, outside the margin
+    half = 2.262157 * np.std(d, ddof=1) / np.sqrt(10)
+    assert abs(np.mean(d)) > half  # the 95% t-interval excludes 0
+    signs = np.array(np.meshgrid(*[[-1.0, 1.0]] * 10)).reshape(10, -1).T
+    p = np.mean(np.abs(signs @ d) >= abs(d.sum()) - 1e-12)  # 84 of the 1024 sign vectors, independently enumerated
+    assert result["primary"]["sign_flip"]["p"] == pytest.approx(p) == 84 / 1024 and p > 0.05
+    reason = (f"{word} refused: the 95% t-interval lies {side} 0 but the paired sign-flip test does not reject at 0.05 "
+              f"(p = {p:.4g}, exact over all 2^10 sign vectors)")  # fmt: skip
+    assert result["verdict"] == "inconclusive" and result["flags"][-1] == reason
+    (line,) = [line for line in lines if line.startswith("primary (noise 0")]
+    assert line.endswith(f"-> inconclusive; {reason}")
+    assert result["sentence"] == sc.sentence("inconclusive", False) and "the paired sign-flip test does not reject at 0.05" in result["sentence"]
+    assert result["matched"]["reading"] is None  # the attribution waits for a lower or higher verdict, which this is not
+
+
+def test_the_sign_flip_test_enumerates_up_to_2_16_sign_vectors_and_draws_100_000_above(sc):
+    import itertools
+
+    d = [0.013, -0.002, 0.007, 0.0005, -0.011, 0.004]
+    brute = np.mean([abs(np.dot(s, d)) >= abs(sum(d)) - 1e-12 for s in itertools.product((-1.0, 1.0), repeat=len(d))])
+    assert sc.sign_flip(d)["p"] == pytest.approx(brute) and sc.sign_flip(d)["vectors"] == 64
+    assert sc.sign_flip([0.1, 0.1, -0.1, 0.1])["p"] == 10 / 16  # sums equal up to rounding count as ties: |sum| >= 0.2 on 10 of 16
+    assert sc.sign_flip([0.0] * 5)["p"] == 1.0
+    exact = sc.sign_flip([0.01] * 16)
+    assert exact == {"p": 2 / 2**16, "method": "exact over all 2^16 sign vectors", "vectors": 2**16}
+    drawn = sc.sign_flip([0.01] * 17)
+    signs = np.random.default_rng(0).choice([-1.0, 1.0], size=(100_000, 17))
+    extreme = int(np.sum(np.abs(signs @ np.full(17, 0.01)) >= 0.17 - 1e-12))
+    assert drawn == {"p": (1 + extreme) / 100_001, "method": "100 000 random sign vectors, seed 0", "vectors": 100_000}
+    assert sc.sign_flip([0.01] * 17) == drawn  # seeded, so repeatable
 
 
 def test_one_fixed_sentence_per_verdict_and_the_rider_where_step_1_resolved_more_coarsely_than_m(sc):

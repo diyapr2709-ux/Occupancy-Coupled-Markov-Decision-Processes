@@ -26,10 +26,10 @@
 #
 # Run on the cluster's login node from a clone checked out at the val commit, with the virtual environment that ran
 # step 1's cluster reports. Before any job is submitted it refuses unless: HEAD is the locked commit and the code
-# (ocmdp/, experiments/, tools/, pyproject.toml, seeds.yaml) is clean; the training library is step 1's and only the
-# line-B scripts and the step-1 and step-2 checks changed under experiments/ since (CHANGEABLE below), so L* qualifies
-# for the val commit; step 1's stored printout is CONVERGED at the given L*; step 2's stored printout passed without
-# asking to widen the fixed grid upward or downward, on all 19 step-1 configurations at that L* and nothing else
+# (ocmdp/, experiments/, tools/, pyproject.toml, seeds.yaml) is clean; what a val job executes is step 1's code but for
+# train_agent.py's tested changes (CODE_RULE below), so L* qualifies for the val commit; step 1's stored printout is
+# CONVERGED at the given L*; step 2's stored printout passed without asking to widen the fixed grid upward or
+# downward, on all 19 step-1 configurations at that L* and nothing else
 # (experiments/val_selection.py, check_step2); no val job at this L* was submitted before, by its submission records
 # and by the queue; and today's ledger in the main checkout has room for every job.
 #
@@ -63,15 +63,15 @@ PARTITION=${OCMDP_SLURM_PARTITION:-standard}
 DESIGN=2026-11-30
 STEP1_HEAD=runs/train/launches/step1_2026_11_30/head  # the record of the commit step 1 trained at
 STEP1_COMMIT=c6cd08c759470cf08805bfe85e2b84aa5c294e43
-LIBRARY=(ocmdp pyproject.toml seeds.yaml)  # the training library every run imports or reads besides experiments/
-# The only paths under experiments/ that may differ from step 1's commit; every other change there, and any change to
-# LIBRARY, is refused. L* carries over to the val commit because train_agent.py's two changes since leave training and
-# a correct fingerprint as they were: training without a per-agent override was shown bit-identical to c6cd08c
-# (tests/test_per_agent_overrides.py; decisions/2026-11-29.md), and the installed-package list, now scanned until two
-# scans agree, reads as c6cd08c's on a correct read (tests/test_installed_distributions.py). check_dev_protocol.py and
-# step1_designs.json implement the step-1 and step-2 checks, design 2026-11-30b's platform rule included; they and the
-# other two scripts train nothing.
-CHANGEABLE=(experiments/train_agent.py experiments/val_selection.py experiments/check_dev_protocol.py experiments/step1_designs.json experiments/score_line_b.py)
+# The code rule, a rule on what a val job executes: CODE_RULE refuses unless the training library (ocmdp/,
+# pyproject.toml, seeds.yaml) and every repository module experiments/train_agent.py imports at HEAD, directly or
+# transitively, equal step 1's commit. It computes that import closure from HEAD's files each time it runs. Every other
+# file under experiments/ (the step-1 and step-2 checks, the line-B scripts, the Claim A analysis) may differ: no val
+# job imports it. train_agent.py may differ because its two changes since leave training and a correct fingerprint as
+# they were: training without a per-agent override was shown bit-identical to c6cd08c (tests/test_per_agent_overrides.py;
+# decisions/2026-11-29.md), and the installed-package list, now scanned until two scans agree, reads as c6cd08c's on a
+# correct read (tests/test_installed_distributions.py). tools/after_step1_decision.sh runs the same CODE_RULE.
+CODE_RULE=tools/val_code_rule.py
 FIRST_VAL=$(grep -E '^val:' seeds.yaml | grep -oE '[0-9]+' | head -n 1)
 SEEDS=$(seq "$FIRST_VAL" $((FIRST_VAL + 9)) | tr '\n' ' ')
 SIGMAS="0.0 0.2"
@@ -109,17 +109,7 @@ require_locked_clean() {  # the selection refuses reports from uncommitted code 
   fi
   [ "$(cat "$STEP1_HEAD" 2>/dev/null)" = "$STEP1_COMMIT" ] || { echo "refused: $STEP1_HEAD does not record step 1's commit $STEP1_COMMIT" >&2; exit 2; }
   git cat-file -e "$STEP1_COMMIT^{commit}" 2>/dev/null || { echo "refused: step 1's commit $STEP1_COMMIT is not in this clone" >&2; exit 2; }
-  if ! git diff --quiet "$STEP1_COMMIT" HEAD -- "${LIBRARY[@]}"; then  # L* is qualified for step 1's training library only
-    echo "refused: the training library (${LIBRARY[*]}) differs from step 1's commit $STEP1_COMMIT" >&2; exit 2
-  fi
-  local changed path
-  changed=$(git diff --name-only "$STEP1_COMMIT" HEAD -- experiments)
-  for path in $changed; do
-    case " ${CHANGEABLE[*]} " in
-      *" $path "*) ;;
-      *) echo "refused: $path differs from step 1's commit $STEP1_COMMIT; under experiments/ only ${CHANGEABLE[*]} may" >&2; exit 2 ;;
-    esac
-  done
+  "$PY" "$CODE_RULE" "$STEP1_COMMIT" HEAD || exit 2  # L* is qualified for what a val job executes at step 1's commit only
 }
 
 require_verdicts() {  # L*; val starts only once step 1 converged at that length and step 2 passed, without widening, on the 19 configurations at it

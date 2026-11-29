@@ -23,9 +23,9 @@
 # experiments/score_line_b.py) runs from a new clone at HEAD beside the step-1 clone, never from the step-1 clone,
 # which stays at step 1's commit. Both refuse unless check-a's printouts are a CONVERGED step 1 under 2026-11-30b and
 # a step 2 under 2026-11-30b that passed without widening on the 19 configurations at L*, judged by val_selection.py's
-# own functions as the launcher judges them, and unless HEAD meets the launcher's code rule (its training library
-# equals step 1's commit, and under experiments/ only its CHANGEABLE files differ), read from the launcher so the two
-# cannot disagree.
+# own functions as the launcher judges them, and unless HEAD meets the launcher's code rule (the training library and
+# every repository module experiments/train_agent.py imports equal step 1's commit, train_agent.py itself excepted),
+# run as the launcher's CODE_RULE with the launcher's STEP1_COMMIT, so the two cannot disagree.
 # They print commands and run none of them.
 #
 # Values that name a host, an allocation or a cluster directory stay out of this file and come from the operator:
@@ -216,7 +216,7 @@ check_a() {
   return "$status"
 }
 
-launcher_words() { sed -n "s/^$1=(\([^)]*\)).*/\1/p" "$LAUNCHER"; }  # the words of one array the val launcher defines
+launcher_value() { sed -n "s/^$1=\([^[:space:]]*\).*/\1/p" "$LAUNCHER"; }  # the value of one variable the val launcher defines
 
 val_gate() {  # "L*|design|configurations" once step 1 and step 2 pass the gate tools/launch_val_selection.sh applies
   PYTHONPATH="$ROOT:$ROOT/experiments" "$PY" - "$STEP1_OUT" "$STEP2_OUT" <<'EOF'
@@ -240,25 +240,17 @@ require_val_ready() {  # sets LSTAR, NCELLS, SHA, STEP1_COMMIT: the launcher's g
   require_python
   require_clean_head
   require_design
-  local out summary design library changeable path
+  local out summary design rule
   for out in "$STEP1_OUT" "$STEP2_OUT"; do [ -f "$out" ] || refuse "no $out; run check-a first"; done
   summary=$(val_gate) || exit 2
   IFS='|' read -r LSTAR design NCELLS <<<"$summary"
   [ "$design" = "$DESIGN" ] || refuse "$STEP1_OUT is a verdict under design $design, not $DESIGN"
-  STEP1_COMMIT=$(sed -n 's/^STEP1_COMMIT=\([0-9a-f]\{40\}\).*/\1/p' "$LAUNCHER")
-  library=$(launcher_words LIBRARY)
-  changeable=$(launcher_words CHANGEABLE)
-  [ -n "$STEP1_COMMIT" ] && [ -n "$library" ] && [ -n "$changeable" ] || refuse "$LAUNCHER does not define STEP1_COMMIT, LIBRARY and CHANGEABLE as read here"
+  STEP1_COMMIT=$(launcher_value STEP1_COMMIT)
+  rule=$(launcher_value CODE_RULE)
+  [[ $STEP1_COMMIT =~ ^[0-9a-f]{40}$ ]] && [ -f "$rule" ] || refuse "$LAUNCHER does not define STEP1_COMMIT and CODE_RULE as read here"
   git merge-base --is-ancestor "$STEP1_COMMIT" HEAD || refuse "step 1's commit $STEP1_COMMIT is not an ancestor of HEAD, so a bundle of HEAD would lack it"
   [ "$(git show "HEAD:$LAUNCH/head" 2>/dev/null)" = "$STEP1_COMMIT" ] || refuse "HEAD's $LAUNCH/head does not record step 1's commit $STEP1_COMMIT"
-  # shellcheck disable=SC2086  # the launcher's own path lists
-  git diff --quiet "$STEP1_COMMIT" HEAD -- $library || refuse "the training library ($library) differs from step 1's commit $STEP1_COMMIT"
-  for path in $(git diff --name-only "$STEP1_COMMIT" HEAD -- experiments); do
-    case " $changeable " in
-      *" $path "*) ;;
-      *) refuse "$path differs from step 1's commit $STEP1_COMMIT; under experiments/, $LAUNCHER lets only $changeable differ" ;;
-    esac
-  done
+  "$PY" "$rule" "$STEP1_COMMIT" HEAD >&2 || exit 2  # its refusals name each file; its summary goes to stderr, off the printed commands
   SHA=$(git rev-parse HEAD)
 }
 

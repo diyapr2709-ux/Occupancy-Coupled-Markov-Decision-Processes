@@ -32,10 +32,16 @@ noise level), decisions/2026-11-26.md). On the two-sided 95% t-interval of mean 
 upper end is below 0, "higher" if its lower end is above 0; otherwise "equivalent" if the 90%
 interval lies inside (-m, m); otherwise "inconclusive"; "lower" or "higher" with the 90% interval
 inside the margin reads "lower, by less than m" or "higher, by less than m". Lower means OC-SAC
-fails less. "Equivalent" is refused unless the val selection's bias bound passed (max_i B_i >= m,
-read from its result; otherwise the verdict is "not tested") and unless both agents diverged on
-at most a(n) = max(1, floor(n / 10)) of the n test seeds (otherwise "inconclusive": the
-pooled-worst imputation sets d = 0 on such a seed); the count is printed. A verdict whose 90%
+fails less. "Lower" or "higher", in either form, also needs the two-sided paired sign-flip
+randomisation test of the per-seed d (sign_flip) to reject at the t-interval's level, 0.05; where
+the t-interval excludes 0 and the sign-flip test does not reject, the verdict is "inconclusive" and
+the verdict line names the reason (decisions/2026-11-29.md, "Claim B literature pass": t-intervals
+over-reject under the skew the pooled-worst imputation can give d). The sign-flip test is exact
+over all 2^n sign vectors when n <= 16, and otherwise uses 100 000 random sign vectors at seed 0.
+"Equivalent" is refused unless the val selection's bias bound passed (max_i B_i >= m, read from
+its result; otherwise the verdict is "not tested") and unless both agents diverged on at most
+a(n) = max(1, floor(n / 10)) of the n test seeds (otherwise "inconclusive": the pooled-worst
+imputation sets d = 0 on such a seed); the count is printed. A verdict whose 90%
 interval lies inside the margin, where both agents' lower 95% bounds on their mean share of the
 replanner's gain at noise 0 reach 0.9, says "both near the reference". The verdict line carries
 the selection's flags: selections that differ in critic construction, any selection step 1 did
@@ -85,6 +91,9 @@ from val_selection import (BASELINE_TOLERANCE, CONFIGURATION_KEYS, INSTANCE, MAR
                            floor_line, paired_values, t_cdf)  # fmt: skip
 
 LEVEL = 0.05  # each two-sided test, and the family-wise level of the matched arms' Holm step-down
+SIGN_FLIP_EXACT_MAX_N = 16  # up to 2^16 sign vectors the sign-flip test enumerates them all
+SIGN_FLIP_DRAWS = 100_000  # random sign vectors above that
+SIGN_FLIP_SEED = 0
 NEAR_REFERENCE = 0.9  # D4: the lower 95% bound on both agents' share of the replanner's gain above which an equivalence says so
 TREATMENT_COST = ("at equal treatment cost: not tested; every policy gives one drug per quarter by construction and no drug cost is modelled "
                   "(D6); the claim's wording is the owner's")  # fmt: skip
@@ -101,7 +110,8 @@ VERDICT_SENTENCES = {
     "equivalent": ("OC-SAC and {than}, are equivalent within m = 0.01 in the stochastic policy's expected failure rate: the 90% interval of the mean "
                    "paired difference lies inside (-0.01, 0.01) and its 95% interval contains 0."),
     "inconclusive": ("OC-SAC against {than} is inconclusive: the 95% interval of the mean paired difference in expected failure rate contains 0 and "
-                     "its 90% interval is not inside (-0.01, 0.01), or an equivalence was refused."),
+                     "its 90% interval is not inside (-0.01, 0.01), or that 95% interval excludes 0 and the paired sign-flip test does not reject "
+                     "at 0.05, or an equivalence was refused."),
     "not tested": ("OC-SAC against {than} is not tested: a preregistered condition for the test does not hold (U - R at least 2m at noise 0 on the "
                    "val and the test baselines; max_i B_i at least m at the val selections)."),
 }  # fmt: skip
@@ -228,6 +238,31 @@ def contrast(report: dict, sigma: float, seeds: list[int]) -> dict:
     p = 2.0 * (1.0 - t_cdf(abs(out["mean"]) / (sd / math.sqrt(n)), n - 1)) if sd > 0 else (0.0 if out["mean"] != 0 else 1.0)
     return out | {"n": n, "ci90": tost["ci90"], "inside_margin": tost["equivalent"], "p": p,
                   "probability_oc_sac_fails_less": probability_of_improvement(oc, sac), "seeds_oc_sac_lower": int(np.sum(np.asarray(out["d"]) < 0))}  # fmt: skip
+
+
+def sign_flip(d: list[float]) -> dict:
+    """Two-sided paired sign-flip randomisation test of mean d against 0: the share of sign vectors s with |sum(s d)| >= |sum(d)|.
+
+    Under the null each seed's difference is symmetric about 0, so flipping its sign leaves the
+    distribution of d unchanged. Up to n = SIGN_FLIP_EXACT_MAX_N every one of the 2^n sign vectors
+    is enumerated and p is the exact share. Above it, SIGN_FLIP_DRAWS random sign vectors from
+    numpy's default generator at SIGN_FLIP_SEED are drawn and the observed vector is counted among
+    them, p = (1 + extreme draws) / (1 + draws), so p is never 0 and the test keeps its level. A
+    statistic short of the observed one by at most 1e-10 times sum |d| counts as extreme, so that
+    sums equal up to rounding are counted as ties.
+    """
+    values = np.asarray(d, dtype=float)
+    n = len(values)
+    observed = abs(float(values.sum()))
+    tolerance = 1e-10 * float(np.abs(values).sum())
+    if n <= SIGN_FLIP_EXACT_MAX_N:
+        signs = 1.0 - 2.0 * ((np.arange(2**n)[:, None] >> np.arange(n)) & 1)
+        extreme = int(np.sum(np.abs(signs @ values) >= observed - tolerance))
+        return {"p": extreme / 2**n, "method": f"exact over all 2^{n} sign vectors", "vectors": 2**n}
+    signs = np.random.default_rng(SIGN_FLIP_SEED).choice([-1.0, 1.0], size=(SIGN_FLIP_DRAWS, n))
+    extreme = int(np.sum(np.abs(signs @ values) >= observed - tolerance))
+    draws = f"{SIGN_FLIP_DRAWS:,}".replace(",", " ")
+    return {"p": (1 + extreme) / (1 + SIGN_FLIP_DRAWS), "method": f"{draws} random sign vectors, seed {SIGN_FLIP_SEED}", "vectors": SIGN_FLIP_DRAWS}
 
 
 def both_diverged(report: dict, sigma: float, seeds: list[int]) -> int:
@@ -362,15 +397,20 @@ def score(selection: dict, reports: list[dict], digests: dict[str, str], own: st
     agents = {variant: {str(s): agent_row(primary, variant, s, seeds) for s in SIGMAS} for variant in VARIANTS}
     references = {label: {str(s): reference_row(primary, prefix, s) for s in SIGMAS} for label, prefix in REFERENCES.items()}
     tuned = contrast(primary, 0.0, seeds)
+    tuned["sign_flip"] = sign_flip(tuned["d"])
     verdict = tuned_verdict(tuned)
     both, allowed = both_diverged(primary, 0.0, seeds), allowance(len(seeds))
     refused = None
-    if verdict == "equivalent" and (selection.get("bias_bound") or {}).get("passes") is not True:
-        verdict, refused = "not tested", "the val selection's bias bound did not pass (max_i B_i >= m)"
+    if verdict.startswith(("lower", "higher")) and tuned["sign_flip"]["p"] > LEVEL:
+        side = "below" if verdict.startswith("lower") else "above"
+        verdict, refused = "inconclusive", (f"{verdict} refused: the 95% t-interval lies {side} 0 but the paired sign-flip test does not reject at "
+                                            f"{LEVEL:g} (p = {tuned['sign_flip']['p']:.4g}, {tuned['sign_flip']['method']})")  # fmt: skip
+    elif verdict == "equivalent" and (selection.get("bias_bound") or {}).get("passes") is not True:
+        verdict, refused = "not tested", "equivalent refused: the val selection's bias bound did not pass (max_i B_i >= m)"
     elif verdict == "equivalent" and both > allowed:
-        verdict, refused = "inconclusive", f"both agents diverged on {both} test seeds, more than a(n) = {allowed}"
+        verdict, refused = "inconclusive", f"equivalent refused: both agents diverged on {both} test seeds, more than a(n) = {allowed}"
     near = tuned["inside_margin"] and all(agents[v]["0.0"]["share_ci95"][0] >= NEAR_REFERENCE for v in VARIANTS)
-    flags = (["both near the reference"] if near else []) + arms["primary"]["flags"] + ([f"equivalent refused: {refused}"] if refused else [])
+    flags = (["both near the reference"] if near else []) + arms["primary"]["flags"] + ([refused] if refused else [])
     lines.append(f"m = {MARGIN:g} is {MARGIN / floor['uniform_minus_replanner']:.3f} of U - R at noise 0")
     lines.append("each agent at its val selection (" + ", ".join(f"{v}: {selection['chosen'][v]}" for v in VARIANTS) + "), own statistics, "
                  "beside the tuned-cycling and myopic-greedy references on the same episodes:")  # fmt: skip
@@ -379,8 +419,8 @@ def score(selection: dict, reports: list[dict], digests: dict[str, str], own: st
         lines += [_agent_line(f"reference {label} ({r[sigma]['name']})", sigma, r[sigma]) for label, r in references.items()]
     lines.append(f"both agents diverged on {both} of {len(seeds)} primary test seeds at noise 0, a(n) = max(1, floor(n / 10)) = {allowed}: "
                  f"an equivalence needs at most a(n), since the pooled-worst imputation sets d = 0 on such a seed")  # fmt: skip
-    lines.append(f"primary (noise 0, two-sided 95% t-interval, equivalence margin m): {_difference_line(tuned)} -> {verdict}"
-                 + "".join(f"; {flag}" for flag in flags))  # fmt: skip
+    lines.append(f"primary (noise 0, two-sided 95% t-interval, equivalence margin m): {_difference_line(tuned)}; paired sign-flip test "
+                 f"p = {tuned['sign_flip']['p']:.4g} ({tuned['sign_flip']['method']}) -> {verdict}" + "".join(f"; {flag}" for flag in flags))  # fmt: skip
     lines.append(f"verdict sentence: {sentence(verdict, coarse)}")
     secondary = contrast(primary, 0.2, seeds)
     lines.append(f"secondary (noise 0.2, against the every-quarter replanner; L* is qualified at noise 0 only, so no verdict): {_difference_line(secondary)}")

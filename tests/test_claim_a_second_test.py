@@ -168,8 +168,7 @@ def test_with_the_null_true_the_false_pass_share_is_near_the_level():
     out = power.simulate(*power.world([setting], truth, base, theory, null, grid, 1), grid, 1, 200, datasets, 1000, 0)
     level = power.FALSE_PASS
     assert abs(out["passes"] / datasets - level) <= 3 * math.sqrt(level * (1 - level) / datasets)
-    # E_null's true value, 0, is the edge of its support: with every line crossing inside the grid no interval reaches it
-    assert out["covered"] == 0
+    assert set(out) == {"datasets", "passes"}  # the struck E_null coverage clause is not computed
     tie = power.simulate(*power.world([setting], truth, base, null, null, grid, 1), grid, 1, 200, 50, 200, 0)
     assert tie["passes"] == 0  # the null scored as the theory ties with itself and fails
 
@@ -223,9 +222,9 @@ def test_the_gate_ranks_by_power_then_count_then_order_and_prints_no_crossing(tm
         f"kappa 0.05, delta 0.0125, horizon 40: pass probability 1.0000 {every}",
         f"kappa 0.4, delta 0.2, horizon 40: pass probability 1.0000 {every}",
         f"family [[0.4, 0.2, 40], [0.05, 0.0125, 40]]: joint pass probability 1.0000 {every}",  # tied in power, so by count
-        f"null true: false-pass share 0.0000 (Monte Carlo SE 0.0000; 0 of 40 data sets); E_null coverage 1.0000 {every}",
-        "FAMILY LAUNCHES: family [[0.4, 0.2, 40], [0.05, 0.0125, 40]], needing joint power at least 0.8, "
-        "false-pass share at most 0.0125 and E_null coverage at least 0.95",
+        "null true: false-pass share 0.0000 (Monte Carlo SE 0.0000; 0 of 40 data sets)",
+        "FAMILY LAUNCHES: family [[0.4, 0.2, 40], [0.05, 0.0125, 40]], needing joint power at least 0.8 and a "
+        "false-pass share at most 0.0125 plus two Monte Carlo standard errors at that level, 0.0476",  # 0.0125 + 2 sqrt(0.0125 x 0.9875 / 40)
     ]
     assert code == 0 and "0.33" not in "\n".join(out)
 
@@ -237,11 +236,36 @@ def test_the_gate_stops_with_fewer_than_two_eligible_settings_or_a_failed_calibr
     code, out = _gate(monkeypatch, capsys, _gate_files(one, lambda s: 0.01 + s, [(A, lambda d, lam: FAR), (C, lambda d, lam: near)]))
     assert code == 1 and out[-1] == "NO TEST: 1 setting(s) with at least 15 of 20 lines discriminating, 2 needed"
     assert not any("probability" in line for line in out)
+    # every base line crosses inside the grid: the struck E_null coverage clause failed such a family by construction
     inside = tmp_path / "inside"
     inside.mkdir()
-    code, out = _gate(monkeypatch, capsys, _gate_files(inside, lambda s: s - 0.15, [(A, lambda d, lam: FAR), (B, lambda d, lam: FAR)]))
-    assert code == 1 and "joint pass probability 1.0000" in out[-3]
-    assert "E_null coverage 0.0000" in out[-2] and out[-1].startswith("NO TEST: family")
+    files = _gate_files(inside, lambda s: s - 0.15, [(A, lambda d, lam: FAR), (B, lambda d, lam: FAR)])
+    code, out = _gate(monkeypatch, capsys, files)
+    assert code == 0 and "joint pass probability 1.0000" in out[-3] and out[-2].startswith("null true: false-pass share 0.0000")
+    assert out[-1].startswith("FAMILY LAUNCHES") and not any("coverage" in line for line in out)
+    power, real = _module("claim_a_power"), _module("claim_a_power").simulate
+
+    def rigged(false_passes):  # the true simulation, with the null-true world's pass count set; only that world's curves are not FAR
+        def simulate(curves, *rest):
+            out = real(curves, *rest)
+            return out if np.allclose(curves, FAR) else out | {"passes": false_passes}
+        return simulate
+
+    for false_passes, launched in ((1, True), (2, False)):  # 1 and 2 of 40 against the limit 0.0476
+        monkeypatch.setattr(power, "simulate", rigged(false_passes))
+        code, out = _gate(monkeypatch, capsys, files)
+        assert (code == 0) is launched and out[-2].startswith(f"null true: false-pass share {false_passes / 40:.4f}")
+        assert out[-1].startswith("FAMILY LAUNCHES" if launched else "NO TEST: family")
+
+
+def test_the_amended_calibration_is_a_false_pass_share_at_most_the_level_plus_two_monte_carlo_errors_there():
+    power = _module("claim_a_power")
+    assert not hasattr(power, "COVERAGE") and power.FALSE_PASS == 0.0125
+    assert power.false_pass_limit(400) == pytest.approx(0.0125 + 2 * math.sqrt(0.0125 * 0.9875 / 400))  # 0.02361
+    powered = {"passes": 320, "datasets": 400}
+    assert power.launches(powered, {"passes": 9, "datasets": 400})  # 0.0225
+    assert not power.launches(powered, {"passes": 10, "datasets": 400})  # 0.025
+    assert not power.launches({"passes": 319, "datasets": 400}, {"passes": 0, "datasets": 400})  # power below 0.80
 
 
 # ---------------------------------------------------------------- the D5 scorer
@@ -305,8 +329,8 @@ def test_the_d5_scorer_cli_passes_a_theory_that_places_the_crossing_and_needs_th
 # ---------------------------------------------------------------- the sweep's --first-episode
 
 
-def _sweep(out: Path, *extra: str) -> tuple[dict, dict]:
-    done = subprocess.run([sys.executable, "experiments/sweep_phase_diagram.py", "--tier", "dev", "--delays", "0", "--lams", "0.5",
+def _sweep(out: Path, *extra: str, script: str = "experiments/sweep_phase_offset.py") -> tuple[dict, dict]:
+    done = subprocess.run([sys.executable, script, "--tier", "dev", "--delays", "0", "--lams", "0.5",
                            "--sigmas", "0.1", "--horizon", "4", "--episodes", "2", "--workers", "1", *extra, "--out", str(out)],
                           cwd=ROOT, capture_output=True, text=True, timeout=600)  # fmt: skip
     assert done.returncode == 0, done.stdout + done.stderr
@@ -315,25 +339,34 @@ def _sweep(out: Path, *extra: str) -> tuple[dict, dict]:
     return json.loads(report.read_text(encoding="utf-8")), json.loads(record.read_text(encoding="utf-8"))
 
 
-def test_the_sweeps_default_first_episode_is_the_tiers_first_seed_as_before(tmp_path):
+def test_the_pinned_sweep_is_byte_identical_to_the_version_the_first_test_pins():
+    """The first test's preregistrations pin experiments/sweep_phase_diagram.py by SHA-256; the offset lives in a wrapper."""
+    import hashlib
+
+    digest = hashlib.sha256((ROOT / "experiments" / "sweep_phase_diagram.py").read_bytes()).hexdigest()
+    assert digest == "5d964989fe715cc63ed30ea4a5bc22775e5c2fa093c1b826db41f497ac423bb8"
+
+
+def test_the_offset_sweep_defaults_to_the_tiers_first_seed_and_shifts_by_first_episode(tmp_path):
     from ocmdp.eval.seeds import eval_seed
 
+    plain, plain_record = _sweep(tmp_path / "plain", script="experiments/sweep_phase_diagram.py")
     default, record = _sweep(tmp_path / "default")
-    assert default["evaluation_episode_seeds"] == [eval_seed(0), eval_seed(1)]  # the tier's start, dev's 0
-    assert "first_episode" not in default["args"] and "first_episode" not in record["args"]  # the arguments recorded as before
-    explicit, _ = _sweep(tmp_path / "explicit", "--first-episode", "0")
-    assert explicit["evaluation_episode_seeds"] == default["evaluation_episode_seeds"]
-    assert [r["expected_failure_rate"] for r in explicit["results"]] == [r["expected_failure_rate"] for r in default["results"]]
-    shifted, record = _sweep(tmp_path / "shifted", "--first-episode", "1")
+    assert default["evaluation_episode_seeds"] == plain["evaluation_episode_seeds"] == [eval_seed(0), eval_seed(1)]  # dev's start, 0
+    def own(args: dict) -> dict:  # the sweep's own arguments, apart from the output directory each run is given
+        return {k: v for k, v in args.items() if k != "out"}
+
+    assert own(default["args"]) == own(plain["args"]) and own(record["args"]) == own(plain_record["args"])
+    assert [r["expected_failure_rate"] for r in default["results"]] == [r["expected_failure_rate"] for r in plain["results"]]
+    shifted, _ = _sweep(tmp_path / "shifted", "--first-episode", "1")
     assert shifted["evaluation_episode_seeds"] == [eval_seed(1), eval_seed(2)]
-    assert shifted["args"]["first_episode"] == 1 == record["args"]["first_episode"]
     rates = {r["policy"]: r["expected_failure_rate"] for r in default["results"]}
     assert all(rates[r["policy"]][1] == r["expected_failure_rate"][0] for r in shifted["results"])  # one seed, one episode
 
 
 @pytest.mark.parametrize("first", ["-1", "99", "100"])
-def test_the_sweep_refuses_a_first_episode_that_leaves_the_tier(first, tmp_path):
-    done = subprocess.run([sys.executable, "experiments/sweep_phase_diagram.py", "--tier", "dev", "--episodes", "2", "--first-episode", first,
+def test_the_offset_sweep_refuses_a_first_episode_that_leaves_the_tier(first, tmp_path):
+    done = subprocess.run([sys.executable, "experiments/sweep_phase_offset.py", "--tier", "dev", "--episodes", "2", "--first-episode", first,
                            "--out", str(tmp_path)], cwd=ROOT, capture_output=True, text=True, timeout=300)  # fmt: skip
     assert done.returncode == 2 and "--first-episode" in done.stderr and "[0, 99]" in done.stderr
     assert not list(tmp_path.iterdir())

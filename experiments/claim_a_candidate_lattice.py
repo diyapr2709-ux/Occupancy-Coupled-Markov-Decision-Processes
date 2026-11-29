@@ -46,9 +46,10 @@ PURPOSE = (
     "eligible setting's pass probability under the theory at n = 200 (stage 3's contrast as the true curve, the base map's "
     "per-episode residuals of the same cell as noise, 400 data sets, 2000 inner resamples, seed 0), and the family is the "
     "two most probable, ties by count, then by this file's order; (c) the family launches only if its joint 40-line "
-    "simulated power is at least 0.80 and, with the null true, its false-pass share is at most 0.0125 and its E_null "
-    "coverage at least 0.95. Fewer than two eligible settings, or a failed (c), means no test, reported as such; there is "
-    "never a third candidate round."
+    "simulated power is at least 0.80 and, with the null true, its false-pass share is at most 0.0125 plus two Monte "
+    "Carlo standard errors (arena/2026-11-29-claim-a-second-test-amendment.md struck the clause on E_null's coverage). "
+    "Fewer than two eligible settings, or a failed (c), means no test, reported as such; there is never a third "
+    "candidate round."
 )
 NOTE = (
     "the 20 (delay, lam) lines and the sigma grid are those of the pinned base map "

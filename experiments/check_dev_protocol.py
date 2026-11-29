@@ -72,9 +72,10 @@ two reports of the same instance, condition, length and temperature setting:
   are not that design's (configuration, instance and length), and under the
   probe-set-arithmetic rule the jobs count as one platform when their recorded fingerprint
   fields, each reproducing its own job's fingerprint, are equal in every field but `platform`
-  and `distributions_sha256`; a report records its launch's fingerprint without the fields,
-  so that fingerprint must be one of the jobs'. The jobs off the most common job fingerprint
-  are printed as notes with their count. Without a design, or under another platform rule,
+  and `distributions_sha256`. The jobs off the most common job fingerprint are printed as
+  notes with their count. The launch-driver fingerprints a report records are not compared,
+  as step 1's probe-set rules do not compare them; their count is printed as a note.
+  Without a design, or under another platform rule,
   every job and launch carries one fingerprint. It also reports, without failing, how far above each
   agent's computed entropy floor its lowest-entropy run sits (a correct agent whose optimum
   rotates over classes never visits the floor, which is a property of the policy class and
@@ -604,10 +605,10 @@ def _one_platform_arithmetic(reports: list[dict]) -> tuple[bool, list[str]]:
     """Whether step 2's jobs and launches are one platform under the probe-set-arithmetic rule, and the lines that say so.
 
     Every job's recorded fields must reproduce its own fingerprint (_arithmetic_fields) and
-    be equal across jobs, so the jobs' fingerprints differ in ARITHMETIC_IGNORED alone. A
-    report stores its launch's fingerprint without the fields, so it must be a job's. The
+    be equal across jobs, so the jobs' fingerprints differ in ARITHMETIC_IGNORED alone. The
     jobs off the most common job fingerprint (ties to the lower hash) are the ones the rule
-    admits, and are noted.
+    admits, and are noted. The launch-driver fingerprints, which a report stores without
+    their fields, are counted in a note and not compared, as in step 1's probe-set rules.
     """
     jobs = [run for report in reports for run in report["runs"] if "fingerprint" in run.get("host", {})]
     fields = [_arithmetic_fields(run["host"]["fingerprint"]) for run in jobs]
@@ -617,11 +618,12 @@ def _one_platform_arithmetic(reports: list[dict]) -> tuple[bool, list[str]]:
             classes.append(own)
     counts = Counter(run["host"]["fingerprint"]["platform_fingerprint"] for run in jobs)
     unreproduced = sum(own is None for own in fields)
-    unmatched = {report.get("platform_fingerprint") for report in reports} - set(counts)
-    if unreproduced or len(classes) != 1 or unmatched:
+    recorded = [report["platform_fingerprint"] for report in reports if report.get("platform_fingerprint")]
+    launches = (f"note probe-set-arithmetic: {len(set(recorded))} launch-driver fingerprint(s) recorded by {len(recorded)} of {len(reports)} "
+                f"report(s), not compared, as step 1's probe-set rules compare job fingerprints alone")  # fmt: skip
+    if unreproduced or len(classes) != 1:
         return False, [f"platform: by the probe-set-arithmetic rule the jobs fall into {len(classes)} platform(s) by their recorded fields, "
-                       f"{unreproduced} job(s) record fields that do not reproduce their fingerprint, and {len(unmatched)} launch "
-                       f"fingerprint(s) are no job's; not one platform -> FAIL"]  # fmt: skip
+                       f"and {unreproduced} job(s) record fields that do not reproduce their fingerprint; not one platform -> FAIL", launches]  # fmt: skip
     reference = min(counts, key=lambda fingerprint: (-counts[fingerprint], fingerprint))
     ignored = " and ".join(ARITHMETIC_IGNORED)
     lines, admitted, where = [], 0, 0
@@ -634,6 +636,7 @@ def _one_platform_arithmetic(reports: list[dict]) -> tuple[bool, list[str]]:
                          + ", ".join(f"{run['variant']} seed {run['seed']}" for run in off))  # fmt: skip
     lines.append(f"note probe-set-arithmetic: {admitted} job(s) in {where} report(s) counted as one platform with the most common job fingerprint, "
                  f"differing from it in {ignored} alone ({len(jobs)} jobs on {len(counts)} fingerprint(s))")  # fmt: skip
+    lines.append(launches)
     return True, lines
 
 

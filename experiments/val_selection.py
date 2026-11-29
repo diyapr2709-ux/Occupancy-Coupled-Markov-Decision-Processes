@@ -61,6 +61,14 @@ arena/2026-11-23-temperature-outcome.md). A configuration step 1 flagged as not 
 candidate of both agents and is flagged wherever it is reported. The two no-c configurations
 are printed as descriptive within-agent rows: never selectable, never run at test.
 
+Selection bias, beside each agent's selection, descriptive only (decisions/2026-11-29.md,
+"Claim B literature pass"; it changes no selection): the val seeds are resampled with
+replacement 2 000 times at seed 0, one draw shared by the 17 candidates since they train on the
+same seeds; in each resample the candidate with the lowest resampled noise-0 mean is taken, and
+its resampled mean minus its own full-sample mean is recorded. Printed: the mean of those
+differences, with their 95% percentile interval. A negative value estimates how far taking the
+best of 17 pulls the chosen mean below that configuration's own mean.
+
 Matched-temperature curve (D1), one per critic construction, fixed 0 in both (it has no
 entropy bonus to place): for each c-given candidate and noise level, the per-seed paired
 difference OC-SAC minus SAC, a diverged run taking the pooled worst of the paired comparison
@@ -140,6 +148,8 @@ NODE_CORES = 128  # one node of the pinned feature holds one test launch: 2n pai
 TEST_EPISODES = 10  # per policy, as at val, so the sizing spread applies to the test (D7)
 ARMS = ("primary", "matched-oc-sac", "matched-sac")  # in seed-block order
 RANGE_TOLERANCE = 1e-9  # the reachable entropy range is computed alike for every run of an agent, so its records agree
+SELECTION_BIAS_RESAMPLES = 2_000  # bootstrap resamples of the val seeds for the selection-bias estimate, descriptive
+SELECTION_BIAS_SEED = 0
 RIDER = f"at L*, whose convergence is resolved to {DELTA:g} of the replanner's gain, coarser than m"  # decisions/2026-11-29.md
 SCORER = Path(__file__).resolve().parent / "score_line_b.py"
 TRAINER = "experiments/train_agent.py"
@@ -428,6 +438,27 @@ def row(report: dict, variant: str, seeds: list[int]) -> dict:
                               "completed_runs_with_alpha": len(alphas)}  # fmt: skip
 
 
+def selection_bias(values: np.ndarray) -> dict:
+    """The bootstrap estimate of the selection bias of taking the lowest of the candidates' means, descriptive only.
+
+    values (candidates, seeds): each candidate's per-seed noise-0 values as its row reads them
+    (a diverged run imputed), the candidates in design order. Every resample draws the seeds with
+    replacement, the same draw for every candidate; the candidate with the lowest resampled mean
+    (an exact tie to the earlier, as in the selection) gives its resampled mean minus its own
+    full-sample mean. Returned: the mean of those differences and their 2.5th and 97.5th
+    percentiles.
+    """
+    values = np.asarray(values, dtype=float)
+    seeds = values.shape[1]
+    index = np.random.default_rng(SELECTION_BIAS_SEED).integers(seeds, size=(SELECTION_BIAS_RESAMPLES, seeds))
+    means = values[:, index].mean(axis=2)  # (candidates, resamples)
+    best = np.argmin(means, axis=0)
+    gaps = means[best, np.arange(SELECTION_BIAS_RESAMPLES)] - values.mean(axis=1)[best]
+    low, high = np.percentile(gaps, [2.5, 97.5])
+    return {"resamples": SELECTION_BIAS_RESAMPLES, "seed": SELECTION_BIAS_SEED, "candidates": len(values), "mean": float(gaps.mean()),
+            "ci95": [float(low), float(high)]}  # fmt: skip
+
+
 def entropy_range(reports: list[dict], variant: str) -> dict:
     """One agent's reachable entropy range from every completed c-given run of the val reports, which must agree (it depends on the entropy space and embedding only)."""
     ranges = [(run["entropy_range"]["floor"], run["entropy_range"]["maximum"]) for report in reports if report["condition"] == SELECTABLE
@@ -572,6 +603,7 @@ def select(reports: list[dict], step1: dict, step2: dict, probe: dict, digests: 
     candidates = [key for key in order if key[0] == SELECTABLE]
     descriptive = [key for key in order if key[0] != SELECTABLE]
     chosen: dict[str, tuple] = {}
+    biases: dict[str, dict] = {}
 
     def cell_text(c: dict) -> str:
         learned = "not computed" if c["learned"] is None else f"{c['learned']} of {c['runs']}"
@@ -591,6 +623,10 @@ def select(reports: list[dict], step1: dict, step2: dict, probe: dict, digests: 
             lines.append(table_line(label, tables[variant][label]))
         best = chosen[variant] = min(candidates, key=lambda key: (tables[variant][_cell_label(key)]["mean"], candidates.index(key)))
         lines.append(f"  chosen for {variant}: {_cell_label(best)}" + ("" if _cell_label(best) not in unqualified else ", flagged as not qualified at step 1"))
+        bias = biases[variant] = selection_bias([[_cell(by_key[key], variant, 0.0)[0][seed] for seed in seeds] for key in candidates])
+        lines.append(f"  selection bias for {variant}, descriptive, the selection unchanged: best of {bias['candidates']} candidates, the val seeds "
+                     f"resampled {bias['resamples']} times at seed {bias['seed']}; mean of (the best-in-resample mean minus that candidate's "
+                     f"full-sample mean) {bias['mean']:+.4f}, 95% percentile interval [{bias['ci95'][0]:+.4f}, {bias['ci95'][1]:+.4f}]")  # fmt: skip
         for condition in dict.fromkeys(key[0] for key in descriptive):
             rows = [key for key in descriptive if key[0] == condition]
             lines.append(f"{variant}, {condition}: {len(rows)} configurations, descriptive within-agent rows (condition against condition "
@@ -635,8 +671,8 @@ def select(reports: list[dict], step1: dict, step2: dict, probe: dict, digests: 
     for variant in VARIANTS:
         if configuration(cell_overrides(chosen[variant])) != selected[variant]:
             raise ValueError(f"{variant}'s selection {_cell_label(chosen[variant])} trained at {selected[variant]}, which its launch settings do not reproduce")
-    result |= {"tables": tables, "curve": curve, "chosen": {v: _cell_label(chosen[v]) for v in VARIANTS}, "selected_configuration": selected,
-               "matched_alpha": matched, "constructions_differ": differ,
+    result |= {"tables": tables, "curve": curve, "chosen": {v: _cell_label(chosen[v]) for v in VARIANTS}, "selection_bias": biases,
+               "selected_configuration": selected, "matched_alpha": matched, "constructions_differ": differ,
                "shared_settings": {k: v for k, v in first["sac_config"]["oc-sac"].items() if k not in CONFIGURATION_KEYS and k != "entropy"}}  # fmt: skip
     end = [f"platform: {first['platform']}", f"platform_fingerprint: {first['platform_fingerprint']}", f"val_commit: {commit}", *tail,
            "each chosen mean is the lowest of its candidates on these seeds, biased low by the choice itself, and is not evidence for any claim"]  # fmt: skip

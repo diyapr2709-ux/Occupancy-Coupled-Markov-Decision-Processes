@@ -118,6 +118,62 @@ def test_each_agent_takes_its_own_lowest_c_given_mean_and_both_tables_hold_every
     assert result["failed"] is False
 
 
+def test_the_selection_bias_of_the_best_of_17_is_bootstrapped_over_the_val_seeds_beside_each_selection_and_changes_nothing(vs, monkeypatch):
+    from check_dev_protocol import _cell_key, _cell_label
+
+    def spread(i):  # a per-seed spread of its own for each candidate, around a level lowest at fixed 0.1 (the fourth)
+        return lambda v, s, k: 0.33 + 0.0005 * abs(i - 3) + 0.01 * math.sin(3.0 * k + 0.7 * i)
+
+    candidates = [_cell_label(_cell_key(cell)) for cell in vs.load_design("2026-11-30")["cells"] if cell["condition"] == "c-given"]
+    rates = {label: spread(i) for i, label in enumerate(candidates)}
+    lines, result = _select(vs, _reports(vs, rates))
+    for variant in ("oc-sac", "sac"):
+        values = np.array([[rates[label](variant, 0.0, seed) for seed in SEEDS] for label in candidates])
+        index = np.random.default_rng(0).integers(10, size=(2000, 10))  # the seeds resampled with replacement, one draw for every candidate
+        gaps = []
+        for draw in index:
+            means = values[:, draw].mean(axis=1)
+            best = int(np.argmin(means))
+            gaps.append(means[best] - values[best].mean())
+        bias = result["selection_bias"][variant]
+        assert bias["resamples"] == 2000 and bias["seed"] == 0 and bias["candidates"] == 17
+        assert bias["mean"] == pytest.approx(np.mean(gaps), abs=1e-12)
+        assert bias["ci95"] == pytest.approx(list(np.percentile(gaps, [2.5, 97.5])), abs=1e-12)
+        assert bias["mean"] < 0  # the best of 17 in a resample sits below that candidate's own mean
+        chosen = lines.index(next(line for line in lines if line.startswith(f"  chosen for {variant}:")))
+        assert lines[chosen + 1] == (f"  selection bias for {variant}, descriptive, the selection unchanged: best of 17 candidates, the val seeds "
+                                     f"resampled 2000 times at seed 0; mean of (the best-in-resample mean minus that candidate's full-sample mean) "
+                                     f"{bias['mean']:+.4f}, 95% percentile interval [{bias['ci95'][0]:+.4f}, {bias['ci95'][1]:+.4f}]")  # fmt: skip
+    assert result["chosen"] == {variant: min(candidates, key=lambda label: (result["tables"][variant][label]["mean"], candidates.index(label)))
+                                for variant in ("oc-sac", "sac")}  # fmt: skip
+    assert result["failed"] is False and "sizing" in result  # the selection runs through to the test launches
+    monkeypatch.setattr(vs, "selection_bias", lambda values: {"resamples": 0, "seed": 0, "candidates": 17, "mean": 1.0, "ci95": [1.0, 1.0]})
+    other_lines, other = _select(vs, _reports(vs, rates))
+    assert {k: v for k, v in other.items() if k != "selection_bias"} == {k: v for k, v in result.items() if k != "selection_bias"}
+    assert [line for line in other_lines if not line.startswith("  selection bias")] == [line for line in lines if not line.startswith("  selection bias")]
+
+
+def test_the_selection_bias_imputes_a_diverged_run_as_the_row_does_and_breaks_a_tie_to_the_earlier_candidate(vs):
+    assert vs.selection_bias(np.full((17, 10), 0.25)) == {"resamples": 2000, "seed": 0, "candidates": 17, "mean": 0.0, "ci95": [0.0, 0.0]}
+    ties = np.full((3, 10), 0.25)
+    ties[1, 0] = 0.0  # lowest in every resample that draws seed 100, else tied with the others
+    biased = vs.selection_bias(ties)
+    draws = np.random.default_rng(0).integers(10, size=(2000, 10))
+    hit = (draws == 0).sum(axis=1)  # a tie goes to candidate 0, whose resampled mean is its full mean, so only these resamples count
+    assert biased["mean"] == pytest.approx(np.mean(np.where(hit > 0, (0.25 * (10 - hit) / 10) - 0.225, 0.0)), abs=1e-12)
+
+    def rate(variant, sigma, seed):
+        return None if (variant, sigma, seed) == ("sac", 0.0, 100) else 0.30 + 0.002 * (seed - 100)
+
+    lines, result = _select(vs, _reports(vs, {"c-given fixed 0.03": rate}))
+    row = result["tables"]["sac"]["c-given fixed 0.03"]
+    assert row["diverged"] == 1
+    values = np.full((17, 10), 0.36)
+    values[2] = [0.40] + [0.30 + 0.002 * k for k in range(1, 10)]  # fixed 0.03 is the design's third c-given candidate; U = 0.40 beats its own worst
+    assert np.mean(values[2]) == pytest.approx(row["mean"])
+    assert result["selection_bias"]["sac"] == vs.selection_bias(values)
+
+
 def test_the_no_c_rows_are_descriptive_and_never_selectable_even_when_lowest(vs):
     rates = {"no-c learned c=0.89": lambda v, s, k: 0.20, "no-c learned c=0.89 critic-entropy 0": lambda v, s, k: 0.20}
     lines, result = _select(vs, _reports(vs, rates))
@@ -359,43 +415,75 @@ def test_the_launcher_refuses_val_unless_step_1_converged_at_l_star_and_step_2_p
 
 
 
-CHANGEABLE = ["experiments/train_agent.py", "experiments/val_selection.py", "experiments/check_dev_protocol.py", "experiments/step1_designs.json",
-              "experiments/score_line_b.py"]  # fmt: skip
-
-
-def _launcher_array(name: str) -> list[str]:
+def _launcher_value(name: str) -> str:
     launcher = (ROOT / "tools/launch_val_selection.sh").read_text(encoding="utf-8")
-    return re.search(rf"^{name}=\(([^)]*)\)", launcher, re.M).group(1).split()
+    return re.search(rf"^{name}=(\S+)", launcher, re.M).group(1)
 
 
-def test_the_launchers_code_rule_names_its_changeable_files_and_the_runbook_reads_the_same_lists():
-    assert _launcher_array("CHANGEABLE") == CHANGEABLE and _launcher_array("LIBRARY") == ["ocmdp", "pyproject.toml", "seeds.yaml"]
+def test_the_launcher_and_the_runbook_run_one_code_rule_with_step_1s_commit():
+    launcher = (ROOT / "tools/launch_val_selection.sh").read_text(encoding="utf-8")
+    assert _launcher_value("CODE_RULE") == "tools/val_code_rule.py" and not re.search(r"^(CHANGEABLE|LIBRARY)=", launcher, re.M)
+    function = re.search(r"^require_locked_clean\(\) \{.*?^\}", launcher, re.M | re.S).group(0)
+    assert '"$PY" "$CODE_RULE" "$STEP1_COMMIT" HEAD || exit 2' in function
     runbook = (ROOT / "tools/after_step1_decision.sh").read_text(encoding="utf-8")
-    words = re.search(r"^launcher_words\(\) \{.*\}", runbook, re.M).group(0)
-    for name in ("CHANGEABLE", "LIBRARY"):
-        done = subprocess.run(["bash", "-c", f'LAUNCHER=tools/launch_val_selection.sh; {words}\nlauncher_words {name}'], cwd=ROOT,
+    value = re.search(r"^launcher_value\(\) \{.*\}", runbook, re.M).group(0)
+    for name in ("STEP1_COMMIT", "CODE_RULE"):
+        done = subprocess.run(["bash", "-c", f'LAUNCHER=tools/launch_val_selection.sh; {value}\nlauncher_value {name}'], cwd=ROOT,
                               capture_output=True, text=True, check=True)  # fmt: skip
-        assert done.stdout.split() == _launcher_array(name)
+        assert done.stdout.strip() == _launcher_value(name)
+    ready = re.search(r"^require_val_ready\(\) \{.*?^\}", runbook, re.M | re.S).group(0)
+    assert "rule=$(launcher_value CODE_RULE)" in ready and '"$PY" "$rule" "$STEP1_COMMIT" HEAD >&2 || exit 2' in ready
 
 
+STEP1_TREE = {  # a scratch repository's step-1 commit: train_agent.py's imports, and files no val job imports
+    "experiments/train_agent.py": "import json\n\nimport stats\nfrom ocmdp import agents\n\n\ndef remote():\n    import modal_backend\n",
+    "experiments/stats.py": "from intervals import t_interval\n",
+    "experiments/intervals/__init__.py": "from .student import t_interval\n",
+    "experiments/intervals/student.py": "import math\n",
+    "experiments/modal_backend.py": "import modal\n",
+    "experiments/check_dev_protocol.py": "from stats import t_interval\nfrom train_agent import remote\n",
+    "experiments/val_selection.py": "import check_dev_protocol\n",
+    "experiments/score_line_b.py": "import json\n",
+    "experiments/step1_designs.json": "{}\n",
+    "experiments/claim_a_power.py": "import stats\n",
+    "experiments/claim_a_candidate_settings_2026-11-29.json": "[]\n",
+    "ocmdp/__init__.py": "",
+    "ocmdp/agents.py": "import numpy\n",
+    "pyproject.toml": "[project]\n",
+    "seeds.yaml": "dev: [0, 39]\n",
+}
 LIBRARY_CHANGED = "refused: the training library (ocmdp pyproject.toml seeds.yaml) differs from step 1's commit"
 
 
-@pytest.mark.parametrize("changed, refusal", [
-    (CHANGEABLE, None),
-    (["experiments/step1_designs.json", "experiments/check_dev_protocol.py"], None),
-    (["experiments/stats.py"], "refused: experiments/stats.py differs from step 1's commit"),
-    (["experiments/sweep_phase_diagram.py"], "refused: experiments/sweep_phase_diagram.py differs from step 1's commit"),
-    (["experiments/claim_a_power.py"], "refused: experiments/claim_a_power.py differs from step 1's commit"),
-    (["experiments/step1_designs.json", "ocmdp/agents.py"], LIBRARY_CHANGED),
-    (["seeds.yaml"], LIBRARY_CHANGED),
-], ids=["all-changeable", "step-1-and-2-checks", "stats", "another-script", "a-new-script", "training-library", "seeds"])  # fmt: skip
-def test_the_launcher_refuses_any_change_since_step_1_but_to_its_changeable_files(tmp_path, changed, refusal):
-    """The launcher's require_locked_clean, run on a scratch repository whose first commit stands for step 1's."""
+def _imported(path: str, chain: str) -> str:
+    return f"refused: {path} differs from step 1's commit {{step1}}, and a val job imports it ({chain}); "
+
+
+@pytest.mark.parametrize("changes, refusal, refused", [
+    ({"experiments/claim_a_power.py": None, "experiments/claim_a_candidate_settings_2026-11-29.json": None,
+      "experiments/sweep_phase_offset.py": "import stats\n"}, None, 0),
+    ({"experiments/check_dev_protocol.py": None, "experiments/step1_designs.json": None, "experiments/val_selection.py": None,
+      "experiments/score_line_b.py": None}, None, 0),
+    ({"experiments/train_agent.py": None}, None, 0),
+    ({"experiments/train_agent.py": "import stats\nfrom ocmdp import agents\n", "experiments/modal_backend.py": None}, None, 0),
+    ({"experiments/stats.py": None}, _imported("experiments/stats.py", "experiments/train_agent.py -> experiments/stats.py"), 1),
+    ({"experiments/intervals/student.py": None}, _imported("experiments/intervals/student.py", "experiments/train_agent.py -> experiments/stats.py -> "
+                                                           "experiments/intervals/__init__.py -> experiments/intervals/student.py"), 1),
+    ({"experiments/modal_backend.py": None}, _imported("experiments/modal_backend.py", "experiments/train_agent.py -> experiments/modal_backend.py"), 1),
+    ({"experiments/train_agent.py": STEP1_TREE["experiments/train_agent.py"] + "import schedule\n", "experiments/schedule.py": "import math\n"},
+     _imported("experiments/schedule.py", "experiments/train_agent.py -> experiments/schedule.py"), 1),
+    ({"ocmdp/agents.py": None}, LIBRARY_CHANGED, 2),
+    ({"seeds.yaml": None}, LIBRARY_CHANGED, 1),
+    ({"pyproject.toml": None}, LIBRARY_CHANGED, 1),
+], ids=["claim-a-analysis", "checks-and-line-b-scripts", "train-agent-itself", "an-import-train-agent-dropped", "direct-import",
+        "transitive-import-through-a-package", "import-inside-a-function", "a-new-module-train-agent-imports", "library-module", "seeds",
+        "pyproject"])  # fmt: skip
+def test_the_launcher_refuses_a_change_since_step_1_to_what_a_val_job_imports_and_to_nothing_else(tmp_path, changes, refusal, refused):
+    """The launcher's require_locked_clean and its CODE_RULE, run on a scratch repository whose first commit stands for step 1's."""
     launcher = (ROOT / "tools/launch_val_selection.sh").read_text(encoding="utf-8")
     function = re.search(r"^require_locked_clean\(\) \{.*?^\}", launcher, re.M | re.S).group(0)
+    rule = _launcher_value("CODE_RULE")
     repo = tmp_path / "clone"
-    files = [*CHANGEABLE, "experiments/stats.py", "experiments/sweep_phase_diagram.py", "ocmdp/agents.py", "pyproject.toml", "seeds.yaml"]
     environment = {"PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin", "HOME": str(tmp_path), "GIT_CONFIG_NOSYSTEM": "1",
                    "GIT_AUTHOR_NAME": "test", "GIT_AUTHOR_EMAIL": "test@example.invalid", "GIT_COMMITTER_NAME": "test",
                    "GIT_COMMITTER_EMAIL": "test@example.invalid"}  # fmt: skip
@@ -403,30 +491,30 @@ def test_the_launcher_refuses_any_change_since_step_1_but_to_its_changeable_file
     def git(*args) -> str:
         return subprocess.run(["git", *args], cwd=repo, env=environment, capture_output=True, text=True, check=True).stdout.strip()
 
+    def write(name: str, text: str) -> None:
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text(text, encoding="utf-8")
+
     repo.mkdir()
     git("init", "-q")
-    for name in files:
-        (repo / name).parent.mkdir(parents=True, exist_ok=True)
-        (repo / name).write_text("step 1\n", encoding="utf-8")
+    for name, text in {**STEP1_TREE, rule: (ROOT / rule).read_text(encoding="utf-8")}.items():
+        write(name, text)
     git("add", "-A")
     git("commit", "-q", "-m", "step 1")
     step1 = git("rev-parse", "HEAD")
-    head = repo / "runs/train/launches/step1_2026_11_30/head"
-    head.parent.mkdir(parents=True)
-    head.write_text(step1 + "\n", encoding="utf-8")
-    for name in changed:
-        (repo / name).parent.mkdir(parents=True, exist_ok=True)
-        (repo / name).write_text("val\n", encoding="utf-8")
+    write("runs/train/launches/step1_2026_11_30/head", step1 + "\n")
+    for name, text in changes.items():
+        write(name, text if text is not None else STEP1_TREE[name] + ("VAL = True\n" if name.endswith(".py") else "\n"))
     git("add", "-A")
     git("commit", "-q", "-m", "val")
-    script = "\n".join([f"OCMDP_LOCK={git('rev-parse', 'HEAD')} STEP1_COMMIT={step1} STEP1_HEAD=runs/train/launches/step1_2026_11_30/head",
-                        f"LIBRARY=({' '.join(_launcher_array('LIBRARY'))}) CHANGEABLE=({' '.join(_launcher_array('CHANGEABLE'))})",
-                        function, "require_locked_clean && echo allowed"])  # fmt: skip
+    script = "\n".join([f"PY={sys.executable} OCMDP_LOCK={git('rev-parse', 'HEAD')} STEP1_COMMIT={step1} CODE_RULE={rule}",
+                        "STEP1_HEAD=runs/train/launches/step1_2026_11_30/head", function, "require_locked_clean && echo allowed"])  # fmt: skip
     done = subprocess.run(["bash", "-c", script], cwd=repo, env=environment, capture_output=True, text=True)
     if refusal is None:
-        assert done.returncode == 0 and done.stdout.strip() == "allowed", done.stderr
+        assert done.returncode == 0 and done.stdout.splitlines()[-1] == "allowed" and done.stdout.startswith("code rule: "), done.stderr
     else:
-        assert done.returncode == 2 and done.stderr.startswith(refusal), done.stderr
+        assert done.returncode == 2 and done.stderr.startswith(refusal.format(step1=step1)), done.stderr
+        assert done.stderr.count("refused: ") == refused, done.stderr
 
 
 def test_the_runbook_gate_needs_step_2_under_step_1s_design_and_a_checker_whose_step_2_takes_one(vs, tmp_path):

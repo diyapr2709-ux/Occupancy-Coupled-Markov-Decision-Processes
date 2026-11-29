@@ -25,6 +25,10 @@
 # decisions; the bias bound, the noise-0 selection, the resolution rider, the pins, the step-2 tie to L*, the
 # fingerprint check, the refused equivalences, the matched-reading gate, the reference rows and the fixed verdict
 # sentences are in the code. Items 1 and 4 and class-uniform mixing stay the owner's. No report under runs/ was opened.
+#
+# Updated again on 2026-11-29 with the Claim B literature pass (decisions/2026-11-29.md, "Claim B literature pass"): a
+# "lower" or "higher" verdict also needs the paired sign-flip test (primary_decision_rule, verdict_sentences), and the
+# selection bias of the best of 17 is printed beside each selection, descriptive (selection_rule). No report under runs/ was opened.
 
 draft_status:
   value: >
@@ -123,7 +127,11 @@ primary_decision_rule:
     On the two-sided 95% t-interval of mean d = OC-SAC minus SAC: "lower" if its upper end is below 0,
     "higher" if its lower end is above 0; otherwise "equivalent" if the 90% interval lies inside
     (-0.01, 0.01); otherwise "inconclusive"; "lower" or "higher" with the 90% interval inside the
-    margin reads "by less than m". "Equivalent" is refused unless the val selection's bias bound passed
+    margin reads "by less than m". "Lower" or "higher", in either form, also needs the two-sided paired
+    sign-flip randomisation test of the per-seed d to reject at 0.05, the t-interval's level (exact over
+    all 2^n sign vectors when n <= 16, otherwise 100 000 random sign vectors at seed 0); where the
+    t-interval excludes 0 and the sign-flip test does not reject, the verdict is "inconclusive" and the
+    verdict line names the reason. "Equivalent" is refused unless the val selection's bias bound passed
     (not_tested_rule; otherwise "not tested") and unless both agents diverged on at most a(n) = max(1,
     floor(n / 10)) of the n test seeds (otherwise "inconclusive", since the pooled-worst imputation sets
     d = 0 on such a seed); the count is printed. If the two agents' selections differ in critic
@@ -131,7 +139,11 @@ primary_decision_rule:
     with the resolution rider where it applies (resolution_rider). Beside it: the IQM of d, the
     probability of improvement, runs learned per agent (Clopper-Pearson), each agent's mean with its
     interval, and the tuned-cycling and myopic-greedy reference rows (planner_normalisation).
-  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6 (proposal 2) and D3; the review (the refused equivalences)
+  decided_by: arena/2026-11-28-line-b-prereg-open-fields-outcome.md, D6 (proposal 2) and D3; the review (the refused equivalences); decisions/2026-11-29.md ("Claim B literature pass") (the sign-flip test)
+  sign_flip_reason: >
+    t-intervals over-reject under the skew the pooled-worst imputation can give d; the sign-flip test
+    assumes only that each seed's d is symmetric about 0 under the null. Stricter, and identical for
+    both agents; equivalence is unchanged.
   pooling_over_noise: noise 0 primary; noise 0.2 secondary with intervals and no verdict word (the outcome, D6)
   interval_method: >
     t-interval over per-seed values (the outcome, D6; experiments/stats.py:50-63); the two-level
@@ -349,6 +361,13 @@ selection_rule:
     runs learned, runs diverged and the step-1 flag; noise 0.2 is printed as a descriptive row with the
     same statistics and never decides. Ties go to the configuration earlier in the design table.
     Configurations step 1 flagged as not qualified stay selectable and carry the flag.
+  selection_bias: >
+    Printed beside each agent's selection, descriptive only, changing no selection: the val seeds are
+    resampled with replacement 2 000 times at seed 0, one draw for all 17 candidates; in each resample
+    the candidate with the lowest noise-0 mean is taken, and the reported value is the mean of (its
+    resampled mean minus its full-sample mean) with its 95% percentile interval.
+  selection_bias_decided_by: decisions/2026-11-29.md ("Claim B literature pass")
+  selection_bias_implemented: experiments/val_selection.py (selection_bias)
   source: CLAUDE.md:48-51 (mean, superseding the IQM of arena/2026-11-23-temperature-outcome.md:13 by the owner's patch, decisions/2026-11-24.md:114-115); experiments/val_selection.py (row, select)
   decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Noise in the selection"), selection on noise 0 only, matching the noise-0 primary
   status_note: These choices are in uncommitted tooling and are "open to review before the val commit" (decisions/2026-11-28.md:1805).
@@ -605,7 +624,7 @@ verdict_sentences:
     higher: "OC-SAC's stochastic policy fails more than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*: the 95% interval of the mean paired difference in expected failure rate lies above 0."
     higher_by_less_than_m: "OC-SAC's stochastic policy fails more than drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*, by less than m = 0.01: the 95% interval of the mean paired difference in expected failure rate lies above 0 and its 90% interval inside (-0.01, 0.01)."
     equivalent: "OC-SAC and drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L*, are equivalent within m = 0.01 in the stochastic policy's expected failure rate: the 90% interval of the mean paired difference lies inside (-0.01, 0.01) and its 95% interval contains 0."
-    inconclusive: "OC-SAC against drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L* is inconclusive: the 95% interval of the mean paired difference in expected failure rate contains 0 and its 90% interval is not inside (-0.01, 0.01), or an equivalence was refused."
+    inconclusive: "OC-SAC against drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L* is inconclusive: the 95% interval of the mean paired difference in expected failure rate contains 0 and its 90% interval is not inside (-0.01, 0.01), or that 95% interval excludes 0 and the paired sign-flip test does not reject at 0.05, or an equivalence was refused."
     not_tested: "OC-SAC against drug-entropy SAC tuned at parity, on (8, 5, 4, 2, 1), at L* is not tested: a preregistered condition for the test does not hold (U - R at least 2m at noise 0 on the val and the test baselines; max_i B_i at least m at the val selections)."
   rider: >
     Where the val selection found 0.05 (U - R) / m above 1 (resolution_rider), "at L*" in each sentence
@@ -613,8 +632,8 @@ verdict_sentences:
   flags: >
     The verdict line also carries, where they apply, "both near the reference", the selections' critic
     construction difference, a selection step 1 did not qualify, "entropy against effectively none", and
-    the reason an equivalence was refused. These sentences are fixed now; the owner's final wording
-    applies only at freeze.
+    the reason an equivalence, or a "lower" or "higher" the sign-flip test did not confirm, was refused.
+    These sentences are fixed now; the owner's final wording applies only at freeze.
   decided_by: decisions/2026-11-29.md ("Adversarial review of the line-B design, before val") ("Choices otherwise left until after outcomes, fixed now")
   implemented: experiments/score_line_b.py (VERDICT_SENTENCES, sentence), the same text
 

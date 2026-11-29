@@ -184,25 +184,43 @@ def test_step2_under_2026_11_30b_still_fails_any_other_difference(protocol, chan
     reports = _step2_set()
     _move(reports[2], 0, _stored({**FIELDS, **change, "distributions_sha256": distributions}))
     lines, result = protocol.step2(reports, protocol.load_design("2026-11-30b"))
-    assert result["failed"] and "platform: by the probe-set-arithmetic rule the jobs fall into 2 platform(s) by their recorded fields, 0 job(s) " \
-           "record fields that do not reproduce their fingerprint, and 0 launch fingerprint(s) are no job's; not one platform -> FAIL" in lines  # fmt: skip
-    assert not any(line.startswith("note") for line in lines)
+    assert result["failed"] and "platform: by the probe-set-arithmetic rule the jobs fall into 2 platform(s) by their recorded fields, and 0 job(s) " \
+           "record fields that do not reproduce their fingerprint; not one platform -> FAIL" in lines  # fmt: skip
+    assert [line for line in lines if line.startswith("note")] == [LAUNCHES.format(distinct=1, recorded=3)]  # no job is admitted
 
 
-def test_step2_under_2026_11_30b_needs_fields_that_reproduce_each_jobs_fingerprint_and_launches_on_a_jobs_fingerprint(protocol):
-    design = protocol.load_design("2026-11-30b")
+def test_step2_under_2026_11_30b_needs_fields_that_reproduce_each_jobs_fingerprint(protocol):
     reports = _step2_set()
     hidden = _stored({**FIELDS, "distributions_sha256": OTHER}, hashed={**FIELDS, "distributions_sha256": OTHER, "cpu": "model C"})
     _move(reports[2], 0, hidden)  # the recorded fields match the others', but the hash covers a CPU they do not record
-    lines, result = protocol.step2(reports, design)
+    lines, result = protocol.step2(reports, protocol.load_design("2026-11-30b"))
     assert result["failed"] and any("2 job(s) record fields that do not reproduce their fingerprint" in line and line.endswith("-> FAIL") for line in lines), lines
+
+
+LAUNCHES = "note probe-set-arithmetic: {distinct} launch-driver fingerprint(s) recorded by {recorded} of 3 report(s), not compared, " \
+           "as step 1's probe-set rules compare job fingerprints alone"  # fmt: skip
+
+
+def test_step2_under_2026_11_30b_notes_the_launch_driver_fingerprints_and_compares_none_as_step_1_does(protocol):
+    design = protocol.load_design("2026-11-30b")
     reports = _step2_set()
     reports[1]["platform_fingerprint"] = _stored({**FIELDS, "distributions_sha256": OTHER})["platform_fingerprint"]  # a launch no job shares
+    reports[2]["platform_fingerprint"] = _stored({**FIELDS, "cpu": "model C", "simd": "AVX512"})["platform_fingerprint"]  # a driver on another CPU
     lines, result = protocol.step2(reports, design)
-    assert result["failed"] and any("1 launch fingerprint(s) are no job's" in line for line in lines), lines
-    reports = _step2_set()
+    assert not result["failed"] and LAUNCHES.format(distinct=3, recorded=3) in lines, lines
     del reports[0]["platform_fingerprint"]
-    assert protocol.step2(reports, design)[1]["failed"]
+    lines, result = protocol.step2(reports, design)
+    assert not result["failed"] and LAUNCHES.format(distinct=2, recorded=2) in lines, lines
+    _move(reports[2], 0, _stored({**FIELDS, "cpu": "model C"}))  # the job-level rule is unchanged
+    lines, result = protocol.step2(reports, design)
+    assert result["failed"] and any(line.startswith("platform: by the probe-set-arithmetic rule the jobs fall into 2 platform(s)") for line in lines)
+    assert LAUNCHES.format(distinct=2, recorded=2) in lines
+    reports = _step2_set()
+    reports[1]["platform_fingerprint"] = _stored({**FIELDS, "distributions_sha256": OTHER})["platform_fingerprint"]
+    for other in (None, protocol.load_design("2026-11-30")):  # every other design still compares the launches with the jobs
+        lines, result = protocol.step2(reports, other)
+        assert result["failed"] and "platform: the reports and jobs carry 2 platform fingerprints, not one -> FAIL" in lines
+        assert not any("launch-driver" in line for line in lines)
 
 
 @pytest.mark.parametrize("change, where", [
