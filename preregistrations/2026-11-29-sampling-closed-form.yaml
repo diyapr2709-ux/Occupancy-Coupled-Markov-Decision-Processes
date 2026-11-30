@@ -1,0 +1,154 @@
+# Preregistration: Claim S, numerical verification of the sampling proposition on held-out mean-field cells
+#
+# Frozen from the owner's commit that adds this file. A changed rule means a new dated file.
+#
+# The draft rule (pending/2026-11-29-sampling-closed-form-prereg-draft.yaml) was written at about 18:15 on 2026-11-29,
+# before the dev diagnostic produced any report. This file differs from it on the adversarial review's request
+# (decisions/2026-11-29.md, about 18:45). Every change raises severity or narrows the claim:
+#   - it is worded as a proposition with numerical verification, not a confirmation;
+#   - the margin is 0.05, not 0.10;
+#   - a per-cell guard is added;
+#   - the delay-3 cells are dropped, because in open loop they cannot fail;
+#   - the hump, class-mass and lam = 0 implications are dropped;
+#   - there are 40 replicate sequences, not 20.
+# The owner chose to spend test seeds on it, knowing the review's point that nothing in it is fitted.
+
+slug: 2026-11-29-sampling-closed-form
+written: 2026-11-29
+claim: S, separate from Claims A and B; it neither uses nor changes either
+rung: mean-field theory, numerical verification; no learned agent is trained or evaluated
+
+proposition: >
+  Open loop, one-hot C, one drug drawn per quarter, iid, from a stationary mix with interior class masses q_m, and
+  kappa + delta <= 1. The long-run sampled-minus-mixed failure gap equals -sum_m q_m kappa Cov(pi_m, r_m) / (delta +
+  kappa q_m) exactly, where pi_m is class m's pressure at the quarter close and r_m the resistance it acts on. It is
+  <= 0 at every order, by the Harris (FKG) inequality, because r and pi are nondecreasing in every past class
+  indicator under kappa + delta <= 1. It is exactly 0 at lam = 0. To second order it is second_order_gap in
+  experiments/sampling_vs_mixing.py: the Jensen correction on r*(x) = kappa x / (kappa x + delta), times the factor
+  lam(1 - a_m)/(1 - a_m lam). These statements are derived and were checked against the code in scratch derivation
+  checks (decisions/2026-11-29.md, about 19:00). This test does not establish them.
+
+hypothesis: >
+  On 24 mean-field cells held out from development, with 40 fresh replicate sequences, the second-order closed form
+  predicts the pooled long-run sampled-minus-mixed gap to within 5%, and no cell departs from it by more than 15%.
+
+primary_quantity: >
+  rho = the mean over the 40 replicate seeds s of rho_s, where rho_s = sum_c gap_{c,s} / sum_c prediction_c over the 24
+  cells. gap_{c,s} is the conditional sampled-minus-mixed long-run failure of seed s in cell c. prediction_c is
+  second_order_gap in that cell. Computed by experiments/score_sampling.py: fields rho_mean, rho_interval, verdict.
+primary_test: the two-sided 95% Student-t interval of mean rho over the 40 replicate seeds
+primary_margin: 0.05
+cell_guard: >
+  A cell is off when the two-sided (1 - 0.05/24) Student-t interval of its own ratio, the mean over seeds of
+  gap_{c,s} / prediction_c, lies entirely outside [0.85, 1.15]. Any off cell makes the verdict fail. The guard catches
+  a cell the pooled ratio would hide; it is not a second test of the pooled quantity.
+verdict_pass: the 95% interval of rho lies inside [0.95, 1.05] and no cell is off
+verdict_fail: the 95% interval of rho lies entirely below 0.95 or entirely above 1.05, or some cell is off
+verdict_inconclusive: otherwise
+equivalence_margin: >
+  An interval of rho inside (-0.05, 0.05) is printed as "equivalent to no effect". That is a fail, stated as
+  equivalence: sampling changes long-run failure by less than 5% of the predicted amount.
+
+sentence_pass: >
+  On 24 held-out mean-field cells and 40 fresh random sequences, the second-order closed form predicted the pooled
+  long-run effect of drawing one drug per quarter within 5% (95% interval of the measured-to-predicted ratio [lo, hi]),
+  and no cell departed from it by more than 15%.
+sentence_fail: >
+  On 24 held-out mean-field cells and 40 fresh random sequences, the second-order closed form did not predict the pooled
+  long-run effect within 5%: the 95% interval of the measured-to-predicted ratio, [lo, hi], lies entirely outside
+  [0.95, 1.05], or k cells departed from it by more than 15%.
+sentence_inconclusive: >
+  On 24 held-out mean-field cells and 40 fresh random sequences, the 95% interval of the measured-to-predicted ratio,
+  [lo, hi], overlaps a boundary of [0.95, 1.05]; this test neither supports nor refutes the closed form's 5% accuracy.
+sentence_note: the bracketed interval and k are printed by the scorer; no other number enters any sentence
+
+inference_scope: >
+  Only the second-order form's accuracy, pooled over these cells, in the toy model's mean-field dynamics: one-hot C,
+  equal scalar rates per instance, the class-proportional stationary mix, the long-run average from the mix's
+  stationary state, open loop, delay 1. The sign, the zero at lam = 0, delay independence and class-mass dependence are
+  the proposition's, by derivation; no verdict here adds to or subtracts from them. Nothing about learned agents,
+  temperatures, the 40-quarter episode, closed-loop policies or Claim B follows. Delay 1 is used because the
+  delay-0 sign of the realised-failure gap depends on whether a quarter is charged before or after its own
+  prescribing acts; delay >= 1 does not.
+severity: >
+  The formula has no fitted parameter, so held-out cells protect against nothing fitted. What can fail is the
+  second-order truncation at the held-out rates and memories. On the dev grid (runs/sampling, job 24326725, an
+  uncommitted script, so a diagnostic), the same rule restricted to lam > 0 cells gave rho intervals [1.0025, 1.0246],
+  [0.9666, 1.0147] and [0.9729, 1.0046] on (2, 2), (8, 5, 4, 2, 1) and (5, 4, 3, 3, 3, 2, 2, 1, 1). It put no cell off.
+  The per-cell relative errors there spanned -0.035 to +0.083. A wrong sign, a factor of two or no effect would fail;
+  a truncation error near 5% would be inconclusive.
+evidence_note: >
+  Within one seed, every cell of an instance uses the same draw sequence, so the cells are not independent. The
+  evidence is 40 random sequences per instance, and the t-interval is over those sequences.
+
+instance_grid: >
+  Class-size vectors of two measured drug panels from references/2026-11-29-ocmdp-v2-data.md (promoted); only the drug
+  counts per class are used, with one mechanism per class (one-hot C). Drugs are uniform within a class, and class
+  masses are proportional to class size. KL is that of the class marginal of the uniform drug policy to the uniform
+  over classes; it is descriptive and enters no rule.
+    Podnecky et al. 2018, clinical E. coli: K = 10 classes, A = 17 drugs, (5, 3, 2, 1, 1, 1, 1, 1, 1, 1), KL 0.2182 nats.
+    Maltas and Wood 2019, E. faecalis: K = 10 classes, A = 15 drugs, (3, 3, 2, 1, 1, 1, 1, 1, 1, 1), KL 0.1264 nats.
+  Crossed with kappa {0.08, 0.2} x delta {0.03, 0.07} x lam {0.5, 0.7, 0.9}, delay 1: 2 x 2 x 2 x 3 = 24 cells.
+heldout_note: >
+  Disjoint from every development cell. The dev diagnostic used instances (2, 2), (8, 5, 4, 2, 1) and
+  (5, 4, 3, 3, 3, 2, 2, 1, 1); kappa {0.05, 0.1, 0.3}; delta {0.05, 0.1}; lam {0, 0.3, 0.6, 0.8, 0.95}; delay {0, 1, 2}.
+  No held-out instance, kappa, delta or lam appears there.
+entropy_target_rule: not applicable; no entropy-regularised agent takes part
+entropy_constant_c: not applicable
+floor_exclusion: none; every cell has lam > 0 and a nonzero prediction, and the ratio of sums weights cells by prediction
+ceiling_exclusion: none
+primary_metric: rho with its 95% interval, the cell guard and the verdict (experiments/score_sampling.py)
+secondary_quantities: >
+  Reported without a verdict:
+  - per cell, the Bonferroni one-sided upper bound on the gap at level 0.05 / 24, and the count of cells whose bound is
+    below 0;
+  - per cell, the relative error (mean gap - prediction) / |prediction| and its ratio interval.
+multiplicity: >
+  Claim S is separate from Claims A and B and is tested at its own 5% two-sided level. It shares no data with either; its
+  verdict is never pooled with theirs.
+
+seeds: >
+  Test tier, the first 40 seeds of seeds.yaml's test range (1000-1039). Each seed's policy_rng stream draws that
+  replicate's drugs; the mixed counterpart is deterministic. This script trains and tunes nothing. Line B's test agents
+  use the same seed integers for their own streams, but neither run's outcome depends on the other's, so only the
+  integers are shared.
+replicates: 40
+burn_in: 2000
+window: 40000
+detectable_effect: >
+  The dev 95% half-widths of rho at 20 replicates were 0.0110, 0.0240 and 0.0158 (runs/sampling). At 40 replicates they
+  are expected near 0.008-0.017. At a half-width of about 0.017, the rule passes when the true ratio lies within about
+  0.033 of 1. It fails when the true ratio lies more than about 0.067 from 1. A cell is off only for a gross error,
+  since a single cell's Bonferroni interval is wide.
+
+platform: hpc-a
+pins: >
+  SHA-256 at writing; each must equal the committed file's at FREEZE:
+    experiments/sampling_vs_mixing.py  19bacaffb53357cd7089ca259d7abb49491e6a736ebd34efabb1a73503d5abc5
+    experiments/score_sampling.py      afd463acce80be324ff94f7d1c4cae8ac7aa5fdd6d31a79825980d611443fba4
+    experiments/stats.py               5ec070fdedfbecc8b3bf373b339b682b0c7bc769b0b8e60df26465793e285d04
+    experiments/train_agent.py         e440f2add8d2b0a2ce78b4a72434201105d853a6b03aa19eb27b85a2d44c2299
+
+run_order: |
+  FREEZE is the owner's commit that adds this file together with the pinned files, and
+  approvals/2026-11-29-sampling-closed-form.ok exists in the clone that launches.
+  0. Pins: shasum -a 256 of each pinned file at FREEZE prints its pin.
+  1. On hpc-a, a fresh clone at FREEZE with an unmodified tree. One Slurm job with one thread per process (the dev job's
+     environment line) and a 150-minute limit. The job's output file lies in slurm-logs/ and is not read before
+     scoring; on a non-zero exit, only lines matching Error or Traceback are read.
+       venv312/bin/python experiments/sampling_vs_mixing.py --tier test \
+         --prereg preregistrations/2026-11-29-sampling-closed-form.yaml --platform hpc-a \
+         --instances 5,3,2,1,1,1,1,1,1,1 3,3,2,1,1,1,1,1,1,1 --horizon long-run \
+         --kappas 0.08 0.2 --deltas 0.03 0.07 --lams 0.5 0.7 0.9 --delays 1 \
+         --replicates 40 --burn-in 2000 --window 40000 --out runs/sampling
+     At submission the main checkout's runs/ledger.txt gets "<date>T<time>|test|2026-11-29-sampling-closed-form".
+  2. The report and its launch record are copied unchanged into the main checkout's runs/sampling, checked by SHA-256.
+  3. Before scoring, on the Mac: the report's tier is test, its prereg_slug is this slug, its prereg_sha256 equals the
+     committed file's, its git commit is FREEZE, dirty is false, and every pin holds at that commit. Any other output
+     means NOT COMPLETED, with no verdict.
+  4. Score:
+       .venv/bin/python experiments/score_sampling.py runs/sampling/<launch id>.json --expect-cells 24 --expect-replicates 40
+     The verdict is the first line. The run-auditor and the adversarial-reviewer pass before any sentence leaves the
+     machine.
+one_launch: the test seeds of this slug are used once; a launch that writes its record spends them, finished or not
+git_commit_at_writing: 39b1916d33598935d8b4ffccd9601d9ad6f2ceca, with the pinned new files uncommitted

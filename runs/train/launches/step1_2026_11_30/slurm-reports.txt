@@ -83,3 +83,4 @@ c0.77-48000-rerun runs/train/train_20261129_082451_3542620.json
 c0.77d-48000-rerun runs/train/train_20261129_082451_3128314.json
 f0-48000-rerun runs/train/train_20261129_082451_1693775.json
 f0.3d-48000-rerun runs/train/train_20261129_082451_1693777.json
+f0.01-96000-rerun runs/train/train_20261129_082451_3906693.json

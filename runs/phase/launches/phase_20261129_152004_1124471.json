@@ -1,0 +1,54 @@
+{
+  "launch_id": "phase_20261129_152004_1124471",
+  "started": "2026-11-29T15:20:04-0500",
+  "tier": "dev",
+  "platform": "hpc-a",
+  "backend": "local",
+  "prereg_slug": null,
+  "prereg_sha256": null,
+  "git": {
+    "commit": "39b1916d33598935d8b4ffccd9601d9ad6f2ceca",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "args": {
+    "tier": "dev",
+    "prereg": null,
+    "platform": "hpc-a",
+    "delays": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "lams": [
+      0.0,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "sigmas": [
+      0.0,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "class_sizes": [
+      2,
+      2
+    ],
+    "horizon": 40,
+    "kappa": null,
+    "delta": null,
+    "episodes": 40,
+    "seeds_file": "seeds.yaml",
+    "workers": 70,
+    "backend": "local",
+    "out": "runs/phase"
+  }
+}

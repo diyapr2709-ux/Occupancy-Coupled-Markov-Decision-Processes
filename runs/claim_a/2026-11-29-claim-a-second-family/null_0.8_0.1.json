@@ -1,0 +1,228 @@
+{
+  "contrast": "planned_once_minus_greedy",
+  "sign_beyond_crossing": 1,
+  "lines": [
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 0,
+      "lam": 0.0,
+      "sigma_star": null,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 0,
+      "lam": 0.5,
+      "sigma_star": 0.05882185061966569,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 0,
+      "lam": 0.8,
+      "sigma_star": 0.08936052075672014,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 0,
+      "lam": 0.95,
+      "sigma_star": 0.06138906101365918,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 1,
+      "lam": 0.0,
+      "sigma_star": 0.06193786184340834,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 1,
+      "lam": 0.5,
+      "sigma_star": 0.09180846932582284,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 1,
+      "lam": 0.8,
+      "sigma_star": 0.09841246989202374,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 1,
+      "lam": 0.95,
+      "sigma_star": 0.06198218617455721,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 2,
+      "lam": 0.0,
+      "sigma_star": 0.07116541549159389,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 2,
+      "lam": 0.5,
+      "sigma_star": 0.0929225276055077,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 2,
+      "lam": 0.8,
+      "sigma_star": 0.10272349510245617,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 2,
+      "lam": 0.95,
+      "sigma_star": 0.06217411348938851,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 4,
+      "lam": 0.0,
+      "sigma_star": 0.11285775284207276,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 4,
+      "lam": 0.5,
+      "sigma_star": 0.10661289884333613,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 4,
+      "lam": 0.8,
+      "sigma_star": 0.1097292431907467,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 4,
+      "lam": 0.95,
+      "sigma_star": 0.0631719745851936,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 8,
+      "lam": 0.0,
+      "sigma_star": 0.11785408249887244,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 8,
+      "lam": 0.5,
+      "sigma_star": 0.10903061815101792,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 8,
+      "lam": 0.8,
+      "sigma_star": 0.1117901563082949,
+      "sign_at_max_sigma": 1
+    },
+    {
+      "kappa": 0.8,
+      "delta": 0.1,
+      "horizon": 40,
+      "delay": 8,
+      "lam": 0.95,
+      "sigma_star": 0.089355075116777,
+      "sign_at_max_sigma": 1
+    }
+  ],
+  "fitted_on": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024,
+    10025,
+    10026,
+    10027,
+    10028,
+    10029,
+    10030,
+    10031,
+    10032,
+    10033,
+    10034,
+    10035,
+    10036,
+    10037,
+    10038,
+    10039
+  ]
+}

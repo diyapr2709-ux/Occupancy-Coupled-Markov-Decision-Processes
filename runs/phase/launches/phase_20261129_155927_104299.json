@@ -1,0 +1,54 @@
+{
+  "launch_id": "phase_20261129_155927_104299",
+  "started": "2026-11-29T15:59:27-0500",
+  "tier": "test",
+  "platform": "hpc-a",
+  "backend": "local",
+  "prereg_slug": "2026-11-29-claim-a-second-family-k08-d005-2",
+  "prereg_sha256": "a80e30d8d50fd839e404a4f6550a994d2670af62bc69106220b72c56f48e772f",
+  "git": {
+    "commit": "39b1916d33598935d8b4ffccd9601d9ad6f2ceca",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "args": {
+    "tier": "test",
+    "prereg": "preregistrations/2026-11-29-claim-a-second-family-k08-d005-2.yaml",
+    "platform": "hpc-a",
+    "delays": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ],
+    "lams": [
+      0.0,
+      0.5,
+      0.8,
+      0.95
+    ],
+    "sigmas": [
+      0.0,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "class_sizes": [
+      2,
+      2
+    ],
+    "horizon": 40,
+    "kappa": 0.8,
+    "delta": 0.05,
+    "episodes": 200,
+    "seeds_file": "seeds.yaml",
+    "workers": 70,
+    "backend": "local",
+    "out": "runs/phase"
+  }
+}

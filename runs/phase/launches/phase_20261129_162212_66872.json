@@ -1,0 +1,57 @@
+{
+  "launch_id": "phase_20261129_162212_66872",
+  "started": "2026-11-29T16:22:12-0500",
+  "tier": "dev",
+  "platform": "modal-b",
+  "backend": "modal",
+  "prereg_slug": null,
+  "prereg_sha256": null,
+  "git": {
+    "commit": "39b1916d33598935d8b4ffccd9601d9ad6f2ceca",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "args": {
+    "tier": "dev",
+    "prereg": null,
+    "platform": "modal-b",
+    "delays": [
+      0,
+      1,
+      2
+    ],
+    "lams": [
+      0.5,
+      0.8
+    ],
+    "sigmas": [
+      0.0,
+      0.025,
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8
+    ],
+    "class_sizes": [
+      5,
+      4,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1
+    ],
+    "horizon": 40,
+    "kappa": 0.4,
+    "delta": 0.1,
+    "episodes": 40,
+    "seeds_file": "seeds.yaml",
+    "workers": 10,
+    "backend": "modal",
+    "out": "runs/phase"
+  }
+}

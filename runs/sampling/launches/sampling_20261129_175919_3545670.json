@@ -1,0 +1,61 @@
+{
+  "launch_id": "sampling_20261129_175919_3545670",
+  "started": "2026-11-29T17:59:19-0500",
+  "tier": "dev",
+  "platform": "hpc-a",
+  "backend": "local",
+  "prereg_slug": null,
+  "prereg_sha256": null,
+  "git": {
+    "commit": "39b1916d33598935d8b4ffccd9601d9ad6f2ceca",
+    "dirty": true,
+    "code_diff_sha256": "b4f5c1e9781252f26386f6ffa44bc33b568c61bbf5f1620791e4acb8ea6b16ef",
+    "untracked_code": [
+      "experiments/sampling_vs_mixing.py"
+    ]
+  },
+  "args": {
+    "tier": "dev",
+    "prereg": null,
+    "platform": "hpc-a",
+    "class_sizes": [
+      8,
+      5,
+      4,
+      2,
+      1
+    ],
+    "instances": null,
+    "masses": null,
+    "kappas": [
+      0.05,
+      0.1,
+      0.3
+    ],
+    "deltas": [
+      0.05,
+      0.1
+    ],
+    "lams": [
+      0.0,
+      0.3,
+      0.6,
+      0.8,
+      0.95
+    ],
+    "delays": [
+      0,
+      1,
+      2
+    ],
+    "policy": "stationary",
+    "betas": null,
+    "horizon": "long-run",
+    "burn_in": 2000,
+    "window": 40000,
+    "quarters": 40,
+    "replicates": 20,
+    "seeds_file": "seeds.yaml",
+    "out": "runs/sampling"
+  }
+}
