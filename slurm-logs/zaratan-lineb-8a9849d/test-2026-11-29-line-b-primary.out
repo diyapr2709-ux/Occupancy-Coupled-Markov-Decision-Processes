@@ -1,0 +1,49 @@
+Note: switching to '8a9849d06fe1ce9cc091fc709262f44dd5215830'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+
+Class sizes [8, 5, 4, 2, 1], condition c-given, resistance noise 0.0: expected failure rate on 10 test-tier episodes
+  uniform                        0.2532 ± 0.0038
+  greedy                         0.1672 ± 0.0025
+  tuned-rotation[7q,first 2q]    0.1331 ± 0.0028
+  oracle[one drug per quarter]   0.1272 ± 0.0028
+  oracle                         0.1272 ± 0.0028
+  oracle[replans every quarter]  0.1270 ± 0.0028
+  oc-sac                         0.1308 ± 0.0007   argmax 0.1307   replanner gain captured 97%   runs learned 10/10   diverged 0   H_action 1.913  H_pushforward 1.069   policy entropy inside classes 1.084
+  sac                            0.1308 ± 0.0005   argmax 0.1303   replanner gain captured 97%   runs learned 10/10   diverged 0   H_action 1.916  H_pushforward 1.056   policy entropy inside classes 1.129
+  oc-sac - sac (paired by seed): -0.0001 ± 0.0006   bootstrap [-0.0005, +0.0005]   IQM -0.0002   P(oc-sac fails less) 0.57   oc-sac lower on 7/10 seeds
+  failure rate discounted at 0.97 per quarter: uniform 0.2280   greedy 0.1459   tuned-rotation[7q,first 2q] 0.1271   oracle[one drug per quarter] 0.1181   oracle 0.1181   oracle[replans every quarter] 0.1182   oc-sac 0.1179   sac 0.1185
+  oc-sac: critic ranks the best class first in 93% of states, actor in 93%; regret critic 0.013, actor 0.013 (mean gap 0.820); alpha at evaluation 3.00e-02; minus oracle[replans every quarter] +0.0037 ± 0.0007
+  sac: critic ranks the best class first in 92% of states, actor in 91%; regret critic 0.017, actor 0.019 (mean gap 0.783); alpha at evaluation 1.00e-01; minus oracle[replans every quarter] +0.0038 ± 0.0005
+
+Class sizes [8, 5, 4, 2, 1], condition c-given, resistance noise 0.2: expected failure rate on 10 test-tier episodes
+  uniform                        0.2481 ± 0.0367
+  greedy                         0.0557 ± 0.0149
+  tuned-rotation[7q,first 2q]    0.1215 ± 0.0310
+  oracle[one drug per quarter]   0.0886 ± 0.0185
+  oracle                         0.0887 ± 0.0183
+  oracle[replans every quarter]  0.0789 ± 0.0118
+  oc-sac                         0.0758 ± 0.0043   argmax 0.0752   replanner gain captured 102%   runs learned 10/10   diverged 0   H_action 1.921  H_pushforward 1.189   policy entropy inside classes 1.060
+  sac                            0.0760 ± 0.0041   argmax 0.0747   replanner gain captured 102%   runs learned 10/10   diverged 0   H_action 1.948  H_pushforward 1.198   policy entropy inside classes 1.095
+  oc-sac - sac (paired by seed): -0.0002 ± 0.0058   bootstrap [-0.0049, +0.0046]   IQM -0.0003   P(oc-sac fails less) 0.54   oc-sac lower on 5/10 seeds
+  failure rate discounted at 0.97 per quarter: uniform 0.2204   greedy 0.0497   tuned-rotation[7q,first 2q] 0.1181   oracle[one drug per quarter] 0.0896   oracle 0.0897   oracle[replans every quarter] 0.0797   oc-sac 0.0706   sac 0.0700
+
+Report: runs/train/train_20261130_102133_2588700.json
+/var/spool/slurmd/job24330423/slurm_script: line 13: 2588698 Terminated              ( while sleep 60; do
+    find "$L/repo/runs/train/launches" -name 'train_*.json' -mmin +1 -exec cp -n {} "/scratch/zt1/project/msai635/user/diyapr/ocmdp/repo-lineb-test-8a9849d/runs/train/launches/" \; 2> /dev/null || true;
+done )  (wd: /scratch/zt1/project/msai635/user/diyapr/ocmdp/repo-lineb-test-8a9849d)
+copied back and verified; removing /tmp/ocmdp-24330423

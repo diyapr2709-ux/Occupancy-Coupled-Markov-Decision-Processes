@@ -1,0 +1,15 @@
+train_20261130_102133_2588700.json: seeds 1000-1009, descriptive
+  oc-sac noise 0: mean class entropy 0.0340 nats, 95% interval [0.0276, 0.0404], 10 of 10 runs completed
+  oc-sac noise 0.2: mean class entropy 0.1464 nats, 95% interval [0.1365, 0.1564], 10 of 10 runs completed
+     sac noise 0: mean class entropy 0.1150 nats, 95% interval [0.1088, 0.1212], 10 of 10 runs completed
+     sac noise 0.2: mean class entropy 0.1970 nats, 95% interval [0.1796, 0.2144], 10 of 10 runs completed
+train_20261130_102152_1697314.json: seeds 1010-1019, descriptive
+  oc-sac noise 0: mean class entropy 0.0370 nats, 95% interval [0.0269, 0.0472], 10 of 10 runs completed
+  oc-sac noise 0.2: mean class entropy 0.1355 nats, 95% interval [0.1252, 0.1459], 10 of 10 runs completed
+     sac noise 0: mean class entropy 0.0329 nats, 95% interval [0.0282, 0.0376], 10 of 10 runs completed
+     sac noise 0.2: mean class entropy 0.1428 nats, 95% interval [0.1337, 0.1519], 10 of 10 runs completed
+train_20261130_102232_4114525.json: seeds 1020-1029, descriptive
+  oc-sac noise 0: mean class entropy 0.1188 nats, 95% interval [0.1086, 0.1291], 10 of 10 runs completed
+  oc-sac noise 0.2: mean class entropy 0.2047 nats, 95% interval [0.1908, 0.2186], 10 of 10 runs completed
+     sac noise 0: mean class entropy 0.1180 nats, 95% interval [0.1146, 0.1215], 10 of 10 runs completed
+     sac noise 0.2: mean class entropy 0.2001 nats, 95% interval [0.1825, 0.2178], 10 of 10 runs completed

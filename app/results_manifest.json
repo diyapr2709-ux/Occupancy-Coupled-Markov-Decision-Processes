@@ -1,0 +1,442 @@
+{
+  "about": "What the Capabilities page shows. Each entry names a file under runs/, the keys to read, a plain-language label, where its interval comes from, its seed count and its provenance. Values are read from the file at request time; nothing here is a result. A file that is missing shows as not measured; a JSON file whose header declares the test tier is refused. `versus` names the baseline each card is compared with.",
+  "entries": [
+    {
+      "id": "planner-vs-baselines",
+      "claim": null,
+      "headline": "oracle",
+      "chart": "bars",
+      "label": "Planner and baselines on TwoDrug: expected failure rate",
+      "provenance": "development-seed run",
+      "note": "Noise-free episodes start from the same state, so a deterministic policy's expected failure rate does not vary over seeds and its interval has zero width.",
+      "source": "runs/vv/vv_20261025_201416_713126_29699.json",
+      "select": [
+        "validation",
+        "ocmdp/TwoDrug-v0"
+      ],
+      "rows": "*",
+      "value": [
+        "expected_failure_rate",
+        "mean"
+      ],
+      "interval": {
+        "half_width": [
+          "expected_failure_rate",
+          "ci95"
+        ],
+        "level": 0.95,
+        "method": "95% Student-t half-width over seeds (ocmdp.eval.vv.aggregate)"
+      },
+      "n": {
+        "length_of": [
+          "seeds"
+        ],
+        "unit": "seeds"
+      },
+      "row_labels": {
+        "fixed[0]": "Fixed guideline",
+        "cycling[4q]": "Cycling every 4 q",
+        "uniform": "Uniform mixing",
+        "oracle": "Planner (full information)"
+      },
+      "row_label_prefixes": {
+        "tuned-rotation": "Tuned rotation"
+      },
+      "axis_label": "Expected failure rate",
+      "versus": {
+        "row": "uniform"
+      }
+    },
+    {
+      "id": "noise-robustness",
+      "claim": null,
+      "chart": "lines",
+      "label": "Expected failure rate as resistance noise grows, TwoDrug",
+      "provenance": "development-seed run",
+      "note": "At σ = 0 the planner is the reference bound. Under noise it is not: the replanning planner is the reference there, and the plan-once variant is the noise-free planner.",
+      "source": "runs/vv/vv_20261025_201416_713126_29699.json",
+      "select": [
+        "noise_robustness"
+      ],
+      "x": "numeric keys",
+      "x_label": "Resistance noise σ",
+      "series": {
+        "uniform": "Uniform mixing",
+        "tuned_rotation": "Tuned rotation, committed in advance",
+        "oracle[open-loop]": "Noise-free planner, plans once",
+        "oracle[closed-loop]": "Replanning planner, every 4 q"
+      },
+      "value": [
+        "mean"
+      ],
+      "interval": {
+        "half_width": [
+          "ci95"
+        ],
+        "level": 0.95,
+        "method": "95% Student-t half-width over seeds (ocmdp.eval.vv.aggregate)"
+      },
+      "n": {
+        "length_of": [
+          "noise_robustness",
+          "seeds"
+        ],
+        "unit": "seeds"
+      },
+      "axis_label": "Expected failure rate",
+      "versus": {
+        "series": "uniform"
+      },
+      "focus": "oracle[closed-loop]"
+    },
+    {
+      "id": "lambda-misspecification",
+      "claim": null,
+      "chart": "dots",
+      "label": "Planner under a misspecified occupancy memory λ, TwoDrug",
+      "provenance": "development-seed run",
+      "note": "Each row plans with a λ whose effective horizon is the factor times the true one; the environment keeps the true λ.",
+      "source": "runs/vv/vv_20261025_201416_713126_29699.json",
+      "select": [
+        "lambda_misspecification"
+      ],
+      "rows": "*",
+      "row_label_template": "horizon × {name}",
+      "value": [
+        "expected_failure_rate",
+        "mean"
+      ],
+      "interval": {
+        "half_width": [
+          "expected_failure_rate",
+          "ci95"
+        ],
+        "level": 0.95,
+        "method": "95% Student-t half-width over seeds (ocmdp.eval.vv.aggregate)"
+      },
+      "extra": {
+        "planning λ": [
+          "lam"
+        ]
+      },
+      "n": {
+        "length_of": [
+          "seeds"
+        ],
+        "unit": "seeds"
+      },
+      "axis_label": "Expected failure rate",
+      "versus": {
+        "row": "1.0"
+      }
+    },
+    {
+      "id": "distillation",
+      "claim": null,
+      "chart": "bars",
+      "label": "Can a policy head copy the planner? Distillation, TwoDrug",
+      "provenance": "development-seed run",
+      "note": "Uses privileged information no agent has: the true cross-resistance rows and exact resistance frequencies. It checks representational capacity, not reinforcement learning.",
+      "source": "runs/vv/vv_20261025_201416_713126_29699.json",
+      "select": [
+        "distillation"
+      ],
+      "rows": "*",
+      "row_labels": {
+        "uniform": "Uniform mixing",
+        "oracle": "Planner (full information)"
+      },
+      "value": [
+        "mean"
+      ],
+      "interval": {
+        "half_width": [
+          "ci95"
+        ],
+        "level": 0.95,
+        "method": "95% Student-t half-width over seeds (ocmdp.eval.vv.aggregate)"
+      },
+      "n": {
+        "length_of": [
+          "seeds"
+        ],
+        "unit": "seeds"
+      },
+      "axis_label": "Expected failure rate",
+      "versus": {
+        "row": "oracle"
+      },
+      "focus": "DAgger, mechanism obs"
+    },
+    {
+      "id": "claim-a",
+      "claim": "A",
+      "headline": "D",
+      "chart": "claim",
+      "label": "Claim A: the blind theory against the carry-over null, second held-out family",
+      "provenance": "scored preregistered held-out test",
+      "source": "runs/claim_a/2026-11-29-claim-a-second-family/primary.json",
+      "fields": [
+        {
+          "name": "D",
+          "label": "D = E − E_null (below 0 favours the theory)",
+          "value": [
+            "D"
+          ],
+          "interval": {
+            "bounds": [
+              "D_interval"
+            ],
+            "level": 0.975,
+            "method": "[1.25, 98.75] percentile bootstrap interval over episodes"
+          }
+        },
+        {
+          "name": "E",
+          "label": "E, the blind theory's median |log(σ̂ / σ_pred)|",
+          "value": [
+            "E"
+          ],
+          "interval": {
+            "bounds": [
+              "E_ci95"
+            ],
+            "level": 0.95,
+            "method": "95% percentile bootstrap interval over episodes"
+          }
+        },
+        {
+          "name": "E_null",
+          "label": "E_null, the carry-over null's median |log(σ̂ / σ_pred)|",
+          "value": [
+            "E_null"
+          ],
+          "interval": {
+            "source": "runs/claim_a/2026-11-29-claim-a-second-family/null_as_theory.json",
+            "bounds": [
+              "E_ci95"
+            ],
+            "level": 0.95,
+            "method": "95% percentile bootstrap interval of the null scored as the theory, same resamples"
+          }
+        }
+      ],
+      "sentence": [
+        "sentence"
+      ],
+      "caveat": "versions of the theory with gain off by 25–50% also pass; the test confirms direction",
+      "caveat_sources": [
+        {
+          "label": "gain × 0.6",
+          "source": "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/score_gain_x0.6.json",
+          "key": [
+            "verdict_d5"
+          ]
+        },
+        {
+          "label": "gain × 0.75",
+          "source": "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/score_gain_x0.75.json",
+          "key": [
+            "verdict_d5"
+          ]
+        },
+        {
+          "label": "gain × 1.25",
+          "source": "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/score_gain_x1.25.json",
+          "key": [
+            "verdict_d5"
+          ]
+        },
+        {
+          "label": "gain × 1.5",
+          "source": "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/score_gain_x1.5.json",
+          "key": [
+            "verdict_d5"
+          ]
+        }
+      ],
+      "n": {
+        "source": "runs/claim_a/2026-11-29-claim-a-second-family/descriptives.json",
+        "key": [
+          "episodes"
+        ],
+        "unit": "evaluation episodes per cell, the bootstrap unit"
+      },
+      "versus": [
+        {
+          "field": "D",
+          "constant": 0,
+          "label": "zero, where the theory and the carry-over null err equally"
+        },
+        {
+          "field": "E",
+          "against": "E_null"
+        }
+      ]
+    },
+    {
+      "id": "claim-s",
+      "claim": "S",
+      "headline": "rho",
+      "chart": "scatter",
+      "label": "Claim S: predicted against measured sampling gap, per cell",
+      "provenance": "scored preregistered test",
+      "source": "runs/sampling/score_sampling_20261129_204935_1498815_cells.json",
+      "fields": [
+        {
+          "name": "rho",
+          "label": "ρ, measured over predicted gap, pooled over cells",
+          "value": [
+            "rho_mean"
+          ],
+          "interval": {
+            "bounds": [
+              "rho_interval"
+            ],
+            "level_key": [
+              "level"
+            ],
+            "method": "interval from the scorer, at the level it records"
+          }
+        }
+      ],
+      "margin": [
+        "margin"
+      ],
+      "points": {
+        "list": [
+          "per_cell"
+        ],
+        "x": [
+          "prediction"
+        ],
+        "y": [
+          "gap_mean"
+        ],
+        "meta": [
+          "class_sizes",
+          "kappa",
+          "delta",
+          "lam",
+          "delay"
+        ]
+      },
+      "x_label": "Predicted gap",
+      "y_label": "Measured gap, mean over replicates",
+      "n": {
+        "key": [
+          "replicates"
+        ],
+        "unit": "replicates per cell"
+      },
+      "cells": {
+        "key": [
+          "cells"
+        ]
+      },
+      "versus": [
+        {
+          "field": "rho",
+          "constant": 1,
+          "label": "ρ = 1, a prediction that matches the measured gap exactly"
+        }
+      ]
+    },
+    {
+      "id": "claim-b",
+      "claim": "B",
+      "headline": "d",
+      "chart": "equivalence",
+      "label": "Claim B: OC-SAC against drug-entropy SAC, each tuned at parity, line B",
+      "provenance": "scored preregistered test, audited",
+      "source": "runs/line_b/score_line_b_20261130_142814.txt",
+      "format": "last_json_line",
+      "verdict": [
+        "verdict"
+      ],
+      "sentence": [
+        "sentence"
+      ],
+      "flags": [
+        "flags"
+      ],
+      "margin": [
+        "margin"
+      ],
+      "primary": {
+        "select": [
+          "primary"
+        ],
+        "label": "Primary, noise 0: d = OC-SAC − SAC in expected failure rate"
+      },
+      "secondary": {
+        "select": [
+          "secondary"
+        ],
+        "label": "Noise 0.2: d = OC-SAC − SAC",
+        "tag": "secondary, no verdict"
+      },
+      "agents": {
+        "select": [
+          "agents"
+        ],
+        "labels": {
+          "oc-sac": "OC-SAC",
+          "sac": "SAC"
+        },
+        "order": [
+          [
+            "oc-sac",
+            "0.0"
+          ],
+          [
+            "sac",
+            "0.0"
+          ],
+          [
+            "oc-sac",
+            "0.2"
+          ],
+          [
+            "sac",
+            "0.2"
+          ]
+        ],
+        "secondary_noises": [
+          "0.2"
+        ]
+      },
+      "matched": {
+        "select": [
+          "matched",
+          "arms"
+        ],
+        "tag": "descriptive",
+        "labels": {
+          "matched-oc-sac": "Matched arm, both agents at OC-SAC's selected temperature",
+          "matched-sac": "Matched arm, both agents at SAC's selected temperature"
+        }
+      },
+      "class_entropy": {
+        "source": "runs/line_b/class_entropy_20261130_142814.txt",
+        "report_folder": "runs/train",
+        "report_line": "^(?P<report>[^\\s:]+\\.json): seeds (?P<seeds>[^,]+), (?P<tag>.+)$",
+        "row_line": "^\\s*(?P<agent>[\\w-]+) noise (?P<noise>[0-9.]+): mean class entropy (?P<mean>[-0-9.]+) nats, 95% interval \\[(?P<lo>[-0-9.]+), (?P<hi>[-0-9.]+)\\], (?P<done>\\d+) of (?P<total>\\d+) runs completed$",
+        "arm_labels": {
+          "2026-11-29-line-b-primary": "primary arm, each agent at its own selection",
+          "2026-11-29-line-b-matched-oc-sac": "matched arm at OC-SAC's selection",
+          "2026-11-29-line-b-matched-sac": "matched arm at SAC's selection"
+        }
+      },
+      "caveat": "Tuned for failure, both agents chose low temperatures at which their class entropy is near zero; at matched temperature the two agents' class entropies are the same, so this result does not bear on which entropy space is better where entropy is needed.",
+      "n": {
+        "key": [
+          "primary",
+          "n"
+        ],
+        "unit": "paired test seeds"
+      }
+    }
+  ],
+  "pending": []
+}

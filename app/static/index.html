@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>OC-MDP Lab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>OC-MDP Lab</h1>
+        <p class="brand-sub">Occupancy-coupled antibiotic stewardship, run live from the repository</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#sim" data-tab="sim">Simulator</a>
+      <a href="#board" data-tab="board">Board</a>
+      <a href="#caps" data-tab="caps">Capabilities</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-sim" class="tab" aria-labelledby="sim-title" hidden>
+      <h2 id="sim-title" class="visually-hidden">Simulator</h2>
+      <div class="sim-layout">
+        <aside class="controls" id="sim-controls" aria-label="Simulation settings">
+          <p class="loading">Loading options…</p>
+        </aside>
+        <div class="sim-main">
+          <div id="sim-message" class="message" role="status" hidden></div>
+          <div id="sim-empty" class="empty">
+            <h3>Run a simulation</h3>
+            <p>Choose an environment and policies on the left, then press Run. Every policy meets the same seeds, so the differences are paired.</p>
+          </div>
+          <div id="agent-cards" class="agent-cards" aria-live="polite"></div>
+          <div id="playback" class="playback" hidden>
+            <button type="button" id="play" class="button secondary" aria-label="Play">Play</button>
+            <label class="scrub">
+              <span class="visually-hidden">Quarter</span>
+              <input type="range" id="scrubber" min="0" max="40" step="1" value="40">
+            </label>
+            <span id="quarter-label" class="quarter-label">Quarter 40 of 40</span>
+          </div>
+          <div id="sim-results" hidden>
+            <section class="panel">
+              <header class="panel-head">
+                <h3>Expected failure per quarter</h3>
+                <p class="sub">Mean failure probability of the drugs given in each quarter; the band is the 95% t-interval over seeds.</p>
+              </header>
+              <div class="legend" id="legend-failure"></div>
+              <div class="chart" id="chart-failure"></div>
+              <details class="table-view"><summary>Table</summary><div id="table-failure"></div></details>
+            </section>
+            <section class="panel">
+              <header class="panel-head panel-head-row">
+                <div>
+                  <h3>Inside one policy</h3>
+                  <p class="sub">Resistance per mechanism and occupancy by drug class, mean over seeds.</p>
+                </div>
+                <label class="inline-select">Policy <select id="focus-policy"></select></label>
+              </header>
+              <div class="two-up">
+                <div>
+                  <h4>Resistance per mechanism</h4>
+                  <div class="legend" id="legend-resistance"></div>
+                  <div class="chart" id="chart-resistance"></div>
+                </div>
+                <div>
+                  <h4>Occupancy by drug class</h4>
+                  <div class="legend" id="legend-occupancy"></div>
+                  <div class="chart" id="chart-occupancy"></div>
+                </div>
+              </div>
+              <details class="table-view"><summary>Table</summary><div id="table-focus"></div></details>
+            </section>
+            <section class="panel">
+              <header class="panel-head">
+                <h3>Summary</h3>
+                <p class="sub" id="summary-sub">Mean expected failure rate over seeds with its 95% t-interval.</p>
+              </header>
+              <div class="chart" id="chart-summary"></div>
+              <div class="table-wrap" id="table-summary"></div>
+            </section>
+            <section class="panel" id="run-notes-panel" hidden>
+              <header class="panel-head"><h3>Notes on this run</h3></header>
+              <ul id="run-notes" class="notes"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-board" class="tab" aria-labelledby="board-title" hidden>
+      <div class="page-head">
+        <div>
+          <h2 id="board-title">Board</h2>
+          <p class="sub">Tickets are preregistrations; every stage is read from the repository. Refreshes every 60 s.</p>
+        </div>
+        <div class="page-actions">
+          <span id="board-updated" class="muted"></span>
+          <button type="button" id="board-refresh" class="button secondary">Refresh</button>
+        </div>
+      </div>
+      <div id="board-message" class="message" role="status" hidden></div>
+      <div class="board-layout">
+        <div id="board" class="board" aria-live="polite"><p class="loading">Loading board…</p></div>
+        <aside class="board-side">
+          <section class="panel">
+            <header class="panel-head"><h3>Cluster lane</h3><p class="sub" id="cluster-sub">This project's jobs only.</p></header>
+            <div id="cluster"></div>
+          </section>
+          <section class="panel">
+            <header class="panel-head"><h3>Activity</h3><p class="sub" id="activity-sub"></p></header>
+            <div id="activity"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-caps" class="tab" aria-labelledby="caps-title" hidden>
+      <div class="page-head">
+        <div>
+          <h2 id="caps-title">Capabilities</h2>
+          <p class="sub">Read at request time from files under runs/. Hover or focus a value for its source file and key.</p>
+        </div>
+      </div>
+      <div id="caps-message" class="message" role="status" hidden></div>
+      <div id="caps-headlines" class="headlines"><p class="loading">Loading results…</p></div>
+      <div id="caps-sections" class="caps-sections"></div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
