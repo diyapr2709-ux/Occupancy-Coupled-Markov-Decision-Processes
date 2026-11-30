@@ -669,7 +669,7 @@ def test_parity_and_protocol_breaches_are_refused_before_any_value_is_computed(v
 
 
 def test_the_selection_runs_only_from_the_reports_clean_commit(vs):
-    for code, match in ((CODE | {"dirty": True}, "uncommitted code"), (CODE | {"commit": "d" * 40}, "clean code"),
+    for code, match in ((CODE | {"dirty": True}, "uncommitted code"), (CODE | {"commit": "d" * 40}, "same training code"),
                         (CODE | {"train_agent_sha256": None}, "no blob")):  # fmt: skip
         with pytest.raises(ValueError, match=match):
             _select(vs, _reports(vs), code=code)
@@ -765,3 +765,106 @@ def test_the_command_line_refuses_outside_the_val_reports_clean_commit(vs, tmp_p
     done = subprocess.run([sys.executable, str(EXPERIMENTS / "val_selection.py"), *arguments], capture_output=True, text=True, timeout=300)
     assert done.returncode == 1 and f"val reports' commit {COMMIT}" in done.stderr and done.stdout == ""
     assert not (tmp_path / "out").exists()
+
+
+# --- the platform rule inherited from step 1's design ---------------------------------------------------------------------------
+
+
+def _hashed(fields):
+    """A recorded fingerprint whose fields reproduce its platform_fingerprint, as train_agent.platform_fields writes it."""
+    import hashlib
+
+    return {**fields, "platform": "Linux-x", "platform_fingerprint": hashlib.sha256(json.dumps(fields, sort_keys=True).encode()).hexdigest()}
+
+
+ARITHMETIC = {"python": "3.12.13", "simd": "AVX2", "torch": "2.5.1", "distributions_sha256": "d" * 64,
+              "arithmetic_canary": {"size": "full", "weights_sha256": "e" * 64}}  # fmt: skip
+
+
+def _on_recorded_platform(vs, change=None):
+    """Reports whose jobs record full fingerprints; change(fields) alters one job's fields (f0.03's seed 102 at noise 0.2, both agents)."""
+    reports = _reports(vs)
+    good = _hashed(ARITHMETIC)
+    for report in reports:
+        report["platform_fingerprint"] = good["platform_fingerprint"]
+        for run in report["runs"]:
+            run["host"]["fingerprint"] = dict(good)
+    if change is not None:
+        odd = _hashed(change(json.loads(json.dumps(ARITHMETIC))))
+        for run in reports[3]["runs"]:
+            if run["seed"] == SEEDS[2] and run["sigma"] == 0.2:
+                run["host"]["fingerprint"], run["fingerprint_matches_launch"] = dict(odd), False
+    probe = PROBE | {"runs": [{"host": {"fingerprint": {"platform_fingerprint": good["platform_fingerprint"]}}}] * 2}
+    return reports, probe
+
+
+def test_under_step_1s_arithmetic_rule_a_package_list_flip_is_val_platform_and_listed(vs):
+    reports, probe = _on_recorded_platform(vs, lambda f: f | {"distributions_sha256": "f" * 64})
+    lines, result = _select(vs, reports, step1=STEP1 | {"design": "2026-11-30b"}, probe=probe)
+    notes = [line for line in lines if line.startswith("note probe-set-arithmetic")]
+    assert len(notes) == 2 and all("distributions_sha256" in line for line in notes)  # both agents of the one process
+    assert result["platform_fingerprint"] == reports[0]["platform_fingerprint"]
+    assert any("platform rule probe-set-arithmetic" in line for line in lines)
+
+
+def test_under_step_1s_arithmetic_rule_any_other_field_is_refused(vs):
+    reports, probe = _on_recorded_platform(vs, lambda f: f | {"simd": "AVX512"})
+    with pytest.raises(ValueError, match="in a field other than"):
+        _select(vs, reports, step1=STEP1 | {"design": "2026-11-30b"}, probe=probe)
+    reports, probe = _on_recorded_platform(vs, lambda f: f | {"distributions_sha256": "f" * 64, "arithmetic_canary": {"size": "full", "weights_sha256": "0" * 64}})
+    with pytest.raises(ValueError, match="in a field other than"):
+        _select(vs, reports, step1=STEP1 | {"design": "2026-11-30b"}, probe=probe)
+
+
+def test_under_the_strict_design_a_package_list_flip_is_still_refused(vs):
+    reports, probe = _on_recorded_platform(vs, lambda f: f | {"distributions_sha256": "f" * 64})
+    with pytest.raises(ValueError, match="platform fingerprints, not one"):
+        _select(vs, reports, step1=STEP1, probe=probe)
+
+
+def test_a_job_whose_fields_do_not_reproduce_its_fingerprint_is_refused(vs):
+    reports, probe = _on_recorded_platform(vs, lambda f: f | {"distributions_sha256": "f" * 64})
+    for run in reports[3]["runs"]:
+        if not run["fingerprint_matches_launch"]:
+            run["host"]["fingerprint"]["platform_fingerprint"] = "9" * 64  # the recorded fields no longer hash to it
+    with pytest.raises(ValueError, match="in a field other than"):
+        _select(vs, reports, step1=STEP1 | {"design": "2026-11-30b"}, probe=probe)
+
+
+def test_launches_on_two_fingerprints_are_refused_under_either_rule(vs):
+    reports, probe = _on_recorded_platform(vs)
+    reports[5]["platform_fingerprint"] = "8" * 64
+    for design in ("2026-11-30", "2026-11-30b"):
+        with pytest.raises(ValueError, match="the launches carry 2 platform fingerprints"):
+            _select(vs, reports, step1=STEP1 | {"design": design}, probe=probe)
+
+
+def test_the_selection_may_run_from_a_later_commit_with_the_same_training_code(vs, tmp_path):
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=tmp_path, capture_output=True, text=True, check=True).stdout.strip()
+
+    git("init", "-q")
+    git("config", "user.email", "t@example.invalid")
+    git("config", "user.name", "t")
+    (tmp_path / "experiments").mkdir()
+    (tmp_path / "experiments" / "train_agent.py").write_text("x = 1\n")
+    (tmp_path / "experiments" / "val_selection.py").write_text("rule = 1\n")
+    git("add", ".")
+    git("commit", "-qm", "val")
+    val = git("rev-parse", "HEAD")
+    (tmp_path / "experiments" / "val_selection.py").write_text("rule = 2\n")
+    git("commit", "-qam", "selection rule")
+    later = git("rev-parse", "HEAD")
+    assert vs.same_training_code(val, later, tmp_path)
+    (tmp_path / "experiments" / "train_agent.py").write_text("x = 2\n")
+    git("commit", "-qam", "training change")
+    assert not vs.same_training_code(val, git("rev-parse", "HEAD"), tmp_path)
+    assert not vs.same_training_code(later, val, tmp_path)  # not a descendant
+
+
+def test_check_code_refuses_dirty_code_and_unrelated_commits(vs):
+    with pytest.raises(ValueError, match="uncommitted code"):
+        vs.check_code(CODE | {"dirty": True}, COMMIT)
+    with pytest.raises(ValueError, match="or a later commit with the same training code"):
+        vs.check_code(CODE | {"commit": "d" * 40}, COMMIT)
+    vs.check_code(CODE, COMMIT)

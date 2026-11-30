@@ -126,7 +126,8 @@ from pathlib import Path
 
 import numpy as np
 
-from check_dev_protocol import DELTA, _cell_key, _cell_label, _own_entropy, _report_cell_key, load_design, probe_fingerprints
+from check_dev_protocol import (ARITHMETIC_IGNORED, DELTA, _arithmetic_fields, _cell_key, _cell_label, _own_entropy, _report_cell_key, load_design,  # fmt: skip
+                                probe_fingerprints)
 from stats import _incomplete_beta, t_interval, t_quantile
 from train_agent import (CONDITIONS, MIN_TEST_SEEDS, PER_AGENT_FIELDS, REPLANNER, REPORT_SCHEMA, ROOT, VARIANTS, git_state, iqm, load_tiers,
                          pairing_defects)  # fmt: skip
@@ -270,11 +271,27 @@ def code_state(commit: str) -> dict:
             "score_line_b_sha256": sha256_file(SCORER), "train_agent_sha256": hashlib.sha256(blob.stdout).hexdigest() if blob.returncode == 0 else None}  # fmt: skip
 
 
+def same_training_code(commit: str, head: str, root: Path = ROOT) -> bool:
+    """Whether `head` descends from `commit` and the training code (train_agent.VAL_CODE_PATHS) is the same at both."""
+    from train_agent import VAL_CODE_PATHS
+
+    if subprocess.run(["git", "merge-base", "--is-ancestor", commit, head], cwd=root, capture_output=True).returncode != 0:
+        return False
+    return subprocess.run(["git", "diff", "--quiet", commit, head, "--", *VAL_CODE_PATHS], cwd=root, capture_output=True).returncode == 0
+
+
 def check_code(code: dict, commit: str) -> None:
-    """Refuse unless this checkout is the val reports' commit with clean code, so the selecting script is the committed one."""
-    if code["dirty"] is not False or code["commit"] != commit:
-        state = "uncommitted code" if code["dirty"] is not False else "clean code"
-        raise ValueError(f"the val selection runs only from the val reports' commit {commit} with clean code; this checkout is {code['commit']} with {state}")
+    """Refuse unless the selecting script is committed and clean, at the val reports' commit or a later one with the same training code.
+
+    A later commit is allowed so that a selection rule fixed before any val outcome is read (decisions/2026-11-29.md,
+    option A) can be committed and run; the training code a test must equal is still the val commit's.
+    """
+    if code["dirty"] is not False:
+        raise ValueError(f"the val selection runs only from the val reports' commit {commit}, or a later commit with the same training code, "
+                         f"with clean code; this checkout {code['commit']} has uncommitted code")  # fmt: skip
+    if code["commit"] != commit and not same_training_code(commit, code["commit"]):
+        raise ValueError(f"the val selection runs only from the val reports' commit {commit} or a later commit with the same training code; "
+                         f"{code['commit']} is neither")  # fmt: skip
     if code["train_agent_sha256"] is None:
         raise ValueError(f"{TRAINER} has no blob at {commit}")
 
@@ -291,7 +308,42 @@ def val_seeds(seeds_file: Path = ROOT / "seeds.yaml") -> list[int]:
     return list(load_tiers(seeds_file)["val"][:VAL_SEEDS])
 
 
-def check_reports(reports: list[dict], design: dict, length: int, seeds: list[int]) -> dict[tuple, dict]:
+def platform_check(reports: list[dict], platform_rule: str = "probe-set") -> list[str]:
+    """Refuse unless the val launches and jobs are one platform under step 1's platform rule; the lines naming admitted jobs.
+
+    Every launch must carry one fingerprint F. Under "probe-set" every job carries F too. Under
+    "probe-set-arithmetic" (step-1 design 2026-11-30b) a job may instead differ from a job carrying F
+    only in ARITHMETIC_IGNORED, its other recorded fields, the full canary included, identical and
+    reproducing its own fingerprint: the shared file system's transient metadata faults change
+    distributions_sha256 without changing arithmetic (decisions/2026-11-29.md).
+    """
+    launches = {r["platform_fingerprint"] for r in reports}
+    if len(launches) != 1:
+        raise ValueError(f"the launches carry {len(launches)} platform fingerprints, not one, so no test launch can match them")
+    (launch,) = launches
+    runs = [(r, run) for r in reports for run in r["runs"]]
+    if any(run["host"]["fingerprint"]["arithmetic_canary"]["size"] != "full" for _, run in runs):
+        raise ValueError("a job ran with a reduced arithmetic canary or off its launch's fingerprint")
+    off = [(r, run) for r, run in runs if run["host"]["fingerprint"]["platform_fingerprint"] != launch or not run["fingerprint_matches_launch"]]
+    if not off:
+        return []
+    if platform_rule != "probe-set-arithmetic":
+        raise ValueError(f"the launches and jobs carry {1 + len({run['host']['fingerprint']['platform_fingerprint'] for _, run in off} - {launch})} "
+                         f"platform fingerprints, not one, so no test launch can match them")  # fmt: skip
+    reference = [run["host"]["fingerprint"] for _, run in runs if run["host"]["fingerprint"]["platform_fingerprint"] == launch]
+    fields = _arithmetic_fields(reference[0]) if reference else None
+    if fields is None:
+        raise ValueError("no job reproduces the launch fingerprint from its recorded fields, so probe-set-arithmetic cannot be applied")
+    for r, run in off:
+        if run["host"]["fingerprint"]["platform_fingerprint"] == launch or _arithmetic_fields(run["host"]["fingerprint"]) != fields:
+            raise ValueError(f"{_name(r)}: {run['variant']} seed {run['seed']} at noise {run['sigma']:g} ran off the launch's fingerprint in a field "
+                             f"other than {' and '.join(ARITHMETIC_IGNORED)}, so it is not val's platform")  # fmt: skip
+    return [f"note probe-set-arithmetic: {_name(r)} {run['variant']} seed {run['seed']} at noise {run['sigma']:g} ran on fingerprint "
+            f"{run['host']['fingerprint']['platform_fingerprint']}, which differs from the launch's {launch} only in {' and '.join(ARITHMETIC_IGNORED)}; "
+            f"counted as val's platform" for r, run in off]  # fmt: skip
+
+
+def check_reports(reports: list[dict], design: dict, length: int, seeds: list[int], platform_rule: str = "probe-set") -> dict[tuple, dict]:
     """Configuration key -> its one report, after every check that reads no outcome."""
     wanted = [_cell_key(cell) for cell in design["cells"]]
     by_key: dict[tuple, dict] = {}
@@ -351,11 +403,7 @@ def check_reports(reports: list[dict], design: dict, length: int, seeds: list[in
                         ("platform label", lambda r: r.get("platform"))):  # fmt: skip
         if len({value(r) for r in reports}) != 1:
             raise ValueError(f"the reports differ in {what}")
-    fingerprints = {r["platform_fingerprint"] for r in reports} | {run["host"]["fingerprint"]["platform_fingerprint"] for r in reports for run in r["runs"]}
-    if len(fingerprints) != 1:
-        raise ValueError(f"the launches and jobs carry {len(fingerprints)} platform fingerprints, not one, so no test launch can match them")
-    if any(run["host"]["fingerprint"]["arithmetic_canary"]["size"] != "full" or not run["fingerprint_matches_launch"] for r in reports for run in r["runs"]):
-        raise ValueError("a job ran with a reduced arithmetic canary or off its launch's fingerprint")
+    platform_check(reports, platform_rule)
     for variant in VARIANTS:
         entropy_range(reports, variant)  # the bias bound's input, checked before any value
     return by_key
@@ -559,7 +607,8 @@ def _construction(key: tuple) -> str:
 def select(reports: list[dict], step1: dict, step2: dict, probe: dict, digests: dict[str, str], code: dict) -> tuple[list[str], dict]:
     design = load_design(DESIGN)
     length, seeds = step1["length"], val_seeds()
-    by_key = check_reports(reports, design, length, seeds)
+    platform_rule = load_design(step1["design"])["platform_rule"]  # the rule of the step-1 design that qualified L*
+    by_key = check_reports(reports, design, length, seeds, platform_rule)
     order = [_cell_key(cell) for cell in design["cells"]]
     unqualified = set(step1.get("unqualified", []))
     unknown = unqualified - {_cell_label(key) for key in order}
@@ -592,7 +641,8 @@ def select(reports: list[dict], step1: dict, step2: dict, probe: dict, digests: 
                  + (f" > 1: coarser than m, so every verdict sentence carries the rider \"{RIDER}\"" if grain["coarser_than_m"] else " <= 1"))  # fmt: skip
     lines.append(f"step 2: passed without widening, on the {len(step2['reports'])} configurations at L* = {length}: "
                  + ", ".join(r["name"] for r in step2["reports"]))  # fmt: skip
-    lines.append(f"fingerprint: the val reports' platform fingerprint equals the step-1 probe's ({_name(probe)})")
+    lines.append(f"fingerprint: the val reports' platform fingerprint equals the step-1 probe's ({_name(probe)}); platform rule {platform_rule}")
+    lines += platform_check(reports, platform_rule)
     result["replanner_fails_less"] = {str(s): has_scale(first, s) for s in SIGMAS}
     for sigma in SIGMAS:
         if not has_scale(first, sigma):
