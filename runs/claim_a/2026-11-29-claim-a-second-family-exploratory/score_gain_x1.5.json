@@ -1,0 +1,36 @@
+{
+  "E": 0.3429153981160594,
+  "E_ci95": [
+    0.27686121467875485,
+    0.3937940885835338
+  ],
+  "margin": 0.3465735902799727,
+  "verdict": "inconclusive",
+  "E_null": 1.1878179508169548,
+  "E_minus_E_null_ci95": [
+    -1.1169986279115998,
+    -0.6291845852004408
+  ],
+  "verdict_vs_null": "pass",
+  "D": -0.8449025527008954,
+  "alpha_one_sided": 0.0125,
+  "D_percentiles": [
+    1.25,
+    98.75
+  ],
+  "D_interval": [
+    -1.164776163593016,
+    -0.6090019087359121
+  ],
+  "verdict_d5": "pass",
+  "resamples": 10000,
+  "seed": 0,
+  "sentence": "The second of two preregistered held-out tests passed; the first was inconclusive. The second family was chosen from 18 candidate settings for theory-null disagreement.",
+  "contrast": "planned_once_minus_greedy",
+  "reports": [
+    "runs/phase/phase_20261129_155927_104299.json",
+    "runs/phase/phase_20261129_155943_1100543.json"
+  ],
+  "predictions": "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x1.5.json",
+  "null": "runs/claim_a/2026-11-29-claim-a-second-family/null.json"
+}

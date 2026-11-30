@@ -1,0 +1,6 @@
+verdict: pass
+rho 0.9961, 95% interval [0.9857, 1.0064], margin 0.05
+pooled verdict pass, cells off the [0.85, 1.15] band: 0
+equivalent to no effect: False
+cells 24, replicates 40, cells with Bonferroni upper bound below 0: 24
+report a82372c3d32e726de7faef3a2b63acdff1483f965aaad148b8b6221ee0e21d79, scorer afd463acce80be324ff94f7d1c4cae8ac7aa5fdd6d31a79825980d611443fba4, tier test, prereg 2026-11-29-sampling-closed-form

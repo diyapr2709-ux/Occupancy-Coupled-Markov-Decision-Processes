@@ -84,6 +84,7 @@ copy_back() {  # copy every report and record back, never overwriting; succeed o
   mkdir -p "$ROOT/runs/train/launches"
   for rel in \$(git -C "\$L/repo" ls-files --others -- runs/train); do  # what this job wrote, plus the records it was given
     t="$ROOT/\$rel"
+    mkdir -p "\$(dirname "\$t")" || ok=1  # checkpoints sit in per-report folders the shared checkout does not have yet
     [ -e "\$t" ] || cp "\$L/repo/\$rel" "\$t" || ok=1
     [ "\$(sha256sum < "\$L/repo/\$rel")" = "\$(sha256sum < "\$t" 2>/dev/null)" ] || { echo "NOT COPIED: \$t differs from its node-local source" >&2; ok=1; }
   done
