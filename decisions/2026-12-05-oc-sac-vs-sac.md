@@ -266,3 +266,56 @@ or dropped once the readings exist. Cost: five jobs of 82 workers at 24k, the sa
 - Scope change received 18:4x: a dedicated agent now owns ocmdp/agents/oc_sac.py, ocmdp/objectives/, ocmdp/components/
   and experiments/train_comparators.py. No further edits to those files from this session after the fix above; the
   running L3 and tie check are read and logged, then this session reports.
+- 19:10 tie check read. Correction to the 18:35 entry: the 15:18 tie check had not died; it was still running at 18:34 and
+  wrote runs/oc_sac_vs_sac/comparators_20261206_151900_43034.json, so the 18:36 relaunch
+  (runs/oc_sac_vs_sac/comparators_20261206_183615_63822.json) is a repeat of the same cell. The two reports are identical
+  seed by seed, final weight hashes included, which is the pairing the driver promises. Both stand in runs/; the reading
+  is one reading. (8,5,4,2,1), noise 0, 12k, both at fixed 0.1, dev seeds 0-4, no diverged runs: oc-sac mean 0.1445
+  [0.1377, 0.1513], IQM 0.1441, learned 5/5; mech-sac mean 0.1486 [0.1284, 0.1687], IQM 0.1421, learned 5/5;
+  uniform-over-mechanisms 0.2051 [0.2027, 0.2076] against uniform-over-drugs 0.2508 and the replanner 0.1263.
+  d = mech-sac minus oc-sac: mean +0.0041, 95% t-interval [-0.0145, +0.0226], IQM +0.0011, P(mech-sac fails less) 0.52,
+  lower on 2 of 5. Pre-fixed reading: the interval contains zero -> the predicted tie; no sign of a bug in the class actor
+  or the pairing. Both agents sit near the maximum within-class policy entropy (oc-sac 1.129, mech-sac 1.094 nats).
+  The spread comes from one seed (seed 4: mech-sac 0.1773 against oc-sac 0.1491) at a length where neither has converged.
+  Five seeds is the pre-fixed count; this is a tie check, not a result.
+- 20:55 STOP on the occupancy-form line (coordinator): an unruled PRE-EMPTS hit filed 2026-11-29 (DAC, ICML 2021, against
+  an occupancy-mixture entropy; pending/2026-12-06-remediation-tracker.md item 3, R-37) bears on entropy_of="occupancy",
+  which is that construction. Nothing further is launched with it. L3 (launch id train_20261206_184318_64890, 12k, both
+  agents fixed 0.1 with entropy_of=occupancy, seeds 0-9) is still running at 20:55 on a machine shared with other
+  sessions' jobs (4 workers at about 45% CPU each, 2 h 10 elapsed); it is left to finish and will write
+  runs/oc_sac_vs_sac/train_20261206_184318_64890.json. That file is to be read only as a logged descriptive with the DAC
+  hit named beside it, never as a bake-off outcome: (a) its oc-sac row against L2's oc-sac row
+  (train_20261205_182921_90387.json, same seeds, same alpha) and (b) its own paired OC-SAC minus SAC row, both
+  descriptive. The pre-fixed bake-off rule of 2026-12-05 is withdrawn for this form until the owner rules on the hit.
+- Hand-over: a dedicated agent owns ocmdp/agents/oc_sac.py, ocmdp/objectives/, ocmdp/components/ and
+  experiments/train_comparators.py from here. State of this session's code at hand-over:
+  ocmdp/agents/oc_sac.py: SACConfig gained entropy="similarity" (+ similarity_bandwidth), entropy="hybrid"
+  (+ hybrid_within_ratio), entropy_of in {"policy", "occupancy"}, actor in {"drug", "class"}; Agent gained
+  occupancy_memory, space_entropy(), entropy(probs, base), class_to_drug and class_embeddings (plain attributes), the
+  class-level policy(); projected_occupancy_base(); _Replay stores base and next_base; train() passes the environment's
+  lam and the bases; checkpoints store the later fields only when non-default (LATER_FIELDS) and occupancy_memory only
+  for the occupancy form, so default-path checkpoints are byte-identical to commit c6cd08c (test passes). Defaults
+  reproduce the old behaviour bit for bit (arithmetic canary unchanged; bit-identity test passes).
+  experiments/train_agent.py: _continuation_return passes the projected occupancy base to the agent's entropy (one
+  edit; another session's --instance edits are theirs). experiments/train_comparators.py: dev-only paired driver with
+  COMPARATORS oc-sac, sac, mech-sac, hybrid-sac and the uniform-over-mechanisms null. Tests: tests/test_entropy_forms.py
+  (17), tests/test_train_comparators.py (2), tests/test_evaluate_checkpoints.py (19). Failing in the full suite and not
+  this session's: tests/test_claim_a_acc.py (another session) and the home-path test (pending/2026-11-30-claim-s-proof-note.md).
+- Recommended next preregistration, as a draft only: pending/2026-12-06-equal-classes-null-draft.md (the class-size
+  explanation of the large-alpha gap tested where it predicts a tie; contingent on the ZA/ZB dev cells).
+
+# 2026-12-07
+
+- L3 read as a logged descriptive only, with the unruled DAC PRE-EMPTS hit (ICML 2021, occupancy-mixture entropy;
+  pending/2026-12-06-remediation-tracker.md R-37) named beside it; the 2026-12-05 bake-off rule stays withdrawn and no
+  conclusion is drawn. runs/oc_sac_vs_sac/train_20261206_184318_64890.json: 12k, (8,5,4,2,1), noise 0, seeds 0-9, both
+  agents fixed 0.1 with entropy_of=occupancy, no pairing defects, no diverged runs. oc-sac 0.1438 (half-width 0.0057,
+  IQM 0.1418, learned 10/10); sac 0.1392 (0.0050, IQM 0.1383, 10/10); replanner 0.1263, uniform 0.2508.
+  (a) occupancy-form oc-sac minus policy-form oc-sac (L2, train_20261205_182921_90387.json, same seeds and alpha):
+  +0.0030 [+0.0000, +0.0060], IQM +0.0030, lower on 2 of 10; the same contrast for sac: -0.0028 [-0.0073, +0.0017],
+  lower on 5 of 10. (b) within L3, OC-SAC minus SAC: +0.0045 [+0.0017, +0.0074], IQM +0.0046, P(OC-SAC fails less) 0.33,
+  lower on 2 of 10. Descriptively the occupancy form did not help OC-SAC at 12k and alpha 0.1 and left SAC where it was;
+  with two forms and two agents at one length and one alpha this is the kind of comparison that a rule would have had
+  to fix beforehand, and the rule is withdrawn, so nothing follows from it. Realised occupancy entropies in mechanism
+  space are 1.168 (oc-sac) and 1.130 (sac) nats; both policies stay uniform within class (1.100, 1.102).
+- No code edits and no launches today. The ZA-ZE batch is the session's to submit.

@@ -59,10 +59,17 @@ a commit equal to 2b431fbe in those paths, or re-establish a val reference on th
 
 1. EARS-Net Surveillance Atlas. The Atlas disclaimer asks recipients to "refrain from distributing ... without the
    written consent of ECDC" (data/calibration/ears-net/README.md); the 2026-11-29 promotion struck this source for that
-   reason (references/2026-11-29-ocmdp-v2-data.md, "Not promoted"). The 2026-12-05 pull nevertheless put the adapted panel
-   data/calibration/ears-net/ears_net_resistance.csv in the working tree, and experiments/data/calibrate_occupancy.py reads
-   it. Options: keep the panel out of every commit (add the line below to .gitignore; the pull script re-fetches it), or
-   seek ECDC's written consent. Until decided, nothing that cites runs/calibration/ is drafted.
+   reason (references/2026-11-29-ocmdp-v2-data.md, "Not promoted"). The 2026-12-05 pull nevertheless produced the adapted
+   panel data/calibration/ears-net/ears_net_resistance.csv, which experiments/data/calibrate_occupancy.py reads, and
+   commit ee8dae0, now at origin/main, tracks it. Options: seek ECDC's written consent, or take the panel off the branch
+   and keep it out of later commits:
+
+       git rm --cached data/calibration/ears-net/ears_net_resistance.csv
+       # and in .gitignore:
+       data/calibration/ears-net/ears_net_resistance.csv
+
+   The pull script re-fetches the panel for anyone who runs it. The copy in ee8dae0 stays in history unless the owner
+   rewrites it. Until decided, nothing that cites runs/calibration/ is drafted.
 
        data/calibration/ears-net/ears_net_resistance.csv
 
@@ -88,7 +95,10 @@ a commit equal to 2b431fbe in those paths, or re-establish a val reference on th
 
 ## O-5. Commits that close remediation items
 
-The owner commits these (each is uncommitted on 2026-12-06):
+Commit ee8dae0 (19:49) took in everything listed below as it stood then, so the remaining owner commits are the later
+edits: report/2026-12-06-results-report-draft.md (the run-auditor's and adversarial reviewer's fixes),
+decisions/2026-12-06-remediation.md, and this file and the tracker as they now stand. The list is kept as the record of
+what closes which item:
 - experiments/line_b_secondaries.py, tests/test_line_b_secondaries.py, runs/line_b/secondaries_20261206_191455.txt and
   runs/predict/predict_20261206_190552_77203.json, _190632_77377.json, _190708_77518.json (line B's secondaries);
 - runs/predict/ as a whole (the B1 frozen predictions of 2026-11-30 rest on file times until committed);

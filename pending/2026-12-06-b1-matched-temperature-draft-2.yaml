@@ -156,6 +156,10 @@ disclosures: |
   - B1 was paused on 2026-11-26 under a possible PRE-EMPTS hit judged RELATED on its abstract (decisions/2026-11-27.md).
     The full text was read on 2026-11-30 (inbox/2026-11-30-b1-preempts-recheck.md): RELATED. It is one-shot, trains no
     agent and measures no task-performance loss, but publishes the identity and the class-size bias.
+  - B1 was drafted after line B's verdict, on the owner's instruction to work on OC-SAC against SAC
+    (decisions/2026-11-30.md, 20:20 entry), for the large-temperature region where the val curve showed OC-SAC failing
+    less. Its temperature comes from the frozen predictions' rule, not from measurements on its structures, and its
+    result is reported whatever its direction; it is not a search for an instance where OC-SAC wins.
   - Equal entropy weight is not equal treatment cost; this test does not address the tuned comparison.
   - The evaluation episodes are line B's (seeds_question).
 

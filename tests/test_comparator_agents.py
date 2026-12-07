@@ -197,3 +197,20 @@ def test_driver_trains_several_comparators_on_the_same_seed_and_pairs_each_with_
 def test_driver_refuses_ill_formed_comparator_settings(tmp_path, extra):
     cmd = [sys.executable, "experiments/train_comparators.py", "--tier", "dev", "--condition", "c-given", "--out", str(tmp_path), *extra]
     assert subprocess.run(cmd, cwd=ROOT, capture_output=True).returncode != 0
+
+
+def test_the_driver_summary_survives_a_variant_whose_every_run_diverged():
+    sys.path.insert(0, str(ROOT / "experiments"))
+    import train_comparators
+
+    def finished(variant, seed, rate):
+        return {"variant": variant, "seed": seed, "sigma": 0.0, "expected_failure_rate": [rate], "argmax": {"expected_failure_rate": [rate]},
+                "policy_entropy": {"action": 1.0, "within_class": 0.5}, "H_pushforward": 1.0, "alpha_at_evaluation": 0.03}  # fmt: skip
+
+    runs = [finished("oc-sac", k, 0.14 + 0.001 * k) for k in range(3)] + [finished("sac", 0, 0.15)]
+    runs += [{"variant": "m-dqn", "seed": k, "sigma": 0.0, "diverged": "DQN loss is not finite"} for k in range(3)]
+    baselines = {"uniform": {"expected_failure_rate": [0.25, 0.25]}, "oracle[replans every quarter]": {"expected_failure_rate": [0.12, 0.13]}}
+    summary = train_comparators.summarise(runs, baselines, 0.0, ("oc-sac", "sac", "m-dqn"))
+    assert summary["m-dqn"] == {"runs": 3, "diverged": 3, "runs_learned": 0}
+    assert summary["m-dqn minus oc-sac (paired by seed)"] == {"n": 0, "seeds": []}
+    assert summary["sac"]["ci95"] is None and summary["sac minus oc-sac (paired by seed)"]["ci95"] is None  # one seed: no interval, not a zero-width one

@@ -1,12 +1,14 @@
-"""A particle estimate of state entropy, for the state-entropy comparator (arXiv 2506.07085).
+"""A k-nearest-neighbour novelty reward over state features, for the state-entropy comparator.
 
-The entropy of the distribution of visited states is estimated from a sample of their
-features by the k-nearest-neighbour (particle) estimator: up to constants, each sample
-contributes the log of its distance to its k-th nearest neighbour. Used as an intrinsic
-reward, log(1 + d_k(s')) for each next state s' of a sampled batch, it pays the agent
-for reaching states far from the others it reaches, which is state-entropy
-regularisation over the chosen features. The 1 inside the log keeps the reward finite
-when neighbours coincide.
+The k-nearest-neighbour (particle) estimator of the entropy of visited states credits
+each sample with the log of its distance to its k-th nearest neighbour. The reward here,
+log(1 + d_k(s')) for each next state s' of a sampled batch, is the RE3 form of that idea:
+the 1 keeps it finite when neighbours coincide, and for distances well below 1, as
+between the probability vectors the occupancy features are, it behaves like d_k itself,
+a neighbour-distance novelty bonus rather than a calibrated entropy estimate. When the
+batch is drawn from a replay of the whole run, as in ocmdp.agents.oc_sac, the neighbours
+are past behaviour's states, not the current policy's: it is a state-novelty bonus after
+the state-entropy regulariser of arXiv 2506.07085, not that paper's estimator.
 """
 
 import torch

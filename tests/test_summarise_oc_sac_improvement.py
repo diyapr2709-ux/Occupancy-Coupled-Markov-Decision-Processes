@@ -16,6 +16,7 @@ REPLANNER = "oracle[replans every quarter]"
 
 def run(variant, seed, rate, early=0.3, initial="i", final=None, **extra):
     return {"variant": variant, "seed": seed, "sigma": 0.0, "expected_failure_rate": [rate, rate], "learning_curve": [early] * 6 + [rate] * 6,
+            "argmax": {"expected_failure_rate": [rate - 0.01, rate - 0.01]},
             "parameter_sha256": {"initial": initial, "final": final or f"{variant}{seed}{rate}"}, **extra}  # fmt: skip
 
 
@@ -52,10 +53,11 @@ def test_a_neutral_but_faster_option_is_kept_and_a_divergence_drops_it():
     assert not s.bakeoff(OFF, report(diverged), "n_step=3")["keep"]
 
 
-def test_the_table_checks_the_reference_against_l1_and_the_mechanism_level_tie():
+def test_the_table_checks_the_reference_against_l1_and_tests_mechanism_level_equivalence_in_both_modes():
     on_runs = [r for r in OFF["runs"] if r["variant"] == "oc-sac"] + [run("mech-sac", k, 0.15 + 0.001 * k + 0.0003 * (-1) ** k) for k in SEEDS]
     result = s.table(OFF, report(on_runs, variants=("oc-sac", "mech-sac")))
-    assert result["check_a_oc_sac_reproduces_L1"] and result["check_b_mech_sac_tie"]
+    assert result["check_a_oc_sac_reproduces_L1"] and result["mech_sac_equivalence"]["equivalent"]  # differences of 0.0003 against m = 0.01
+    assert result["rows"]["mech-sac"]["minus_oc_sac"]["argmax"]["mean"] == pytest.approx(result["rows"]["mech-sac"]["minus_oc_sac"]["mean"])
     assert set(result["rows"]) == {"oc-sac", "sac (from L1)", "mech-sac"}
     assert result["rows"]["oc-sac"]["runs_learned"] == 6 and result["rows"]["sac (from L1)"]["minus_oc_sac"]["mean"] == pytest.approx(0.0)
     moved = [dict(r, parameter_sha256={"initial": "i", "final": "other"}) if r["variant"] == "oc-sac" and r["seed"] == 0 else r for r in on_runs]
@@ -71,3 +73,13 @@ def test_the_script_writes_a_new_reading_and_never_overwrites_one(tmp_path):
     result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert "keep: True" in result.stdout and len(list((tmp_path / "out").glob("bakeoff_n_step-3_*.txt"))) == 1
+
+
+def test_the_table_pairs_state_sac_with_sac_and_keeps_a_row_whose_runs_all_diverged():
+    on_runs = [r for r in OFF["runs"] if r["variant"] == "oc-sac"] + [run("state-sac", k, 0.16 + 0.001 * k + 0.0003 * (-1) ** k) for k in SEEDS]
+    on_runs += [{"variant": "double-dqn", "seed": k, "sigma": 0.0, "diverged": "DQN loss is not finite"} for k in SEEDS]
+    result = s.table(OFF, report(on_runs, variants=("oc-sac", "state-sac", "double-dqn")))
+    assert result["state_sac_minus_sac"]["mean"] == pytest.approx(0.01) and result["state_sac_minus_sac"]["n"] == 6
+    assert result["rows"]["double-dqn"] == {"runs": 6, "diverged": 6, "runs_learned": 0, "minus_oc_sac": None}
+    assert result["mech_sac_equivalence"] is None
+    assert "every run diverged" in "\n".join(s.lines_for("table", result, []))

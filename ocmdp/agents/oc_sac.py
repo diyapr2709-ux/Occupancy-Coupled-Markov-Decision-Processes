@@ -38,9 +38,10 @@ Shared machinery, off by default and the same for every agent of a comparison, s
 cannot separate the entropy spaces: n-step soft targets for the reward critics (`n_step`,
 the transitions that follow in the replay are read when a batch is sampled, so adding
 and sampling are unchanged) and LayerNorm in every critic's hidden layers
-(`critic_norm="layer"`). `state_entropy` > 0 adds the state-entropy reward of the
-comparator of arXiv 2506.07085 (ocmdp.objectives.state_entropy) over the occupancy
-features of the next state, on top of whichever policy entropy the agent pays.
+(`critic_norm="layer"`). `state_entropy` > 0 adds the comparator's replay novelty reward
+(ocmdp.objectives.state_entropy), after the state-entropy regulariser of arXiv 2506.07085,
+over the occupancy features of the next state, on top of whichever policy entropy the
+agent pays.
 
 Each drug enters the networks through an embedding: its row of the cross-resistance
 matrix C (`drug_embedding="mechanism"`, the default), or a one-hot vector

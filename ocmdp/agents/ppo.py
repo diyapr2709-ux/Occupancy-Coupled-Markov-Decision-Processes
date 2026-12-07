@@ -13,10 +13,14 @@ the CartPole-v1 block (the one sized closest to this budget: n_envs 8, n_steps 3
 from 0.2), with Stable-Baselines3's PPO defaults for vf_coef (0.5), max_grad_norm (0.5),
 advantage normalisation per minibatch and the Adam epsilon (1e-5). Changed, and said so:
 ent_coef 0.01, CleanRL's default, in place of the block's 0.0, since the comparator is
-defined by its entropy bonus and ent_coef is the hyperparameter tuned at parity; gamma is
+defined by its entropy bonus and ent_coef is the hyperparameter tuned at parity (it weighs
+entropy against advantages normalised per minibatch, so its scale is not the SAC agents'
+scaled reward per nat and its tuning grid is its own); gamma is
 the project's per-quarter discount, as for every agent; the networks are the project's at
 width 128 with ReLU and PyTorch's default initialisation, in place of [64, 64] tanh with
-orthogonal initialisation. Only whole rollouts are run, so training uses
+orthogonal initialisation. The library evaluates PPO by its most probable action, so its
+evaluation in this project's reports is the most-probable-drug mode, reported beside the
+sampled one. The block was tuned at 1e5 steps. Only whole rollouts are run, so training uses
 floor(total_quarters / (n_envs n_steps)) rollouts, never more decisions than the other
 agents. The episode end at the horizon is terminal, as it is for the SAC agents.
 

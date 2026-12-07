@@ -12,23 +12,33 @@ gives the reference the per-agent fields train_agent.py allows (temperature, alp
 hybrid_within_ratio), to every SAC-family comparator, or to one when written VARIANT:KEY=VALUE. The DQN and PPO
 comparators run at their published configurations (ocmdp/agents/dqn.py, ocmdp/agents/ppo.py); --set does not reach
 them, and VARIANT:KEY=VALUE may change a field of their own configuration. Every agent of a seed trains one after
-the other in one process, so all of them share the environment reset sequence, the random streams and the evaluation
-episodes, and the SAC-family agents also the network initialisation and the replay sampling order, as train_agent.py's
+the other in one process and is evaluated on the same episodes. The SAC-family agents and DQN start their training
+episodes from the same reset seeds in the same order; PPO starts the same seeds in the order its environments finish
+episodes. Every agent's random streams are seeded alike, but the families draw from them differently, so only the
+SAC-family agents share their draws: the network initialisation and the replay sampling order, as train_agent.py's
 pairs do.
 
     oc-sac       pushforward entropy over the drug-level actor (the method)
     sac          action entropy over drugs (standard discrete SAC)
     mech-sac     SAC over a mechanism-level action space: the actor chooses a class, uniform inside it, with the
-                 entropy of that choice (the construction of inbox/2026-12-05-comparator-registry-draft.md, section 4)
-    hybrid-sac   Hybrid SAC's chain-rule split, alpha H(class) + r alpha E[H(drug | class)], r = hybrid_within_ratio:
-                 at a fixed alpha, the two temperatures alpha_class = alpha and alpha_within = r alpha
-    state-sac    SAC with action entropy plus the state-entropy reward of arXiv 2506.07085 over occupancy features,
-                 beta = state_entropy (0.1 unless set); the configuration is this project's, the paper's was not read
+                 entropy of that choice: Hybrid SAC's chain-rule split (arXiv 1912.11077) with the within-class choice fixed uniform
+    hybrid-sac   an interpolant built on Hybrid SAC's chain-rule split, alpha H(class) + r alpha E[H(drug | class)],
+                 r = hybrid_within_ratio, with one fixed alpha and a fixed r, not the published method's two learned
+                 temperatures; with tied embeddings the within-class choice is uniform whatever r is, so r scales
+                 SAC's pull toward large classes
+    state-sac    SAC with action entropy plus a replay novelty bonus beta log(1 + d_k) over occupancy features (RE3's
+                 form, beta = state_entropy, 0.1 unless set), after the state-entropy regulariser of arXiv 2506.07085
+                 but not its estimator: the neighbours come from a replay batch of the whole run, not from the current
+                 policy's states; the configuration is this project's
     double-dqn   Double DQN, m-dqn Munchausen DQN: RL Baselines3 Zoo's tuned small-task DQN block (ocmdp/agents/dqn.py)
     ppo          PPO with an entropy bonus over drugs: RL Baselines3 Zoo's CartPole-v1 block (ocmdp/agents/ppo.py)
 
-Beside the uniform-over-drugs null and the every-quarter replanner, the uniform-over-mechanisms null
-(experiments/reference_policies.py) is evaluated on the same episodes. Dev tier only. Writes a JSON report and the
+Every agent is evaluated both sampling from its policy and taking its most probable drug, and the summary pairs each
+comparator with the reference in both modes (greedy DQN gives the same drug either way; the library behind the PPO
+configuration evaluates its most probable action). A variant whose every run diverged keeps its row of counts and gets
+no interval, so one such variant cannot stop the report from being written. Beside the uniform-over-drugs null and the
+every-quarter replanner, the uniform-over-mechanisms null (experiments/reference_policies.py) is evaluated on the same
+episodes. Dev tier only. Writes a JSON report and the
 final checkpoints to --out (default runs/oc_sac_vs_sac/).
 """
 
@@ -143,12 +153,18 @@ def evaluate_references(job: tuple) -> dict:
     return {"sigma": sigma, "baselines": {p.name: _episode_stats(env, _rollouts(env, p, episodes, first_episode), gamma) for p in policies}}
 
 
-def t_ci95(values) -> list[float]:
+def t_ci95(values) -> list[float] | None:
+    """The 95% t-interval of the mean, or None with fewer than two values, where there is no spread to report."""
     from ocmdp.eval.vv import aggregate
 
+    if len(values) < 2:
+        return None
     agg = aggregate(values)
-    half = agg["ci95"] or 0.0
-    return [agg["mean"] - half, agg["mean"] + half]
+    return [agg["mean"] - agg["ci95"], agg["mean"] + agg["ci95"]]
+
+
+def _interval(ci: list[float] | None, sign: str = "") -> str:
+    return "[no interval]" if ci is None else f"[{ci[0]:{sign}.4f}, {ci[1]:{sign}.4f}]"
 
 
 def summarise(runs: list[dict], baselines: dict, sigma: float, variants: tuple[str, ...]) -> dict:
@@ -156,17 +172,22 @@ def summarise(runs: list[dict], baselines: dict, sigma: float, variants: tuple[s
     uniform = float(np.mean(baselines["uniform"]["expected_failure_rate"]))
     replanner = float(np.mean(baselines[REPLANNER]["expected_failure_rate"]))
     out = {"baselines": {name: {"mean": float(np.mean(b["expected_failure_rate"])), "ci95": t_ci95(b["expected_failure_rate"])} for name, b in baselines.items()}}
-    per_seed = {}
+    per_seed, per_seed_argmax = {}, {}
     for v in variants:
         done = [r for r in runs if r["variant"] == v and r["sigma"] == sigma and "diverged" not in r]
+        diverged = sum(1 for r in runs if r["variant"] == v and r["sigma"] == sigma and "diverged" in r)
         per_seed[v] = {r["seed"]: float(np.mean(r["expected_failure_rate"])) for r in done}
+        per_seed_argmax[v] = {r["seed"]: float(np.mean(r["argmax"]["expected_failure_rate"])) for r in done}
+        if not done:  # every run diverged: the counts only, so the report is still written
+            out[v] = {"runs": diverged, "diverged": diverged, "runs_learned": 0}
+            continue
         rates = np.array(list(per_seed[v].values()))
         out[v] = {
             "mean": float(rates.mean()), "ci95": t_ci95(rates), "iqm": iqm(rates),
             "runs_learned": int(np.sum((uniform - rates) / (uniform - replanner) > 0.5)),
-            "runs": len(rates) + sum(1 for r in runs if r["variant"] == v and r["sigma"] == sigma and "diverged" in r),
-            "diverged": sum(1 for r in runs if r["variant"] == v and r["sigma"] == sigma and "diverged" in r),
-            "argmax_mean": float(np.mean([np.mean(r["argmax"]["expected_failure_rate"]) for r in done])),
+            "runs": len(rates) + diverged,
+            "diverged": diverged,
+            "argmax_mean": float(np.mean(list(per_seed_argmax[v].values()))), "argmax_ci95": t_ci95(list(per_seed_argmax[v].values())),
             "policy_entropy": {k: float(np.mean([r["policy_entropy"][k] for r in done])) for k in ("action", "within_class")},
             "H_pushforward_occupancy": float(np.mean([r["H_pushforward"] for r in done])),
             "alpha_at_evaluation": float(np.mean([r["alpha_at_evaluation"] for r in done])),
@@ -174,11 +195,16 @@ def summarise(runs: list[dict], baselines: dict, sigma: float, variants: tuple[s
     reference, *comparators = variants
     for comparator in comparators:
         shared = sorted(set(per_seed[reference]) & set(per_seed[comparator]))
+        if not shared:
+            out[f"{comparator} minus {reference} (paired by seed)"] = {"n": 0, "seeds": []}
+            continue
         diffs = [per_seed[comparator][s] - per_seed[reference][s] for s in shared]
+        argmax_diffs = [per_seed_argmax[comparator][s] - per_seed_argmax[reference][s] for s in shared]
         out[f"{comparator} minus {reference} (paired by seed)"] = {
             "mean": float(np.mean(diffs)), "ci95": t_ci95(diffs), "iqm": iqm(diffs), "n": len(diffs), "seeds": shared,
             f"probability_{comparator}_fails_less": probability_of_improvement([per_seed[comparator][s] for s in shared], [per_seed[reference][s] for s in shared]),
             f"seeds_where_{comparator}_fails_less": int(np.sum(np.asarray(diffs) < 0)),
+            "argmax": {"mean": float(np.mean(argmax_diffs)), "ci95": t_ci95(argmax_diffs), "iqm": iqm(argmax_diffs)},
         }  # fmt: skip
     return out
 
@@ -300,15 +326,23 @@ def main() -> int:
         summary = report["summary"][str(s)]
         print(f"\nClass sizes {list(sizes)}, condition {args.condition}, noise {s}: expected failure rate on {args.episodes} dev-tier episodes")
         for name, b in summary["baselines"].items():
-            print(f"  {name:30} {b['mean']:.4f} [{b['ci95'][0]:.4f}, {b['ci95'][1]:.4f}]")
+            print(f"  {name:30} {b['mean']:.4f} {_interval(b['ci95'])}")
         for v in variants:
             row = summary[v]
-            print(f"  {v:30} {row['mean']:.4f} [{row['ci95'][0]:.4f}, {row['ci95'][1]:.4f}] IQM {row['iqm']:.4f} learned {row['runs_learned']}/{row['runs']}"
-                  f" diverged {row['diverged']} within-class policy entropy {row['policy_entropy']['within_class']:.3f} alpha {row['alpha_at_evaluation']:.2e}")  # fmt: skip
+            if "mean" not in row:
+                print(f"  {v:30} every run diverged ({row['diverged']}/{row['runs']})")
+                continue
+            print(f"  {v:30} {row['mean']:.4f} {_interval(row['ci95'])} IQM {row['iqm']:.4f} learned {row['runs_learned']}/{row['runs']}"
+                  f" diverged {row['diverged']} argmax {row['argmax_mean']:.4f} {_interval(row['argmax_ci95'])}"
+                  f" within-class policy entropy {row['policy_entropy']['within_class']:.3f} alpha {row['alpha_at_evaluation']:.2e}")  # fmt: skip
         for c in variants[1:]:
             d = summary[f"{c} minus {variants[0]} (paired by seed)"]
-            print(f"  {c} - {variants[0]}: {d['mean']:+.4f} [{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}] IQM {d['iqm']:+.4f}"
-                  f" P({c} fails less) {d[f'probability_{c}_fails_less']:.2f} lower on {d[f'seeds_where_{c}_fails_less']}/{d['n']}")  # fmt: skip
+            if not d["n"]:
+                print(f"  {c} - {variants[0]}: no seed with both runs finished")
+                continue
+            print(f"  {c} - {variants[0]}: {d['mean']:+.4f} {_interval(d['ci95'], '+')} IQM {d['iqm']:+.4f}"
+                  f" P({c} fails less) {d[f'probability_{c}_fails_less']:.2f} lower on {d[f'seeds_where_{c}_fails_less']}/{d['n']};"
+                  f" argmax {d['argmax']['mean']:+.4f} {_interval(d['argmax']['ci95'], '+')}")  # fmt: skip
     print(f"\nReport: {path}")
     return 0
 

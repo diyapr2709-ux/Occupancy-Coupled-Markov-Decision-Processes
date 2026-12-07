@@ -10,6 +10,9 @@ exact text or patch is in pending/2026-12-06-owner-items.md under the O-number g
 reason), **OTHER AGENT** (owned by the session or the OC-SAC agent; flagged to them). No number below is a result unless a
 runs/ file is named beside it.
 
+The owner's commit ee8dae0 (19:49, also at origin/main) took in this pass's files as they stood then, so every "owner
+commits" step below is done except for the edits made after it (O-5).
+
 ## The five items whose neglect would most damage the work's credibility
 
 1. **Line B's "equivalent" read as more than it is (R-02, R-36).** Both agents sit at 0.970 of the replanner's gain with
@@ -28,10 +31,13 @@ runs/ file is named beside it.
 4. **B1 frozen as first drafted would collide with spent test seeds and test agents that did not learn (R-01).** Action:
    use pending/2026-12-06-b1-matched-temperature-draft-2.yaml; the owner fixes the seed block, the code identity and the
    60-run budget (O-2, O-3); a scorer is written and pinned before any freeze.
-5. **Restricted-licence data in the working tree (R-09).** The EARS-Net Atlas export was struck at the 2026-11-29
-   promotion because its disclaimer forbids redistribution, yet its adapted panel is in data/calibration/ and feeds
-   runs/calibration/; the WHO GLASS panel is CC BY-NC-SA. Action: decide before any commit of data/ or any draft that
-   cites runs/calibration/ (O-4).
+5. **Restricted-licence data committed and pushed (R-09).** The EARS-Net Atlas export was struck at the 2026-11-29
+   promotion because its disclaimer forbids redistribution without ECDC's written consent, yet its adapted panel
+   data/calibration/ears-net/ears_net_resistance.csv was committed in ee8dae0 (19:49 today) and origin/main points at
+   ee8dae0; the WHO GLASS panel (CC BY-NC-SA 3.0 IGO) and the Massachusetts antibiogram CSV (no licence statement) went
+   with it. Action: the owner decides now whether to seek ECDC's consent or take the panel off the branch (git rm
+   --cached plus the .gitignore line in O-4); removing it from history is a history rewrite, which only the owner may do;
+   no draft cites runs/calibration/ until this is settled.
 
 ## Items named in the brief
 
@@ -82,11 +88,26 @@ runs/ file is named beside it.
 - Status: FIXED as a new file, report/2026-12-06-results-report-draft.md (the old report untouched), with every sentence
   marked approved, preregistered or not approved. OWNER: approvals (O-7). OPEN: the run-auditor and adversarial-reviewer
   pass on the draft as a whole.
-- Verification (the run-auditor's check, run here): a script extracted every number in the draft and matched it against
-  the runs/ files cited in the same section (as text or as a JSON value at the stated rounding): 243 numbers, 20 not
-  traced, all of them non-results: section and rung labels, dates, the tracker item label "R-03", the
-  arXiv identifier 1912.11077, the margin m = 0.01 (a preregistered constant) and the familywise levels 0.0375 and 0.025
-  of section 3.2, which are preregistered levels and their sum (decisions/2026-11-29.md, Claim A review), not run outputs.
+- Verification. (1) The run-auditor's check, run here by script: every number in the draft is matched against the runs/
+  files cited in its section (as text or as a JSON value at the stated rounding). On the final version: 361 numbers, 14
+  not traced, none of them a result: section labels, the title's date, the tracker label "R-03", the arXiv identifier
+  1912.11077 and "97.5", the preregistered sentence's own name for the [1.25, 98.75] interval. The familywise levels
+  0.0375 and 0.025 in section 3.2 trace to decisions/2026-11-29.md and the preregistration, not to a run, and are labelled
+  so. (2) A run-auditor agent on the first version: about 100 numbers matched; its citation findings (the Claim A test-1
+  approval lines, the test-episode source, the owner's approval of the exploratory check, the Z1-Z5 labels, the
+  prediction files' unused args.class_sizes, an unsourced "already known to be accurate") are applied; its doubt about
+  the Claim A test-1 approval does not hold (the approved block at decisions/2026-11-28.md lines 683-698 contains the
+  sentence with "= 4.12"). (3) An adversarial reviewer on the first version: "reject as written", fifteen items, all
+  applied after checking each against the files: the equivalence clause could practically not fail (replacing a
+  "not a power artefact" sentence), SAC's realised share 0.0124 is above m (the "neither agent kept an entropy bonus"
+  sentence and "where entropy is needed" removed), the matched arms are no longer read for attribution, the
+  preregistered reference rows and each agent's mean added, the required "claimed as nothing new", not-compared and
+  PRE-EMPTS disclosures added, Claim A's sentence_pass quoted in place of the joint reading, the censoring counts and
+  "200 episodes, not 40 independent lines" added, the variant E values given with intervals, the struck "outperforms"
+  phrase removed, the ladder departure stated, the post-verdict regime search disclosed, the replanner described as
+  uncertified, Claim S's pass stated as conditional on the FREEZE reading, the seeds-lower counts given for every
+  contrast, E_null's interval and verdict added, and the 1% corner stated as untested. A second pass on the final version
+  is owed.
 
 **R-04. The B2 predictor record.**
 - Source: decisions/2026-12-06.md lines 18-37; experiments/cells/2026-12-05-robust-scenarios.json gates.P1;
@@ -126,8 +147,9 @@ runs/ file is named beside it.
   Verification: tests/test_system.py::test_no_file_carries_a_home_directory_path_beyond_the_known_reports passes.
   Prevention: pass repo-relative paths to every script that records its arguments; the v3 fix patch makes that script
   record paths relative to the repository (R-11).
-- (b) tests/test_per_agent_overrides.py bit-identity. OTHER AGENT (the OC-SAC agent owns ocmdp/agents/oc_sac.py); its
-  state in this pass's full run is in R-48.
+- (b) tests/test_per_agent_overrides.py bit-identity. OTHER AGENT (the OC-SAC agent owns ocmdp/agents/oc_sac.py). It
+  failed in the first full run of this pass on a replay-stub signature, and passes in the second (R-48); it guards line
+  B's val-to-test code identity, so it is rerun before any test launch from new agent code.
 - (c) tests/test_app.py flake. Root cause found: the Lab server releases its one-simulation lock only after the previous
   response is written, so under load the next request can arrive inside that window and get 429 "already running"; the
   error seen here was "HTTP Error 429: Too Many Requests" in test_paired_seeds_are_identical_across_policies, the same
@@ -154,7 +176,9 @@ runs/ file is named beside it.
   data/calibration/who-glass-gho/README.md line 13; inbox/2026-12-05-additional-cross-resistance-data.md (two CC BY-NC
   4.0 entries); decisions/2026-12-05-oc-mdp.md lines 20-22; inbox/2026-12-05-nichol-2015-reproduction-targets.md lines
   139-162; decisions/2026-12-05.md line 170.
-- Status: OWNER (O-4), with the exact .gitignore line for the keep-out option. New here: the EARS-Net Atlas source was
+- Status: OWNER (O-4), with the exact .gitignore line for the keep-out option. Escalated at 19:49: commit ee8dae0, now
+  at origin/main, tracks data/calibration/ears-net/ears_net_resistance.csv, data/calibration/who-glass-gho/
+  who_glass_indicators.csv and data/stewardship/massachusetts-antibiogram/percent_susceptible.csv (git ls-files). New here: the EARS-Net Atlas source was
   struck at the 2026-11-29 promotion, so its use since 2026-12-05 contradicts that decision; the WHO panel's NC-SA terms
   were never raised; the promotion rule for unlicensed supplementary files is applied one way to the 24-drug panel and the
   other way to the 2024 chemical-genetics map. The calibration wording rule holds today (grep finds no "calibrated to").
@@ -331,4 +355,10 @@ hold.
 **R-47. Line B's val gate fragility.** preregistrations/2026-11-29-line-b-primary.yaml disclosures_at_freeze. Disclosed
 at freeze; carried into the report draft section 3.4.
 
-**R-48. Full test suite after this pass.** See the closing entry below.
+**R-48. Full test suite after this pass.** First full run (started before this pass's edits, 46 min): 824 passed, 23
+skipped, 3 failed: tests/test_oc_sac.py::test_entropy_modes_share_initial_weights_reset_seeds_and_replay_order and
+tests/test_per_agent_overrides.py::test_agents_at_different_temperatures_share_seed_initial_weights_resets_replay_order_and_evaluation
+(both a TypeError: the tests' replay stub takes three arguments and ocmdp/agents/oc_sac.py line 470, mid-edit by the
+OC-SAC agent, passed four), and the home-path test (collected before the four runs/ pins were added). Second full run
+after every edit of this pass and the owner's commit ee8dae0 (`.venv/bin/python -m pytest -q`, 47 min, load average
+about 40-55 on 10 cores): 897 passed, 23 skipped, 0 failed.

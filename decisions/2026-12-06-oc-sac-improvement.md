@@ -194,7 +194,8 @@ Shared machinery at its defaults (n_step 1, no LayerNorm): E1 is read separately
 Output read as a descriptive table only, never a result: per agent the mean expected failure rate with its 95%
 t-interval, IQM, runs learned (more than half the replanner's gain over uniform) and diverged runs; per comparator the
 paired difference comparator minus OC-SAC with its 95% t-interval, IQM and probability of improvement; uniform,
-uniform-over-mechanisms and the replanner beside them. Pre-fixed validity checks: (a) oc-sac must reproduce L1's
+uniform-over-mechanisms and the replanner beside them (check (b) and the evaluation modes superseded 2026-12-07 00:55,
+before launch, see "Adversarial review of the comparators"). Pre-fixed validity checks: (a) oc-sac must reproduce L1's
 per-seed expected failure rates and final weight hashes exactly (same code path, seeds and platform); a mismatch is a
 determinism defect and the table, SAC's row from L1 included, is not read until it is explained; (b) mech-sac minus oc-sac is predicted to contain 0 (same objective up to a
 log n_class reparametrisation of the class logits, decisions/2026-12-05-oc-sac-vs-sac.md); an interval excluding 0 points
@@ -259,3 +260,101 @@ comparators (17 configurations each) is val-stage work under a preregistration.
   passed a third argument to _Replay.sample on the default path, which a replay-order test traces; the default call is
   now the published two-argument one.
 - 19:45 E1a launched (n_step=3; ledger line 2026-12-06T19:45:45), 4 workers, log in the session scratch folder; report to runs/oc_sac_improvement/.
+
+## STOP on the occupancy-form line (session message, about 19:55)
+
+- The DAC (ICML 2021) PRE-EMPTS hit filed 2026-11-29 against an occupancy-mixture entropy is unruled
+  (pending/2026-12-06-remediation-tracker.md, R-37), and entropy_of="occupancy" is that construction. Under CLAUDE.md the
+  hit stops the work it touches: no launch with entropy_of="occupancy" is run and no cell with it is proposed by this
+  session. None was: E1a, E1b, E2 and ZC1a-c all use the default policy form (entropy_of is not set in any of their
+  commands). Any finished occupancy-form report (the earlier session's L3) is read only as a logged descriptive with the
+  DAC hit named beside it; this session reads none.
+- R-26 check, the 2026-11-29 review's normalisation defect of occ-sac (entropy of a normalised pressure profile rewards
+  broad-spectrum rows when C is not one-hot), against the current code. Finding: the defect class applies, and not only
+  to the occupancy form. Both forms take the entropy in the agent's space through Agent.space_entropy, and the pushforward
+  space uses toy.coupling.mechanism_assignment(), the row-normalised C (ocmdp/core/coupling.py). For a non-one-hot row the
+  pushforward of a point mass is not a point mass: on C = ((1, 0), (0.5, 0.5), (0, 1)) a policy that always gives the
+  middle drug has pushforward entropy 0.6931 = log 2 (checked directly, scratch computation), so the bonus pays for a
+  single drug's cross-resistance as if it were diversity of prescribing. It therefore touches entropy="pushforward" and
+  entropy="hybrid" under both entropy_of forms, i.e. OC-SAC's own objective, on any non-one-hot C. The similarity form
+  does not have it: H_Z of a point mass is -log Z_aa = 0 (same check). Scope: every C this project has trained on is
+  one-hot ((8,5,4,2,1) and the other block instances built by train_agent.cross_resistance), and no report under runs/
+  was trained with --instance (searched: none), so no logged run is affected. It matters before any measured C (the v3
+  patch's matrices, data/instances/) is used with the pushforward space. Not fixed here: the right assignment for a
+  measured C (a hard class map, the coarsened map of the v3 arena, or the similarity form) is a design choice the
+  OC-SAC claim rests on, so it goes to the owner with the DAC ruling; until then no run of this session uses a
+  non-one-hot C.
+- R-38 (tracker): experiments/train_comparators.py's docstring cited the unpromoted comparator registry in inbox/; replaced by the construction itself and its published source (Hybrid SAC, arXiv 1912.11077). Docstring only.
+- 2026-12-07 00:31 status: E1a (launched 19:45) is still training; no report exists yet. Its four workers had about 52
+  CPU-minutes each after 4 h 41 min of wall time (the machine's load average was 30-70 through the evening). E1b and E2
+  have not been launched; they follow E1a one at a time at 4 workers, as the session asked. ZC1a-c run on Zaratan
+  (jobs 24435384-24435386, from ee8dae0, submitted by the session about 20:45); the session reads them.
+
+## E1a read (2026-12-07 00:4x), under the rule fixed 2026-12-06 19:2x
+
+- Report runs/oc_sac_improvement/comparators_20261206_194943_89964.json (launched 19:45, ledger line
+  2026-12-06T19:45:45, finished 00:41); reading runs/oc_sac_improvement/bakeoff_n_step-3_20261207_004128.txt and .json
+  (experiments/summarise_oc_sac_improvement.py). Validity: platform fingerprints equal to L1's; initial weights equal to
+  L1's seed by seed for both agents; no divergence.
+- oc-sac: off 0.1428, on 0.2061; d_final +0.0633 [+0.0498, +0.0768] (IQM +0.0594) -> worse; d_early +0.0510
+  [+0.0355, +0.0665] -> slower; probability the n-step run fails less 0.00; runs learned off 10/10, on 0/10.
+- sac: off 0.1420, on 0.1969; d_final +0.0549 [+0.0445, +0.0652] (IQM +0.0557) -> worse; d_early +0.0721
+  [+0.0532, +0.0910] -> slower; probability 0.00; runs learned off 10/10, on 0/10.
+- Pre-fixed rule: worse and slower for both agents -> **n_step=3 is dropped.** Descriptive, beside it: OC-SAC minus SAC
+  with n-step +0.0091 [-0.0099, +0.0282] (IQM +0.0022), against L1's +0.0007 [-0.0060, +0.0074]; uniform 0.2508,
+  uniform-over-mechanisms 0.2051 and the replanner 0.1263 on the same episodes. A dev diagnostic, not a result.
+- Implementation checked after the reading, because a collapse to no run learning could be a bug: a brute-force
+  computation of the n-step soft target, walking a replay filled the way train() fills it (small capacity so it wraps,
+  episode ends inside the window), agrees with _n_step_target to 7.7e-7 over 64 samples (scratch script outside the
+  repository). So the code computes the target as specified. Hypothesis, not tested: the targets are uncorrected and
+  the buffer holds the whole run (capacity = total decisions), so the two extra rewards come from drug choices of
+  policies up to 11 000 decisions old, and every reward here is the failure of the drug given in that quarter, dense
+  and strongly action-dependent, unlike the settings where n = 3 was reported to help. A corrected multi-step target
+  (tree-backup or Retrace) or a recency-limited buffer would test it; neither is built in this round.
+- 00:42 E1b launched (critic_norm=layer; ledger line 2026-12-07T00:42:24), 4 workers, the command fixed above.
+
+## Adversarial review of the comparators (2026-12-07, about 00:55; reviewer report only, no file edited by it)
+
+Findings verified against the code by this session, and what was done (E2 not yet launched; no ZC1 report exists):
+- V1, state-sac is not arXiv 2506.07085's method: its reward log(1 + d_k) over a replay batch of the whole run is RE3's
+  off-policy novelty form, nearly linear in d_k on these features (d_k <= 2), with an untuned beta, no decay, and, with
+  delay 1, a pending block that is the last action mapped through C. Done: relabelled everywhere (train_comparators.py,
+  oc_sac.py, ocmdp/objectives/state_entropy.py) as a replay novelty bonus after that paper's regulariser, not its
+  estimator; its control (sac at the same action temperature 0.1) is now paired with it in the reading
+  (state-sac minus sac). Not done: an on-policy estimator and a beta sweep; the row is read under its new label only.
+  The reviewer's falsifier (bonus magnitude against alpha H, and an evaluation-time state-entropy comparison with sac)
+  needs per-update logging or a post-hoc script; not built this round, so the row cannot be read as "state entropy
+  regularised" at all.
+- V2, evaluation mode: the PPO configuration's library evaluates the most probable action, but the driver's paired
+  difference used the sampled policy only. Done: train_comparators.py's summary and the table reading now give every
+  agent both modes with intervals and pair both; fixed now, before any E2 or ZC1 row is read: the sampled mode stays
+  the primary row for the SAC-family agents (their trained objective is stochastic; this project's protocol), the
+  most-probable-drug mode is the primary row for PPO (its library's), and DQN's two modes coincide. The cluster reports
+  carry per-run argmax data, so experiments/summarise_oc_sac_improvement.py's table reads them in both modes too.
+- V3, one fully diverged variant would stop train_comparators.py before it wrote its report, and a one-seed interval
+  was written as zero-width. Done for future launches: a fully diverged variant keeps a row of counts, a pair with no
+  seed in common is recorded as n 0, and fewer than two values give no interval (None), with a test. ZC1a-c run the
+  committed code (ee8dae0), which still has both defects: if a ZC1 job ends in summarise, its per-seed results are lost
+  and only the checkpoints remain.
+- W1, the session's tracker (experiments/track_oc_sac.py, not this session's file) attaches "lower"/"higher" verdicts to
+  comparator rows that are untuned; routed to the session.
+- W2, scales: Munchausen's tau is in reward units (rewards here between -10 and 0, typically -1 to -3) and PPO's
+  ent_coef weighs entropy against normalised advantages, so neither shares the SAC agents' alpha grid. Stated in
+  dqn.py and ppo.py; any parity grid for them is their own, fixed in a preregistration.
+- W3, hybrid-sac is an interpolant (one fixed alpha, fixed r), not Hybrid SAC's two learned temperatures, and under tied
+  embeddings r only scales SAC's pull toward large classes. Relabelled in train_comparators.py; its r = 1 end (sac at
+  0.03) is in no launch.
+- W4, check (b) mislabels a real difference as a bug: from equal weights OC-SAC's initial class masses are proportional
+  to n_c exp(l_c) and mech-sac's to exp(l_c), so the two share optima but not training paths, and at 12k-48k a gap can
+  be a training-path effect. **Check (b) of E2 and of ZC1a is superseded now** (no E2 or ZC1 outcome exists; disclosed:
+  the reviewer quoted the earlier session's five-seed tie check, +0.0041 [-0.0145, +0.0226] at alpha 0.1, which this
+  session had otherwise not read): mech-sac minus oc-sac is read by two one-sided tests at margin m = 0.01 (line B's),
+  90% t-interval inside (-m, m) -> "equivalent within m", otherwise "not shown equivalent", in both evaluation modes'
+  numbers beside it; neither outcome is called a bug. The bug check is the unit tests that the class actor is uniform
+  within classes and reaches the same entropy range (tests/test_entropy_forms.py).
+- W5, budget transfer: both library blocks were tuned at 1e5 steps; stated in dqn.py and ppo.py. W6: means are over
+  runs that did not diverge, with the diverged counts beside them (unchanged; stated). P1: dqn.py now says the tuned
+  block used the plain max target, the horizon is terminal, and rewards are scaled by 10. P2: the driver's pairing
+  statement now says exactly what each family shares.
+- The cluster's ZC1 reading follows the same changes: both modes, the superseded check (b), and the state-sac row under
+  its new label with sac (ZC1a) as its control.

@@ -16,10 +16,12 @@ differences, the probability that the option-on run fails less, runs learned and
 the option on and off.
 
 table: the comparator launch (--on, reference oc-sac) with SAC's row taken from L1 (--off) by seed. Check (a): every
-oc-sac run of --on has L1's per-seed failure rate and final weight hash; check (b): mech-sac minus oc-sac contains 0.
-Rows: mean with its 95% t-interval, IQM, runs learned (more than half the replanner's gain over uniform, the
-baselines of --on) and diverged runs; each comparator's paired difference from oc-sac with its 95% t-interval, IQM
-and probability of improvement. Descriptive only.
+oc-sac run of --on has L1's per-seed failure rate and final weight hash. Rows: mean with its 95% t-interval, IQM, runs
+learned (more than half the replanner's gain over uniform, the baselines of --on) and diverged runs, in the sampled
+and the most-probable-drug evaluation; each comparator's paired difference from oc-sac with its 95% t-interval, IQM
+and probability of improvement, in both modes; mech-sac minus oc-sac also as two one-sided tests at margin 0.01 (line
+B's m), "equivalent within m" or "not shown equivalent"; and state-sac minus sac, its control at the same action
+temperature. Descriptive only.
 
 Each reading is written as a new text file and a JSON file under runs/oc_sac_improvement/ (scripts add files there;
 nothing is rewritten), headed by the SHA-256 of every report it read.
@@ -38,8 +40,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from train_agent import REPLANNER, iqm, probability_of_improvement  # noqa: E402
 
 from ocmdp.eval.vv import aggregate  # noqa: E402
+from stats import equivalent  # noqa: E402
 
 AGENTS = ("oc-sac", "sac")
+EQUIVALENCE_MARGIN = 0.01  # line B's m, the margin of the only equivalence test this project has preregistered
 EARLY_WINDOWS = 6  # learning-curve windows 1-6: training episodes 1-150, the first 6000 decisions at 40 quarters an episode
 OUT = Path("runs/oc_sac_improvement")
 
@@ -64,6 +68,22 @@ def runs_by_seed(report: dict, variant: str, sigma: float = 0.0) -> dict[int, di
 
 def rate(run: dict) -> float:
     return float(np.mean(run["expected_failure_rate"]))
+
+
+def argmax_rate(run: dict) -> float:
+    return float(np.mean(run["argmax"]["expected_failure_rate"]))
+
+
+def paired(runs: dict[int, dict], reference: dict[int, dict]) -> dict | None:
+    """runs minus reference by seed, over the seeds where neither diverged, in both evaluation modes."""
+    seeds = sorted(s for s in set(runs) & set(reference) if "diverged" not in runs[s] and "diverged" not in reference[s])
+    if len(seeds) < 2:
+        return None
+    d = [rate(runs[s]) - rate(reference[s]) for s in seeds]
+    d_argmax = [argmax_rate(runs[s]) - argmax_rate(reference[s]) for s in seeds]
+    return {"mean": float(np.mean(d)), "ci95": interval(d), "iqm": iqm(d), "n": len(d), "per_seed": d,
+            "probability_fails_less": probability_of_improvement([rate(runs[s]) for s in seeds], [rate(reference[s]) for s in seeds]),
+            "argmax": {"mean": float(np.mean(d_argmax)), "ci95": interval(d_argmax), "iqm": iqm(d_argmax)}}  # fmt: skip
 
 
 def learned(rates, uniform: float, replanner: float) -> int:
@@ -120,21 +140,22 @@ def table(off: dict, on: dict) -> dict:
     rows = {"oc-sac": reference, "sac (from L1)": runs_by_seed(off, "sac")}
     rows.update({v: runs_by_seed(on, v) for v in on["variants"] if v != "oc-sac"})
     out = {"check_a_oc_sac_reproduces_L1": check_a, "uniform": uniform, "replanner": replanner, "rows": {}}
-    ref_rates = {s: rate(r) for s, r in reference.items() if "diverged" not in r}
     for name, runs in rows.items():
         done = {s: r for s, r in runs.items() if "diverged" not in r}
-        rates = [rate(r) for r in done.values()]
-        seeds = sorted(set(done) & set(ref_rates))
-        d = [rate(done[s]) - ref_rates[s] for s in seeds]
+        if not done:
+            out["rows"][name] = {"runs": len(runs), "diverged": len(runs), "runs_learned": 0, "minus_oc_sac": None}
+            continue
+        rates, argmax_rates = [rate(r) for r in done.values()], [argmax_rate(r) for r in done.values()]
         out["rows"][name] = {
             "mean": float(np.mean(rates)), "ci95": interval(rates), "iqm": iqm(rates), "runs_learned": learned(rates, uniform, replanner),
-            "runs": len(runs), "diverged": len(runs) - len(done),
-            "minus_oc_sac": None if name == "oc-sac" else {
-                "mean": float(np.mean(d)), "ci95": interval(d), "iqm": iqm(d), "n": len(d),
-                "probability_fails_less": probability_of_improvement([rate(done[s]) for s in seeds], [ref_rates[s] for s in seeds])},
+            "argmax_mean": float(np.mean(argmax_rates)), "argmax_ci95": interval(argmax_rates),
+            "argmax_runs_learned": learned(argmax_rates, uniform, replanner), "runs": len(runs), "diverged": len(runs) - len(done),
+            "minus_oc_sac": None if name == "oc-sac" else paired(runs, reference),
         }  # fmt: skip
     mech = out["rows"].get("mech-sac", {}).get("minus_oc_sac")
-    out["check_b_mech_sac_tie"] = None if mech is None else bool(mech["ci95"][0] <= 0 <= mech["ci95"][1])
+    out["mech_sac_equivalence"] = None if mech is None else equivalent(mech["per_seed"], EQUIVALENCE_MARGIN)
+    if "state-sac" in rows:
+        out["state_sac_minus_sac"] = paired(rows["state-sac"], rows["sac (from L1)"])
     return out
 
 
@@ -156,14 +177,27 @@ def lines_for(kind: str, result: dict, sources: list[str]) -> list[str]:
             lines.append(f"  oc-sac minus sac, option {label}: {d['mean']:+.4f} {_fmt(d['ci95'])} IQM {d['iqm']:+.4f} (n {d['n']})")
         lines.append(f"  keep: {result['keep']}")
     else:
-        lines.append(f"check (a) oc-sac reproduces L1: {result['check_a_oc_sac_reproduces_L1']}; check (b) mech-sac tie: {result['check_b_mech_sac_tie']}")
+        lines.append(f"check (a) oc-sac reproduces L1: {result['check_a_oc_sac_reproduces_L1']}")
         lines.append(f"  uniform {result['uniform']:.4f}, replanner {result['replanner']:.4f}")
         for name, r in result["rows"].items():
-            line = f"  {name:16} {r['mean']:.4f} {_fmt(r['ci95'])} IQM {r['iqm']:.4f} learned {r['runs_learned']}/{r['runs']} diverged {r['diverged']}"
+            if "mean" not in r:
+                lines.append(f"  {name:16} every run diverged ({r['diverged']}/{r['runs']})")
+                continue
+            line = (f"  {name:16} sampled {r['mean']:.4f} {_fmt(r['ci95'])} IQM {r['iqm']:.4f} learned {r['runs_learned']}/{r['runs']}"
+                    f" diverged {r['diverged']}; argmax {r['argmax_mean']:.4f} {_fmt(r['argmax_ci95'])} learned {r['argmax_runs_learned']}")
             if r["minus_oc_sac"]:
                 m = r["minus_oc_sac"]
-                line += f"; minus oc-sac {m['mean']:+.4f} {_fmt(m['ci95'])} IQM {m['iqm']:+.4f} P(fails less) {m['probability_fails_less']:.2f}"
+                line += (f"; minus oc-sac {m['mean']:+.4f} {_fmt(m['ci95'])} IQM {m['iqm']:+.4f} P(fails less) {m['probability_fails_less']:.2f},"
+                         f" argmax {m['argmax']['mean']:+.4f} {_fmt(m['argmax']['ci95'])}")
             lines.append(line)
+        eq = result["mech_sac_equivalence"]
+        if eq is not None:
+            lines.append(f"  mech-sac minus oc-sac, two one-sided tests at margin {eq['margin']}: 90% interval {_fmt(eq['ci90'])} ->"
+                         f" {'equivalent within m' if eq['equivalent'] else 'not shown equivalent'}")
+        d = result.get("state_sac_minus_sac")
+        if d:
+            lines.append(f"  state-sac minus sac (L1), same action temperature: {d['mean']:+.4f} {_fmt(d['ci95'])} IQM {d['iqm']:+.4f},"
+                         f" argmax {d['argmax']['mean']:+.4f} {_fmt(d['argmax']['ci95'])}")
     return lines
 
 

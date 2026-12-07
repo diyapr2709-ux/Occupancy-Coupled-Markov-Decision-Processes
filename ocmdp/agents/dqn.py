@@ -18,8 +18,17 @@ Baselines3 Zoo hyperparams/dqn.yml marked "Tuned" for Acrobot-v1 and LunarLander
 every 250 decisions, train every 4 with one gradient step per decision collected,
 exploration from 1 to 0.1 over the first 12% of decisions), Stable-Baselines3's DQN
 defaults for the loss (Huber) and gradient clipping (10), and the Munchausen RL paper's
-tau 0.03, alpha 0.9, l0 -1. The discount is the project's per-quarter gamma, as for every
-agent, and the network is the pairwise scorer at width 128 in place of a [256, 256] MLP.
+tau 0.03, alpha 0.9, l0 -1. Changed or carried over, and said so: the discount is the
+project's per-quarter gamma and the reward the project's scaled per-quarter reward (10 x
+the mean per-patient reward, so between -10 and 0), as for every agent, and the network is
+the pairwise scorer at width 128 in place of a [256, 256] MLP. Stable-Baselines3's DQN has
+no double target, so the block was tuned with the plain max target; double and Munchausen
+reuse it unchanged. The block was tuned at 1e5 steps and its target interval (250) is not
+rescaled to the run length. Munchausen's tau is in reward units and comes from rewards
+clipped to [-1, 1]; here a typical per-quarter reward is between -1 and -3, so tau keeps
+about the same size relative to it, but it is a hyperparameter to tune, not a transferred
+optimum. The horizon is the end of a finite task whose elapsed time the observation
+carries, so it is terminal and not bootstrapped (the library bootstraps time limits).
 
 Training explores epsilon-greedily over drugs; the trained agent acts greedily, as the
 library evaluates it, so its sampled and most-probable evaluations coincide.
