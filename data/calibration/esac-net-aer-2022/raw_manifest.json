@@ -1,0 +1,13 @@
+{
+ "source": "ECDC, Antimicrobial consumption in the EU/EEA (ESAC-Net) - Annual Epidemiological Report for 2022, downloadable tables",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "antimicrobial-resistance-ESAC-Net-report-downloadable-tables-2022.xlsx",
+   "url": "https://www.ecdc.europa.eu/sites/default/files/documents/antimicrobial-resistance-ESAC-Net-report-downloadable-tables-2022.xlsx",
+   "sha256": "71ba2bb9a1292bc8422c59f89c251b83e5b9174eea4898ff413c41daba7600d1",
+   "bytes": 261966
+  }
+ ],
+ "panel_rows": 4156
+}

@@ -1,0 +1,143 @@
+{
+ "source": "Massachusetts Department of Public Health statewide antibiogram reports",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "ma-antibiogram-2017.docx",
+   "url": "https://www.mass.gov/doc/2017-statewide-antibiogram-report/download",
+   "sha256": "57975af87f380bc394903a497f7f91d0dfd5c6567908fe9e8860be3fa74db6e8",
+   "bytes": 4233211,
+   "year": 2017,
+   "parsed": false
+  },
+  {
+   "file": "ma-antibiogram-2018.docx",
+   "url": "https://www.mass.gov/doc/2018-statewide-antibiogram-report/download",
+   "sha256": "3a45ea2102ec203c8bb98eceeb97c00fc5c24b00256cd4dd8694e0442e48c3a6",
+   "bytes": 1015818,
+   "year": 2018,
+   "parsed": false
+  },
+  {
+   "file": "ma-antibiogram-2019.docx",
+   "url": "https://www.mass.gov/doc/2019-statewide-antibiogram-report-docx/download",
+   "sha256": "e1cc6161c84d9894a1d9e8199a37c6fb505ecb1023ec2a0c33a06e4472c33f8a",
+   "bytes": 53661,
+   "year": 2019,
+   "parsed": true
+  },
+  {
+   "file": "ma-antibiogram-2020.docx",
+   "url": "https://www.mass.gov/doc/2020-statewide-antibiogram-report-docx/download",
+   "sha256": "e988e24ca8dcb8a1b3699b41a352dcec60ea7523294082da2c9317b871b3cc00",
+   "bytes": 54389,
+   "year": 2020,
+   "parsed": true
+  },
+  {
+   "file": "ma-antibiogram-2021.docx",
+   "url": "https://www.mass.gov/doc/2021-statewide-antibiogram-report-docx/download",
+   "sha256": "5c54fc3df80527d35737a507387dc4dd4c415d816327acaf505ab59deb49290a",
+   "bytes": 53717,
+   "year": 2021,
+   "parsed": true
+  },
+  {
+   "file": "ma-antibiogram-2022.docx",
+   "url": "https://www.mass.gov/doc/2022-statewide-antibiogram-report-docx/download",
+   "sha256": "b97030a12d3ef922594160e05cb7470c176d3c92112bf75cd89e072c7329b6ef",
+   "bytes": 53809,
+   "year": 2022,
+   "parsed": true
+  }
+ ],
+ "rows": 1326,
+ "malformed_row_pairs": {
+  "2019": 0,
+  "2020": 0,
+  "2021": 0,
+  "2022": 0
+ },
+ "tested_exceeds_isolates": [
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecalis",
+   "drug": "Tetracycline",
+   "n_tested": 10562,
+   "n_isolates": 9522
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecalis",
+   "drug": "Vancomycin",
+   "n_tested": 10651,
+   "n_isolates": 9522
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Levofloxacin",
+   "n_tested": 12997,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Linezolid",
+   "n_tested": 12146,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Nitrofurantoin",
+   "n_tested": 11451,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Oxacillin",
+   "n_tested": 16026,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Rifampin",
+   "n_tested": 10080,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Tetracycline",
+   "n_tested": 17441,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Tigecycline",
+   "n_tested": 5333,
+   "n_isolates": 1609
+  },
+  {
+   "year": 2020,
+   "gram": "positive",
+   "organism": "E. faecium",
+   "drug": "Vancomycin",
+   "n_tested": 17425,
+   "n_isolates": 1609
+  }
+ ]
+}

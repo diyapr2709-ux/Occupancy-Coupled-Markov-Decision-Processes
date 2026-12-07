@@ -1,0 +1,85 @@
+# DRAFT, not frozen. B1: at a fixed entropy weight, does class entropy cost less efficacy than drug entropy, by the
+# amount the mean-field soft-optimal prediction says? Three slugs, one per held-out class structure, identical rule text.
+# Written 2026-11-30 after line B's "equivalent" verdict, on the owner's instruction to work on OC-SAC against SAC.
+slugs: 2026-11-30-b1-mt-a (5 4 3 3 3 2 2 1 1), 2026-11-30-b1-mt-b (5 3 2 1 1 1 1 1 1 1), 2026-11-30-b1-mt-c (3 3 2 1 1 1 1 1 1 1)
+claim: B1 (arena/2026-11-23-scope-outcome.md, item 1)
+written: 2026-11-30
+git_commit_at_writing: 8d78c0892700a02a825cfc50a0a2e302cdf894b1, with this file uncommitted
+seeds: 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019   # line B used 1000-1009; no other run has used these
+platform: hpc-a, both agents of a structure in one launch
+
+hypothesis: |
+  H1 (direction). With both agents at the same fixed temperature alpha = 3 (temperature=fixed, coupled critic,
+  c-given condition, noise 0), OC-SAC's expected failure rate is lower than SAC's on each of the three structures.
+  H2 (size). On each structure the measured paired gap lies within a factor of two of the gap the mean-field
+  soft-optimal prediction gave before any agent was trained on that structure.
+
+why_this_test: |
+  With exactly interchangeable drugs and tied networks, SAC is OC-SAC plus a reward bonus alpha * log n_class(a)
+  (theory-checker, decisions/2026-11-23.md). The bonus pulls drug-entropy SAC toward large classes, which costs
+  efficacy only when alpha is large; at each agent's tuned alpha both sit near zero entropy and line B found them
+  equivalent. B1 tests whether that cost exists, has the predicted sign, and has the predicted size, on structures
+  neither the agents nor the val curve have seen.
+
+instances: |
+  The three class-size vectors in references/2026-11-29-ocmdp-v2-data.md, the only measured class structures promoted,
+  taken whole, none chosen: (5,4,3,3,3,2,2,1,1), (5,3,2,1,1,1,1,1,1,1), (3,3,2,1,1,1,1,1,1,1). One mechanism per class
+  (experiments/train_agent.py cross_resistance). Every other parameter as line B: kappa 0.1, delta 0.05, lam 0.8,
+  delay 1, horizon 40, 25 decisions per quarter, r0 0.05, r0_spread 0.04, mu0_spread 0.5.
+
+frozen_predictions: |
+  experiments/predict_entropy_gap.py (sha256 26f6d9a18bf17a5110aa91d3fa91a4a108e33252c9473c99a9d9c0b67d750805), defaults,
+  alphas 0 0.01 0.03 0.1 0.3 1 3, written before any agent was trained on these structures:
+    a: runs/predict/predict_20261130_202615_76012.json  sha256 a53c1d68934a9f961c163b25f3a5e765343dfe5c8b365449a767963dbf0f9c73
+       predicted OC-SAC minus SAC at alpha 3: -0.01045
+    b: runs/predict/predict_20261130_202647_76085.json  sha256 e055453ad3c8cfe1d8c83f8a2a79b184d8e16b727f8a12e8acc170ad2e13b2cd
+       predicted OC-SAC minus SAC at alpha 3: -0.01717
+    c: runs/predict/predict_20261130_202718_76154.json  sha256 247219cc5bf92e45c4d5983f2ef246a5f9dcf7aff4e4587f4c0bddd9635f7cfc
+       predicted OC-SAC minus SAC at alpha 3: -0.01028
+
+alpha_rule: |
+  alpha = 3 is the smallest grid temperature whose frozen prediction exceeds m = 0.01 (line B's margin) in magnitude on
+  every structure. Read from the predictions alone; nothing measured on these structures was seen.
+
+arguments: |
+  --tier test --condition c-given --class-sizes <structure> --sigmas 0.0 --quarters 48000 --episodes 10
+  --set temperature=fixed alpha=3 --seeds 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 --prereg <this file>
+
+metric: the stochastic policy's expected failure rate on the tier's evaluation episodes (line B's primary metric)
+
+decision_rule: |
+  Per structure s, d_s = the per-seed OC-SAC minus SAC expected failure rate, paired by seed, n = 10, every run counted;
+  a diverged run is imputed as line B imputes it (max of uniform and the agent's own worst).
+  H1: one-sided paired t-tests of d_s < 0, Holm-Bonferroni across the three structures at family level 0.05.
+    "lower on all three" if all three reject; "lower on k of 3" if k reject; "not lower" if none.
+  H2: on each structure, the 95% t-interval of d_s lies inside [2 p_s, p_s / 2], p_s the frozen prediction (both ends
+    negative). Passes on a structure only if H1 rejected there. "size predicted on k of 3".
+  No exclusions, no floor or ceiling cut, no top-up seeds.
+
+reporting: |
+  Per structure: d_s with its 95% interval, IQM, the number of seeds with d < 0, runs learned per agent, each agent's
+  mean evaluation class entropy; the frozen prediction beside the measurement. Intervals always.
+
+outcome_licensing: |
+  - H1 "lower on all three" and H2 on all three: "At the same fixed entropy weight (alpha 3), class-entropy SAC failed
+    less than drug-entropy SAC on three held-out measured class structures, within a factor of two of the gap a
+    mean-field prediction fixed before training." Always with: at each agent's tuned temperature the two were
+    equivalent (line B); alpha 3 is far above either tuned temperature, where both agents fail far more than at their
+    best; the identity and the pull toward larger classes are published in one-shot form (Wright, "Equivalent Optima,
+    Different Policies", AI Engineering 2(2), 2026, eq. 22 and eq. 28), and MinRed (UAI 2021) shows the cost
+    qualitatively for SAC with duplicated actions; only the closed-form prediction of the task-performance cost in a
+    sequential problem, confirmed on trained agents at held-out structures, is claimed.
+  - H1 on all three, H2 on fewer: the direction sentence without "within a factor of two", and the H2 count.
+  - Anything else: "not lower on k of 3 held-out structures at alpha 3", reported as the result.
+  - Not licensed under any outcome: "OC-SAC is better than SAC" without the fixed-temperature qualifier.
+
+disclosures: |
+  - The val matched-temperature curve on (8,5,4,2,1) (runs/val_selection/selection_48000.txt) was seen before this design;
+    the predictor reproduced its direction post hoc (runs/predict/predict_20261130_202441_75721.json). That structure is
+    therefore not used here.
+  - B1 was paused on 2026-11-26 under a possible PRE-EMPTS hit judged RELATED on its abstract (decisions/2026-11-27.md).
+    The full text was read on 2026-11-30 (inbox/2026-11-30-b1-preempts-recheck.md): RELATED. It is one-shot, trains no
+    agent and measures no task-performance loss, but publishes the identity and the class-size bias, which are cited.
+  - Equal entropy weight is not equal treatment cost; this test does not address the tuned comparison.
+
+compute: 3 launches x 2 agents x 10 seeds = 60 training runs at 48 000 decisions (line B's arms took about 3-4 h on one node each)

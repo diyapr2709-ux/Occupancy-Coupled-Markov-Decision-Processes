@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "slug": "lazar-2013-ecoli-24drug",
+  "source": {
+    "citation": "Bacterial evolution of antibiotic hypersensitivity. Mol Syst Biol 9:700 (2013), doi:10.1038/msb.2013.57. Full bibliographic record, authors included: references/2026-11-29-ocmdp-v2-data.md.",
+    "doi": "10.1038/msb.2013.57",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3817406/",
+    "licence": "article CC BY 3.0; the supplementary file carries no licence of its own and is used under the article's",
+    "organism": "Escherichia coli K-12 BW25113, laboratory evolution",
+    "access_date": "2026-12-05",
+    "files": [
+      {
+        "name": "msb201357-s2.xls",
+        "description": "Supplementary Table S2, binary collateral-sensitivity interaction matrix",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3817406/supplementaryFiles",
+        "note": "the Europe PMC supplementary-files endpoint serves the publisher's file inside a zip; pmc.ncbi.nlm.nih.gov requires a proof-of-work cookie and embopress.org refuses automated clients",
+        "sha256": "29f9d96e1c83dcd01b4ba636570dffcee5acd4f8c3b0c7fce5f6a7a65bcdb3f7",
+        "bytes": 53248
+      },
+      {
+        "name": "PMC3817406.xml",
+        "description": "article JATS XML; Table 1 gives each drug's mode of action",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC3817406&retmode=xml",
+        "sha256": "dcdc8014df9a5d16b7e08468b1e18fff89711cc6d9638164254208d936333a16",
+        "bytes": 119840
+      }
+    ]
+  },
+  "extraction": {
+    "saturation_log2": 4.0,
+    "aggregate": "median",
+    "script": "experiments/data/extract_lazar_2013.py",
+    "sheet": "24x24 matrix",
+    "cell_meaning": "1 = collateral-sensitivity interaction called by the source, 0 = no interaction, NA = not available (the sheet's own Variable description)",
+    "sign_convention": "the source records sensitivity only; no cross-resistance magnitude is given anywhere in the file",
+    "off_block": "all zero: the rule takes positive cross-resistance only, and every non-zero cell here is collateral sensitivity, which clips to 0",
+    "rule": "decisions/2026-12-05-oc-mdp.md"
+  },
+  "mechanisms": [
+    "Cell wall",
+    "Gyrase",
+    "Lipid",
+    "Multiple mechanisms",
+    "Aminoglycoside",
+    "Protein synthesis, 30S",
+    "Protein synthesis, 50S",
+    "Folic acid biosynthesis",
+    "Gram positive"
+  ],
+  "class_sizes": [
+    4,
+    3,
+    1,
+    1,
+    5,
+    2,
+    3,
+    2,
+    3
+  ],
+  "drugs": [
+    {
+      "code": "AMP",
+      "name": "Ampicillin",
+      "mechanism": "Cell wall"
+    },
+    {
+      "code": "PIP",
+      "name": "Pipericallin",
+      "mechanism": "Cell wall"
+    },
+    {
+      "code": "FOX",
+      "name": "Cefoxitin",
+      "mechanism": "Cell wall"
+    },
+    {
+      "code": "FOS",
+      "name": "Fosfomycin",
+      "mechanism": "Cell wall"
+    },
+    {
+      "code": "LOM",
+      "name": "Lomefloxacin",
+      "mechanism": "Gyrase"
+    },
+    {
+      "code": "CPR",
+      "name": "Ciprofloxacin",
+      "mechanism": "Gyrase"
+    },
+    {
+      "code": "NAL",
+      "name": "Nalidixic acid",
+      "mechanism": "Gyrase"
+    },
+    {
+      "code": "FSM",
+      "name": "Fosmidomycin",
+      "mechanism": "Lipid"
+    },
+    {
+      "code": "NIT",
+      "name": "Nitrofurantoin",
+      "mechanism": "Multiple mechanisms"
+    },
+    {
+      "code": "AMK",
+      "name": "Amikacin",
+      "mechanism": "Aminoglycoside"
+    },
+    {
+      "code": "GEN",
+      "name": "Gentamicin",
+      "mechanism": "Aminoglycoside"
+    },
+    {
+      "code": "KAN",
+      "name": "Kanamycin",
+      "mechanism": "Aminoglycoside"
+    },
+    {
+      "code": "TOB",
+      "name": "Tobramycin",
+      "mechanism": "Aminoglycoside"
+    },
+    {
+      "code": "STR",
+      "name": "Streptomycin",
+      "mechanism": "Aminoglycoside"
+    },
+    {
+      "code": "TET",
+      "name": "Tetracycline",
+      "mechanism": "Protein synthesis, 30S"
+    },
+    {
+      "code": "DOX",
+      "name": "Doxycycline",
+      "mechanism": "Protein synthesis, 30S"
+    },
+    {
+      "code": "CHL",
+      "name": "Chloramphenicol",
+      "mechanism": "Protein synthesis, 50S"
+    },
+    {
+      "code": "ERY",
+      "name": "Erythromycin",
+      "mechanism": "Protein synthesis, 50S"
+    },
+    {
+      "code": "FUS",
+      "name": "Fusidic acid",
+      "mechanism": "Protein synthesis, 50S"
+    },
+    {
+      "code": "SLF",
+      "name": "Sulfamonomethoxine",
+      "mechanism": "Folic acid biosynthesis"
+    },
+    {
+      "code": "TRM",
+      "name": "Trimethoprim",
+      "mechanism": "Folic acid biosynthesis"
+    },
+    {
+      "code": "MUP",
+      "name": "Muporicin",
+      "mechanism": "Gram positive"
+    },
+    {
+      "code": "CYC",
+      "name": "Cycloserine",
+      "mechanism": "Gram positive"
+    },
+    {
+      "code": "VAN",
+      "name": "Vancomycin",
+      "mechanism": "Gram positive"
+    }
+  ],
+  "cross_resistance": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "unmeasured_mechanisms": [
+    "Cell wall",
+    "Gyrase",
+    "Lipid",
+    "Multiple mechanisms",
+    "Aminoglycoside",
+    "Protein synthesis, 30S",
+    "Protein synthesis, 50S",
+    "Folic acid biosynthesis",
+    "Gram positive"
+  ],
+  "source_matrix": {
+    "file": "source_collateral_sensitivity.csv",
+    "rows": "antibiotic the populations evolved to",
+    "columns": "antibiotic tested against",
+    "sensitivity_cells": 125,
+    "missing_cells": 0,
+    "within_class_sensitivity_cells": 3,
+    "within_class_sensitivity_pairs": [
+      "CYC->VAN",
+      "MUP->VAN",
+      "TRM->SLF"
+    ],
+    "pairs_with_sensitivity_either_direction": 101,
+    "share_of_pairs": 0.3659
+  }
+}

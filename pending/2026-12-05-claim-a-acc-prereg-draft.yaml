@@ -1,0 +1,322 @@
+# DRAFT, not a preregistration. Freezes nothing, licenses no run. Written 2026-12-06 from the design proposal
+# pending/2026-11-30-claim-a-next-test-design.md and arena/2026-12-05-results-programme-outcome.md (decision section,
+# Claim A), in the format of preregistrations/2026-11-29-claim-a-second-family-k08-d01-2.yaml. It becomes a
+# preregistration only when the owner has settled the OPEN items at the end, the stage-3 predictions on the new grid and
+# the pre-launch gate have been computed at the drawn settings, the pins below are filled, and the owner commits a dated
+# file under preregistrations/. The scorer, nulls, gate, calibration and lattice scripts it names exist under
+# experiments/ with tests (tests/test_claim_a_acc.py); the simulation outputs are under runs/claim_a_acc_design/.
+#
+# This is a NEW CLAIM about the accuracy of the blind closure, named A-acc. It is not a third attempt at Claim A's
+# sentence: the two Claim A tests stand as recorded (test 1 inconclusive, test 2 pass against the kappa-blind
+# carry-over null), are never pooled with this one, and this file changes no reading of them.
+
+slug: DRAFT-2026-12-05-claim-a-acc
+status: DRAFT
+supersedes: none
+written: 2026-12-06
+claim: A-acc (a new claim; not Claim A)
+rung: planner-only; no learned agent is trained or evaluated
+
+hypothesis: >
+  A-acc: on the interior lines of four unspent (kappa, delta) settings drawn from a committed lattice, the blind
+  stage-3 closure places the noise crossing of planned_once_minus_greedy closer to the measured crossing than each of
+  four kappa-aware comparators does: the same closure with its noise gain scaled by 0.75, by 1.25, the noise-free-gap
+  scaling null N1 and the relaxation-time null N2. Operationally: for every comparator c, is the 97.5th percentile of
+  the bootstrap distribution of D_c = median over the population of (e_theory - e_c) below 0, where e is
+  |log(sigma_hat / sigma_pred)| on the scorer's placement?
+
+disclosure_of_informed_design: >
+  This design was written after the post hoc exploratory scores of Claim A's second test had been seen
+  (runs/claim_a/2026-11-29-claim-a-second-family-exploratory/, scored 2026-11-29). The comparators were chosen knowing
+  that, on the spent settings (0.8, 0.05) and (0.8, 0.1), the theory scored better than each of its gain variants. The
+  settings and the episodes of A-acc are new, so the outcome is not determined, but the choice of comparator was
+  informed. The no-fold variant was moved from the rule to the reported set on 2026-12-06 after the pre-launch
+  simulation, from predictions alone (decisions/2026-12-05-claim-a-acc.md).
+
+# ---------------------------------------------------------------- primary decision rule
+primary_quantity: >
+  For each rule comparator c in {gain_x0.75, gain_x1.25, N1, N2}: D_c = median over the population of
+  e_theory,l - e_c,l, paired per line l, where e is |log(sigma_hat_l / sigma_pred_l)| with both crossings placed by
+  experiments/score_phase_predictions.py's rule, censored to [0.025, 1.6] (the smallest positive and the largest sigma
+  of the grid). Computed by experiments/claim_a_acc_score.py (subcommand score), which takes the measured placements
+  from claim_a_power.placements on claim_a2_score.draws' resamples; tests hold these equal to the pinned scorer's
+  crossing and line_error on every resample.
+primary_test: >
+  An intersection-union test: the theory passes only if, for every rule comparator, the 97.5th percentile of D_c's
+  bootstrap distribution (field D_upper_one_sided) is below 0. Each comparison runs at the full one-sided level 0.025;
+  no multiplicity correction is applied inside the rule, because the rule passes only if all four comparisons pass.
+primary_margin: 0
+alpha_one_sided: 0.025
+resamples: 10000
+seed: 0
+verdict_pass: every rule comparator is beaten (D_upper_one_sided below 0 for gain_x0.75, gain_x1.25, N1 and N2)
+verdict_fail: >
+  any rule comparator is not beaten. A tie (D_c identically 0, as for a theory identical to a comparator) is a fail.
+  The failure mode is named by the comparators not beaten (field failure_modes): gain_x0.75 or gain_x1.25, "the
+  closure's noise gain is not identified to within 25% at these settings"; N1 or N2, "the closure adds nothing over
+  the noise-free gap and a generic noise law". Both are results and are reported as such.
+verdict_inconclusive: >
+  none. The rule has two outcomes. The per-comparator status (beaten, lost, inconclusive, from the 95% interval of
+  D_c) is descriptive and is reported for every comparator.
+population: >
+  E3. The primary population is the lines on which the theory and all four rule comparators place the crossing
+  strictly inside (0.025, 1.6), computed from the prediction files alone by `claim_a_acc_score.py population` before
+  any measurement, and pinned here by its content hash (population_sha256, OPEN until the predictions exist). A
+  measured crossing censored on a population line still scores, so no comparator gets a same-side zero for free. The
+  counts of measured crossings censored below, inside and above are reported. Selection on the measured crossing is
+  not allowed.
+rule_comparators: >
+  gain_x0.75 and gain_x1.25: the stage-3 closure's own preregistered sensitivity variants (stage3_predict.py,
+  contrast(rec, scale) with scale 0.75 and 1.25), evaluated on the new grid by the stage-3 scripts, which must be
+  extended to the grid before any prediction is computed (E5; a committed code change under predictions/).
+  N1: experiments/claim_a_acc_nulls.py n1, sigma*_new = sigma*_base sqrt(gap_new / gap_base), gap_base from the pinned
+  base map, gap_new from one dev-tier sigma = 0 column per drawn setting (20 cells, 40 dev episodes), launched before
+  the test and read only by the script. N2: claim_a_acc_nulls.py n2, sigma*_new = sigma*_base sqrt((kappa + delta) /
+  (kappa_base + delta_base)), no measurement at the new setting. The base map for both nulls is a dev-tier base map on
+  the E5 grid (OPEN: to be launched, 40 episodes, as the design's cost table provides), so that base crossings below
+  0.1 are resolved.
+reported_predictors: >
+  Reported with the same fields, entering no verdict: N0, the carry-over null (experiments/null_phase_predictions.py
+  on the E5 base map), kept for continuity with tests 1 and 2; no_fold, the closure's third variant, which the
+  pre-launch simulation showed to lie a median of 0.02 to 0.04 in |log sigma| from the theory on interior lines
+  (power file, median_log_ratio_to_theory), below the test's resolution, so that with the theory true D_no_fold sits
+  at 0 and the tie clause would fail the theory by construction; gain x0.6 and gain x1.5 as weaker negative controls.
+  Statement that follows: this test cannot tell the folded-variance correction from its absence, and says nothing
+  about it.
+severity: >
+  A theory identical to any rule comparator gives D_c identically 0 and fails. A theory that leaves out a population
+  line has infinite error there (score_phase_predictions gives an unpredicted line infinite error) and the scorer
+  refuses a predictions file that lacks a measured line. The pre-launch gate (below) requires, from predictions and
+  simulation alone, that the rule passes an exactly right theory on at least 0.80 of simulated data sets and fails the
+  unscaled theory on at least 0.80 when the gain x0.75 or the gain x1.25 curve is true.
+
+# ---------------------------------------------------------------- equivalence margin
+equivalence_margin: >
+  None on the primary rule. The secondary, descriptive margin is m = log(2) / 4 = 0.17329, a quarter octave, half the
+  grid step (E6); it is fixed by the grid, but it lies inside the window between the theory's and the variants' upper
+  bounds that the second test's exploratory scores left (design, section 2), so it was not chosen blind and carries no
+  verdict: "the theory's median error E on the population is x, 95% interval [lo, hi], against
+  the quarter-octave margin".
+
+# ---------------------------------------------------------------- episodes and power
+episodes: 200
+first_episode: OPEN (a new seeds.yaml evaluation-episode range; the test tier [1000, 1299] is exhausted by Claim A)
+training_seeds: None, because no agent is trained. This file has no `seeds:` line.
+episode_rule: n = 200 per cell, as in the second test; its power is simulated below.
+episode_seeds: >
+  OPEN. Claim A's two tests used eval_seed(1000 + e), e in 0..99, and eval_seed(1100 + e), e in 0..199: every
+  evaluation episode of the test tier. A-acc needs 200 fresh test-tier episodes, which means a new range in
+  seeds.yaml, an edit only the owner makes. The four test reports and nothing else use them, shared by every policy
+  and every cell. The sigma = 0 columns for N1 and the E5 base map run on dev episodes.
+
+# ---------------------------------------------------------------- pre-launch power and severity gate (design time)
+power_gate: >
+  E1a/E1b, simulated by experiments/claim_a_acc_power.py; output runs/claim_a_acc_design/power_20261206T233411Z.json (SHA-256 49a07417548cb5c3736b4d5b8efbf17bc0a58fcb31beaa2fae6d4a05428d9f50).
+  World: stage-3 curves (predictions/claim-a-2026-11-29/stage3_table.json) interpolated to the E5 grid as the truth;
+  synthetic Gaussian noise at the pinned dev map's spreads (runs/phase/phase_20261126_184038_27744.json), two spread
+  models beyond sigma 0.4 (hold, linear), shared-episode correlation rho = 0.1306 from the map;
+  n = 200, 400 data sets, 2000 inner resamples, seed 0. Bars: power >= 0.8 with the
+  theory true; severity >= 0.8 with gain x0.75 true and with gain x1.25 true; both spread models. No file
+  under runs/claim_a/ was read. Per setting, in the lattice's permutation order (gate PASS or FAIL; population
+  = interior lines for the fixed predictors):
+  - (0.05, 0.1): FAIL; interior 19 of 20; power hold 0.5275, linear 0.2850;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.187, gain_x1.25 0.118, N2 0.266, no_fold 0.024
+  - (0.1, 0.0125): PASS; interior 19 of 20; power hold 0.9950, linear 0.9875;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.211, gain_x1.25 0.146, N2 0.390, no_fold 0.030
+  - (0.1, 0.2): FAIL; interior 19 of 20; power hold 0.1350, linear 0.0050;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.133, gain_x1.25 0.089, N2 0.301, no_fold 0.026
+  - (0.2, 0.0125): FAIL; interior 18 of 20; power hold 0.3250, linear 0.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.327, gain_x1.25 0.212, N2 0.459, no_fold 0.037
+  - (0.05, 0.0125): PASS; interior 19 of 20; power hold 1.0000, linear 1.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.205, gain_x1.25 0.161, N2 0.321, no_fold 0.034
+  - (0.4, 0.2): FAIL; interior 19 of 20; power hold 0.3750, linear 0.2925;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.178, gain_x1.25 0.102, N2 0.422, no_fold 0.027
+  - (0.4, 0.0125): FAIL; interior 12 of 20; power hold 0.0000, linear 0.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.359, gain_x1.25 0.214, N2 0.380, no_fold 0.191
+  - (0.05, 0.2): FAIL; interior 18 of 20; power hold 0.0000, linear 0.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.153, gain_x1.25 0.102, N2 0.526, no_fold 0.027
+  - (0.05, 0.05): PASS; interior 19 of 20; power hold 0.9425, linear 0.9400;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.188, gain_x1.25 0.126, N2 0.124, no_fold 0.028
+  - (0.8, 0.0125): FAIL; interior 5 of 20; power hold 0.0000, linear 0.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.259, gain_x1.25 0.187, N2 0.820, no_fold 0.021
+  - (0.2, 0.2): FAIL; interior 19 of 20; power hold 0.3750, linear 0.2525;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.158, gain_x1.25 0.103, N2 0.297, no_fold 0.033
+  - (0.8, 0.025): FAIL; interior 6 of 20; power hold 0.0000, linear 0.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.255, gain_x1.25 0.176, N2 0.566, no_fold 0.038
+  - (0.05, 0.025): PASS; interior 19 of 20; power hold 0.9925, linear 0.9925;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.198, gain_x1.25 0.140, N2 0.141, no_fold 0.036
+  - (0.8, 0.2): FAIL; interior 15 of 20; power hold 0.0850, linear 0.0000;
+    severity x0.75 hold 1.0000, linear 1.0000; x1.25 hold 1.0000, linear 1.0000;
+    with no-fold in the rule FAIL; median |log ratio| to the theory: gain_x0.75 0.176, gain_x1.25 0.126, N2 0.355, no_fold 0.024
+  Design-time draw (the first 4 passing): (0.1, 0.0125), (0.05, 0.0125), (0.05, 0.05), (0.05, 0.025).
+  Joint world of the draw, 80 lines, 76 interior for the fixed predictors, gate PASS:
+  - spread hold: power 1.0000 (400 of 400; exact 95% [0.9908, 1.0000]); severity gain x0.75 1.0000 (400 of 400 fail the theory; exact 95% of the pass share [0.0000, 0.0092]);
+    severity gain x1.25 1.0000 (400 of 400 fail the theory; exact 95% of the pass share [0.0000, 0.0092]); no-fold world (reported): the theory passes 0.9925 (397 of 400; exact 95% [0.9782, 0.9985]), so the
+    test cannot fail a no-fold-true closure; with no-fold in the rule the theory-true pass share would be 0.1775.
+  - spread linear: power 1.0000 (400 of 400; exact 95% [0.9908, 1.0000]); severity gain x0.75 1.0000 (400 of 400 fail the theory; exact 95% of the pass share [0.0000, 0.0092]);
+    severity gain x1.25 1.0000 (400 of 400 fail the theory; exact 95% of the pass share [0.0000, 0.0092]); no-fold world (reported): the theory passes 0.9850 (394 of 400; exact 95% [0.9676, 0.9945]), so the
+    test cannot fail a no-fold-true closure; with no-fold in the rule the theory-true pass share would be 0.1700.
+  Monte Carlo standard errors of shares of exactly 0 or 1 vanish; the exact Clopper-Pearson intervals above carry the
+  uncertainty. This is power under the closure's own curves and synthetic noise at the base map's spreads; it is not
+  evidence that the closure is right, and it is RERUN on stage 3's E5-grid predictions before freezing.
+
+# ---------------------------------------------------------------- known-effect bootstrap calibration (design time)
+bootstrap_calibration: >
+  experiments/claim_a_acc_calibration.py; output runs/claim_a_acc_design/calibration_20261206T233521Z.json (SHA-256 06bbbdfd0d9c0b9a84a7c9e048559a245e2a4f24b298dde79841cfdf375b6a85). Theory-true world
+  of the draw; planted closure P = truth shifted by log 1.25 = 0.2231, Q shifted by -log 1.25; 400 data sets,
+  2000 inner resamples, seed 0.
+  - spread hold, population 76 of 80 lines: coverage of log 1.25 by E_P's 95% interval 0.9600 (384 of 400;
+    exact 95% [0.9359, 0.9770]; nominal 0.95); one-sided coverage of D's true value 1.0000 (400 of 400; nominal 0.975);
+    size P against Q 0.0275 (11 of 400; exact 95% [0.0138, 0.0487]; nominal <= 0.025), Q against P 0.0125 (5 of 400);
+    known-effect rejection T against P 1.0000 (400 of 400); bias of the point E_P from log 1.25: mean -0.0007, SD 0.0145.
+  - spread linear, population 76 of 80 lines: coverage of log 1.25 by E_P's 95% interval 0.9600 (384 of 400;
+    exact 95% [0.9359, 0.9770]; nominal 0.95); one-sided coverage of D's true value 1.0000 (400 of 400; nominal 0.975);
+    size P against Q 0.0300 (12 of 400; exact 95% [0.0156, 0.0518]; nominal <= 0.025), Q against P 0.0125 (5 of 400);
+    known-effect rejection T against P 1.0000 (400 of 400); bias of the point E_P from log 1.25: mean -0.0006, SD 0.0144.
+
+# ---------------------------------------------------------------- instance grid
+instance_grid: >
+  One instance family at four drawn settings, each 280 cells (1 680 results of 6 policies):
+  - K = 4 drugs, M = 2 mechanisms, class sizes [2, 2], imbalance KL = 0 nats;
+  - horizon 40 quarters;
+  - delays {0, 1, 2, 4, 8};
+  - lams {0.0, 0.5, 0.8, 0.95};
+  - sigmas {0, 0.025, 0.035, 0.05, 0.071, 0.1, 0.141, 0.2, 0.283, 0.4, 0.566, 0.8, 1.131, 1.6} (E5: half-octave steps,
+    0.025 x 2^(k/2) for k = 0..12 rounded to three decimals, experiments/claim_a_acc_grid.py). The extension past 0.8
+    removes the cap as the source of D's size; sigma beyond 0.8 is a severity device, not a realistic regime
+    (design, section 7). The sweep and the environment accept any finite non-negative sigma.
+settings_draw: >
+  E4. experiments/claim_a_acc_lattice.py --seed 20261205 lists the whole-octave lattice kappa in {0.05, 0.1, 0.2, 0.4,
+  0.8} x delta in {0.0125, 0.025, 0.05, 0.1, 0.2} at horizon 40, removes every setting whose (kappa, delta) any file
+  under runs/phase/ or runs/claim_a/ names at any horizon (identifiers only; 11 settings) and every lattice setting
+  within a factor sqrt 2 in both rates of one (none further), and permutes the 14 unspent settings with
+  numpy.random.default_rng(20261205). The draw is the first four settings of that permutation that pass the pre-launch
+  gate; settings that fail are skipped in permutation order and listed. The permutation and the gate are computed
+  from predictions and simulation alone, by script. The file is runs/claim_a_acc_design/lattice_seed20261205.json
+  (its SHA-256 is recorded by the power file). At the design stage, the stage-3 curves exist only on the 7-sigma grid,
+  so the design-time gate used them interpolated to the E5 grid; the gate is RERUN on stage 3's E5-grid predictions
+  at the drawn settings before freezing, and the draw stands only if the same four settings pass. OPEN: the seed is
+  the implementer's choice (the date); the owner may replace it before committing, which reruns the draw and the
+  gate.
+setting: the four drawn settings, OPEN until the gate reruns on E5-grid predictions; the design-time draw is listed under power_gate below
+entropy_target_rule: not applicable; no entropy-regularised agent takes part (planner and heuristics only)
+entropy_constant_c: not applicable
+
+# ---------------------------------------------------------------- exclusions
+floor_exclusion: none; no line, cell or episode is excluded
+ceiling_exclusion: none
+censoring: >
+  The scorer censors measured and predicted crossings to [0.025, 1.6]: a line positive at every positive sigma
+  crosses "below" and is placed at 0.025; a line not positive at 1.6 crosses "above" and is placed at 1.6. The
+  population (E3) excludes lines any rule predictor places at either bound, from predictions alone; measured
+  crossings censored on population lines still score. Reported after the test: the counts censored below, inside and
+  above for the measured crossings on the population, and every predictor's placements.
+multiplicity: >
+  A-acc is its own family at one-sided 0.025: the intersection-union rule needs no split, and each of its four
+  comparisons runs at 0.025. Claim A's two tests bound their familywise error at 0.0375 as run (test 1 at 0.025, test
+  2 at 0.0125) and stay a separate family; A-acc is never pooled with them. OPEN: the owner may instead put A-acc in
+  Claim A's family with explicit alpha spending.
+shared_episodes: >
+  Every cell of the four reports uses the same 200 test episodes. The bootstrap resamples episodes jointly, so the
+  replication unit is 200 episodes, not the population's lines, and the paper says so in those words. The lines are
+  not independent (they share episodes and, within a setting, the instance).
+
+# ---------------------------------------------------------------- metrics
+primary_metric: the four D_c with their one-sided bounds and the verdict (claim_a_acc_score.py, fields comparators, verdict, failure_modes)
+secondary_quantities: >
+  All descriptive, none with a verdict: each predictor's E on the population (theory, the four rule comparators, N0,
+  no_fold, gain x0.6, gain x1.5); the theory's E_ci95 against log(2) / 4; the 95% intervals and status of every D_c
+  and of the reported predictors' D; the censoring counts; a two-level bootstrap (settings, then episodes) over the
+  four settings as a descriptive statement about the lattice, the primary inference staying on the drawn lines; the
+  matched comparison against N0 for continuity with tests 1 and 2. If the primary verdict is fail, nothing secondary
+  is worded as the theory against a comparator or as agreement with a prediction.
+
+# ---------------------------------------------------------------- licensing
+sentence_pass: >
+  "On the P interior lines of four settings drawn from a committed lattice, the blind closure placed the noise crossing
+  of planned_once_minus_greedy closer to the measured crossing than the same closure with its noise gain off by 25% in
+  either direction (D = [d1, d2], one-sided bounds [u1, u2]) and closer than the two kappa-aware nulls, the noise-free-gap
+  scaling N1 and the relaxation-time N2 (D = [d3, d4], bounds [u3, u4]), at one-sided 0.025 each. The test cannot tell
+  the folded-variance correction from its absence. A-acc is a claim about accuracy and is not a third Claim A test."
+sentence_fail_gain: >
+  "On the P interior lines of four drawn settings, the closure did not place the crossing closer than the same closure
+  with its noise gain scaled by [0.75 / 1.25] (D = d, one-sided bound u at or above 0): the closure's noise gain is not
+  identified to within 25% at these settings. [Beaten comparators listed descriptively.]"
+sentence_fail_null: >
+  "On the P interior lines of four drawn settings, the closure did not place the crossing closer than [N1 / N2] (D = d,
+  one-sided bound u at or above 0): the closure adds nothing over the noise-free gap and a generic noise law at these
+  settings. [Beaten comparators listed descriptively.]"
+sentence_fail_both: >
+  When comparators of both kinds are not beaten, both failure sentences are stated, in that order.
+sentence_not_completed: >
+  "The test did not complete." Stated, with no verdict, when a report is missing or not of the test tier; a report was
+  not launched under the committed preregistration that names its setting; a report has fewer than 1 680 results, other
+  than 200 evaluation episodes, or episodes other than the pinned range; a report has any non-finite value; a sigma = 0
+  column is missing or not of the dev tier; the run-1 gate did not print PASS on every line before the test launched;
+  a scoring pin (predictions, any comparator file, the population hash) does not match; claim_a_acc_score.py refuses
+  its inputs; or any D_c or bound is not finite. No report deadline.
+inference_scope: >
+  The bootstrap resamples episodes, not lines or settings. Every sentence holds for the population lines at the four
+  drawn settings. Because the settings are a seeded draw from the committed lattice, with gate-failing settings skipped
+  in permutation order, the sentence drops "chosen for theory-null disagreement"; the two-level bootstrap is
+  descriptive only.
+
+# ---------------------------------------------------------------- pinned inputs (OPEN until the inputs exist)
+dev_map: OPEN; the E5-grid base map at (0.1, 0.05, 40), 40 dev episodes, to be launched and pinned with its SHA-256
+dev_map_sha256: OPEN
+sigma0_columns: OPEN; one dev-tier sigma = 0 report per drawn setting, pinned by SHA-256, read only by claim_a_acc_nulls.py n1
+lattice_file: runs/claim_a_acc_design/lattice_seed20261205.json
+predictions: OPEN; stage-3 predictions on the E5 grid at the 14 unspent settings, with the gain and no-fold variants' files
+population_sha256: OPEN; printed by claim_a_acc_score.py population from the theory and the four rule comparator files
+comparator_files_sha256: OPEN; gain_x0.75, gain_x1.25 (stage 3), N1, N2 (claim_a_acc_nulls.py), N0 (null_phase_predictions.py), no_fold
+design_time_power_file: see power_gate below
+design_time_calibration_file: see bootstrap_calibration below
+code_sha256: >
+  OPEN at freeze: experiments/claim_a_acc_grid.py, claim_a_acc_nulls.py, claim_a_acc_score.py, claim_a_acc_power.py,
+  claim_a_acc_calibration.py, claim_a_acc_lattice.py, claim_a_power.py, claim_a2_score.py, score_phase_predictions.py,
+  null_phase_predictions.py, sweep_phase_diagram.py, sweep_phase_offset.py, tools/compare_phase_reports.py, and the
+  stage-3 scripts extended to the E5 grid.
+
+# ---------------------------------------------------------------- platform and launches
+platform: OPEN (hpc-a as for test 2, or another; 70 workers per node)
+run_order: |
+  OPEN in its commands; in order:
+  0. Owner: settle the OPEN items; add the evaluation-episode range to seeds.yaml; commit the lattice seed.
+  1. Dev: the E5-grid base map at (0.1, 0.05, 40), 40 episodes (about 0.9 node-hours), then its run-1 rerun for the
+     reproduction gate (bitwise, tools/compare_phase_reports.py).
+  2. Mac: stage 3 on the E5 grid at the 14 unspent settings (theory, gain x0.75, x1.25, x0.6, x1.5, no-fold files),
+     without reading any map; N2 from the base map; the gate (claim_a_acc_power.py on the E5-grid stage-3 table, the
+     base map and the lattice file) names the draw.
+  3. Dev: one sigma = 0 column (20 cells, 40 episodes) at each drawn setting; N1 from them; the population from the
+     theory and the four rule comparator files, pinned by hash.
+  4. Owner: freeze a dated preregistration with every pin filled; create approvals/<slug>.ok for each test launch.
+  5. Test: one launch per drawn setting, 280 cells, 200 episodes, on the pinned episode range (about 4.7 node-hours
+     each by the design's estimate; not measured).
+  6. Mac: claim_a_acc_score.py score on the four reports, writing under runs/claim_a_acc/<slug>/ (a new directory;
+     nothing rewritten); run-auditor and adversarial-reviewer before any sentence is written.
+
+# ---------------------------------------------------------------- open owner items
+open_items: >
+  1. Whether the bar on a third Claim A attempt (preregistrations/2026-11-29-claim-a-second-family-k08-d005-2.yaml,
+     episode_seeds) covers A-acc. This file treats A-acc as a new claim, never pooled with tests 1 and 2.
+  2. A new seeds.yaml evaluation-episode range (200 test-tier episodes); only the owner edits seeds.yaml.
+  3. Platform and Slurm limits.
+  4. No-fold out of the rule and into the reported set (decisions/2026-12-05-claim-a-acc.md, "Finding").
+  5. The permutation seed (20261205 as drafted).
+  6. Whether sigma beyond 0.8 belongs in the instance family.
+  7. Whether A-acc joins Claim A's alpha family or stays its own.
+  8. Whether the E3 population should be refixed if the E5-grid stage-3 predictions move lines across the 0.025 or
+     1.6 bound (this file says: the population is whatever the frozen prediction files give; it is pinned once).

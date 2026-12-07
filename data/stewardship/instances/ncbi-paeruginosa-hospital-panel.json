@@ -1,0 +1,553 @@
+{
+ "schema": 1,
+ "kind": "stewardship-instance-proposal",
+ "slug": "ncbi-paeruginosa-hospital-panel",
+ "organism": "Pseudomonas aeruginosa, acute care hospital",
+ "rule": "decisions/2026-12-05-stewardship-data.md",
+ "script": "experiments/data/stewardship_instances.py",
+ "mechanisms": [
+  "J01GB",
+  "J01DF",
+  "J01DE",
+  "J01DD",
+  "J01M2",
+  "J01DH",
+  "J01CR"
+ ],
+ "mechanism_labels": [
+  "Aminoglycosides",
+  "Monobactams",
+  "Fourth-generation cephalosporins",
+  "Third-generation cephalosporins",
+  "Second-generation quinolones",
+  "Carbapenems",
+  "Combinations of penicillins, incl. beta-lactamase inhibitors"
+ ],
+ "class_sizes": [
+  3,
+  1,
+  1,
+  1,
+  2,
+  2,
+  1
+ ],
+ "drugs": [
+  {
+   "name": "amikacin",
+   "mechanism": "J01GB",
+   "ncbi_fraction_resistant": 0.183028,
+   "ncbi_n_tested": 601
+  },
+  {
+   "name": "aztreonam",
+   "mechanism": "J01DF",
+   "ncbi_fraction_resistant": 0.576419,
+   "ncbi_n_tested": 229
+  },
+  {
+   "name": "cefepime",
+   "mechanism": "J01DE",
+   "ncbi_fraction_resistant": 0.461825,
+   "ncbi_n_tested": 537
+  },
+  {
+   "name": "ceftazidime",
+   "mechanism": "J01DD",
+   "ncbi_fraction_resistant": 0.415652,
+   "ncbi_n_tested": 575
+  },
+  {
+   "name": "ciprofloxacin",
+   "mechanism": "J01M2",
+   "ncbi_fraction_resistant": 0.628651,
+   "ncbi_n_tested": 719
+  },
+  {
+   "name": "gentamicin",
+   "mechanism": "J01GB",
+   "ncbi_fraction_resistant": 0.541254,
+   "ncbi_n_tested": 606
+  },
+  {
+   "name": "imipenem",
+   "mechanism": "J01DH",
+   "ncbi_fraction_resistant": 0.702586,
+   "ncbi_n_tested": 464
+  },
+  {
+   "name": "levofloxacin",
+   "mechanism": "J01M2",
+   "ncbi_fraction_resistant": 0.574766,
+   "ncbi_n_tested": 428
+  },
+  {
+   "name": "meropenem",
+   "mechanism": "J01DH",
+   "ncbi_fraction_resistant": 0.632794,
+   "ncbi_n_tested": 433
+  },
+  {
+   "name": "piperacillin-tazobactam",
+   "mechanism": "J01CR",
+   "ncbi_fraction_resistant": 0.472093,
+   "ncbi_n_tested": 430
+  },
+  {
+   "name": "tobramycin",
+   "mechanism": "J01GB",
+   "ncbi_fraction_resistant": 0.572254,
+   "ncbi_n_tested": 519
+  }
+ ],
+ "cross_resistance": [
+  [
+   1.0,
+   0.377953,
+   0.476415,
+   0.527473,
+   0.261468,
+   0.423163,
+   0.425532
+  ],
+  [
+   0.804428,
+   1.0,
+   0.834586,
+   0.842105,
+   0.747212,
+   0.712644,
+   0.811321
+  ],
+  [
+   0.541229,
+   0.874016,
+   1.0,
+   0.899471,
+   0.488176,
+   0.625,
+   0.663265
+  ],
+  [
+   0.575569,
+   0.755906,
+   0.798122,
+   1.0,
+   0.43295,
+   0.588803,
+   0.712707
+  ],
+  [
+   0.982583,
+   0.867188,
+   0.915423,
+   0.901961,
+   1.0,
+   0.880165,
+   0.939394
+  ],
+  [
+   1.0,
+   0.686441,
+   0.759777,
+   0.729323,
+   0.755943,
+   0.735714,
+   0.782857
+  ],
+  [
+   0.768566,
+   0.795699,
+   0.81,
+   0.887417,
+   0.777108,
+   1.0,
+   0.909677
+  ],
+  [
+   0.954787,
+   0.882353,
+   0.875,
+   0.907216,
+   1.0,
+   0.847682,
+   0.966942
+  ],
+  [
+   0.902439,
+   0.88189,
+   0.889401,
+   0.890625,
+   0.830986,
+   1.0,
+   0.903846
+  ],
+  [
+   0.571168,
+   0.704918,
+   0.734463,
+   0.908451,
+   0.56848,
+   0.629464,
+   1.0
+  ],
+  [
+   1.0,
+   0.674242,
+   0.725146,
+   0.726496,
+   0.777972,
+   0.706329,
+   0.74359
+  ]
+ ],
+ "cross_resistance_excess": [
+  [
+   1.0,
+   0.238594,
+   0.359115,
+   0.421611,
+   0.096013,
+   0.293932,
+   0.296833
+  ],
+  [
+   0.538289,
+   1.0,
+   0.609488,
+   0.627238,
+   0.403212,
+   0.321602,
+   0.554562
+  ],
+  [
+   0.147544,
+   0.765905,
+   1.0,
+   0.813204,
+   0.048963,
+   0.303201,
+   0.374303
+  ],
+  [
+   0.273668,
+   0.582279,
+   0.654524,
+   1.0,
+   0.029603,
+   0.296315,
+   0.508353
+  ],
+  [
+   0.953099,
+   0.642351,
+   0.772244,
+   0.735992,
+   1.0,
+   0.677299,
+   0.836795
+  ],
+  [
+   1.0,
+   0.316486,
+   0.476348,
+   0.409964,
+   0.467991,
+   0.423895,
+   0.52666
+  ],
+  [
+   0.221847,
+   0.313075,
+   0.36116,
+   0.621461,
+   0.250568,
+   1.0,
+   0.696307
+  ],
+  [
+   0.893676,
+   0.723336,
+   0.706044,
+   0.781806,
+   1.0,
+   0.641802,
+   0.92226
+  ],
+  [
+   0.734315,
+   0.678354,
+   0.698809,
+   0.702143,
+   0.53973,
+   1.0,
+   0.738147
+  ],
+  [
+   0.187675,
+   0.441034,
+   0.497001,
+   0.826581,
+   0.182584,
+   0.298104,
+   1.0
+  ],
+  [
+   1.0,
+   0.238432,
+   0.357437,
+   0.360592,
+   0.480935,
+   0.313446,
+   0.400555
+  ]
+ ],
+ "cross_resistance_denominators": [
+  [
+   null,
+   127,
+   212,
+   182,
+   436,
+   449,
+   141
+  ],
+  [
+   271,
+   null,
+   133,
+   114,
+   269,
+   261,
+   106
+  ],
+  [
+   667,
+   127,
+   null,
+   189,
+   592,
+   568,
+   196
+  ],
+  [
+   483,
+   127,
+   213,
+   null,
+   522,
+   518,
+   181
+  ],
+  [
+   689,
+   128,
+   201,
+   153,
+   null,
+   484,
+   198
+  ],
+  [
+   null,
+   118,
+   179,
+   133,
+   631,
+   420,
+   175
+  ],
+  [
+   579,
+   93,
+   200,
+   151,
+   498,
+   null,
+   155
+  ],
+  [
+   376,
+   102,
+   120,
+   97,
+   null,
+   302,
+   121
+  ],
+  [
+   369,
+   127,
+   217,
+   192,
+   355,
+   null,
+   156
+  ],
+  [
+   548,
+   122,
+   177,
+   142,
+   533,
+   448,
+   null
+  ],
+  [
+   null,
+   132,
+   171,
+   117,
+   572,
+   395,
+   156
+  ]
+ ],
+ "unmeasured_cells": [],
+ "min_denominator": 30,
+ "r0": [
+  0.065508,
+  0.24,
+  0.11,
+  0.12,
+  0.197951,
+  0.093893,
+  0.11
+ ],
+ "r0_provenance": [
+  {
+   "mechanism": "J01GB",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Amikacin",
+    "Gentamicin",
+    "Tobramycin"
+   ],
+   "n_tested": 36576
+  },
+  {
+   "mechanism": "J01DF",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Aztreonam"
+   ],
+   "n_tested": 2696
+  },
+  {
+   "mechanism": "J01DE",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Cefepime"
+   ],
+   "n_tested": 13379
+  },
+  {
+   "mechanism": "J01DD",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Ceftazidime"
+   ],
+   "n_tested": 7929
+  },
+  {
+   "mechanism": "J01M2",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Ciprofloxacin",
+    "Levofloxacin"
+   ],
+   "n_tested": 22307
+  },
+  {
+   "mechanism": "J01DH",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Imipenem",
+    "Meropenem"
+   ],
+   "n_tested": 13626
+  },
+  {
+   "mechanism": "J01CR",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "P. aeruginosa"
+   ],
+   "drugs": [
+    "Piperacillin + Tazobactam"
+   ],
+   "n_tested": 13055
+  }
+ ],
+ "mu0": [
+  0.021569,
+  0.007843,
+  0.019608,
+  0.182353,
+  0.059804,
+  0.021569,
+  0.117647,
+  0.059804,
+  0.117647,
+  0.370588,
+  0.021569
+ ],
+ "mu0_provenance": {
+  "source": "ecdc-pps-2022-2023",
+  "column": "pct_hospital_infection",
+  "group_pct_of_all_antimicrobials": {
+   "J01M2": 6.1,
+   "J01CR": 18.9,
+   "J01DE": 1.0,
+   "J01DF": 0.4,
+   "J01DD": 9.3,
+   "J01DH": 12.0,
+   "J01GB": 3.3
+  },
+  "within_group": "equal split"
+ },
+ "inputs": [
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/paeruginosa_prevalence.csv",
+   "sha256": "cf21f78f012ec94d47017d61313a13704f8b62f314ca2d084b51d5d2165661c7"
+  },
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/paeruginosa_co_resistance.csv",
+   "sha256": "6a260553aef2e669432510e34e30a594f5a16b9859149c61890077ddb5d1f6c7"
+  },
+  {
+   "file": "data/stewardship/massachusetts-antibiogram/percent_susceptible.csv",
+   "sha256": "20a26541991b74326c0c6fdc7fe53f64a21e2cc61acfac51951e9e71dfc7ab17"
+  },
+  {
+   "file": "data/stewardship/ecdc-pps-2022-2023/antimicrobial_distribution_by_indication.csv",
+   "sha256": "3cf262c997f9129dbcd2f5a9725f798d0b9ee74dd70f3c5b545072f7a9e38ff3"
+  }
+ ],
+ "panel_rule": "NCBI drugs kept for paeruginosa that the Massachusetts 2022 antibiogram reports for P. aeruginosa"
+}

@@ -1,0 +1,169 @@
+pathogen,antibiotic,year,n_tested,n_total,n_resistant,pct_resistant,pct_tested
+Escherichia coli,Amoxicillin,2019,31712,1085109,16842,53.109233,2.922471
+Escherichia coli,Co-amoxiclav,2019,942172,1085109,202021,21.442051,86.827406
+Escherichia coli,Cefuroxime,2019,350492,1085109,59526,16.983555,32.300165
+Escherichia coli,Ciprofloxacin,2019,911874,1085109,107152,11.750746,84.035244
+Escherichia coli,Cephalexin,2019,898592,1085109,94749,10.544162,82.811220
+Escherichia coli,Fosfomycin,2019,587698,1085109,13623,2.318027,54.160273
+Escherichia coli,Nitrofurantoin,2019,1061345,1085109,22695,2.138324,97.809990
+Escherichia coli,Pivmecillinam,2019,727504,1085109,71785,9.867300,67.044325
+Escherichia coli,Trimethoprim,2019,1058938,1085109,317676,29.999490,97.588169
+Escherichia coli,Third generation cephalosporin,2019,943401,1085109,91877,9.738913,86.940667
+Escherichia coli,Amikacin,2019,186308,1085109,1952,1.047727,17.169519
+Escherichia coli,Carbapenems,2019,590031,1085109,409,0.069318,54.375275
+Escherichia coli,Gentamicin,2019,840933,1085109,59225,7.042773,77.497560
+Escherichia coli,Piperacillin with tazobactam,2019,527857,1085109,42926,8.132127,48.645528
+Escherichia coli,Temocillin,2019,307858,1085109,10911,3.544166,28.371159
+Escherichia coli,Amoxicillin,2020,37022,724429,19616,52.984712,5.110508
+Escherichia coli,Co-amoxiclav,2020,623430,724429,141435,22.686589,86.058123
+Escherichia coli,Cefuroxime,2020,233665,724429,41469,17.747202,32.255059
+Escherichia coli,Ciprofloxacin,2020,607255,724429,73527,12.108093,83.825330
+Escherichia coli,Cephalexin,2020,592316,724429,70638,11.925729,81.763154
+Escherichia coli,Fosfomycin,2020,415823,724429,10164,2.444309,57.400104
+Escherichia coli,Nitrofurantoin,2020,710664,724429,16050,2.258451,98.099883
+Escherichia coli,Pivmecillinam,2020,507545,724429,63121,12.436533,70.061386
+Escherichia coli,Trimethoprim,2020,705106,724429,209624,29.729431,97.332658
+Escherichia coli,Third generation cephalosporin,2020,631384,724429,62518,9.901740,87.156091
+Escherichia coli,Amikacin,2020,137148,724429,1938,1.413072,18.931876
+Escherichia coli,Carbapenems,2020,391196,724429,325,0.083079,54.000599
+Escherichia coli,Gentamicin,2020,566472,724429,40467,7.143689,78.195655
+Escherichia coli,Piperacillin with tazobactam,2020,340199,724429,29423,8.648761,46.960986
+Escherichia coli,Temocillin,2020,213166,724429,8953,4.200013,29.425382
+Escherichia coli,Amoxicillin,2021,53535,783638,27218,50.841506,6.831598
+Escherichia coli,Co-amoxiclav,2021,673458,783638,139515,20.716214,85.939937
+Escherichia coli,Cefuroxime,2021,264683,783638,40732,15.388975,33.776182
+Escherichia coli,Ciprofloxacin,2021,659882,783638,73535,11.143659,84.207504
+Escherichia coli,Cephalexin,2021,631089,783638,72702,11.520087,80.533231
+Escherichia coli,Fosfomycin,2021,479136,783638,12597,2.629107,61.142517
+Escherichia coli,Nitrofurantoin,2021,765352,783638,18815,2.458346,97.666525
+Escherichia coli,Pivmecillinam,2021,549245,783638,55203,10.050706,70.089123
+Escherichia coli,Trimethoprim,2021,759568,783638,208921,27.505240,96.928429
+Escherichia coli,Third generation cephalosporin,2021,691065,783638,62768,9.082793,88.186765
+Escherichia coli,Amikacin,2021,147990,783638,2302,1.555511,18.884995
+Escherichia coli,Carbapenems,2021,431571,783638,255,0.059086,55.072750
+Escherichia coli,Gentamicin,2021,595744,783638,40791,6.847069,76.022857
+Escherichia coli,Piperacillin with tazobactam,2021,374395,783638,33249,8.880728,47.776524
+Escherichia coli,Temocillin,2021,230243,783638,8527,3.703478,29.381296
+Escherichia coli,Amoxicillin,2022,83176,836011,42542,51.146965,9.949151
+Escherichia coli,Co-amoxiclav,2022,718217,836011,155283,21.620624,85.909994
+Escherichia coli,Cefuroxime,2022,302637,836011,45834,15.144877,36.200122
+Escherichia coli,Ciprofloxacin,2022,703707,836011,80140,11.388262,84.174371
+Escherichia coli,Cephalexin,2022,682875,836011,76670,11.227531,81.682538
+Escherichia coli,Fosfomycin,2022,534389,836011,14096,2.637779,63.921288
+Escherichia coli,Nitrofurantoin,2022,812503,836011,17235,2.121223,97.188075
+Escherichia coli,Pivmecillinam,2022,585968,836011,47614,8.125700,70.090944
+Escherichia coli,Trimethoprim,2022,797337,836011,222318,27.882564,95.373984
+Escherichia coli,Third generation cephalosporin,2022,734342,836011,71091,9.680912,87.838796
+Escherichia coli,Amikacin,2022,181074,836011,2565,1.416548,21.659284
+Escherichia coli,Carbapenems,2022,463803,836011,385,0.083009,55.478098
+Escherichia coli,Gentamicin,2022,638268,836011,44823,7.022599,76.346842
+Escherichia coli,Piperacillin with tazobactam,2022,412288,836011,37934,9.200850,49.316098
+Escherichia coli,Temocillin,2022,250730,836011,7484,2.984884,29.991232
+Escherichia coli,Amoxicillin,2023,149105,924206,74840,50.192817,16.133308
+Escherichia coli,Co-amoxiclav,2023,781100,924206,174590,22.351812,84.515790
+Escherichia coli,Cefuroxime,2023,342393,924206,55480,16.203602,37.047260
+Escherichia coli,Ciprofloxacin,2023,758114,924206,93305,12.307516,82.028682
+Escherichia coli,Cephalexin,2023,742283,924206,91871,12.376816,80.315752
+Escherichia coli,Fosfomycin,2023,584450,924206,20111,3.441013,63.238066
+Escherichia coli,Nitrofurantoin,2023,879483,924206,18135,2.062007,95.160927
+Escherichia coli,Pivmecillinam,2023,660164,924206,54159,8.203871,71.430395
+Escherichia coli,Trimethoprim,2023,843420,924206,243497,28.870195,91.258875
+Escherichia coli,Third generation cephalosporin,2023,801227,924206,86921,10.848486,86.693551
+Escherichia coli,Amikacin,2023,224169,924206,3659,1.632251,24.255307
+Escherichia coli,Carbapenems,2023,525245,924206,579,0.110234,56.832027
+Escherichia coli,Gentamicin,2023,701700,924206,54917,7.826279,75.924632
+Escherichia coli,Piperacillin with tazobactam,2023,452680,924206,43536,9.617390,48.980422
+Escherichia coli,Temocillin,2023,288565,924206,7550,2.616395,31.223017
+Escherichia coli,Amoxicillin,2024,184126,950907,94700,51.432171,19.363197
+Escherichia coli,Co-amoxiclav,2024,794073,950907,179801,22.642880,83.506904
+Escherichia coli,Cefuroxime,2024,352015,950907,60599,17.214891,37.018867
+Escherichia coli,Ciprofloxacin,2024,761414,950907,99993,13.132540,80.072394
+Escherichia coli,Cephalexin,2024,750756,950907,101922,13.575915,78.951569
+Escherichia coli,Fosfomycin,2024,556286,950907,20236,3.637697,58.500568
+Escherichia coli,Nitrofurantoin,2024,885550,950907,19126,2.159788,93.126878
+Escherichia coli,Pivmecillinam,2024,662252,950907,54669,8.255015,69.644245
+Escherichia coli,Trimethoprim,2024,861158,950907,259583,30.143481,90.561748
+Escherichia coli,Third generation cephalosporin,2024,817676,950907,95672,11.700478,85.989061
+Escherichia coli,Amikacin,2024,238212,950907,3286,1.379444,25.051030
+Escherichia coli,Carbapenems,2024,536700,950907,681,0.126887,56.440851
+Escherichia coli,Gentamicin,2024,711518,950907,61089,8.585728,74.825193
+Escherichia coli,Piperacillin with tazobactam,2024,456231,950907,45980,10.078228,47.978509
+Escherichia coli,Temocillin,2024,293390,950907,8544,2.912165,30.853701
+Klebsiella pneumoniae,Amoxicillin,2019,1012,63389,979,96.739130,1.596492
+Klebsiella pneumoniae,Co-amoxiclav,2019,58072,63389,15111,26.021146,91.612109
+Klebsiella pneumoniae,Cefuroxime,2019,31673,63389,8296,26.192656,49.966082
+Klebsiella pneumoniae,Ciprofloxacin,2019,56168,63389,9783,17.417391,88.608434
+Klebsiella pneumoniae,Cephalexin,2019,52688,63389,11583,21.984133,83.118522
+Klebsiella pneumoniae,Pivmecillinam,2019,37029,63389,6501,17.556510,58.415498
+Klebsiella pneumoniae,Trimethoprim,2019,61285,63389,22002,35.901118,96.680812
+Klebsiella pneumoniae,Third generation cephalosporin,2019,57034,63389,11005,19.295508,89.974601
+Klebsiella pneumoniae,Amikacin,2019,19739,63389,296,1.499569,31.139472
+Klebsiella pneumoniae,Carbapenems,2019,48641,63389,360,0.740116,76.734134
+Klebsiella pneumoniae,Gentamicin,2019,57365,63389,5699,9.934629,90.496774
+Klebsiella pneumoniae,Piperacillin with tazobactam,2019,44459,63389,7853,17.663465,70.136775
+Klebsiella pneumoniae,Temocillin,2019,31058,63389,1106,3.561079,48.995883
+Klebsiella pneumoniae,Amoxicillin,2020,1950,49848,1900,97.435897,3.911892
+Klebsiella pneumoniae,Co-amoxiclav,2020,46836,49848,11646,24.865488,93.957631
+Klebsiella pneumoniae,Cefuroxime,2020,23795,49848,6258,26.299643,47.735115
+Klebsiella pneumoniae,Ciprofloxacin,2020,44389,49848,7955,17.921107,89.048708
+Klebsiella pneumoniae,Cephalexin,2020,40645,49848,8964,22.054373,81.537875
+Klebsiella pneumoniae,Pivmecillinam,2020,29472,49848,6295,21.359256,59.123736
+Klebsiella pneumoniae,Trimethoprim,2020,47340,49848,16476,34.803549,94.968705
+Klebsiella pneumoniae,Third generation cephalosporin,2020,44665,49848,8144,18.233516,89.602391
+Klebsiella pneumoniae,Amikacin,2020,16372,49848,273,1.667481,32.843845
+Klebsiella pneumoniae,Carbapenems,2020,38436,49848,229,0.595796,77.106403
+Klebsiella pneumoniae,Gentamicin,2020,43975,49848,3871,8.802729,88.218183
+Klebsiella pneumoniae,Piperacillin with tazobactam,2020,34130,49848,6260,18.341635,68.468143
+Klebsiella pneumoniae,Temocillin,2020,22757,49848,903,3.968010,45.652784
+Klebsiella pneumoniae,Amoxicillin,2021,3612,59087,3555,98.421927,6.113020
+Klebsiella pneumoniae,Co-amoxiclav,2021,54700,59087,12218,22.336380,92.575355
+Klebsiella pneumoniae,Cefuroxime,2021,27307,59087,6450,23.620317,46.214903
+Klebsiella pneumoniae,Ciprofloxacin,2021,52343,59087,8520,16.277248,88.586322
+Klebsiella pneumoniae,Cephalexin,2021,47752,59087,9359,19.599179,80.816423
+Klebsiella pneumoniae,Pivmecillinam,2021,36840,59087,6515,17.684582,62.348740
+Klebsiella pneumoniae,Trimethoprim,2021,55641,59087,18020,32.386190,94.167922
+Klebsiella pneumoniae,Third generation cephalosporin,2021,54798,59087,8611,15.714077,92.741212
+Klebsiella pneumoniae,Amikacin,2021,17866,59087,315,1.763125,30.236770
+Klebsiella pneumoniae,Carbapenems,2021,44331,59087,293,0.660937,75.026656
+Klebsiella pneumoniae,Gentamicin,2021,50475,59087,4269,8.457652,85.424882
+Klebsiella pneumoniae,Piperacillin with tazobactam,2021,39279,59087,7562,19.252018,66.476552
+Klebsiella pneumoniae,Temocillin,2021,26278,59087,974,3.706523,44.473404
+Klebsiella pneumoniae,Amoxicillin,2022,5865,69461,5834,99.471441,8.443587
+Klebsiella pneumoniae,Co-amoxiclav,2022,64310,69461,14401,22.393096,92.584328
+Klebsiella pneumoniae,Cefuroxime,2022,33022,69461,7641,23.139119,47.540346
+Klebsiella pneumoniae,Ciprofloxacin,2022,61274,69461,10363,16.912557,88.213530
+Klebsiella pneumoniae,Cephalexin,2022,56551,69461,10962,19.384273,81.414031
+Klebsiella pneumoniae,Pivmecillinam,2022,44157,69461,6782,15.358833,63.570925
+Klebsiella pneumoniae,Trimethoprim,2022,65833,69461,20743,31.508514,94.776925
+Klebsiella pneumoniae,Third generation cephalosporin,2022,64012,69461,10476,16.365681,92.155310
+Klebsiella pneumoniae,Amikacin,2022,22860,69461,469,2.051619,32.910554
+Klebsiella pneumoniae,Carbapenems,2022,50794,69461,456,0.897744,73.125927
+Klebsiella pneumoniae,Gentamicin,2022,58840,69461,5189,8.818831,84.709405
+Klebsiella pneumoniae,Piperacillin with tazobactam,2022,43771,69461,9116,20.826575,63.015217
+Klebsiella pneumoniae,Temocillin,2022,32273,69461,1030,3.191522,46.462043
+Klebsiella pneumoniae,Amoxicillin,2023,13061,83420,13018,99.670776,15.656917
+Klebsiella pneumoniae,Co-amoxiclav,2023,76002,83420,18291,24.066472,91.107648
+Klebsiella pneumoniae,Cefuroxime,2023,37536,83420,8762,23.342924,44.996404
+Klebsiella pneumoniae,Ciprofloxacin,2023,71751,83420,12995,18.111246,86.011748
+Klebsiella pneumoniae,Cephalexin,2023,68359,83420,12871,18.828538,81.945577
+Klebsiella pneumoniae,Pivmecillinam,2023,55534,83420,8047,14.490222,66.571566
+Klebsiella pneumoniae,Trimethoprim,2023,77373,83420,24686,31.905187,92.751139
+Klebsiella pneumoniae,Third generation cephalosporin,2023,76258,83420,12504,16.396968,91.414529
+Klebsiella pneumoniae,Amikacin,2023,30437,83420,564,1.853008,36.486454
+Klebsiella pneumoniae,Carbapenems,2023,59259,83420,626,1.056380,71.036922
+Klebsiella pneumoniae,Gentamicin,2023,69347,83420,5961,8.595902,83.129945
+Klebsiella pneumoniae,Piperacillin with tazobactam,2023,50525,83420,12086,23.920831,60.567010
+Klebsiella pneumoniae,Temocillin,2023,39034,83420,1261,3.230517,46.792136
+Klebsiella pneumoniae,Amoxicillin,2024,19620,96253,19551,99.648318,20.383780
+Klebsiella pneumoniae,Co-amoxiclav,2024,87259,96253,20609,23.618194,90.655876
+Klebsiella pneumoniae,Cefuroxime,2024,44405,96253,10141,22.837518,46.133627
+Klebsiella pneumoniae,Ciprofloxacin,2024,82204,96253,14854,18.069680,85.404091
+Klebsiella pneumoniae,Cephalexin,2024,80069,96253,15244,19.038579,83.185979
+Klebsiella pneumoniae,Pivmecillinam,2024,62586,96253,9785,15.634487,65.022389
+Klebsiella pneumoniae,Trimethoprim,2024,89439,96253,29004,32.428806,92.920740
+Klebsiella pneumoniae,Third generation cephalosporin,2024,88557,96253,15048,16.992446,92.004405
+Klebsiella pneumoniae,Amikacin,2024,36288,96253,743,2.047509,37.700643
+Klebsiella pneumoniae,Carbapenems,2024,70538,96253,751,1.064674,73.283950
+Klebsiella pneumoniae,Gentamicin,2024,80269,96253,7437,9.265096,83.393764
+Klebsiella pneumoniae,Piperacillin with tazobactam,2024,58933,96253,13866,23.528414,61.227183
+Klebsiella pneumoniae,Temocillin,2024,45800,96253,1828,3.991266,47.582932

@@ -1,0 +1,1327 @@
+year,gram,organism,drug,footnote_marker,percent_susceptible,n_tested,n_isolates,intrinsic_resistance
+2019,negative,A. baumannii,Amikacin,†,87,163,851,False
+2019,negative,A. baumannii,Amoxicillin + Clavulanate,,,,851,True
+2019,negative,A. baumannii,Ampicillin,,,,851,True
+2019,negative,A. baumannii,Ampicillin + Sulbactam,,92,753,851,False
+2019,negative,A. baumannii,Aztreonam,,,,851,True
+2019,negative,A. baumannii,Cefazolin,,,,851,True
+2019,negative,A. baumannii,Cefepime,,79,688,851,False
+2019,negative,A. baumannii,Cefotetan,,,,851,True
+2019,negative,A. baumannii,Cefoxitin,,,,851,True
+2019,negative,A. baumannii,Ceftazidime,,72,489,851,False
+2019,negative,A. baumannii,Ceftriaxone,,15,570,851,False
+2019,negative,A. baumannii,Cefuroxime,,,,851,True
+2019,negative,A. baumannii,Ciprofloxacin,,85,662,851,False
+2019,negative,A. baumannii,Ertapenem,,,,851,True
+2019,negative,A. baumannii,Gentamicin,,93,837,851,False
+2019,negative,A. baumannii,Imipenem,,95,289,851,False
+2019,negative,A. baumannii,Levofloxacin,,87,829,851,False
+2019,negative,A. baumannii,Meropenem,,89,642,851,False
+2019,negative,A. baumannii,Piperacillin + Tazobactam,,77,691,851,False
+2019,negative,A. baumannii,Tetracycline,,86,392,851,False
+2019,negative,A. baumannii,Tobramycin,,93,490,851,False
+2019,negative,A. baumannii,Trimethoprim + Sulfamethoxazole,,87,796,851,False
+2019,negative,E. cloacae,Amikacin,†,100,2673,4956,False
+2019,negative,E. cloacae,Amoxicillin + Clavulanate,,,,4956,True
+2019,negative,E. cloacae,Ampicillin,,,,4956,True
+2019,negative,E. cloacae,Ampicillin + Sulbactam,,,,4956,True
+2019,negative,E. cloacae,Aztreonam,,81,2113,4956,False
+2019,negative,E. cloacae,Cefazolin,,,,4956,True
+2019,negative,E. cloacae,Cefepime,,95,4264,4956,False
+2019,negative,E. cloacae,Cefotetan,,,,4956,True
+2019,negative,E. cloacae,Cefoxitin,,,,4956,True
+2019,negative,E. cloacae,Ceftazidime,,81,2539,4956,False
+2019,negative,E. cloacae,Ceftriaxone,,79,4534,4956,False
+2019,negative,E. cloacae,Cefuroxime,,16,207,4956,False
+2019,negative,E. cloacae,Ciprofloxacin,,96,3816,4956,False
+2019,negative,E. cloacae,Ertapenem,,95,3311,4956,False
+2019,negative,E. cloacae,Gentamicin,,97,4956,4956,False
+2019,negative,E. cloacae,Imipenem,,96,1131,4956,False
+2019,negative,E. cloacae,Levofloxacin,,95,4447,4956,False
+2019,negative,E. cloacae,Meropenem,,99,3889,4956,False
+2019,negative,E. cloacae,Nitrofurantoin,†,37,4284,4956,False
+2019,negative,E. cloacae,Piperacillin + Tazobactam,,83,4138,4956,False
+2019,negative,E. cloacae,Tetracycline,,90,2085,4956,False
+2019,negative,E. cloacae,Tigecycline,,96,508,4956,False
+2019,negative,E. cloacae,Tobramycin,,97,2590,4956,False
+2019,negative,E. cloacae,Trimethoprim + Sulfamethoxazole,,89,4821,4956,False
+2019,negative,E. coli,Amikacin,†,100,57761,111195,False
+2019,negative,E. coli,Amoxicillin + Clavulanate,,83,50648,111195,False
+2019,negative,E. coli,Ampicillin,,55,102800,111195,False
+2019,negative,E. coli,Ampicillin + Sulbactam,,64,83421,111195,False
+2019,negative,E. coli,Aztreonam,,92,40183,111195,False
+2019,negative,E. coli,Cefazolin,,86,94562,111195,False
+2019,negative,E. coli,Cefepime,,94,94581,111195,False
+2019,negative,E. coli,Cefoxitin,,91,17383,111195,False
+2019,negative,E. coli,Ceftazidime,,93,61280,111195,False
+2019,negative,E. coli,Ceftriaxone,,92,109544,111195,False
+2019,negative,E. coli,Cefuroxime,,79,3636,111195,False
+2019,negative,E. coli,Ciprofloxacin,,81,92733,111195,False
+2019,negative,E. coli,Ertapenem,,100,72616,111195,False
+2019,negative,E. coli,Gentamicin,,92,110287,111195,False
+2019,negative,E. coli,Imipenem,,100,33685,111195,False
+2019,negative,E. coli,Levofloxacin,,80,101449,111195,False
+2019,negative,E. coli,Meropenem,,100,79899,111195,False
+2019,negative,E. coli,Nitrofurantoin,†,96,107358,111195,False
+2019,negative,E. coli,Piperacillin + Tazobactam,,97,105299,111195,False
+2019,negative,E. coli,Tetracycline,,74,36908,111195,False
+2019,negative,E. coli,Tigecycline,,99,10445,111195,False
+2019,negative,E. coli,Tobramycin,,92,59030,111195,False
+2019,negative,E. coli,Trimethoprim + Sulfamethoxazole,,77,108644,111195,False
+2019,negative,K. aerogenes,Amikacin,†,100,842,1773,False
+2019,negative,K. aerogenes,Amoxicillin + Clavulanate,,,,1773,True
+2019,negative,K. aerogenes,Ampicillin,,,,1773,True
+2019,negative,K. aerogenes,Ampicillin + Sulbactam,,,,1773,True
+2019,negative,K. aerogenes,Aztreonam,,87,777,1773,False
+2019,negative,K. aerogenes,Cefazolin,,,,1773,True
+2019,negative,K. aerogenes,Cefepime,,99,1624,1773,False
+2019,negative,K. aerogenes,Cefotetan,,,,1773,True
+2019,negative,K. aerogenes,Cefoxitin,,,,1773,True
+2019,negative,K. aerogenes,Ceftazidime,,89,874,1773,False
+2019,negative,K. aerogenes,Ceftriaxone,,86,1599,1773,False
+2019,negative,K. aerogenes,Ciprofloxacin,,98,1413,1773,False
+2019,negative,K. aerogenes,Ertapenem,,98,1376,1773,False
+2019,negative,K. aerogenes,Gentamicin,,99,1773,1773,False
+2019,negative,K. aerogenes,Imipenem,,82,602,1773,False
+2019,negative,K. aerogenes,Levofloxacin,,97,1606,1773,False
+2019,negative,K. aerogenes,Meropenem,,99,1189,1773,False
+2019,negative,K. aerogenes,Nitrofurantoin,†,16,1525,1773,False
+2019,negative,K. aerogenes,Piperacillin + Tazobactam,,87,1380,1773,False
+2019,negative,K. aerogenes,Tetracycline,,94,818,1773,False
+2019,negative,K. aerogenes,Tigecycline,,99,114,1773,False
+2019,negative,K. aerogenes,Tobramycin,,99,877,1773,False
+2019,negative,K. aerogenes,Trimethoprim + Sulfamethoxazole,,98,1670,1773,False
+2019,negative,K. oxytoca,Amikacin,†,100,1685,3382,False
+2019,negative,K. oxytoca,Amoxicillin + Clavulanate,,90,1412,3382,False
+2019,negative,K. oxytoca,Ampicillin,,,,3382,True
+2019,negative,K. oxytoca,Ampicillin + Sulbactam,,62,2363,3382,False
+2019,negative,K. oxytoca,Aztreonam,,91,1230,3382,False
+2019,negative,K. oxytoca,Cefazolin,,61,2747,3382,False
+2019,negative,K. oxytoca,Cefepime,,97,2961,3382,False
+2019,negative,K. oxytoca,Cefoxitin,,99,475,3382,False
+2019,negative,K. oxytoca,Ceftazidime,,98,1801,3382,False
+2019,negative,K. oxytoca,Ceftriaxone,,94,3328,3382,False
+2019,negative,K. oxytoca,Cefuroxime,,89,158,3382,False
+2019,negative,K. oxytoca,Ciprofloxacin,,98,2721,3382,False
+2019,negative,K. oxytoca,Ertapenem,,100,1900,3382,False
+2019,negative,K. oxytoca,Gentamicin,,98,3382,3382,False
+2019,negative,K. oxytoca,Imipenem,,100,933,3382,False
+2019,negative,K. oxytoca,Levofloxacin,,98,3036,3382,False
+2019,negative,K. oxytoca,Meropenem,,100,2586,3382,False
+2019,negative,K. oxytoca,Nitrofurantoin,†,85,3130,3382,False
+2019,negative,K. oxytoca,Piperacillin + Tazobactam,,95,3022,3382,False
+2019,negative,K. oxytoca,Tetracycline,,93,1085,3382,False
+2019,negative,K. oxytoca,Tigecycline,,100,316,3382,False
+2019,negative,K. oxytoca,Tobramycin,,98,1761,3382,False
+2019,negative,K. oxytoca,Trimethoprim + Sulfamethoxazole,,94,3289,3382,False
+2019,negative,K. pneumoniae,Amikacin,†,100,12858,23541,False
+2019,negative,K. pneumoniae,Amoxicillin + Clavulanate,,92,9689,23541,False
+2019,negative,K. pneumoniae,Ampicillin,,,,23541,True
+2019,negative,K. pneumoniae,Ampicillin + Sulbactam,,82,16746,23541,False
+2019,negative,K. pneumoniae,Aztreonam,,91,8765,23541,False
+2019,negative,K. pneumoniae,Cefazolin,,87,20224,23541,False
+2019,negative,K. pneumoniae,Cefepime,,94,19211,23541,False
+2019,negative,K. pneumoniae,Cefoxitin,,96,4940,23541,False
+2019,negative,K. pneumoniae,Ceftazidime,,93,12119,23541,False
+2019,negative,K. pneumoniae,Ceftriaxone,,92,23088,23541,False
+2019,negative,K. pneumoniae,Cefuroxime,,86,868,23541,False
+2019,negative,K. pneumoniae,Ciprofloxacin,,93,18987,23541,False
+2019,negative,K. pneumoniae,Ertapenem,,100,14955,23541,False
+2019,negative,K. pneumoniae,Gentamicin,,95,23541,23541,False
+2019,negative,K. pneumoniae,Imipenem,,100,7807,23541,False
+2019,negative,K. pneumoniae,Levofloxacin,,92,20693,23541,False
+2019,negative,K. pneumoniae,Meropenem,,99,16528,23541,False
+2019,negative,K. pneumoniae,Nitrofurantoin,†,38,22304,23541,False
+2019,negative,K. pneumoniae,Piperacillin + Tazobactam,,94,22470,23541,False
+2019,negative,K. pneumoniae,Tetracycline,,80,7951,23541,False
+2019,negative,K. pneumoniae,Tigecycline,,96,2314,23541,False
+2019,negative,K. pneumoniae,Tobramycin,,94,13331,23541,False
+2019,negative,K. pneumoniae,Trimethoprim + Sulfamethoxazole,,87,22972,23541,False
+2019,negative,P. aeruginosa,Amikacin,†,95,11558,14548,False
+2019,negative,P. aeruginosa,Amoxicillin + Clavulanate,,,,14548,True
+2019,negative,P. aeruginosa,Ampicillin,,,,14548,True
+2019,negative,P. aeruginosa,Ampicillin + Sulbactam,,,,14548,True
+2019,negative,P. aeruginosa,Aztreonam,,77,2904,14548,False
+2019,negative,P. aeruginosa,Cefazolin,,,,14548,True
+2019,negative,P. aeruginosa,Cefepime,,88,13780,14548,False
+2019,negative,P. aeruginosa,Cefotaxime,,,,14548,True
+2019,negative,P. aeruginosa,Cefotetan,,,,14548,True
+2019,negative,P. aeruginosa,Cefoxitin,,,,14548,True
+2019,negative,P. aeruginosa,Ceftazidime,,89,11682,14548,False
+2019,negative,P. aeruginosa,Ceftriaxone,,,,14548,True
+2019,negative,P. aeruginosa,Cefuroxime,,,,14548,True
+2019,negative,P. aeruginosa,Ciprofloxacin,,79,13082,14548,False
+2019,negative,P. aeruginosa,Ertapenem,,,,14548,True
+2019,negative,P. aeruginosa,Gentamicin,,88,14457,14548,False
+2019,negative,P. aeruginosa,Imipenem,,86,3949,14548,False
+2019,negative,P. aeruginosa,Levofloxacin,,75,13074,14548,False
+2019,negative,P. aeruginosa,Meropenem,,88,11290,14548,False
+2019,negative,P. aeruginosa,Nitrofurantoin,†,1,1710,14548,False
+2019,negative,P. aeruginosa,Piperacillin + Tazobactam,,90,14284,14548,False
+2019,negative,P. aeruginosa,Tetracycline,,,,14548,True
+2019,negative,P. aeruginosa,Tigecycline,,,,14548,True
+2019,negative,P. aeruginosa,Tobramycin,,94,9813,14548,False
+2019,negative,P. aeruginosa,Trimethoprim + Sulfamethoxazole,,,,14548,True
+2019,negative,S. maltophilia,Amoxicillin + Clavulanate,,,,1424,True
+2019,negative,S. maltophilia,Ampicillin,,,,1424,True
+2019,negative,S. maltophilia,Ampicillin + Sulbactam,,,,1424,True
+2019,negative,S. maltophilia,Aztreonam,,,,1424,True
+2019,negative,S. maltophilia,Cefazolin,,0,369,1424,False
+2019,negative,S. maltophilia,Cefepime,,0,369,1424,False
+2019,negative,S. maltophilia,Cefotaxime,,,,1424,True
+2019,negative,S. maltophilia,Ceftazidime,,38,843,1424,False
+2019,negative,S. maltophilia,Ceftriaxone,,,,1424,True
+2019,negative,S. maltophilia,Ertapenem,,,,1424,True
+2019,negative,S. maltophilia,Gentamicin,,0,369,1424,False
+2019,negative,S. maltophilia,Imipenem,,,,1424,True
+2019,negative,S. maltophilia,Levofloxacin,,83,1363,1424,False
+2019,negative,S. maltophilia,Meropenem,,,,1424,True
+2019,negative,S. maltophilia,Nitrofurantoin,†,0,369,1424,False
+2019,negative,S. maltophilia,Piperacillin + Tazobactam,,,,1424,True
+2019,negative,S. maltophilia,Tetracycline,,,,1424,True
+2019,negative,S. maltophilia,Trimethoprim + Sulfamethoxazole,,92,1365,1424,False
+2019,negative,S. marcescens,Amikacin,†,100,1426,2691,False
+2019,negative,S. marcescens,Amoxicillin + Clavulanate,,,,2691,True
+2019,negative,S. marcescens,Ampicillin,,,,2691,True
+2019,negative,S. marcescens,Ampicillin + Sulbactam,,,,2691,True
+2019,negative,S. marcescens,Aztreonam,,96,1137,2691,False
+2019,negative,S. marcescens,Cefazolin,,,,2691,True
+2019,negative,S. marcescens,Cefepime,,98,2359,2691,False
+2019,negative,S. marcescens,Cefotetan,,,,2691,True
+2019,negative,S. marcescens,Cefoxitin,,,,2691,True
+2019,negative,S. marcescens,Ceftazidime,,96,1346,2691,False
+2019,negative,S. marcescens,Ceftriaxone,,94,2355,2691,False
+2019,negative,S. marcescens,Cefuroxime,,,,2691,True
+2019,negative,S. marcescens,Ciprofloxacin,,96,2065,2691,False
+2019,negative,S. marcescens,Ertapenem,,99,1885,2691,False
+2019,negative,S. marcescens,Gentamicin,,99,2691,2691,False
+2019,negative,S. marcescens,Imipenem,,93,131,2691,False
+2019,negative,S. marcescens,Levofloxacin,,96,2348,2691,False
+2019,negative,S. marcescens,Meropenem,,100,2142,2691,False
+2019,negative,S. marcescens,Nitrofurantoin,†,,,2691,True
+2019,negative,S. marcescens,Piperacillin + Tazobactam,,89,1036,2691,False
+2019,negative,S. marcescens,Tetracycline,,28,871,2691,False
+2019,negative,S. marcescens,Tigecycline,,97,130,2691,False
+2019,negative,S. marcescens,Tobramycin,,91,1358,2691,False
+2019,negative,S. marcescens,Trimethoprim + Sulfamethoxazole,,99,2514,2691,False
+2019,positive,ALL S. aureus,Ampicillin,,3,128,28804,False
+2019,positive,ALL S. aureus,Ampicillin + Sulbactam,,68,4572,28804,False
+2019,positive,ALL S. aureus,Cefazolin,,68,9442,28804,False
+2019,positive,ALL S. aureus,Ciprofloxacin,†,78,12301,28804,False
+2019,positive,ALL S. aureus,Clindamycin,,73,28775,28804,False
+2019,positive,ALL S. aureus,Daptomycin,,100,18107,28804,False
+2019,positive,ALL S. aureus,Erythromycin,,48,22454,28804,False
+2019,positive,ALL S. aureus,Gentamicin,,99,19757,28804,False
+2019,positive,ALL S. aureus,Levofloxacin,,79,20641,28804,False
+2019,positive,ALL S. aureus,Linezolid,,100,24753,28804,False
+2019,positive,ALL S. aureus,Moxifloxacin,,83,5874,28804,False
+2019,positive,ALL S. aureus,Nitrofurantoin,†,100,20988,28804,False
+2019,positive,ALL S. aureus,Oxacillin,,68,28802,28804,False
+2019,positive,ALL S. aureus,Quinupristin + Dalfopristin,,100,2973,28804,False
+2019,positive,ALL S. aureus,Rifampin,,99,22271,28804,False
+2019,positive,ALL S. aureus,Tetracycline,†,92,27720,28804,False
+2019,positive,ALL S. aureus,Tigecycline,,100,8468,28804,False
+2019,positive,ALL S. aureus,Trimethoprim + Sulfamethoxazole,,96,28804,28804,False
+2019,positive,ALL S. aureus,Vancomycin,,100,28804,28804,False
+2019,positive,MRSA,Ampicillin,,0,1303,12672,False
+2019,positive,MRSA,Ampicillin + Sulbactam,,0,1077,12672,False
+2019,positive,MRSA,Cefazolin,,0,2245,12672,False
+2019,positive,MRSA,Ciprofloxacin,†,51,6891,12672,False
+2019,positive,MRSA,Clindamycin,,69,12405,12672,False
+2019,positive,MRSA,Daptomycin,,100,4721,12672,False
+2019,positive,MRSA,Erythromycin,,13,10651,12672,False
+2019,positive,MRSA,Gentamicin,,98,7831,12672,False
+2019,positive,MRSA,Levofloxacin,,52,9577,12672,False
+2019,positive,MRSA,Linezolid,,100,10121,12672,False
+2019,positive,MRSA,Moxifloxacin,,60,2158,12672,False
+2019,positive,MRSA,Nitrofurantoin,†,99,9182,12672,False
+2019,positive,MRSA,Oxacillin,,0,10361,12672,False
+2019,positive,MRSA,Quinupristin + Dalfopristin,,100,668,12672,False
+2019,positive,MRSA,Rifampin,,99,9075,12672,False
+2019,positive,MRSA,Tetracycline,†,88,12149,12672,False
+2019,positive,MRSA,Tigecycline,,100,3068,12672,False
+2019,positive,MRSA,Trimethoprim + Sulfamethoxazole,,95,12526,12672,False
+2019,positive,MRSA,Vancomycin,,100,12672,12672,False
+2019,positive,MSSA,Ampicillin,,7,1085,21061,False
+2019,positive,MSSA,Ampicillin + Sulbactam,,99,1304,21061,False
+2019,positive,MSSA,Cefazolin,,100,5324,21061,False
+2019,positive,MSSA,Ciprofloxacin,†,89,12932,21061,False
+2019,positive,MSSA,Clindamycin,,78,20918,21061,False
+2019,positive,MSSA,Daptomycin,,100,7786,21061,False
+2019,positive,MSSA,Erythromycin,,63,18237,21061,False
+2019,positive,MSSA,Gentamicin,,99,14509,21061,False
+2019,positive,MSSA,Levofloxacin,,92,16238,21061,False
+2019,positive,MSSA,Linezolid,,100,14480,21061,False
+2019,positive,MSSA,Moxifloxacin,,93,6383,21061,False
+2019,positive,MSSA,Nitrofurantoin,†,100,15378,21061,False
+2019,positive,MSSA,Oxacillin,,100,18823,21061,False
+2019,positive,MSSA,Quinupristin + Dalfopristin,,100,3778,21061,False
+2019,positive,MSSA,Rifampin,,100,15891,21061,False
+2019,positive,MSSA,Tetracycline,†,93,20951,21061,False
+2019,positive,MSSA,Tigecycline,,100,5946,21061,False
+2019,positive,MSSA,Trimethoprim + Sulfamethoxazole,,98,20951,21061,False
+2019,positive,MSSA,Vancomycin,,100,21061,21061,False
+2019,positive,E. faecalis,Ampicillin,,100,13249,13249,False
+2019,positive,E. faecalis,Cefazolin,,,,13249,True
+2019,positive,E. faecalis,Cefotaxime,£,,,13249,True
+2019,positive,E. faecalis,Cefotaxime,¥,,,13249,True
+2019,positive,E. faecalis,Ceftriaxone,£,,,13249,True
+2019,positive,E. faecalis,Ceftriaxone,¥,,,13249,True
+2019,positive,E. faecalis,Ciprofloxacin,†,70,7559,13249,False
+2019,positive,E. faecalis,Daptomycin,,99,4981,13249,False
+2019,positive,E. faecalis,Erythromycin,,10,5591,13249,False
+2019,positive,E. faecalis,Gentamicin,,80,1727,13249,False
+2019,positive,E. faecalis,Levofloxacin,,73,11167,13249,False
+2019,positive,E. faecalis,Linezolid,,97,10857,13249,False
+2019,positive,E. faecalis,Nitrofurantoin,†,99,11579,13249,False
+2019,positive,E. faecalis,Penicillin,€,98,6777,13249,False
+2019,positive,E. faecalis,Quinupristin + Dalfopristin,,,,13249,True
+2019,positive,E. faecalis,Rifampin,,37,1628,13249,False
+2019,positive,E. faecalis,Tetracycline,†,22,9326,13249,False
+2019,positive,E. faecalis,Tigecycline,,100,3956,13249,False
+2019,positive,E. faecalis,Trimethoprim + Sulfamethoxazole,,,,13249,True
+2019,positive,E. faecalis,Vancomycin,,91,13229,13249,False
+2019,positive,E. faecium,Ampicillin,,19,1363,1395,False
+2019,positive,E. faecium,Cefazolin,,,,1395,True
+2019,positive,E. faecium,Cefotaxime,£,,,1395,True
+2019,positive,E. faecium,Cefotaxime,¥,,,1395,True
+2019,positive,E. faecium,Ceftriaxone,£,,,1395,True
+2019,positive,E. faecium,Ceftriaxone,¥,,,1395,True
+2019,positive,E. faecium,Ciprofloxacin,†,11,535,1395,False
+2019,positive,E. faecium,Daptomycin,,91,575,1395,False
+2019,positive,E. faecium,Erythromycin,,2,535,1395,False
+2019,positive,E. faecium,Gentamicin,,96,211,1395,False
+2019,positive,E. faecium,Levofloxacin,,11,1093,1395,False
+2019,positive,E. faecium,Linezolid,,96,1254,1395,False
+2019,positive,E. faecium,Nitrofurantoin,†,21,1274,1395,False
+2019,positive,E. faecium,Penicillin,€,14,468,1395,False
+2019,positive,E. faecium,Quinupristin + Dalfopristin,,98,312,1395,False
+2019,positive,E. faecium,Rifampin,,5,237,1395,False
+2019,positive,E. faecium,Tetracycline,†,24,874,1395,False
+2019,positive,E. faecium,Tigecycline,,100,117,1395,False
+2019,positive,E. faecium,Trimethoprim + Sulfamethoxazole,,,,1395,True
+2019,positive,E. faecium,Vancomycin,,37,1298,1395,False
+2019,positive,S. pneumoniae,Ampicillin,,97,144,1629,False
+2019,positive,S. pneumoniae,Cefotaxime,£,97,137,1629,False
+2019,positive,S. pneumoniae,Cefotaxime,¥,94,156,1629,False
+2019,positive,S. pneumoniae,Ceftriaxone,£,98,1526,1629,False
+2019,positive,S. pneumoniae,Ceftriaxone,¥,90,1447,1629,False
+2019,positive,S. pneumoniae,Clindamycin,,74,970,1629,False
+2019,positive,S. pneumoniae,Erythromycin,,52,1344,1629,False
+2019,positive,S. pneumoniae,Levofloxacin,,99,1341,1629,False
+2019,positive,S. pneumoniae,Linezolid,,98,412,1629,False
+2019,positive,S. pneumoniae,Moxifloxacin,,100,262,1629,False
+2019,positive,S. pneumoniae,Nitrofurantoin,†,100,33,1629,False
+2019,positive,S. pneumoniae,Oxacillin,,68,67,1629,False
+2019,positive,S. pneumoniae,Penicillin,€,96,1533,1629,False
+2019,positive,S. pneumoniae,Penicillin,§,69,1454,1629,False
+2019,positive,S. pneumoniae,Rifampin,,100,92,1629,False
+2019,positive,S. pneumoniae,Tetracycline,†,71,1037,1629,False
+2019,positive,S. pneumoniae,Tigecycline,,100,78,1629,False
+2019,positive,S. pneumoniae,Trimethoprim + Sulfamethoxazole,,82,943,1629,False
+2019,positive,S. pneumoniae,Vancomycin,,100,1340,1629,False
+2020,negative,A. baumannii,Amikacin,†,97,191,955,False
+2020,negative,A. baumannii,Amoxicillin + Clavulanate,,,,955,True
+2020,negative,A. baumannii,Ampicillin,,,,955,True
+2020,negative,A. baumannii,Ampicillin + Sulbactam,,82,676,955,False
+2020,negative,A. baumannii,Aztreonam,,,,955,True
+2020,negative,A. baumannii,Cefazolin,,,,955,True
+2020,negative,A. baumannii,Cefepime,,67,743,955,False
+2020,negative,A. baumannii,Cefotaxime,,26,46,955,False
+2020,negative,A. baumannii,Cefotetan,,,,955,True
+2020,negative,A. baumannii,Cefoxitin,,,,955,True
+2020,negative,A. baumannii,Ceftazidime,,60,642,955,False
+2020,negative,A. baumannii,Ceftriaxone,,20,488,955,False
+2020,negative,A. baumannii,Cefuroxime,,,,955,True
+2020,negative,A. baumannii,Ciprofloxacin,,75,815,955,False
+2020,negative,A. baumannii,Doripenem,,100,46,955,False
+2020,negative,A. baumannii,Ertapenem,,,,955,True
+2020,negative,A. baumannii,Gentamicin,,87,925,955,False
+2020,negative,A. baumannii,Imipenem,,97,259,955,False
+2020,negative,A. baumannii,Levofloxacin,,79,816,955,False
+2020,negative,A. baumannii,Meropenem,,79,741,955,False
+2020,negative,A. baumannii,Piperacillin + Tazobactam,,64,735,955,False
+2020,negative,A. baumannii,Tetracycline,,83,333,955,False
+2020,negative,A. baumannii,Tigecycline,,58,157,955,False
+2020,negative,A. baumannii,Tobramycin,,89,641,955,False
+2020,negative,A. baumannii,Trimethoprim + Sulfamethoxazole,,76,908,955,False
+2020,negative,E. cloacae,Amikacin,†,100,2716,4390,False
+2020,negative,E. cloacae,Amoxicillin + Clavulanate,,,,4390,True
+2020,negative,E. cloacae,Ampicillin,,,,4390,True
+2020,negative,E. cloacae,Ampicillin + Sulbactam,,,,4390,True
+2020,negative,E. cloacae,Aztreonam,,79,1908,4390,False
+2020,negative,E. cloacae,Cefazolin,,,,4390,True
+2020,negative,E. cloacae,Cefepime,,94,3748,4390,False
+2020,negative,E. cloacae,Cefotaxime,,82,228,4390,False
+2020,negative,E. cloacae,Cefotetan,,,,4390,True
+2020,negative,E. cloacae,Cefoxitin,,,,4390,True
+2020,negative,E. cloacae,Ceftazidime,,78,2240,4390,False
+2020,negative,E. cloacae,Ceftriaxone,,76,3878,4390,False
+2020,negative,E. cloacae,Cefuroxime,,0,366,4390,False
+2020,negative,E. cloacae,Ciprofloxacin,,93,3972,4390,False
+2020,negative,E. cloacae,Doripenem,,100,228,4390,False
+2020,negative,E. cloacae,Ertapenem,,93,2764,4390,False
+2020,negative,E. cloacae,Gentamicin,,97,4339,4390,False
+2020,negative,E. cloacae,Imipenem,,95,1009,4390,False
+2020,negative,E. cloacae,Levofloxacin,,92,3902,4390,False
+2020,negative,E. cloacae,Meropenem,,99,3615,4390,False
+2020,negative,E. cloacae,Moxifloxacin,,70,382,4390,False
+2020,negative,E. cloacae,Nitrofurantoin,†,42,3579,4390,False
+2020,negative,E. cloacae,Piperacillin + Tazobactam,,80,4091,4390,False
+2020,negative,E. cloacae,Tetracycline,,90,1562,4390,False
+2020,negative,E. cloacae,Ticarcillin + Clavulanate,,90,41,4390,False
+2020,negative,E. cloacae,Tigecycline,,92,908,4390,False
+2020,negative,E. cloacae,Tobramycin,,97,2328,4390,False
+2020,negative,E. cloacae,Trimethoprim + Sulfamethoxazole,,89,4320,4390,False
+2020,negative,E. coli,Amikacin,†,100,57446,88686,False
+2020,negative,E. coli,Amoxicillin + Clavulanate,,81,28565,88686,False
+2020,negative,E. coli,Ampicillin,,55,83712,88686,False
+2020,negative,E. coli,Ampicillin + Sulbactam,,66,71305,88686,False
+2020,negative,E. coli,Aztreonam,,92,40652,88686,False
+2020,negative,E. coli,Cefazolin,,86,77804,88686,False
+2020,negative,E. coli,Cefepime,,95,77089,88686,False
+2020,negative,E. coli,Cefotaxime,,94,4401,88686,False
+2020,negative,E. coli,Cefotetan,,98,5006,88686,False
+2020,negative,E. coli,Cefoxitin,,92,24305,88686,False
+2020,negative,E. coli,Ceftazidime,,93,51622,88686,False
+2020,negative,E. coli,Ceftriaxone,,90,82476,88686,False
+2020,negative,E. coli,Cefuroxime,,81,8623,88686,False
+2020,negative,E. coli,Ciprofloxacin,,79,81350,88686,False
+2020,negative,E. coli,Doripenem,,100,4401,88686,False
+2020,negative,E. coli,Ertapenem,,100,55441,88686,False
+2020,negative,E. coli,Gentamicin,,91,87394,88686,False
+2020,negative,E. coli,Imipenem,,100,18825,88686,False
+2020,negative,E. coli,Levofloxacin,,78,79911,88686,False
+2020,negative,E. coli,Meropenem,,100,70971,88686,False
+2020,negative,E. coli,Moxifloxacin,,90,8907,88686,False
+2020,negative,E. coli,Nitrofurantoin,†,95,80822,88686,False
+2020,negative,E. coli,Piperacillin + Tazobactam,,96,86166,88686,False
+2020,negative,E. coli,Tetracycline,,74,31196,88686,False
+2020,negative,E. coli,Ticarcillin + Clavulanate,,81,1265,88686,False
+2020,negative,E. coli,Tigecycline,,100,20843,88686,False
+2020,negative,E. coli,Tobramycin,,91,52102,88686,False
+2020,negative,E. coli,Trimethoprim + Sulfamethoxazole,,77,85929,88686,False
+2020,negative,K. aerogenes,Amikacin,†,100,968,1713,False
+2020,negative,K. aerogenes,Amoxicillin + Clavulanate,,,,1713,True
+2020,negative,K. aerogenes,Ampicillin,,,,1713,True
+2020,negative,K. aerogenes,Ampicillin + Sulbactam,,,,1713,True
+2020,negative,K. aerogenes,Aztreonam,,83,702,1713,False
+2020,negative,K. aerogenes,Cefazolin,,,,1713,True
+2020,negative,K. aerogenes,Cefepime,,97,1525,1713,False
+2020,negative,K. aerogenes,Cefotaxime,,86,100,1713,False
+2020,negative,K. aerogenes,Cefotetan,,,,1713,True
+2020,negative,K. aerogenes,Cefoxitin,,,,1713,True
+2020,negative,K. aerogenes,Ceftazidime,,80,782,1713,False
+2020,negative,K. aerogenes,Ceftriaxone,,79,1523,1713,False
+2020,negative,K. aerogenes,Cefuroxime,,1,100,1713,False
+2020,negative,K. aerogenes,Ciprofloxacin,,96,1511,1713,False
+2020,negative,K. aerogenes,Doripenem,,100,100,1713,False
+2020,negative,K. aerogenes,Ertapenem,,97,964,1713,False
+2020,negative,K. aerogenes,Gentamicin,,99,1691,1713,False
+2020,negative,K. aerogenes,Imipenem,,85,432,1713,False
+2020,negative,K. aerogenes,Levofloxacin,,95,1485,1713,False
+2020,negative,K. aerogenes,Meropenem,,99,1338,1713,False
+2020,negative,K. aerogenes,Moxifloxacin,,99,100,1713,False
+2020,negative,K. aerogenes,Nitrofurantoin,†,17,1296,1713,False
+2020,negative,K. aerogenes,Piperacillin + Tazobactam,,83,1500,1713,False
+2020,negative,K. aerogenes,Tetracycline,,94,758,1713,False
+2020,negative,K. aerogenes,Ticarcillin + Clavulanate,,97,34,1713,False
+2020,negative,K. aerogenes,Tigecycline,,98,258,1713,False
+2020,negative,K. aerogenes,Tobramycin,,99,809,1713,False
+2020,negative,K. aerogenes,Trimethoprim + Sulfamethoxazole,,98,1660,1713,False
+2020,negative,K. oxytoca,Amikacin,†,99,2260,3224,False
+2020,negative,K. oxytoca,Amoxicillin + Clavulanate,,93,926,3224,False
+2020,negative,K. oxytoca,Ampicillin,,,,3224,True
+2020,negative,K. oxytoca,Ampicillin + Sulbactam,,68,2327,3224,False
+2020,negative,K. oxytoca,Aztreonam,,92,1549,3224,False
+2020,negative,K. oxytoca,Cefazolin,,58,2692,3224,False
+2020,negative,K. oxytoca,Cefepime,,97,2722,3224,False
+2020,negative,K. oxytoca,Cefotaxime,,95,192,3224,False
+2020,negative,K. oxytoca,Cefotetan,,100,349,3224,False
+2020,negative,K. oxytoca,Cefoxitin,,97,639,3224,False
+2020,negative,K. oxytoca,Ceftazidime,,96,1835,3224,False
+2020,negative,K. oxytoca,Ceftriaxone,,94,3168,3224,False
+2020,negative,K. oxytoca,Cefuroxime,,90,329,3224,False
+2020,negative,K. oxytoca,Ciprofloxacin,,96,2980,3224,False
+2020,negative,K. oxytoca,Doripenem,,100,192,3224,False
+2020,negative,K. oxytoca,Ertapenem,,100,1942,3224,False
+2020,negative,K. oxytoca,Gentamicin,,97,3194,3224,False
+2020,negative,K. oxytoca,Imipenem,,100,689,3224,False
+2020,negative,K. oxytoca,Levofloxacin,,96,2854,3224,False
+2020,negative,K. oxytoca,Meropenem,,99,2789,3224,False
+2020,negative,K. oxytoca,Moxifloxacin,,89,375,3224,False
+2020,negative,K. oxytoca,Nitrofurantoin,†,83,2595,3224,False
+2020,negative,K. oxytoca,Piperacillin + Tazobactam,,95,3109,3224,False
+2020,negative,K. oxytoca,Tetracycline,,92,1323,3224,False
+2020,negative,K. oxytoca,Tigecycline,,99,648,3224,False
+2020,negative,K. oxytoca,Tobramycin,,96,1888,3224,False
+2020,negative,K. oxytoca,Trimethoprim + Sulfamethoxazole,,94,3190,3224,False
+2020,negative,K. pneumoniae,Amikacin,†,100,14023,19928,False
+2020,negative,K. pneumoniae,Amoxicillin + Clavulanate,,91,6124,19928,False
+2020,negative,K. pneumoniae,Ampicillin,,,,19928,True
+2020,negative,K. pneumoniae,Ampicillin + Sulbactam,,80,14215,19928,False
+2020,negative,K. pneumoniae,Aztreonam,,87,10032,19928,False
+2020,negative,K. pneumoniae,Cefazolin,,86,17001,19928,False
+2020,negative,K. pneumoniae,Cefepime,,93,17282,19928,False
+2020,negative,K. pneumoniae,Cefotaxime,,95,1162,19928,False
+2020,negative,K. pneumoniae,Cefotetan,,100,1110,19928,False
+2020,negative,K. pneumoniae,Cefoxitin,,94,6102,19928,False
+2020,negative,K. pneumoniae,Ceftazidime,,90,11369,19928,False
+2020,negative,K. pneumoniae,Ceftriaxone,,89,19455,19928,False
+2020,negative,K. pneumoniae,Cefuroxime,,90,1986,19928,False
+2020,negative,K. pneumoniae,Ciprofloxacin,,89,17357,19928,False
+2020,negative,K. pneumoniae,Doripenem,,100,927,19928,False
+2020,negative,K. pneumoniae,Ertapenem,,84,12979,19928,False
+2020,negative,K. pneumoniae,Gentamicin,,94,19651,19928,False
+2020,negative,K. pneumoniae,Imipenem,,100,4231,19928,False
+2020,negative,K. pneumoniae,Levofloxacin,,89,17728,19928,False
+2020,negative,K. pneumoniae,Meropenem,,99,16542,19928,False
+2020,negative,K. pneumoniae,Moxifloxacin,,72,1709,19928,False
+2020,negative,K. pneumoniae,Nitrofurantoin,†,35,17206,19928,False
+2020,negative,K. pneumoniae,Piperacillin + Tazobactam,,92,19298,19928,False
+2020,negative,K. pneumoniae,Tetracycline,,83,7140,19928,False
+2020,negative,K. pneumoniae,Ticarcillin + Clavulanate,,91,204,19928,False
+2020,negative,K. pneumoniae,Tigecycline,,96,5280,19928,False
+2020,negative,K. pneumoniae,Tobramycin,,92,12118,19928,False
+2020,negative,K. pneumoniae,Trimethoprim + Sulfamethoxazole,,87,19209,19928,False
+2020,negative,P. aeruginosa,Amikacin,†,97,11486,13760,False
+2020,negative,P. aeruginosa,Amoxicillin + Clavulanate,,,,13760,True
+2020,negative,P. aeruginosa,Ampicillin,,,,13760,True
+2020,negative,P. aeruginosa,Ampicillin + Sulbactam,,,,13760,True
+2020,negative,P. aeruginosa,Aztreonam,,76,3199,13760,False
+2020,negative,P. aeruginosa,Cefazolin,,,,13760,True
+2020,negative,P. aeruginosa,Cefepime,,88,12873,13760,False
+2020,negative,P. aeruginosa,Cefotaxime,,,,13760,True
+2020,negative,P. aeruginosa,Cefotetan,,,,13760,True
+2020,negative,P. aeruginosa,Cefoxitin,,,,13760,True
+2020,negative,P. aeruginosa,Ceftazidime,,88,9590,13760,False
+2020,negative,P. aeruginosa,Ceftriaxone,,,,13760,True
+2020,negative,P. aeruginosa,Cefuroxime,,,,13760,True
+2020,negative,P. aeruginosa,Ciprofloxacin,,80,12087,13760,False
+2020,negative,P. aeruginosa,Doripenem,,100,465,13760,False
+2020,negative,P. aeruginosa,Ertapenem,,,,13760,True
+2020,negative,P. aeruginosa,Gentamicin,,89,13617,13760,False
+2020,negative,P. aeruginosa,Imipenem,,89,2982,13760,False
+2020,negative,P. aeruginosa,Levofloxacin,,75,11956,13760,False
+2020,negative,P. aeruginosa,Meropenem,,88,11002,13760,False
+2020,negative,P. aeruginosa,Nitrofurantoin,†,0,1728,13760,False
+2020,negative,P. aeruginosa,Piperacillin + Tazobactam,,86,13177,13760,False
+2020,negative,P. aeruginosa,Tetracycline,,,,13760,True
+2020,negative,P. aeruginosa,Ticarcillin + Clavulanate,,81,236,13760,False
+2020,negative,P. aeruginosa,Tigecycline,,,,13760,True
+2020,negative,P. aeruginosa,Tobramycin,,95,10362,13760,False
+2020,negative,P. aeruginosa,Trimethoprim + Sulfamethoxazole,,,,13760,True
+2020,negative,S. maltophilia,Amikacin,†,5,416,1157,False
+2020,negative,S. maltophilia,Amoxicillin + Clavulanate,,,,1157,True
+2020,negative,S. maltophilia,Ampicillin,,,,1157,True
+2020,negative,S. maltophilia,Ampicillin + Sulbactam,,,,1157,True
+2020,negative,S. maltophilia,Aztreonam,,,,1157,True
+2020,negative,S. maltophilia,Cefazolin,,0,394,1157,False
+2020,negative,S. maltophilia,Cefepime,,6,361,1157,False
+2020,negative,S. maltophilia,Cefotaxime,,,,1157,True
+2020,negative,S. maltophilia,Ceftazidime,,43,287,1157,False
+2020,negative,S. maltophilia,Ceftriaxone,,,,1157,True
+2020,negative,S. maltophilia,Ciprofloxacin,,37,416,1157,False
+2020,negative,S. maltophilia,Ertapenem,,,,1157,True
+2020,negative,S. maltophilia,Gentamicin,,5,416,1157,False
+2020,negative,S. maltophilia,Imipenem,,,,1157,True
+2020,negative,S. maltophilia,Levofloxacin,,85,1135,1157,False
+2020,negative,S. maltophilia,Meropenem,,,,1157,True
+2020,negative,S. maltophilia,Nitrofurantoin,†,0,394,1157,False
+2020,negative,S. maltophilia,Piperacillin + Tazobactam,,,,1157,True
+2020,negative,S. maltophilia,Tetracycline,,,,1157,True
+2020,negative,S. maltophilia,Tobramycin,,0,55,1157,False
+2020,negative,S. maltophilia,Trimethoprim + Sulfamethoxazole,,94,1140,1157,False
+2020,negative,S. marcescens,Amikacin,†,100,1713,2636,False
+2020,negative,S. marcescens,Amoxicillin + Clavulanate,,,,2636,True
+2020,negative,S. marcescens,Ampicillin,,,,2636,True
+2020,negative,S. marcescens,Ampicillin + Sulbactam,,,,2636,True
+2020,negative,S. marcescens,Aztreonam,,95,1218,2636,False
+2020,negative,S. marcescens,Cefazolin,,,,2636,True
+2020,negative,S. marcescens,Cefepime,,99,2213,2636,False
+2020,negative,S. marcescens,Cefotaxime,,90,115,2636,False
+2020,negative,S. marcescens,Cefotetan,,,,2636,True
+2020,negative,S. marcescens,Cefoxitin,,,,2636,True
+2020,negative,S. marcescens,Ceftazidime,,93,1533,2636,False
+2020,negative,S. marcescens,Ceftriaxone,,91,2317,2636,False
+2020,negative,S. marcescens,Cefuroxime,,,,2636,True
+2020,negative,S. marcescens,Ciprofloxacin,,92,2373,2636,False
+2020,negative,S. marcescens,Doripenem,,100,115,2636,False
+2020,negative,S. marcescens,Ertapenem,,99,1717,2636,False
+2020,negative,S. marcescens,Gentamicin,,99,2604,2636,False
+2020,negative,S. marcescens,Imipenem,,98,118,2636,False
+2020,negative,S. marcescens,Levofloxacin,,92,2280,2636,False
+2020,negative,S. marcescens,Meropenem,,100,2173,2636,False
+2020,negative,S. marcescens,Moxifloxacin,,99,115,2636,False
+2020,negative,S. marcescens,Nitrofurantoin,†,,,2636,True
+2020,negative,S. marcescens,Piperacillin + Tazobactam,,87,1033,2636,False
+2020,negative,S. marcescens,Tetracycline,,27,884,2636,False
+2020,negative,S. marcescens,Tigecycline,,94,322,2636,False
+2020,negative,S. marcescens,Tobramycin,,94,1551,2636,False
+2020,negative,S. marcescens,Trimethoprim + Sulfamethoxazole,,97,2401,2636,False
+2020,positive,ALL S. aureus,Ampicillin,,5,1224,24942,False
+2020,positive,ALL S. aureus,Ampicillin + Sulbactam,,74,1992,24942,False
+2020,positive,ALL S. aureus,Cefazolin,,69,6342,24942,False
+2020,positive,ALL S. aureus,Ciprofloxacin,†,76,10848,24942,False
+2020,positive,ALL S. aureus,Clindamycin,,74,24942,24942,False
+2020,positive,ALL S. aureus,Daptomycin,,99,13595,24942,False
+2020,positive,ALL S. aureus,Erythromycin,,47,20018,24942,False
+2020,positive,ALL S. aureus,Gentamicin,,99,16161,24942,False
+2020,positive,ALL S. aureus,Levofloxacin,,79,17527,24942,False
+2020,positive,ALL S. aureus,Linezolid,,100,21064,24942,False
+2020,positive,ALL S. aureus,Moxifloxacin,,86,3406,24942,False
+2020,positive,ALL S. aureus,Nitrofurantoin,†,99,17875,24942,False
+2020,positive,ALL S. aureus,Oxacillin,,67,22616,24942,False
+2020,positive,ALL S. aureus,Quinupristin + Dalfopristin,,100,2652,24942,False
+2020,positive,ALL S. aureus,Rifampin,,99,17296,24942,False
+2020,positive,ALL S. aureus,Tetracycline,†,91,20837,24942,False
+2020,positive,ALL S. aureus,Tigecycline,,100,7875,24942,False
+2020,positive,ALL S. aureus,Trimethoprim + Sulfamethoxazole,,96,24942,24942,False
+2020,positive,ALL S. aureus,Vancomycin,,100,24942,24942,False
+2020,positive,MRSA,Ampicillin,,3,553,10662,False
+2020,positive,MRSA,Ampicillin + Sulbactam,,0,637,10662,False
+2020,positive,MRSA,Cefazolin,,0,1586,10662,False
+2020,positive,MRSA,Ciprofloxacin,†,51,6063,10662,False
+2020,positive,MRSA,Clindamycin,,67,10651,10662,False
+2020,positive,MRSA,Daptomycin,,100,4132,10662,False
+2020,positive,MRSA,Erythromycin,,14,8082,10662,False
+2020,positive,MRSA,Gentamicin,,92,7261,10662,False
+2020,positive,MRSA,Levofloxacin,,73,7870,10662,False
+2020,positive,MRSA,Linezolid,,97,8172,10662,False
+2020,positive,MRSA,Moxifloxacin,,61,1281,10662,False
+2020,positive,MRSA,Nitrofurantoin,†,99,8003,10662,False
+2020,positive,MRSA,Oxacillin,,0,2143,10662,False
+2020,positive,MRSA,Penicillin,€,98,3369,10662,False
+2020,positive,MRSA,Rifampin,,73,343,10662,False
+2020,positive,MRSA,Tetracycline,†,21,5769,10662,False
+2020,positive,MRSA,Tigecycline,,100,2753,10662,False
+2020,positive,MRSA,Trimethoprim + Sulfamethoxazole,,5,2475,10662,False
+2020,positive,MRSA,Vancomycin,,90,9522,10662,False
+2020,positive,MSSA,Ampicillin,,3,1810,17584,False
+2020,positive,MSSA,Ampicillin + Sulbactam,,99,1321,17584,False
+2020,positive,MSSA,Cefazolin,,100,4703,17584,False
+2020,positive,MSSA,Ciprofloxacin,†,89,11221,17584,False
+2020,positive,MSSA,Clindamycin,,77,17580,17584,False
+2020,positive,MSSA,Daptomycin,,100,6761,17584,False
+2020,positive,MSSA,Erythromycin,,63,13858,17584,False
+2020,positive,MSSA,Gentamicin,,95,12355,17584,False
+2020,positive,MSSA,Levofloxacin,,19,1369,17584,False
+2020,positive,MSSA,Linezolid,,95,1359,17584,False
+2020,positive,MSSA,Moxifloxacin,,96,3560,17584,False
+2020,positive,MSSA,Nitrofurantoin,†,16,1364,17584,False
+2020,positive,MSSA,Oxacillin,,0,638,17584,False
+2020,positive,MSSA,Penicillin,€,16,480,17584,False
+2020,positive,MSSA,Tetracycline,†,24,598,17584,False
+2020,positive,MSSA,Tigecycline,,100,284,17584,False
+2020,positive,MSSA,Trimethoprim + Sulfamethoxazole,,0,668,17584,False
+2020,positive,MSSA,Vancomycin,,36,1569,17584,False
+2020,positive,E. faecalis,Ampicillin,,100,9326,9522,False
+2020,positive,E. faecalis,Ampicillin + Sulbactam,,98,104,9522,False
+2020,positive,E. faecalis,Cefazolin,,,,9522,True
+2020,positive,E. faecalis,Cefotaxime,£,,,9522,True
+2020,positive,E. faecalis,Cefotaxime,¥,,,9522,True
+2020,positive,E. faecalis,Ceftriaxone,£,,,9522,True
+2020,positive,E. faecalis,Ceftriaxone,¥,,,9522,True
+2020,positive,E. faecalis,Ciprofloxacin,†,69,4751,9522,False
+2020,positive,E. faecalis,Clindamycin,,0,2263,9522,False
+2020,positive,E. faecalis,Daptomycin,,99,5275,9522,False
+2020,positive,E. faecalis,Erythromycin,,9,5274,9522,False
+2020,positive,E. faecalis,Gentamicin,,85,1924,9522,False
+2020,positive,E. faecalis,Levofloxacin,,53,7670,9522,False
+2020,positive,E. faecalis,Linezolid,,100,8239,9522,False
+2020,positive,E. faecalis,Nitrofurantoin,†,99,6858,9522,False
+2020,positive,E. faecalis,Oxacillin,,0,8448,9522,False
+2020,positive,E. faecalis,Quinupristin + Dalfopristin,,,,9522,True
+2020,positive,E. faecalis,Rifampin,,99,6688,9522,False
+2020,positive,E. faecalis,Tetracycline,†,87,10562,9522,False
+2020,positive,E. faecalis,Tigecycline,,100,3172,9522,False
+2020,positive,E. faecalis,Trimethoprim + Sulfamethoxazole,,,,9522,True
+2020,positive,E. faecalis,Vancomycin,,100,10651,9522,False
+2020,positive,E. faecium,Ampicillin,,22,1559,1609,False
+2020,positive,E. faecium,Cefazolin,,,,1609,True
+2020,positive,E. faecium,Cefotaxime,£,,,1609,True
+2020,positive,E. faecium,Cefotaxime,¥,,,1609,True
+2020,positive,E. faecium,Ceftriaxone,£,,,1609,True
+2020,positive,E. faecium,Ceftriaxone,¥,,,1609,True
+2020,positive,E. faecium,Ciprofloxacin,†,14,521,1609,False
+2020,positive,E. faecium,Clindamycin,,0,668,1609,False
+2020,positive,E. faecium,Daptomycin,,92,778,1609,False
+2020,positive,E. faecium,Erythromycin,,3,974,1609,False
+2020,positive,E. faecium,Gentamicin,,97,230,1609,False
+2020,positive,E. faecium,Levofloxacin,,91,12997,1609,False
+2020,positive,E. faecium,Linezolid,,100,12146,1609,False
+2020,positive,E. faecium,Nitrofurantoin,†,100,11451,1609,False
+2020,positive,E. faecium,Oxacillin,,100,16026,1609,False
+2020,positive,E. faecium,Quinupristin + Dalfopristin,,100,1502,1609,False
+2020,positive,E. faecium,Rifampin,,98,10080,1609,False
+2020,positive,E. faecium,Tetracycline,†,93,17441,1609,False
+2020,positive,E. faecium,Tigecycline,,100,5333,1609,False
+2020,positive,E. faecium,Trimethoprim + Sulfamethoxazole,,,,1609,True
+2020,positive,E. faecium,Vancomycin,,100,17425,1609,False
+2020,positive,S. pneumoniae,Ampicillin,,63,126,1009,False
+2020,positive,S. pneumoniae,Ampicillin + Sulbactam,,0,34,1009,False
+2020,positive,S. pneumoniae,Cefotaxime,£,98,85,1009,False
+2020,positive,S. pneumoniae,Cefotaxime,¥,90,171,1009,False
+2020,positive,S. pneumoniae,Ceftriaxone,£,97,760,1009,False
+2020,positive,S. pneumoniae,Ceftriaxone,¥,91,394,1009,False
+2020,positive,S. pneumoniae,Clindamycin,,77,645,1009,False
+2020,positive,S. pneumoniae,Daptomycin,,31,174,1009,False
+2020,positive,S. pneumoniae,Erythromycin,,51,745,1009,False
+2020,positive,S. pneumoniae,Gentamicin,,66,107,1009,False
+2020,positive,S. pneumoniae,Levofloxacin,,99,835,1009,False
+2020,positive,S. pneumoniae,Linezolid,,98,388,1009,False
+2020,positive,S. pneumoniae,Moxifloxacin,,100,119,1009,False
+2020,positive,S. pneumoniae,Oxacillin,,0,34,1009,False
+2020,positive,S. pneumoniae,Penicillin,€,95,779,1009,False
+2020,positive,S. pneumoniae,Penicillin,§,69,475,1009,False
+2020,positive,S. pneumoniae,Tetracycline,†,71,564,1009,False
+2020,positive,S. pneumoniae,Tigecycline,,100,47,1009,False
+2020,positive,S. pneumoniae,Trimethoprim + Sulfamethoxazole,,79,562,1009,False
+2020,positive,S. pneumoniae,Vancomycin,,100,840,1009,False
+2021,negative,A. baumannii,Amikacin,†,97,119,616,False
+2021,negative,A. baumannii,Amoxicillin + Clavulanate,,,,616,True
+2021,negative,A. baumannii,Ampicillin,,,,616,True
+2021,negative,A. baumannii,Ampicillin + Sulbactam,,96,343,616,False
+2021,negative,A. baumannii,Aztreonam,,,,616,True
+2021,negative,A. baumannii,Cefazolin,,,,616,True
+2021,negative,A. baumannii,Cefepime,,83,443,616,False
+2021,negative,A. baumannii,Cefotetan,,,,616,True
+2021,negative,A. baumannii,Cefoxitin,,,,616,True
+2021,negative,A. baumannii,Ceftazidime,,74,340,616,False
+2021,negative,A. baumannii,Ceftriaxone,,32,213,616,False
+2021,negative,A. baumannii,Cefuroxime,,,,616,True
+2021,negative,A. baumannii,Ciprofloxacin,,81,563,616,False
+2021,negative,A. baumannii,Ertapenem,,,,616,True
+2021,negative,A. baumannii,Gentamicin,,92,597,616,False
+2021,negative,A. baumannii,Imipenem,,99,141,616,False
+2021,negative,A. baumannii,Levofloxacin,,85,488,616,False
+2021,negative,A. baumannii,Meropenem,,87,453,616,False
+2021,negative,A. baumannii,Piperacillin + Tazobactam,,81,497,616,False
+2021,negative,A. baumannii,Tetracycline,,77,236,616,False
+2021,negative,A. baumannii,Tobramycin,,95,381,616,False
+2021,negative,A. baumannii,Trimethoprim + Sulfamethoxazole,,84,566,616,False
+2021,negative,E. cloacae,Amikacin,†,100,2890,4593,False
+2021,negative,E. cloacae,Amoxicillin + Clavulanate,,,,4593,True
+2021,negative,E. cloacae,Ampicillin,,,,4593,True
+2021,negative,E. cloacae,Ampicillin + Sulbactam,,,,4593,True
+2021,negative,E. cloacae,Aztreonam,,78,553,4593,False
+2021,negative,E. cloacae,Cefazolin,,,,4593,True
+2021,negative,E. cloacae,Cefepime,,93,3649,4593,False
+2021,negative,E. cloacae,Cefotetan,,,,4593,True
+2021,negative,E. cloacae,Cefoxitin,,,,4593,True
+2021,negative,E. cloacae,Ceftazidime,,78,1968,4593,False
+2021,negative,E. cloacae,Ceftriaxone,,75,3643,4593,False
+2021,negative,E. cloacae,Ciprofloxacin,,93,4167,4593,False
+2021,negative,E. cloacae,Ertapenem,,93,2619,4593,False
+2021,negative,E. cloacae,Gentamicin,,97,4593,4593,False
+2021,negative,E. cloacae,Imipenem,,94,869,4593,False
+2021,negative,E. cloacae,Levofloxacin,,92,4043,4593,False
+2021,negative,E. cloacae,Meropenem,,98,3698,4593,False
+2021,negative,E. cloacae,Nitrofurantoin,†,37,3922,4593,False
+2021,negative,E. cloacae,Piperacillin + Tazobactam,,79,4041,4593,False
+2021,negative,E. cloacae,Tetracycline,,89,1559,4593,False
+2021,negative,E. cloacae,Tigecycline,,95,329,4593,False
+2021,negative,E. cloacae,Tobramycin,,95,2787,4593,False
+2021,negative,E. cloacae,Trimethoprim + Sulfamethoxazole,,89,4592,4593,False
+2021,negative,E. coli,Amikacin,†,99,55135,88992,False
+2021,negative,E. coli,Amoxicillin + Clavulanate,,85,30724,88992,False
+2021,negative,E. coli,Ampicillin,,57,73868,88992,False
+2021,negative,E. coli,Ampicillin + Sulbactam,,67,58217,88992,False
+2021,negative,E. coli,Aztreonam,,93,10521,88992,False
+2021,negative,E. coli,Cefazolin,,84,79028,88992,False
+2021,negative,E. coli,Cefepime,,94,72910,88992,False
+2021,negative,E. coli,Cefotetan,,99,707,88992,False
+2021,negative,E. coli,Cefoxitin,,91,20006,88992,False
+2021,negative,E. coli,Ceftazidime,,94,38183,88992,False
+2021,negative,E. coli,Ceftriaxone,,91,79464,88992,False
+2021,negative,E. coli,Cefuroxime,,86,642,88992,False
+2021,negative,E. coli,Ciprofloxacin,,80,82508,88992,False
+2021,negative,E. coli,Ertapenem,,100,52506,88992,False
+2021,negative,E. coli,Gentamicin,,91,88992,88992,False
+2021,negative,E. coli,Imipenem,,100,18549,88992,False
+2021,negative,E. coli,Levofloxacin,,79,77856,88992,False
+2021,negative,E. coli,Meropenem,,100,68511,88992,False
+2021,negative,E. coli,Nitrofurantoin,†,97,86433,88992,False
+2021,negative,E. coli,Piperacillin + Tazobactam,,96,85779,88992,False
+2021,negative,E. coli,Tetracycline,,75,21891,88992,False
+2021,negative,E. coli,Tigecycline,,99,5551,88992,False
+2021,negative,E. coli,Tobramycin,,91,53456,88992,False
+2021,negative,E. coli,Trimethoprim + Sulfamethoxazole,,78,88989,88992,False
+2021,negative,K. aerogenes,Amikacin,†,100,1186,2104,False
+2021,negative,K. aerogenes,Amoxicillin + Clavulanate,,,,2104,True
+2021,negative,K. aerogenes,Ampicillin,,,,2104,True
+2021,negative,K. aerogenes,Ampicillin + Sulbactam,,,,2104,True
+2021,negative,K. aerogenes,Aztreonam,,85,231,2104,False
+2021,negative,K. aerogenes,Cefazolin,,,,2104,True
+2021,negative,K. aerogenes,Cefepime,,98,1606,2104,False
+2021,negative,K. aerogenes,Cefotetan,,,,2104,True
+2021,negative,K. aerogenes,Cefoxitin,,,,2104,True
+2021,negative,K. aerogenes,Ceftazidime,,84,1024,2104,False
+2021,negative,K. aerogenes,Ceftriaxone,,83,1798,2104,False
+2021,negative,K. aerogenes,Ciprofloxacin,,96,1957,2104,False
+2021,negative,K. aerogenes,Ertapenem,,98,1298,2104,False
+2021,negative,K. aerogenes,Gentamicin,,100,2104,2104,False
+2021,negative,K. aerogenes,Imipenem,,80,476,2104,False
+2021,negative,K. aerogenes,Levofloxacin,,96,1907,2104,False
+2021,negative,K. aerogenes,Meropenem,,99,1478,2104,False
+2021,negative,K. aerogenes,Nitrofurantoin,†,20,1798,2104,False
+2021,negative,K. aerogenes,Piperacillin + Tazobactam,,87,1721,2104,False
+2021,negative,K. aerogenes,Tetracycline,,94,650,2104,False
+2021,negative,K. aerogenes,Tigecycline,,95,154,2104,False
+2021,negative,K. aerogenes,Tobramycin,,99,1218,2104,False
+2021,negative,K. aerogenes,Trimethoprim + Sulfamethoxazole,,98,2046,2104,False
+2021,negative,K. oxytoca,Amikacin,†,100,2349,3592,False
+2021,negative,K. oxytoca,Amoxicillin + Clavulanate,,91,1135,3592,False
+2021,negative,K. oxytoca,Ampicillin,,,,3592,True
+2021,negative,K. oxytoca,Ampicillin + Sulbactam,,70,2156,3592,False
+2021,negative,K. oxytoca,Aztreonam,,94,497,3592,False
+2021,negative,K. oxytoca,Cefazolin,,61,3133,3592,False
+2021,negative,K. oxytoca,Cefepime,,96,2856,3592,False
+2021,negative,K. oxytoca,Cefotetan,,100,67,3592,False
+2021,negative,K. oxytoca,Cefoxitin,,96,760,3592,False
+2021,negative,K. oxytoca,Ceftazidime,,97,1635,3592,False
+2021,negative,K. oxytoca,Ceftriaxone,,94,3013,3592,False
+2021,negative,K. oxytoca,Cefuroxime,,79,63,3592,False
+2021,negative,K. oxytoca,Ciprofloxacin,,96,3225,3592,False
+2021,negative,K. oxytoca,Ertapenem,,100,1973,3592,False
+2021,negative,K. oxytoca,Gentamicin,,97,3592,3592,False
+2021,negative,K. oxytoca,Imipenem,,99,718,3592,False
+2021,negative,K. oxytoca,Levofloxacin,,97,3164,3592,False
+2021,negative,K. oxytoca,Meropenem,,100,2884,3592,False
+2021,negative,K. oxytoca,Nitrofurantoin,†,85,3282,3592,False
+2021,negative,K. oxytoca,Piperacillin + Tazobactam,,94,3182,3592,False
+2021,negative,K. oxytoca,Tetracycline,,91,1048,3592,False
+2021,negative,K. oxytoca,Tigecycline,,96,224,3592,False
+2021,negative,K. oxytoca,Tobramycin,,96,2135,3592,False
+2021,negative,K. oxytoca,Trimethoprim + Sulfamethoxazole,,94,3577,3592,False
+2021,negative,K. pneumoniae,Amikacin,†,99,13304,20759,False
+2021,negative,K. pneumoniae,Amoxicillin + Clavulanate,,90,6442,20759,False
+2021,negative,K. pneumoniae,Ampicillin,,,,20759,True
+2021,negative,K. pneumoniae,Ampicillin + Sulbactam,,82,11795,20759,False
+2021,negative,K. pneumoniae,Aztreonam,,94,2439,20759,False
+2021,negative,K. pneumoniae,Cefazolin,,86,18656,20759,False
+2021,negative,K. pneumoniae,Cefepime,,92,17439,20759,False
+2021,negative,K. pneumoniae,Cefotetan,,100,200,20759,False
+2021,negative,K. pneumoniae,Cefoxitin,,93,5791,20759,False
+2021,negative,K. pneumoniae,Ceftazidime,,92,8559,20759,False
+2021,negative,K. pneumoniae,Ceftriaxone,,90,18163,20759,False
+2021,negative,K. pneumoniae,Cefuroxime,,79,322,20759,False
+2021,negative,K. pneumoniae,Ciprofloxacin,,88,19055,20759,False
+2021,negative,K. pneumoniae,Ertapenem,,99,11457,20759,False
+2021,negative,K. pneumoniae,Gentamicin,,94,20759,20759,False
+2021,negative,K. pneumoniae,Imipenem,,99,4092,20759,False
+2021,negative,K. pneumoniae,Levofloxacin,,88,18214,20759,False
+2021,negative,K. pneumoniae,Meropenem,,99,16648,20759,False
+2021,negative,K. pneumoniae,Nitrofurantoin,†,35,19839,20759,False
+2021,negative,K. pneumoniae,Piperacillin + Tazobactam,,93,20092,20759,False
+2021,negative,K. pneumoniae,Tetracycline,,80,5247,20759,False
+2021,negative,K. pneumoniae,Tigecycline,,99,1318,20759,False
+2021,negative,K. pneumoniae,Tobramycin,,92,13195,20759,False
+2021,negative,K. pneumoniae,Trimethoprim + Sulfamethoxazole,,85,20758,20759,False
+2021,negative,P. aeruginosa,Amikacin,†,95,11568,13748,False
+2021,negative,P. aeruginosa,Amoxicillin + Clavulanate,,,,13748,True
+2021,negative,P. aeruginosa,Ampicillin,,,,13748,True
+2021,negative,P. aeruginosa,Ampicillin + Sulbactam,,,,13748,True
+2021,negative,P. aeruginosa,Aztreonam,,76,2270,13748,False
+2021,negative,P. aeruginosa,Cefazolin,,,,13748,True
+2021,negative,P. aeruginosa,Cefepime,,86,12680,13748,False
+2021,negative,P. aeruginosa,Cefotaxime,,,,13748,True
+2021,negative,P. aeruginosa,Cefotetan,,,,13748,True
+2021,negative,P. aeruginosa,Cefoxitin,,,,13748,True
+2021,negative,P. aeruginosa,Ceftazidime,,88,7986,13748,False
+2021,negative,P. aeruginosa,Ceftriaxone,,,,13748,True
+2021,negative,P. aeruginosa,Cefuroxime,,,,13748,True
+2021,negative,P. aeruginosa,Ciprofloxacin,,80,12238,13748,False
+2021,negative,P. aeruginosa,Ertapenem,,,,13748,True
+2021,negative,P. aeruginosa,Gentamicin,,88,13748,13748,False
+2021,negative,P. aeruginosa,Imipenem,,89,2586,13748,False
+2021,negative,P. aeruginosa,Levofloxacin,,75,11553,13748,False
+2021,negative,P. aeruginosa,Meropenem,,87,11461,13748,False
+2021,negative,P. aeruginosa,Nitrofurantoin,†,5,1847,13748,False
+2021,negative,P. aeruginosa,Piperacillin + Tazobactam,,86,13469,13748,False
+2021,negative,P. aeruginosa,Tetracycline,,,,13748,True
+2021,negative,P. aeruginosa,Tigecycline,,,,13748,True
+2021,negative,P. aeruginosa,Tobramycin,,96,10450,13748,False
+2021,negative,P. aeruginosa,Trimethoprim + Sulfamethoxazole,,,,13748,True
+2021,negative,S. maltophilia,Amikacin,†,20,421,1348,False
+2021,negative,S. maltophilia,Amoxicillin + Clavulanate,,,,1348,True
+2021,negative,S. maltophilia,Ampicillin,,,,1348,True
+2021,negative,S. maltophilia,Ampicillin + Sulbactam,,,,1348,True
+2021,negative,S. maltophilia,Aztreonam,,,,1348,True
+2021,negative,S. maltophilia,Cefazolin,,0,335,1348,False
+2021,negative,S. maltophilia,Cefepime,,18,421,1348,False
+2021,negative,S. maltophilia,Cefotaxime,,,,1348,True
+2021,negative,S. maltophilia,Ceftazidime,,39,253,1348,False
+2021,negative,S. maltophilia,Ceftriaxone,,,,1348,True
+2021,negative,S. maltophilia,Ciprofloxacin,,56,421,1348,False
+2021,negative,S. maltophilia,Ertapenem,,,,1348,True
+2021,negative,S. maltophilia,Gentamicin,,20,421,1348,False
+2021,negative,S. maltophilia,Imipenem,,,,1348,True
+2021,negative,S. maltophilia,Levofloxacin,,86,1348,1348,False
+2021,negative,S. maltophilia,Meropenem,,,,1348,True
+2021,negative,S. maltophilia,Nitrofurantoin,†,0,335,1348,False
+2021,negative,S. maltophilia,Piperacillin + Tazobactam,,,,1348,True
+2021,negative,S. maltophilia,Tetracycline,,,,1348,True
+2021,negative,S. maltophilia,Tobramycin,,100,86,1348,False
+2021,negative,S. maltophilia,Trimethoprim + Sulfamethoxazole,,92,1262,1348,False
+2021,negative,S. marcescens,Amikacin,†,99,1675,2748,False
+2021,negative,S. marcescens,Amoxicillin + Clavulanate,,,,2748,True
+2021,negative,S. marcescens,Ampicillin,,,,2748,True
+2021,negative,S. marcescens,Ampicillin + Sulbactam,,,,2748,True
+2021,negative,S. marcescens,Aztreonam,,82,410,2748,False
+2021,negative,S. marcescens,Cefazolin,,,,2748,True
+2021,negative,S. marcescens,Cefepime,,98,2260,2748,False
+2021,negative,S. marcescens,Cefotetan,,,,2748,True
+2021,negative,S. marcescens,Cefoxitin,,,,2748,True
+2021,negative,S. marcescens,Ceftazidime,,94,1360,2748,False
+2021,negative,S. marcescens,Ceftriaxone,,89,2210,2748,False
+2021,negative,S. marcescens,Cefuroxime,,,,2748,True
+2021,negative,S. marcescens,Ciprofloxacin,,93,2485,2748,False
+2021,negative,S. marcescens,Ertapenem,,99,1688,2748,False
+2021,negative,S. marcescens,Gentamicin,,99,2748,2748,False
+2021,negative,S. marcescens,Imipenem,,97,137,2748,False
+2021,negative,S. marcescens,Levofloxacin,,95,2238,2748,False
+2021,negative,S. marcescens,Meropenem,,99,2272,2748,False
+2021,negative,S. marcescens,Nitrofurantoin,†,,,2748,True
+2021,negative,S. marcescens,Piperacillin + Tazobactam,,87,1178,2748,False
+2021,negative,S. marcescens,Tetracycline,,24,627,2748,False
+2021,negative,S. marcescens,Tigecycline,,99,93,2748,False
+2021,negative,S. marcescens,Tobramycin,,91,1701,2748,False
+2021,negative,S. marcescens,Trimethoprim + Sulfamethoxazole,,99,2512,2748,False
+2021,positive,ALL S. aureus,Ampicillin,,23,817,23749,False
+2021,positive,ALL S. aureus,Ampicillin + Sulbactam,,66,3051,23749,False
+2021,positive,ALL S. aureus,Azithromycin,,54,1262,23749,False
+2021,positive,ALL S. aureus,Cefazolin,,70,6756,23749,False
+2021,positive,ALL S. aureus,Ciprofloxacin,†,79,5970,23749,False
+2021,positive,ALL S. aureus,Clindamycin,,73,23163,23749,False
+2021,positive,ALL S. aureus,Daptomycin,,100,9790,23749,False
+2021,positive,ALL S. aureus,Erythromycin,,48,17243,23749,False
+2021,positive,ALL S. aureus,Gentamicin,,99,15614,23749,False
+2021,positive,ALL S. aureus,Levofloxacin,,80,11994,23749,False
+2021,positive,ALL S. aureus,Linezolid,,100,16009,23749,False
+2021,positive,ALL S. aureus,Moxifloxacin,,91,2364,23749,False
+2021,positive,ALL S. aureus,Nitrofurantoin,†,99,16955,23749,False
+2021,positive,ALL S. aureus,Oxacillin,,68,23735,23749,False
+2021,positive,ALL S. aureus,Quinupristin + Dalfopristin,,100,2431,23749,False
+2021,positive,ALL S. aureus,Rifampin,,99,17744,23749,False
+2021,positive,ALL S. aureus,Tetracycline,†,91,20087,23749,False
+2021,positive,ALL S. aureus,Tigecycline,,100,2431,23749,False
+2021,positive,ALL S. aureus,Trimethoprim + Sulfamethoxazole,,96,23424,23749,False
+2021,positive,ALL S. aureus,Vancomycin,,100,23274,23749,False
+2021,positive,MRSA,Ampicillin + Sulbactam,,0,520,10313,False
+2021,positive,MRSA,Azithromycin,,21,262,10313,False
+2021,positive,MRSA,Cefazolin,,0,1207,10313,False
+2021,positive,MRSA,Ciprofloxacin,†,56,4435,10313,False
+2021,positive,MRSA,Clindamycin,,68,10004,10313,False
+2021,positive,MRSA,Daptomycin,,98,3845,10313,False
+2021,positive,MRSA,Erythromycin,,14,8289,10313,False
+2021,positive,MRSA,Gentamicin,,98,5535,10313,False
+2021,positive,MRSA,Levofloxacin,,54,5946,10313,False
+2021,positive,MRSA,Linezolid,,100,6403,10313,False
+2021,positive,MRSA,Moxifloxacin,,70,517,10313,False
+2021,positive,MRSA,Nitrofurantoin,†,99,7094,10313,False
+2021,positive,MRSA,Oxacillin,,0,9169,10313,False
+2021,positive,MRSA,Quinupristin + Dalfopristin,,100,517,10313,False
+2021,positive,MRSA,Rifampin,,99,6999,10313,False
+2021,positive,MRSA,Tetracycline,†,86,10229,10313,False
+2021,positive,MRSA,Tigecycline,,99,1187,10313,False
+2021,positive,MRSA,Trimethoprim + Sulfamethoxazole,,95,10309,10313,False
+2021,positive,MRSA,Vancomycin,,100,9641,10313,False
+2021,positive,MSSA,Ampicillin,,100,121,21050,False
+2021,positive,MSSA,Ampicillin + Sulbactam,,100,1203,21050,False
+2021,positive,MSSA,Azithromycin,,64,950,21050,False
+2021,positive,MSSA,Cefazolin,,100,4847,21050,False
+2021,positive,MSSA,Ciprofloxacin,†,90,9054,21050,False
+2021,positive,MSSA,Clindamycin,,78,20594,21050,False
+2021,positive,MSSA,Daptomycin,,99,6938,21050,False
+2021,positive,MSSA,Erythromycin,,64,17452,21050,False
+2021,positive,MSSA,Gentamicin,,99,10712,21050,False
+2021,positive,MSSA,Levofloxacin,,93,12778,21050,False
+2021,positive,MSSA,Linezolid,,100,9242,21050,False
+2021,positive,MSSA,Moxifloxacin,,96,2096,21050,False
+2021,positive,MSSA,Nitrofurantoin,†,100,14082,21050,False
+2021,positive,MSSA,Oxacillin,,100,20835,21050,False
+2021,positive,MSSA,Quinupristin + Dalfopristin,,100,2419,21050,False
+2021,positive,MSSA,Rifampin,,100,14780,21050,False
+2021,positive,MSSA,Tetracycline,†,93,20843,21050,False
+2021,positive,MSSA,Tigecycline,,100,2502,21050,False
+2021,positive,MSSA,Trimethoprim + Sulfamethoxazole,,97,21045,21050,False
+2021,positive,MSSA,Vancomycin,,100,19942,21050,False
+2021,positive,E. faecalis,Ampicillin,,100,10107,10243,False
+2021,positive,E. faecalis,Cefazolin,,,,10243,True
+2021,positive,E. faecalis,Cefotaxime,£,,,10243,True
+2021,positive,E. faecalis,Cefotaxime,¥,,,10243,True
+2021,positive,E. faecalis,Ceftriaxone,£,,,10243,True
+2021,positive,E. faecalis,Ceftriaxone,¥,,,10243,True
+2021,positive,E. faecalis,Ciprofloxacin,†,72,3560,10243,False
+2021,positive,E. faecalis,Daptomycin,,99,3925,10243,False
+2021,positive,E. faecalis,Erythromycin,,13,2580,10243,False
+2021,positive,E. faecalis,Gentamicin,,85,1547,10243,False
+2021,positive,E. faecalis,Levofloxacin,,53,6363,10243,False
+2021,positive,E. faecalis,Linezolid,,98,9459,10243,False
+2021,positive,E. faecalis,Moxifloxacin,,100,84,10243,False
+2021,positive,E. faecalis,Nitrofurantoin,†,97,9187,10243,False
+2021,positive,E. faecalis,Penicillin,€,99,1561,10243,False
+2021,positive,E. faecalis,Quinupristin + Dalfopristin,,,,10243,True
+2021,positive,E. faecalis,Rifampin,,60,363,10243,False
+2021,positive,E. faecalis,Tetracycline,†,13,4487,10243,False
+2021,positive,E. faecalis,Tigecycline,,72,232,10243,False
+2021,positive,E. faecalis,Trimethoprim + Sulfamethoxazole,,,,10243,True
+2021,positive,E. faecalis,Vancomycin,,89,9786,10243,False
+2021,positive,E. faecium,Ampicillin,,23,1597,1605,False
+2021,positive,E. faecium,Cefazolin,,,,1605,True
+2021,positive,E. faecium,Cefotaxime,£,,,1605,True
+2021,positive,E. faecium,Cefotaxime,¥,,,1605,True
+2021,positive,E. faecium,Ceftriaxone,£,,,1605,True
+2021,positive,E. faecium,Ceftriaxone,¥,,,1605,True
+2021,positive,E. faecium,Ciprofloxacin,†,21,265,1605,False
+2021,positive,E. faecium,Daptomycin,,92,486,1605,False
+2021,positive,E. faecium,Erythromycin,,5,604,1605,False
+2021,positive,E. faecium,Gentamicin,,90,336,1605,False
+2021,positive,E. faecium,Levofloxacin,,12,953,1605,False
+2021,positive,E. faecium,Linezolid,,97,1550,1605,False
+2021,positive,E. faecium,Nitrofurantoin,†,27,1478,1605,False
+2021,positive,E. faecium,Penicillin,€,18,177,1605,False
+2021,positive,E. faecium,Rifampin,,8,59,1605,False
+2021,positive,E. faecium,Tetracycline,†,22,535,1605,False
+2021,positive,E. faecium,Trimethoprim + Sulfamethoxazole,,,,1605,True
+2021,positive,E. faecium,Vancomycin,,41,1504,1605,False
+2021,positive,S. pneumoniae,Ampicillin,,69,116,568,False
+2021,positive,S. pneumoniae,Azithromycin,,51,83,568,False
+2021,positive,S. pneumoniae,Cefotaxime,¥,92,52,568,False
+2021,positive,S. pneumoniae,Ceftriaxone,£,97,403,568,False
+2021,positive,S. pneumoniae,Ceftriaxone,¥,92,323,568,False
+2021,positive,S. pneumoniae,Clindamycin,,73,320,568,False
+2021,positive,S. pneumoniae,Erythromycin,,50,433,568,False
+2021,positive,S. pneumoniae,Levofloxacin,,99,410,568,False
+2021,positive,S. pneumoniae,Linezolid,,100,64,568,False
+2021,positive,S. pneumoniae,Moxifloxacin,,97,116,568,False
+2021,positive,S. pneumoniae,Penicillin,€,90,446,568,False
+2021,positive,S. pneumoniae,Penicillin,§,65,238,568,False
+2021,positive,S. pneumoniae,Rifampin,,98,40,568,False
+2021,positive,S. pneumoniae,Tetracycline,†,69,287,568,False
+2021,positive,S. pneumoniae,Trimethoprim + Sulfamethoxazole,,82,375,568,False
+2021,positive,S. pneumoniae,Vancomycin,,100,463,568,False
+2022,negative,A. baumannii,Amikacin,†,99,460,1022,False
+2022,negative,A. baumannii,Amoxicillin + Clavulanate,,,,1022,True
+2022,negative,A. baumannii,Ampicillin,,,,1022,True
+2022,negative,A. baumannii,Ampicillin + Sulbactam,,81,923,1022,False
+2022,negative,A. baumannii,Aztreonam,,,,1022,True
+2022,negative,A. baumannii,Cefazolin,,,,1022,True
+2022,negative,A. baumannii,Cefepime,,88,931,1022,False
+2022,negative,A. baumannii,Cefotetan,,,,1022,True
+2022,negative,A. baumannii,Cefoxitin,,,,1022,True
+2022,negative,A. baumannii,Ceftazidime,,82,446,1022,False
+2022,negative,A. baumannii,Ceftriaxone,,67,536,1022,False
+2022,negative,A. baumannii,Cefuroxime,,,,1022,True
+2022,negative,A. baumannii,Ciprofloxacin,,81,1003,1022,False
+2022,negative,A. baumannii,Ertapenem,,,,1022,True
+2022,negative,A. baumannii,Gentamicin,,92,1022,1022,False
+2022,negative,A. baumannii,Imipenem,,99,139,1022,False
+2022,negative,A. baumannii,Levofloxacin,,85,932,1022,False
+2022,negative,A. baumannii,Meropenem,,96,875,1022,False
+2022,negative,A. baumannii,Nitrofurantoin,†,95,361,1022,False
+2022,negative,A. baumannii,Piperacillin + Tazobactam,,86,824,1022,False
+2022,negative,A. baumannii,Tetracycline,,83,286,1022,False
+2022,negative,A. baumannii,Tobramycin,,93,745,1022,False
+2022,negative,A. baumannii,Trimethoprim + Sulfamethoxazole,,86,984,1022,False
+2022,negative,E. cloacae,Amikacin,†,99,3037,4536,False
+2022,negative,E. cloacae,Amoxicillin + Clavulanate,,,,4536,True
+2022,negative,E. cloacae,Ampicillin,,,,4536,True
+2022,negative,E. cloacae,Ampicillin + Sulbactam,,,,4536,True
+2022,negative,E. cloacae,Aztreonam,,68,743,4536,False
+2022,negative,E. cloacae,Cefazolin,,,,4536,True
+2022,negative,E. cloacae,Cefepime,,94,4195,4536,False
+2022,negative,E. cloacae,Cefotetan,,,,4536,True
+2022,negative,E. cloacae,Cefoxitin,,,,4536,True
+2022,negative,E. cloacae,Ceftazidime,,79,2100,4536,False
+2022,negative,E. cloacae,Ceftriaxone,,74,3684,4536,False
+2022,negative,E. cloacae,Cefuroxime,,70,700,4536,False
+2022,negative,E. cloacae,Ciprofloxacin,,94,4012,4536,False
+2022,negative,E. cloacae,Ertapenem,,91,2451,4536,False
+2022,negative,E. cloacae,Gentamicin,,97,4536,4536,False
+2022,negative,E. cloacae,Imipenem,,96,861,4536,False
+2022,negative,E. cloacae,Levofloxacin,,93,3603,4536,False
+2022,negative,E. cloacae,Meropenem,,99,3531,4536,False
+2022,negative,E. cloacae,Moxifloxacin,,52,165,4536,False
+2022,negative,E. cloacae,Nitrofurantoin,†,42,3605,4536,False
+2022,negative,E. cloacae,Piperacillin + Tazobactam,,81,4000,4536,False
+2022,negative,E. cloacae,Tetracycline,,89,1833,4536,False
+2022,negative,E. cloacae,Tigecycline,,98,453,4536,False
+2022,negative,E. cloacae,Tobramycin,,97,2727,4536,False
+2022,negative,E. cloacae,Trimethoprim + Sulfamethoxazole,,90,4534,4536,False
+2022,negative,E. coli,Amikacin,†,99,58444,94757,False
+2022,negative,E. coli,Amoxicillin + Clavulanate,,86,39262,94757,False
+2022,negative,E. coli,Ampicillin,,58,89201,94757,False
+2022,negative,E. coli,Ampicillin + Sulbactam,,67,82846,94757,False
+2022,negative,E. coli,Aztreonam,,92,19365,94757,False
+2022,negative,E. coli,Cefazolin,,84,72426,94757,False
+2022,negative,E. coli,Cefepime,,95,89345,94757,False
+2022,negative,E. coli,Cefotetan,,99,745,94757,False
+2022,negative,E. coli,Cefoxitin,,93,18955,94757,False
+2022,negative,E. coli,Ceftazidime,,94,43678,94757,False
+2022,negative,E. coli,Ceftriaxone,,93,86083,94757,False
+2022,negative,E. coli,Cefuroxime,,87,7822,94757,False
+2022,negative,E. coli,Ciprofloxacin,,82,86010,94757,False
+2022,negative,E. coli,Ertapenem,,100,53964,94757,False
+2022,negative,E. coli,Gentamicin,,91,94738,94757,False
+2022,negative,E. coli,Imipenem,,100,19077,94757,False
+2022,negative,E. coli,Levofloxacin,,81,75158,94757,False
+2022,negative,E. coli,Meropenem,,100,70244,94757,False
+2022,negative,E. coli,Moxifloxacin,,98,3935,94757,False
+2022,negative,E. coli,Nitrofurantoin,†,97,83739,94757,False
+2022,negative,E. coli,Piperacillin + Tazobactam,,97,88244,94757,False
+2022,negative,E. coli,Tetracycline,,76,35786,94757,False
+2022,negative,E. coli,Tigecycline,,99,7604,94757,False
+2022,negative,E. coli,Tobramycin,,91,56469,94757,False
+2022,negative,E. coli,Trimethoprim + Sulfamethoxazole,,78,94711,94757,False
+2022,negative,K. aerogenes,Amikacin,†,100,1382,2158,False
+2022,negative,K. aerogenes,Amoxicillin + Clavulanate,,,,2158,True
+2022,negative,K. aerogenes,Ampicillin,,,,2158,True
+2022,negative,K. aerogenes,Ampicillin + Sulbactam,,,,2158,True
+2022,negative,K. aerogenes,Aztreonam,,85,247,2158,False
+2022,negative,K. aerogenes,Cefazolin,,,,2158,True
+2022,negative,K. aerogenes,Cefepime,,98,1976,2158,False
+2022,negative,K. aerogenes,Cefotetan,,,,2158,True
+2022,negative,K. aerogenes,Cefoxitin,,,,2158,True
+2022,negative,K. aerogenes,Ceftazidime,,84,1046,2158,False
+2022,negative,K. aerogenes,Ceftriaxone,,82,1769,2158,False
+2022,negative,K. aerogenes,Cefuroxime,,79,315,2158,False
+2022,negative,K. aerogenes,Ciprofloxacin,,97,1946,2158,False
+2022,negative,K. aerogenes,Ertapenem,,99,1197,2158,False
+2022,negative,K. aerogenes,Gentamicin,,99,2158,2158,False
+2022,negative,K. aerogenes,Imipenem,,90,387,2158,False
+2022,negative,K. aerogenes,Levofloxacin,,96,1691,2158,False
+2022,negative,K. aerogenes,Meropenem,,99,1529,2158,False
+2022,negative,K. aerogenes,Moxifloxacin,,14,108,2158,False
+2022,negative,K. aerogenes,Nitrofurantoin,†,17,1554,2158,False
+2022,negative,K. aerogenes,Piperacillin + Tazobactam,,85,1790,2158,False
+2022,negative,K. aerogenes,Tetracycline,,94,931,2158,False
+2022,negative,K. aerogenes,Tigecycline,,99,206,2158,False
+2022,negative,K. aerogenes,Tobramycin,,99,1242,2158,False
+2022,negative,K. aerogenes,Trimethoprim + Sulfamethoxazole,,98,2158,2158,False
+2022,negative,K. oxytoca,Amikacin,†,100,2349,3456,False
+2022,negative,K. oxytoca,Amoxicillin + Clavulanate,,91,1329,3456,False
+2022,negative,K. oxytoca,Ampicillin,,,,3456,True
+2022,negative,K. oxytoca,Ampicillin + Sulbactam,,70,2352,3456,False
+2022,negative,K. oxytoca,Aztreonam,,88,613,3456,False
+2022,negative,K. oxytoca,Cefazolin,,52,2371,3456,False
+2022,negative,K. oxytoca,Cefepime,,97,3186,3456,False
+2022,negative,K. oxytoca,Cefotetan,,100,78,3456,False
+2022,negative,K. oxytoca,Cefoxitin,,98,637,3456,False
+2022,negative,K. oxytoca,Ceftazidime,,97,1885,3456,False
+2022,negative,K. oxytoca,Ceftriaxone,,93,2981,3456,False
+2022,negative,K. oxytoca,Cefuroxime,,90,488,3456,False
+2022,negative,K. oxytoca,Ciprofloxacin,,97,3063,3456,False
+2022,negative,K. oxytoca,Ertapenem,,100,1786,3456,False
+2022,negative,K. oxytoca,Gentamicin,,98,3454,3456,False
+2022,negative,K. oxytoca,Imipenem,,100,698,3456,False
+2022,negative,K. oxytoca,Levofloxacin,,97,2700,3456,False
+2022,negative,K. oxytoca,Meropenem,,100,2630,3456,False
+2022,negative,K. oxytoca,Moxifloxacin,,84,127,3456,False
+2022,negative,K. oxytoca,Nitrofurantoin,†,86,2832,3456,False
+2022,negative,K. oxytoca,Piperacillin + Tazobactam,,94,3024,3456,False
+2022,negative,K. oxytoca,Tetracycline,,92,1308,3456,False
+2022,negative,K. oxytoca,Tigecycline,,100,280,3456,False
+2022,negative,K. oxytoca,Tobramycin,,97,2103,3456,False
+2022,negative,K. oxytoca,Trimethoprim + Sulfamethoxazole,,95,3453,3456,False
+2022,negative,K. pneumoniae,Amikacin,†,100,13598,21170,False
+2022,negative,K. pneumoniae,Amoxicillin + Clavulanate,,83,8474,21170,False
+2022,negative,K. pneumoniae,Ampicillin,,,,21170,True
+2022,negative,K. pneumoniae,Ampicillin + Sulbactam,,78,16020,21170,False
+2022,negative,K. pneumoniae,Aztreonam,,82,3433,21170,False
+2022,negative,K. pneumoniae,Cefazolin,,87,16257,21170,False
+2022,negative,K. pneumoniae,Cefepime,,93,19998,21170,False
+2022,negative,K. pneumoniae,Cefotetan,,99,225,21170,False
+2022,negative,K. pneumoniae,Cefoxitin,,95,5106,21170,False
+2022,negative,K. pneumoniae,Ceftazidime,,92,9697,21170,False
+2022,negative,K. pneumoniae,Ceftriaxone,,91,17449,21170,False
+2022,negative,K. pneumoniae,Cefuroxime,,84,2340,21170,False
+2022,negative,K. pneumoniae,Ciprofloxacin,,89,19155,21170,False
+2022,negative,K. pneumoniae,Ertapenem,,99,11697,21170,False
+2022,negative,K. pneumoniae,Gentamicin,,95,21165,21170,False
+2022,negative,K. pneumoniae,Imipenem,,99,4040,21170,False
+2022,negative,K. pneumoniae,Levofloxacin,,88,16777,21170,False
+2022,negative,K. pneumoniae,Meropenem,,99,16371,21170,False
+2022,negative,K. pneumoniae,Moxifloxacin,,36,682,21170,False
+2022,negative,K. pneumoniae,Nitrofurantoin,†,34,18839,21170,False
+2022,negative,K. pneumoniae,Piperacillin + Tazobactam,,94,20170,21170,False
+2022,negative,K. pneumoniae,Tetracycline,,78,8002,21170,False
+2022,negative,K. pneumoniae,Tigecycline,,99,1871,21170,False
+2022,negative,K. pneumoniae,Tobramycin,,93,13066,21170,False
+2022,negative,K. pneumoniae,Trimethoprim + Sulfamethoxazole,,87,21160,21170,False
+2022,negative,P. aeruginosa,Amikacin,†,95,11145,13695,False
+2022,negative,P. aeruginosa,Amoxicillin + Clavulanate,,,,13695,True
+2022,negative,P. aeruginosa,Ampicillin,,,,13695,True
+2022,negative,P. aeruginosa,Ampicillin + Sulbactam,,,,13695,True
+2022,negative,P. aeruginosa,Aztreonam,,76,2696,13695,False
+2022,negative,P. aeruginosa,Cefazolin,,,,13695,True
+2022,negative,P. aeruginosa,Cefepime,,89,13379,13695,False
+2022,negative,P. aeruginosa,Cefotaxime,,,,13695,True
+2022,negative,P. aeruginosa,Cefotetan,,,,13695,True
+2022,negative,P. aeruginosa,Cefoxitin,,,,13695,True
+2022,negative,P. aeruginosa,Ceftazidime,,88,7929,13695,False
+2022,negative,P. aeruginosa,Ceftriaxone,,,,13695,True
+2022,negative,P. aeruginosa,Cefuroxime,,,,13695,True
+2022,negative,P. aeruginosa,Ciprofloxacin,,82,12296,13695,False
+2022,negative,P. aeruginosa,Ertapenem,,,,13695,True
+2022,negative,P. aeruginosa,Gentamicin,,90,13692,13695,False
+2022,negative,P. aeruginosa,Imipenem,,89,2652,13695,False
+2022,negative,P. aeruginosa,Levofloxacin,,78,10011,13695,False
+2022,negative,P. aeruginosa,Meropenem,,91,10974,13695,False
+2022,negative,P. aeruginosa,Nitrofurantoin,†,0,1463,13695,False
+2022,negative,P. aeruginosa,Piperacillin + Tazobactam,,89,13055,13695,False
+2022,negative,P. aeruginosa,Tetracycline,,,,13695,True
+2022,negative,P. aeruginosa,Tigecycline,,,,13695,True
+2022,negative,P. aeruginosa,Tobramycin,,96,11739,13695,False
+2022,negative,P. aeruginosa,Trimethoprim + Sulfamethoxazole,,,,13695,True
+2022,negative,S. maltophilia,Amikacin,†,10,387,1417,False
+2022,negative,S. maltophilia,Amoxicillin + Clavulanate,,,,1417,True
+2022,negative,S. maltophilia,Ampicillin,,,,1417,True
+2022,negative,S. maltophilia,Ampicillin + Sulbactam,,,,1417,True
+2022,negative,S. maltophilia,Aztreonam,,,,1417,True
+2022,negative,S. maltophilia,Cefazolin,,0,326,1417,False
+2022,negative,S. maltophilia,Cefepime,,0,326,1417,False
+2022,negative,S. maltophilia,Cefotaxime,,,,1417,True
+2022,negative,S. maltophilia,Ceftazidime,,47,382,1417,False
+2022,negative,S. maltophilia,Ceftriaxone,,,,1417,True
+2022,negative,S. maltophilia,Cefuroxime,,0,326,1417,False
+2022,negative,S. maltophilia,Ertapenem,,,,1417,True
+2022,negative,S. maltophilia,Gentamicin,,0,326,1417,False
+2022,negative,S. maltophilia,Imipenem,,,,1417,True
+2022,negative,S. maltophilia,Levofloxacin,,85,1417,1417,False
+2022,negative,S. maltophilia,Meropenem,,,,1417,True
+2022,negative,S. maltophilia,Piperacillin + Tazobactam,,,,1417,True
+2022,negative,S. maltophilia,Tetracycline,,,,1417,True
+2022,negative,S. maltophilia,Trimethoprim + Sulfamethoxazole,,90,1348,1417,False
+2022,negative,S. marcescens,Amikacin,†,97,1556,2452,False
+2022,negative,S. marcescens,Amoxicillin + Clavulanate,,,,2452,True
+2022,negative,S. marcescens,Ampicillin,,,,2452,True
+2022,negative,S. marcescens,Ampicillin + Sulbactam,,,,2452,True
+2022,negative,S. marcescens,Aztreonam,,82,328,2452,False
+2022,negative,S. marcescens,Cefazolin,,,,2452,True
+2022,negative,S. marcescens,Cefepime,,99,2276,2452,False
+2022,negative,S. marcescens,Cefotetan,,,,2452,True
+2022,negative,S. marcescens,Cefoxitin,,,,2452,True
+2022,negative,S. marcescens,Ceftazidime,,94,1247,2452,False
+2022,negative,S. marcescens,Ceftriaxone,,91,1834,2452,False
+2022,negative,S. marcescens,Cefuroxime,,,,2452,True
+2022,negative,S. marcescens,Ciprofloxacin,,93,2170,2452,False
+2022,negative,S. marcescens,Ertapenem,,99,1451,2452,False
+2022,negative,S. marcescens,Gentamicin,,98,2452,2452,False
+2022,negative,S. marcescens,Imipenem,,87,47,2452,False
+2022,negative,S. marcescens,Levofloxacin,,94,1778,2452,False
+2022,negative,S. marcescens,Meropenem,,100,1804,2452,False
+2022,negative,S. marcescens,Nitrofurantoin,†,,,2452,True
+2022,negative,S. marcescens,Piperacillin + Tazobactam,,89,947,2452,False
+2022,negative,S. marcescens,Tetracycline,,18,850,2452,False
+2022,negative,S. marcescens,Tigecycline,,100,77,2452,False
+2022,negative,S. marcescens,Tobramycin,,91,1430,2452,False
+2022,negative,S. marcescens,Trimethoprim + Sulfamethoxazole,,99,2368,2452,False
+2022,positive,ALL S. aureus,Ampicillin + Sulbactam,,70,1884,25220,False
+2022,positive,ALL S. aureus,Cefazolin,,69,5484,25220,False
+2022,positive,ALL S. aureus,Ciprofloxacin,†,81,7895,25220,False
+2022,positive,ALL S. aureus,Clindamycin,,74,24999,25220,False
+2022,positive,ALL S. aureus,Daptomycin,,100,14608,25220,False
+2022,positive,ALL S. aureus,Erythromycin,,50,19100,25220,False
+2022,positive,ALL S. aureus,Gentamicin,,99,14599,25220,False
+2022,positive,ALL S. aureus,Levofloxacin,,81,11532,25220,False
+2022,positive,ALL S. aureus,Linezolid,,100,17436,25220,False
+2022,positive,ALL S. aureus,Moxifloxacin,,90,1871,25220,False
+2022,positive,ALL S. aureus,Nitrofurantoin,†,100,17253,25220,False
+2022,positive,ALL S. aureus,Oxacillin,,68,25214,25220,False
+2022,positive,ALL S. aureus,Quinupristin + Dalfopristin,,100,2105,25220,False
+2022,positive,ALL S. aureus,Rifampin,,99,18163,25220,False
+2022,positive,ALL S. aureus,Tetracycline,†,91,24873,25220,False
+2022,positive,ALL S. aureus,Tigecycline,,100,2105,25220,False
+2022,positive,ALL S. aureus,Trimethoprim + Sulfamethoxazole,,96,24872,25220,False
+2022,positive,ALL S. aureus,Vancomycin,,100,24720,25220,False
+2022,positive,MRSA,Ampicillin + Sulbactam,,0,553,9871,False
+2022,positive,MRSA,Cefazolin,,0,992,9871,False
+2022,positive,MRSA,Ciprofloxacin,†,54,4628,9871,False
+2022,positive,MRSA,Clindamycin,,69,9746,9871,False
+2022,positive,MRSA,Daptomycin,,100,3732,9871,False
+2022,positive,MRSA,Erythromycin,,15,8190,9871,False
+2022,positive,MRSA,Gentamicin,,98,5181,9871,False
+2022,positive,MRSA,Levofloxacin,,54,4873,9871,False
+2022,positive,MRSA,Linezolid,,100,7142,9871,False
+2022,positive,MRSA,Moxifloxacin,,66,532,9871,False
+2022,positive,MRSA,Nitrofurantoin,†,100,6473,9871,False
+2022,positive,MRSA,Oxacillin,,0,9441,9871,False
+2022,positive,MRSA,Quinupristin + Dalfopristin,,100,611,9871,False
+2022,positive,MRSA,Rifampin,,98,6091,9871,False
+2022,positive,MRSA,Tetracycline,†,84,9306,9871,False
+2022,positive,MRSA,Tigecycline,,100,796,9871,False
+2022,positive,MRSA,Trimethoprim + Sulfamethoxazole,,94,9841,9871,False
+2022,positive,MRSA,Vancomycin,,100,9623,9871,False
+2022,positive,MSSA,Ampicillin,,0,32,20236,False
+2022,positive,MSSA,Ampicillin + Sulbactam,,100,1561,20236,False
+2022,positive,MSSA,Cefazolin,,100,3007,20236,False
+2022,positive,MSSA,Ciprofloxacin,†,92,10214,20236,False
+2022,positive,MSSA,Clindamycin,,77,19958,20236,False
+2022,positive,MSSA,Daptomycin,,100,6894,20236,False
+2022,positive,MSSA,Erythromycin,,64,17904,20236,False
+2022,positive,MSSA,Gentamicin,,99,9729,20236,False
+2022,positive,MSSA,Levofloxacin,,94,9991,20236,False
+2022,positive,MSSA,Linezolid,,100,9890,20236,False
+2022,positive,MSSA,Moxifloxacin,,96,1960,20236,False
+2022,positive,MSSA,Nitrofurantoin,†,100,13350,20236,False
+2022,positive,MSSA,Oxacillin,,100,20236,20236,False
+2022,positive,MSSA,Quinupristin + Dalfopristin,,100,2071,20236,False
+2022,positive,MSSA,Rifampin,,99,12345,20236,False
+2022,positive,MSSA,Tetracycline,†,93,19175,20236,False
+2022,positive,MSSA,Tigecycline,,100,1772,20236,False
+2022,positive,MSSA,Trimethoprim + Sulfamethoxazole,,97,20191,20236,False
+2022,positive,MSSA,Vancomycin,,100,19979,20236,False
+2022,positive,E. faecalis,Ampicillin,,100,7470,7470,False
+2022,positive,E. faecalis,Cefazolin,,,,7470,True
+2022,positive,E. faecalis,Cefotaxime,£,,,7470,True
+2022,positive,E. faecalis,Cefotaxime,¥,,,7470,True
+2022,positive,E. faecalis,Ceftriaxone,£,,,7470,True
+2022,positive,E. faecalis,Ceftriaxone,¥,,,7470,True
+2022,positive,E. faecalis,Ciprofloxacin,†,75,3925,7470,False
+2022,positive,E. faecalis,Daptomycin,,100,3686,7470,False
+2022,positive,E. faecalis,Gentamicin,,86,1414,7470,False
+2022,positive,E. faecalis,Levofloxacin,,76,3912,7470,False
+2022,positive,E. faecalis,Linezolid,,98,6720,7470,False
+2022,positive,E. faecalis,Nitrofurantoin,†,99,6450,7470,False
+2022,positive,E. faecalis,Penicillin,€,99,1840,7470,False
+2022,positive,E. faecalis,Quinupristin + Dalfopristin,,,,7470,True
+2022,positive,E. faecalis,Rifampin,,57,281,7470,False
+2022,positive,E. faecalis,Tetracycline,†,22,2786,7470,False
+2022,positive,E. faecalis,Trimethoprim + Sulfamethoxazole,,,,7470,True
+2022,positive,E. faecalis,Vancomycin,,91,7470,7470,False
+2022,positive,E. faecium,Ampicillin,,19,871,871,False
+2022,positive,E. faecium,Cefazolin,,,,871,True
+2022,positive,E. faecium,Cefotaxime,£,,,871,True
+2022,positive,E. faecium,Cefotaxime,¥,,,871,True
+2022,positive,E. faecium,Ceftriaxone,£,,,871,True
+2022,positive,E. faecium,Ceftriaxone,¥,,,871,True
+2022,positive,E. faecium,Ciprofloxacin,†,14,319,871,False
+2022,positive,E. faecium,Daptomycin,,97,317,871,False
+2022,positive,E. faecium,Gentamicin,,92,239,871,False
+2022,positive,E. faecium,Levofloxacin,,16,368,871,False
+2022,positive,E. faecium,Linezolid,,96,818,871,False
+2022,positive,E. faecium,Nitrofurantoin,†,31,696,871,False
+2022,positive,E. faecium,Penicillin,€,13,271,871,False
+2022,positive,E. faecium,Tetracycline,†,29,266,871,False
+2022,positive,E. faecium,Trimethoprim + Sulfamethoxazole,,,,871,True
+2022,positive,E. faecium,Vancomycin,,39,871,871,False
+2022,positive,S. pneumoniae,Ampicillin,,100,130,901,False
+2022,positive,S. pneumoniae,Cefotaxime,£,97,139,901,False
+2022,positive,S. pneumoniae,Cefotaxime,¥,90,166,901,False
+2022,positive,S. pneumoniae,Ceftriaxone,£,98,587,901,False
+2022,positive,S. pneumoniae,Ceftriaxone,¥,89,488,901,False
+2022,positive,S. pneumoniae,Clindamycin,,76,512,901,False
+2022,positive,S. pneumoniae,Erythromycin,,56,747,901,False
+2022,positive,S. pneumoniae,Levofloxacin,,99,617,901,False
+2022,positive,S. pneumoniae,Linezolid,,100,161,901,False
+2022,positive,S. pneumoniae,Moxifloxacin,,100,59,901,False
+2022,positive,S. pneumoniae,Oxacillin,,73,30,901,False
+2022,positive,S. pneumoniae,Penicillin,€,96,792,901,False
+2022,positive,S. pneumoniae,Penicillin,§,71,541,901,False
+2022,positive,S. pneumoniae,Rifampin,,87,72,901,False
+2022,positive,S. pneumoniae,Tetracycline,†,66,489,901,False
+2022,positive,S. pneumoniae,Tigecycline,,100,59,901,False
+2022,positive,S. pneumoniae,Trimethoprim + Sulfamethoxazole,,81,596,901,False
+2022,positive,S. pneumoniae,Vancomycin,,100,813,901,False

@@ -1,0 +1,14 @@
+drug,atc_group,n_tested,n_resistant,fraction_resistant
+amikacin,J01GB,601,110,0.183028
+aztreonam,J01DF,229,132,0.576419
+cefepime,J01DE,537,248,0.461825
+ceftazidime,J01DD,575,239,0.415652
+ciprofloxacin,J01M2,719,452,0.628651
+colistin,J01XB,148,14,0.094595
+gentamicin,J01GB,606,328,0.541254
+imipenem,J01DH,464,326,0.702586
+levofloxacin,J01M2,428,246,0.574766
+meropenem,J01DH,433,274,0.632794
+piperacillin-tazobactam,J01CR,430,203,0.472093
+polymyxin B,J01XB,114,13,0.114035
+tobramycin,J01GB,519,297,0.572254

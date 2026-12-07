@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "kind": "stewardship-instance-proposal",
+ "slug": "amr-uti-outpatient-4drug",
+ "organism": "Escherichia coli and other uropathogens, uncomplicated UTI, outpatient",
+ "rule": "decisions/2026-12-05-stewardship-data.md",
+ "script": "experiments/data/stewardship_instances.py",
+ "mechanisms": [
+  "J01XE",
+  "J01EE",
+  "J01M2"
+ ],
+ "mechanism_labels": [
+  "Nitrofuran derivatives",
+  "Combinations of sulfonamides and trimethoprim, incl. derivatives",
+  "Second-generation quinolones"
+ ],
+ "class_sizes": [
+  1,
+  1,
+  2
+ ],
+ "drugs": [
+  {
+   "name": "nitrofurantoin",
+   "mechanism": "J01XE",
+   "ncbi_fraction_resistant": 0.044481,
+   "ncbi_n_tested": 607
+  },
+  {
+   "name": "trimethoprim-sulfamethoxazole",
+   "mechanism": "J01EE",
+   "ncbi_fraction_resistant": 0.29768,
+   "ncbi_n_tested": 3104
+  },
+  {
+   "name": "ciprofloxacin",
+   "mechanism": "J01M2",
+   "ncbi_fraction_resistant": 0.320087,
+   "ncbi_n_tested": 3221
+  },
+  {
+   "name": "levofloxacin",
+   "mechanism": "J01M2",
+   "ncbi_fraction_resistant": 0.294727,
+   "ncbi_n_tested": 3091
+  }
+ ],
+ "cross_resistance": [
+  [
+   1.0,
+   0.064516,
+   0.057471
+  ],
+  [
+   0.0,
+   1.0,
+   0.556593
+  ],
+  [
+   0.0,
+   0.573753,
+   1.0
+  ],
+  [
+   0.0,
+   0.547511,
+   1.0
+  ]
+ ],
+ "cross_resistance_excess": [
+  [
+   1.0,
+   0.020968,
+   0.013595
+  ],
+  [
+   0.0,
+   1.0,
+   0.368654
+  ],
+  [
+   0.0,
+   0.373086,
+   1.0
+  ],
+  [
+   0.0,
+   0.358421,
+   1.0
+  ]
+ ],
+ "cross_resistance_denominators": [
+  [
+   null,
+   217,
+   609
+  ],
+  [
+   23,
+   null,
+   1820
+  ],
+  [
+   27,
+   922,
+   null
+  ],
+  [
+   23,
+   884,
+   null
+  ]
+ ],
+ "unmeasured_cells": [
+  {
+   "drug": "trimethoprim-sulfamethoxazole",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  },
+  {
+   "drug": "ciprofloxacin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "levofloxacin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  }
+ ],
+ "min_denominator": 30,
+ "r0": [
+  0.121,
+  0.211,
+  0.057
+ ],
+ "r0_provenance": [
+  {
+   "mechanism": "J01XE",
+   "source": "stewardship-effects-reported/amr_uti_cohort_reported.csv",
+   "cohort": "entire_2007_2016",
+   "rule": "mean of per-drug prevalence of non-susceptibility"
+  },
+  {
+   "mechanism": "J01EE",
+   "source": "stewardship-effects-reported/amr_uti_cohort_reported.csv",
+   "cohort": "entire_2007_2016",
+   "rule": "mean of per-drug prevalence of non-susceptibility"
+  },
+  {
+   "mechanism": "J01M2",
+   "source": "stewardship-effects-reported/amr_uti_cohort_reported.csv",
+   "cohort": "entire_2007_2016",
+   "rule": "mean of per-drug prevalence of non-susceptibility"
+  }
+ ],
+ "mu0": [
+  0.208265,
+  0.388342,
+  0.374795,
+  0.028599
+ ],
+ "mu0_provenance": {
+  "source": "stewardship-effects-reported/amr_uti_cohort_reported.csv",
+  "section": "empiric_prescription",
+  "cohort": "entire_2007_2016",
+  "counts": {
+   "nitrofurantoin": 3044,
+   "trimethoprim-sulfamethoxazole": 5676,
+   "ciprofloxacin": 5478,
+   "levofloxacin": 418
+  }
+ },
+ "inputs": [
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/ecoli_prevalence.csv",
+   "sha256": "9b1b7e24a19c5ef97dd5f0fe27b0b62f48e0faeaff9d3ccac23d3492a54fb2af"
+  },
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/ecoli_co_resistance.csv",
+   "sha256": "7c9a9290c5d1feec4be2c820eb799b511161d3fdd605058ce79d60bf9ad6749f"
+  },
+  {
+   "file": "data/stewardship/stewardship-effects-reported/amr_uti_cohort_reported.csv",
+   "sha256": "c0cd66c95d1358ea95c045ad5ca11b74dd1fff3631bc0599b1ef1310cef5ef04"
+  }
+ ],
+ "panel_rule": "the four drugs of the AMR-UTI study; C from NCBI E. coli human clinical isolates (urine-dominated)"
+}

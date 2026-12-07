@@ -1,0 +1,522 @@
+{
+ "fixed": "2026-12-05T23:35:03Z",
+ "rule": "the whole-octave lattice kappa in {0.05, 0.1, 0.2, 0.4, 0.8} x delta in {0.0125, 0.025, 0.05, 0.1, 0.2} at horizon 40, minus every setting whose (kappa, delta) any file under runs/phase/ or runs/claim_a/ names at any horizon and every lattice setting within a factor sqrt 2 in both rates of one; permuted by numpy.random.default_rng(seed); the draw is the first 4 settings in this order that pass experiments/claim_a_acc_power.py's gate, the rest being the skip order",
+ "seed": 20261205,
+ "draw_size": 4,
+ "base": {
+  "kappa": 0.1,
+  "delta": 0.05,
+  "horizon": 40
+ },
+ "settings": [
+  {
+   "kappa": 0.05,
+   "delta": 0.1,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.1,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.1,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.4,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.4,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.05,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.025,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.025,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.2,
+   "horizon": 40
+  }
+ ],
+ "unspent_ascending": [
+  {
+   "kappa": 0.05,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.025,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.05,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.1,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.1,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.1,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.2,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.4,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.4,
+   "delta": 0.2,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.025,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.8,
+   "delta": 0.2,
+   "horizon": 40
+  }
+ ],
+ "excluded": [
+  {
+   "setting": {
+    "kappa": 0.1,
+    "delta": 0.025,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.1,
+      0.025,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_162227_3928736.json",
+      "runs/phase/phase_20261129_162227_3928736.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.1,
+    "delta": 0.05,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.1,
+      0.05,
+      20
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261128_044009_41932.json",
+      "runs/phase/phase_20261128_044009_41932.json"
+     ]
+    },
+    {
+     "used": [
+      0.1,
+      0.05,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261126_184038_27744.json",
+      "runs/phase/launches/phase_20261126_190606_33244.json",
+      "runs/phase/launches/phase_20261126_213058_19724.json",
+      "runs/phase/launches/phase_20261127_152800_26800.json",
+      "runs/phase/launches/phase_20261127_195120_15916.json",
+      "runs/phase/launches/phase_20261128_225704_2057779.json",
+      "runs/phase/launches/phase_20261129_152004_1124471.json",
+      "runs/phase/launches/phase_20261129_162227_387524.json",
+      "runs/phase/phase_20261123_184302_13496.json",
+      "runs/phase/phase_20261123_190013_15752.json",
+      "runs/phase/phase_20261126_184038_27744.json",
+      "runs/phase/phase_20261126_213058_19724.json",
+      "runs/phase/phase_20261127_152800_26800.json",
+      "runs/phase/phase_20261127_195120_15916.json",
+      "runs/phase/phase_20261128_225704_2057779.json",
+      "runs/phase/phase_20261129_152004_1124471.json",
+      "runs/phase/phase_20261129_162227_387524.json"
+     ]
+    },
+    {
+     "used": [
+      0.1,
+      0.05,
+      80
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261128_051249_5276.json",
+      "runs/phase/phase_20261128_051249_5276.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.1,
+    "delta": 0.1,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.1,
+      0.1,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261128_005336_31040.json",
+      "runs/phase/launches/phase_20261129_162227_1870265.json",
+      "runs/phase/phase_20261128_005336_31040.json",
+      "runs/phase/phase_20261129_162227_1870265.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/descriptives.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/null.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/null_0.1_0.1.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/predictions_0.1_0.1.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/predictions_heldout.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/primary.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/secondary.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/descriptives.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/null.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/null_0.1_0.1.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/predictions_0.1_0.1.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/predictions_heldout.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/primary.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/secondary.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.2,
+    "delta": 0.025,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.2,
+      0.025,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_162227_3449279.json",
+      "runs/phase/phase_20261129_162227_3449279.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.2,
+    "delta": 0.05,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.2,
+      0.05,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261127_184511_28144.json",
+      "runs/phase/launches/phase_20261127_212929_35524.json",
+      "runs/phase/launches/phase_20261129_162227_1724987.json",
+      "runs/phase/launches/phase_20261129_162429_67321.json",
+      "runs/phase/launches/phase_20261129_165429_501846.json",
+      "runs/phase/phase_20261127_212929_35524.json",
+      "runs/phase/phase_20261129_162429_67321.json",
+      "runs/phase/phase_20261129_165429_501846.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/descriptives.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/null.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/null_0.2_0.05.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/predictions_0.2_0.05.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/predictions_heldout.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/primary.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-delta-3/secondary.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/descriptives.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/null.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/null_0.2_0.05.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/predictions_0.2_0.05.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/predictions_heldout.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/primary.json",
+      "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/secondary.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.2,
+    "delta": 0.1,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.2,
+      0.1,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_162227_34866.json",
+      "runs/phase/phase_20261129_162227_34866.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.4,
+    "delta": 0.025,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.4,
+      0.025,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_162301_1487979.json",
+      "runs/phase/phase_20261129_162301_1487979.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.4,
+    "delta": 0.05,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.4,
+      0.05,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_162323_3882300.json",
+      "runs/phase/phase_20261129_162323_3882300.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.4,
+    "delta": 0.1,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.4,
+      0.1,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_162212_66872.json",
+      "runs/phase/launches/phase_20261129_162422_2803358.json",
+      "runs/phase/phase_20261129_162212_66872.json",
+      "runs/phase/phase_20261129_162422_2803358.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.8,
+    "delta": 0.05,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.8,
+      0.05,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_155927_104299.json",
+      "runs/phase/phase_20261129_155927_104299.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/descriptives.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/null.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/null_0.8_0.05.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/predictions_0.8_0.05.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/predictions_heldout.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/setting_0.8_0.05.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_control_unscaled.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x0.6.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x0.75.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x1.25.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x1.5.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_nofold.json"
+     ]
+    }
+   ]
+  },
+  {
+   "setting": {
+    "kappa": 0.8,
+    "delta": 0.1,
+    "horizon": 40
+   },
+   "reasons": [
+    {
+     "used": [
+      0.8,
+      0.1,
+      40
+     ],
+     "neighbour": false,
+     "files": [
+      "runs/phase/launches/phase_20261129_155943_1100543.json",
+      "runs/phase/phase_20261129_155943_1100543.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/descriptives.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/null.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/null_0.8_0.1.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/predictions_0.8_0.1.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/predictions_heldout.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family/setting_0.8_0.1.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_control_unscaled.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x0.6.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x0.75.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x1.25.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_gain_x1.5.json",
+      "runs/claim_a/2026-11-29-claim-a-second-family-exploratory/predictions_nofold.json"
+     ]
+    }
+   ]
+  }
+ ],
+ "class_sizes": [
+  2,
+  2
+ ],
+ "delays": [
+  0,
+  1,
+  2,
+  4,
+  8
+ ],
+ "lams": [
+  0.0,
+  0.5,
+  0.8,
+  0.95
+ ],
+ "sigmas": [
+  0.0,
+  0.025,
+  0.035,
+  0.05,
+  0.071,
+  0.1,
+  0.141,
+  0.2,
+  0.283,
+  0.4,
+  0.566,
+  0.8,
+  1.131,
+  1.6
+ ]
+}

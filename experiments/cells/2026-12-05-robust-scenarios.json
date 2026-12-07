@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "written": "2026-12-05",
+  "purpose": "Scenario family for the pre-training robust predictor (experiments/predict_robust_gap.py). Fixed before any predictor output was read; a changed family is a new dated file.",
+  "margin_m": 0.01,
+  "alphas": [0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0],
+  "entropy_spaces": ["class", "drug"],
+  "nominal": {
+    "source": "line B's instance: ToyConfig defaults with experiments.train_agent.ENV_KWARGS, one mechanism per class",
+    "kappa": 0.1,
+    "delta": 0.05,
+    "lam": 0.8,
+    "delay": 1,
+    "r0": 0.05,
+    "horizon_quarters": 40,
+    "gamma": 0.97,
+    "reward_scale": 10.0
+  },
+  "structures": {
+    "dev": [[8, 5, 4, 2, 1]],
+    "prediction": [[5, 4, 3, 3, 3, 2, 2, 1, 1], [5, 3, 2, 1, 1, 1, 1, 1, 1, 1], [3, 3, 2, 1, 1, 1, 1, 1, 1, 1]]
+  },
+  "families": {
+    "E_mech": {
+      "description": "One scenario per mechanism class and per entry below; the scenario is hidden from the schedule, which is solved on the nominal kernel.",
+      "kappa_factors": [2.0, 3.0],
+      "importation_pulses": [
+        {"quarter_index": 10, "delta_r": 0.10},
+        {"quarter_index": 10, "delta_r": 0.25}
+      ],
+      "pulse_semantics": "delta_r is added to the mechanism's carriage frequency at the start of the given quarter (0-indexed) and clipped to 1; the failures of that quarter already see it."
+    },
+    "E_drug": {
+      "description": "Within-class heterogeneity: in a class of n >= 2 drugs, drug k (0-indexed in listed order) gets on-mechanism coefficient 1 - s * k / (n - 1); singletons keep 1. The kernel's mechanism map is unchanged.",
+      "spreads": [0.25, 0.5],
+      "scopes": ["all", "each"],
+      "scope_semantics": "all: every multi-drug class at once; each: one scenario per multi-drug class with the other classes nominal.",
+      "within_class_readings": ["uniform", "adversarial", "favourable"],
+      "reading_semantics": "uniform: the mean-field split (equal mass on the class's drugs); adversarial: the class's mass on its coefficient-1 drug; favourable: on its lowest-coefficient drug. uniform is the primary reading."
+    },
+    "coarsened_map": {
+      "description": "The class-entropy objective is computed on merged groups of true classes; the kernel and the drug-entropy objective use the true map. Evaluated on the E_mech scenarios plus the nominal kernel.",
+      "merges": [
+        {"name": "adjacent-pairs", "rule": "classes 2i and 2i + 1 in listed order form one group; an unpaired last class is its own group"},
+        {"name": "two-largest", "rule": "the first two classes in listed order (the two largest) form one group; every other class is its own group"}
+      ]
+    }
+  },
+  "gates": {
+    "P1": "the robust mixed optimum's mean per-quarter class entropy exceeds entropy_tolerance_nats",
+    "P2": "class entropy's best alpha beats alpha 0 by more than margin_m on the family's metric",
+    "P3": "class entropy's best-over-alpha beats drug entropy's best-over-alpha by more than margin_m",
+    "entropy_tolerance_nats": 0.01,
+    "randomisation_value_threshold": 0.02,
+    "randomisation_value": "V_rand - V_det: minus the worst-scenario failure of the best mixed schedule, minus the same for the best one-drug-per-quarter schedule; compared with 2 m"
+  },
+  "optimiser": {
+    "steps": 400,
+    "random_starts": 8,
+    "learning_rate": 0.05,
+    "seed": 0,
+    "deterministic_search": {"random_starts": 2, "max_sweeps": 10}
+  }
+}

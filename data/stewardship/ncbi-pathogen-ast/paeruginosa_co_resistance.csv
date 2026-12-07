@@ -1,0 +1,157 @@
+drug_a,drug_b,n_both_tested,n_b_resistant,n_both_resistant,p_a_resistant_given_b_resistant
+amikacin,aztreonam,224,127,48,0.377953
+amikacin,cefepime,370,212,101,0.476415
+amikacin,ceftazidime,432,182,96,0.527473
+amikacin,ciprofloxacin,538,276,71,0.257246
+amikacin,colistin,126,11,7,0.636364
+amikacin,gentamicin,447,186,64,0.344086
+amikacin,imipenem,295,206,88,0.427184
+amikacin,levofloxacin,338,160,43,0.26875
+amikacin,meropenem,398,243,102,0.419753
+amikacin,piperacillin-tazobactam,288,141,60,0.425532
+amikacin,polymyxin B,114,13,8,0.615385
+amikacin,tobramycin,355,156,53,0.339744
+aztreonam,amikacin,224,55,48,0.872727
+aztreonam,cefepime,224,133,111,0.834586
+aztreonam,ceftazidime,224,114,96,0.842105
+aztreonam,ciprofloxacin,224,150,111,0.74
+aztreonam,colistin,71,4,4,1.0
+aztreonam,gentamicin,210,102,81,0.794118
+aztreonam,imipenem,176,115,74,0.643478
+aztreonam,levofloxacin,182,119,90,0.756303
+aztreonam,meropenem,224,146,112,0.767123
+aztreonam,piperacillin-tazobactam,213,106,86,0.811321
+aztreonam,polymyxin B,35,0,0,
+aztreonam,tobramycin,229,114,89,0.780702
+cefepime,amikacin,370,104,101,0.971154
+cefepime,aztreonam,224,127,111,0.874016
+cefepime,ceftazidime,421,189,170,0.899471
+cefepime,ciprofloxacin,474,386,184,0.476684
+cefepime,colistin,142,11,10,0.909091
+cefepime,gentamicin,437,298,136,0.456376
+cefepime,imipenem,433,310,162,0.522581
+cefepime,levofloxacin,278,206,105,0.509709
+cefepime,meropenem,363,258,193,0.748062
+cefepime,piperacillin-tazobactam,411,196,130,0.663265
+cefepime,polymyxin B,112,13,12,0.923077
+cefepime,tobramycin,408,265,124,0.467925
+ceftazidime,amikacin,432,107,96,0.897196
+ceftazidime,aztreonam,224,127,96,0.755906
+ceftazidime,cefepime,421,213,170,0.798122
+ceftazidime,ciprofloxacin,463,305,138,0.452459
+ceftazidime,colistin,147,14,9,0.642857
+ceftazidime,gentamicin,423,204,97,0.47549
+ceftazidime,imipenem,338,262,134,0.51145
+ceftazidime,levofloxacin,353,217,88,0.40553
+ceftazidime,meropenem,363,256,171,0.667969
+ceftazidime,piperacillin-tazobactam,351,181,129,0.712707
+ceftazidime,polymyxin B,112,13,8,0.615385
+ceftazidime,tobramycin,307,172,85,0.494186
+ciprofloxacin,amikacin,538,73,71,0.972603
+ciprofloxacin,aztreonam,224,128,111,0.867188
+ciprofloxacin,cefepime,474,201,184,0.915423
+ciprofloxacin,ceftazidime,463,153,138,0.901961
+ciprofloxacin,colistin,92,6,5,0.833333
+ciprofloxacin,gentamicin,598,327,320,0.978593
+ciprofloxacin,imipenem,402,270,238,0.881481
+ciprofloxacin,levofloxacin,420,239,227,0.949791
+ciprofloxacin,meropenem,359,214,188,0.878505
+ciprofloxacin,piperacillin-tazobactam,422,198,186,0.939394
+ciprofloxacin,polymyxin B,61,0,0,
+ciprofloxacin,tobramycin,506,289,286,0.989619
+colistin,amikacin,126,60,7,0.116667
+colistin,aztreonam,71,51,4,0.078431
+colistin,cefepime,142,110,10,0.090909
+colistin,ceftazidime,147,110,9,0.081818
+colistin,ciprofloxacin,92,77,5,0.064935
+colistin,gentamicin,66,51,4,0.078431
+colistin,imipenem,94,82,7,0.085366
+colistin,levofloxacin,73,59,3,0.050847
+colistin,meropenem,145,125,11,0.088
+colistin,piperacillin-tazobactam,74,59,2,0.033898
+colistin,polymyxin B,53,13,3,0.230769
+colistin,tobramycin,75,54,6,0.111111
+gentamicin,amikacin,447,64,64,1.0
+gentamicin,aztreonam,210,118,81,0.686441
+gentamicin,cefepime,437,179,136,0.759777
+gentamicin,ceftazidime,423,133,97,0.729323
+gentamicin,ciprofloxacin,598,399,320,0.802005
+gentamicin,colistin,66,6,4,0.666667
+gentamicin,imipenem,372,244,180,0.737705
+gentamicin,levofloxacin,409,232,157,0.676724
+gentamicin,meropenem,321,176,129,0.732955
+gentamicin,piperacillin-tazobactam,384,175,137,0.782857
+gentamicin,polymyxin B,60,1,0,0.0
+gentamicin,tobramycin,417,273,268,0.981685
+imipenem,amikacin,295,93,88,0.946237
+imipenem,aztreonam,176,93,74,0.795699
+imipenem,cefepime,433,200,162,0.81
+imipenem,ceftazidime,338,151,134,0.887417
+imipenem,ciprofloxacin,402,327,238,0.727829
+imipenem,colistin,94,10,7,0.7
+imipenem,gentamicin,372,245,180,0.734694
+imipenem,levofloxacin,227,171,149,0.871345
+imipenem,meropenem,280,184,172,0.934783
+imipenem,piperacillin-tazobactam,342,155,141,0.909677
+imipenem,polymyxin B,114,13,13,1.0
+imipenem,tobramycin,366,241,177,0.73444
+levofloxacin,amikacin,338,45,43,0.955556
+levofloxacin,aztreonam,182,102,90,0.882353
+levofloxacin,cefepime,278,120,105,0.875
+levofloxacin,ceftazidime,353,97,88,0.907216
+levofloxacin,ciprofloxacin,420,232,227,0.978448
+levofloxacin,colistin,73,5,3,0.6
+levofloxacin,gentamicin,409,166,157,0.945783
+levofloxacin,imipenem,227,173,149,0.861272
+levofloxacin,meropenem,250,129,107,0.829457
+levofloxacin,piperacillin-tazobactam,259,121,117,0.966942
+levofloxacin,polymyxin B,2,0,0,
+levofloxacin,tobramycin,289,165,159,0.963636
+meropenem,amikacin,398,108,102,0.944444
+meropenem,aztreonam,224,127,112,0.88189
+meropenem,cefepime,363,217,193,0.889401
+meropenem,ceftazidime,363,192,171,0.890625
+meropenem,ciprofloxacin,359,223,188,0.843049
+meropenem,colistin,145,12,11,0.916667
+meropenem,gentamicin,321,146,129,0.883562
+meropenem,imipenem,280,201,172,0.855721
+meropenem,levofloxacin,250,132,107,0.810606
+meropenem,piperacillin-tazobactam,292,156,141,0.903846
+meropenem,polymyxin B,114,13,12,0.923077
+meropenem,tobramycin,246,115,102,0.886957
+piperacillin-tazobactam,amikacin,288,69,60,0.869565
+piperacillin-tazobactam,aztreonam,213,122,86,0.704918
+piperacillin-tazobactam,cefepime,411,177,130,0.734463
+piperacillin-tazobactam,ceftazidime,351,142,129,0.908451
+piperacillin-tazobactam,ciprofloxacin,422,339,186,0.548673
+piperacillin-tazobactam,colistin,74,3,2,0.666667
+piperacillin-tazobactam,gentamicin,384,253,137,0.541502
+piperacillin-tazobactam,imipenem,342,247,141,0.57085
+piperacillin-tazobactam,levofloxacin,259,194,117,0.603093
+piperacillin-tazobactam,meropenem,292,201,141,0.701493
+piperacillin-tazobactam,polymyxin B,59,0,0,
+piperacillin-tazobactam,tobramycin,356,226,116,0.513274
+polymyxin B,amikacin,114,65,8,0.123077
+polymyxin B,aztreonam,35,19,0,0.0
+polymyxin B,cefepime,112,81,12,0.148148
+polymyxin B,ceftazidime,112,82,8,0.097561
+polymyxin B,ciprofloxacin,61,45,0,0.0
+polymyxin B,colistin,53,6,3,0.5
+polymyxin B,gentamicin,60,35,0,0.0
+polymyxin B,imipenem,114,90,13,0.144444
+polymyxin B,levofloxacin,2,2,0,0.0
+polymyxin B,meropenem,114,79,12,0.151899
+polymyxin B,piperacillin-tazobactam,59,44,0,0.0
+polymyxin B,tobramycin,35,18,0,0.0
+tobramycin,amikacin,355,57,53,0.929825
+tobramycin,aztreonam,229,132,89,0.674242
+tobramycin,cefepime,408,171,124,0.725146
+tobramycin,ceftazidime,307,117,85,0.726496
+tobramycin,ciprofloxacin,506,358,286,0.798883
+tobramycin,colistin,75,7,6,0.857143
+tobramycin,gentamicin,417,281,268,0.953737
+tobramycin,imipenem,366,243,177,0.728395
+tobramycin,levofloxacin,289,214,159,0.742991
+tobramycin,meropenem,246,152,102,0.671053
+tobramycin,piperacillin-tazobactam,356,156,116,0.74359
+tobramycin,polymyxin B,35,0,0,

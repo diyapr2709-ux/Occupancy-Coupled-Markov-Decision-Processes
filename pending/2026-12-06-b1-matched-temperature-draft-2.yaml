@@ -1,0 +1,162 @@
+# DRAFT, not frozen. B1: at a fixed entropy weight, does class entropy cost less efficacy than drug entropy, by the
+# amount the mean-field soft-optimal prediction says? Three slugs, one per held-out class structure, identical rule text.
+#
+# Second draft, written 2026-12-06. It supersedes pending/2026-11-30-b1-matched-temperature-draft.yaml, which stays
+# untouched. Every change corrects a defect found after the first draft (arena/2026-12-05-results-programme-outcome.md,
+# "B1 is not frozen as drafted"; decisions/2026-12-05.md, programme arena entry; pending/2026-12-06-remediation-tracker.md).
+# No hypothesis, metric, alpha rule, prediction or structure is changed:
+#   1. seeds: the first draft named test seeds 1010-1019 as unused; line B's matched-oc-sac arm trained on them and its
+#      matched-sac arm on 1020-1029 (runs/val_selection/selection_48000.txt lines 85-88; runs/train/train_20261130_102152_1697314.json
+#      and train_20261130_102232_4114525.json). experiments/train_agent.py check_test_seeds refuses a test launch on seeds an
+#      earlier test launch record names. The seed block is now an open owner item (seeds_question).
+#   2. alpha 3 non-learning: on (8,5,4,2,1) at val, both agents at fixed alpha 3 learned on 0 of 10 seeds at noise 0. The
+#      numbers are disclosed below and the licensing carries them.
+#   3. val_commit and platform_fingerprint: the first draft had neither line, which check_test_fingerprint requires; the
+#      code-identity question is stated below (val_commit_question).
+#   4. imputation: the first draft said a diverged run is imputed "as line B imputes it (max of uniform and the agent's
+#      own worst)"; that is line B's rule for an agent's own statistics. The paired d uses the pooled worst over both agents.
+#   5. arguments: --platform, which the test tier requires, was missing.
+#   6. scorer: none existed for the Holm and H2 rules; now an open item that blocks freezing.
+#   7. sources: the first draft cited gathered material that is not promoted, by author name; it is now named by
+#      title and inbox file, and its promotion is an owner item.
+slugs: 2026-12-06-b1-mt-a (5 4 3 3 3 2 2 1 1), 2026-12-06-b1-mt-b (5 3 2 1 1 1 1 1 1 1), 2026-12-06-b1-mt-c (3 3 2 1 1 1 1 1 1 1)
+claim: B1 (arena/2026-11-23-scope-outcome.md, item 1)
+written: 2026-12-06
+git_commit_at_writing: 8d78c0892700a02a825cfc50a0a2e302cdf894b1, with this file uncommitted
+seeds_question: |
+  OPEN, the owner's decision (seeds.yaml is an owner path). Facts:
+  - seeds.yaml test tier: [1000, 1299].
+  - Training seeds used by test launches: line B 1000-1029 (three arms, ten each); Claim S's policy draws 1000-1039
+    (an integer overlap only, preregistrations/2026-11-29-sampling-closed-form.yaml, seeds). Seeds 1040-1299 have no test
+    training launch record, so check_test_seeds would accept a block from them.
+  - Evaluation episodes: experiments/train_agent.py evaluates every test-tier run on eval_seed(1000 + e), e < episodes,
+    so B1 would use the same ten evaluation episodes as line B's three arms. Claim A's tests used every test-tier
+    episode, 1000-1299 (decisions/2026-11-30.md, Claim A improvement entry).
+  - The Claim A-acc draft also needs a fresh test-tier range (pending/2026-12-05-claim-a-acc-prereg-draft.yaml,
+    first_episode and episode_seeds), so one seeds.yaml decision serves both.
+  Options: (a) training seeds 1040-1049 inside the current tier, evaluation episodes shared with line B, disclosed;
+  (b) a new test range in seeds.yaml whose start gives B1 evaluation episodes no earlier run has seen.
+seeds: open (seeds_question); a frozen descendant carries one `seeds:` line of ten integers
+platform: hpc-a, both agents of a structure in one launch
+platform_fingerprint: open (val_commit_question); line B's val and test ran on 1ccf434951e6de502fc9ea705c2d195804ef3c4c1b316186b296de5b1157ffb0 (runs/val_selection/selection_48000.txt line 90)
+val_commit_question: |
+  OPEN, the owner's decision. B1 tunes nothing, but experiments/train_agent.py check_test_fingerprint refuses a test
+  launch unless the preregistration names a `val_commit:` whose training code (VAL_CODE_PATHS: ocmdp,
+  experiments/train_agent.py, experiments/stats.py) equals the launching commit's. Facts on 2026-12-06:
+  - line B's val_commit is 2b431fbebd3cde993136728271298c2c627d0d20 (selection_48000.txt line 91); at HEAD 8d78c08
+    `git diff --quiet 2b431fbe HEAD -- ocmdp experiments/train_agent.py experiments/stats.py` reports no difference;
+  - the working tree carries uncommitted changes to ocmdp/agents/oc_sac.py, ocmdp/components/pairwise.py,
+    ocmdp/components/reserve_critic.py and experiments/train_agent.py, and a new ocmdp/objectives/state_entropy.py,
+    from the OC-SAC work; once committed, a launch from the new HEAD is refused against 2b431fbe.
+  Options: (a) launch from a clean clone at a commit whose training code equals 2b431fbe's (8d78c08 qualifies today) and
+  name val_commit 2b431fbe with line B's fingerprint; (b) launch from the new code, which then needs its own val
+  reference and a stated reason why line B's val printout still describes the agents trained.
+val_commit: open (val_commit_question)
+
+hypothesis: |
+  H1 (direction). With both agents at the same fixed temperature alpha = 3 (temperature=fixed, coupled critic,
+  c-given condition, noise 0), OC-SAC's expected failure rate is lower than SAC's on each of the three structures.
+  H2 (size). On each structure the measured paired gap lies within a factor of two of the gap the mean-field
+  soft-optimal prediction gave before any agent was trained on that structure.
+
+why_this_test: |
+  With exactly interchangeable drugs and tied networks, SAC is OC-SAC plus a reward bonus alpha * log n_class(a)
+  (theory-checker, decisions/2026-11-23.md). The bonus pulls drug-entropy SAC toward large classes, which costs
+  efficacy only when alpha is large; at each agent's tuned alpha both sit near zero entropy and line B found them
+  equivalent. B1 tests whether that cost exists, has the predicted sign, and has the predicted size, on structures
+  neither the agents nor the val curve have seen.
+
+instances: |
+  The three class-size vectors in references/2026-11-29-ocmdp-v2-data.md, the only measured class structures promoted,
+  taken whole, none chosen: (5,4,3,3,3,2,2,1,1), (5,3,2,1,1,1,1,1,1,1), (3,3,2,1,1,1,1,1,1,1). One mechanism per class
+  (experiments/train_agent.py cross_resistance). Every other parameter as line B: kappa 0.1, delta 0.05, lam 0.8,
+  delay 1, horizon 40, 25 decisions per quarter, r0 0.05, r0_spread 0.04, mu0_spread 0.5.
+
+frozen_predictions: |
+  experiments/predict_entropy_gap.py (sha256 26f6d9a18bf17a5110aa91d3fa91a4a108e33252c9473c99a9d9c0b67d750805, equal to
+  the file at HEAD and to line B's pin), defaults, alphas 0 0.01 0.03 0.1 0.3 1 3, written before any agent was trained on
+  these structures; each file's SHA-256 was rechecked on 2026-12-06 and equals its pin:
+    a: runs/predict/predict_20261130_202615_76012.json  sha256 a53c1d68934a9f961c163b25f3a5e765343dfe5c8b365449a767963dbf0f9c73
+       predicted OC-SAC minus SAC at alpha 3: -0.01045
+    b: runs/predict/predict_20261130_202647_76085.json  sha256 e055453ad3c8cfe1d8c83f8a2a79b184d8e16b727f8a12e8acc170ad2e13b2cd
+       predicted OC-SAC minus SAC at alpha 3: -0.01717
+    c: runs/predict/predict_20261130_202718_76154.json  sha256 247219cc5bf92e45c4d5983f2ef246a5f9dcf7aff4e4587f4c0bddd9635f7cfc
+       predicted OC-SAC minus SAC at alpha 3: -0.01028
+  The three files are uncommitted, so "written before any agent was trained" rests on file times until the owner
+  commits runs/predict/.
+
+alpha_rule: |
+  alpha = 3 is the smallest grid temperature whose frozen prediction exceeds m = 0.01 (line B's margin) in magnitude on
+  every structure. Read from the predictions alone; nothing measured on these structures was seen.
+
+alpha_3_disclosure: |
+  Seen before this draft, on line B's structure (8,5,4,2,1), val seeds 100-109, 48 000 decisions, coupled critic
+  (runs/val_selection/selection_48000.txt):
+  - OC-SAC at fixed 3 (line 15): noise 0, mean expected failure rate 0.1922, 95% interval [0.1919, 0.1926], learned 0 of
+    10; noise 0.2, mean 0.1655, 95% interval [0.1605, 0.1705], learned 10 of 10.
+  - SAC at fixed 3 (line 38): noise 0, mean 0.2201, 95% interval [0.2200, 0.2203], learned 0 of 10; noise 0.2, mean
+    0.1891, 95% interval [0.1854, 0.1929], learned 0 of 10.
+  - The matched-temperature curve at fixed 3 (line 61): OC-SAC minus SAC at noise 0, mean -0.0279, 95% interval
+    [-0.0282, -0.0275]; at noise 0.2, mean -0.0237, 95% interval [-0.0314, -0.0159]; selection seeds, descriptive.
+  "Learned" is more than half the every-quarter replanner's gain over uniform mixing (U - R = 0.1271 on the val
+  baselines at noise 0, line 2). At alpha 3 on that structure neither agent learned at noise 0, so a B1 result at alpha 3
+  compares two entropy-dominated policies, not two trained stewardship policies. The rule's alpha is kept because it was
+  fixed from the predictions alone; the licensing below carries the runs-learned counts.
+
+arguments: |
+  --tier test --condition c-given --class-sizes <structure> --sigmas 0.0 --quarters 48000 --episodes 10
+  --set temperature=fixed alpha=3 --platform hpc-a --seeds <the seeds line> --prereg <this file's frozen descendant>
+
+metric: the stochastic policy's expected failure rate on the tier's evaluation episodes (line B's primary metric)
+
+decision_rule: |
+  Per structure s, d_s = the per-seed OC-SAC minus SAC expected failure rate, paired by seed, n = 10, every run counted;
+  a diverged run takes the pooled worst over both agents, max(uniform, the worst completed run of either agent), as in
+  line B's paired comparison (experiments/val_selection.py paired_values).
+  H1: one-sided paired t-tests of d_s < 0, Holm-Bonferroni across the three structures at family level 0.05.
+    "lower on all three" if all three reject; "lower on k of 3" if k reject; "not lower" if none.
+  H2: on each structure, the 95% t-interval of d_s lies inside [2 p_s, p_s / 2], p_s the frozen prediction (both ends
+    negative). Passes on a structure only if H1 rejected there. "size predicted on k of 3".
+  No exclusions, no floor or ceiling cut, no top-up seeds.
+
+scorer: |
+  OPEN, blocks freezing. No script implements the Holm step-down over the three structures or the H2 band; one must be
+  written under experiments/, tested on synthetic reports, and pinned by SHA-256 in the frozen file before any launch.
+
+reporting: |
+  Per structure: d_s with its 95% interval, IQM, the number of seeds with d < 0, runs learned per agent with a
+  Clopper-Pearson interval, each agent's mean evaluation class entropy; the frozen prediction beside the measurement.
+  Intervals always.
+
+outcome_licensing: |
+  - H1 "lower on all three" and H2 on all three: "At the same fixed entropy weight (alpha 3), class-entropy SAC failed
+    less than drug-entropy SAC on three held-out measured class structures, within a factor of two of the gap a
+    mean-field prediction fixed before training." Always with: the runs learned per agent on each structure; at each
+    agent's tuned temperature the two were equivalent (line B); alpha 3 is far above either tuned temperature, where on
+    line B's structure neither agent learned at noise 0 (alpha_3_disclosure); the identity and the pull toward larger
+    classes are published in one-shot form ("Equivalent Optima, Different Policies", AI Engineering 2(2), 2026, eq. 22
+    and eq. 28), and MinRed (UAI 2021) shows the cost qualitatively for SAC with duplicated actions; only the closed-form
+    prediction of the task-performance cost in a sequential problem, confirmed on trained agents at held-out structures,
+    is claimed. Both sources are gathered and unpromoted (inbox/2026-11-30-b1-preempts-recheck.md); neither is cited
+    until the owner promotes it.
+  - If either agent learned on fewer than half its seeds on a structure, that structure's sentence says "at a temperature
+    where <agent> learned on k of 10 seeds" and calls the comparison one between entropy-dominated policies.
+  - H1 on all three, H2 on fewer: the direction sentence without "within a factor of two", and the H2 count.
+  - Anything else: "not lower on k of 3 held-out structures at alpha 3", reported as the result.
+  - Not licensed under any outcome: "OC-SAC is better than SAC" without the fixed-temperature qualifier.
+
+disclosures: |
+  - The val matched-temperature curve on (8,5,4,2,1) (runs/val_selection/selection_48000.txt) was seen before this design;
+    the predictor reproduced its direction post hoc (runs/predict/predict_20261130_202441_75721.json). That structure is
+    therefore not used here.
+  - The same predictor, run on 2026-12-06 at line B's evaluation temperatures (runs/predict/predict_20261206_190552_77203.json),
+    predicted +0.0011 for line B's tuned arm, outside that arm's measured 95% interval [-0.0007, +0.0006]
+    (runs/line_b/secondaries_20261206_191455.txt); in line B's two matched arms the prediction lay inside the measured
+    interval. The predictor's accuracy at near-tuned temperatures is therefore not established.
+  - B1 was paused on 2026-11-26 under a possible PRE-EMPTS hit judged RELATED on its abstract (decisions/2026-11-27.md).
+    The full text was read on 2026-11-30 (inbox/2026-11-30-b1-preempts-recheck.md): RELATED. It is one-shot, trains no
+    agent and measures no task-performance loss, but publishes the identity and the class-size bias.
+  - Equal entropy weight is not equal treatment cost; this test does not address the tuned comparison.
+  - The evaluation episodes are line B's (seeds_question).
+
+compute: 3 launches x 2 agents x 10 seeds = 60 training runs at 48 000 decisions (line B's arms took about 3-4 h on one node each); the budget is the owner's

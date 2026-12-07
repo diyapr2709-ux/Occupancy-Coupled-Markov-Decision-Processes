@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "slug": "podnecky-2018-ecoli-17drug",
+  "source": {
+    "citation": "Conserved collateral antibiotic susceptibility networks in diverse clinical strains of Escherichia coli. Nat Commun 9:3673 (2018), doi:10.1038/s41467-018-06143-y. Full bibliographic record, authors included: references/2026-11-29-ocmdp-v2-data.md.",
+    "doi": "10.1038/s41467-018-06143-y",
+    "article_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6131505/",
+    "licence": "CC BY 4.0",
+    "organism": "Escherichia coli, ten clinical urinary isolates and 49 selected mutants",
+    "access_date": "2026-12-05",
+    "files": [
+      {
+        "name": "PMC6131505.xml",
+        "description": "article JATS XML; Table 2 gives each drug's class and target, Table 1 the selecting drugs",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC6131505&retmode=xml",
+        "sha256": "fc416728c83c38403b80695ba5bca3b7836b866c16d60ab29c90fe05ba30fcf4",
+        "bytes": 146475
+      }
+    ]
+  },
+  "extraction": {
+    "saturation_log2": 4.0,
+    "aggregate": "median",
+    "script": "experiments/data/extract_podnecky_2018.py",
+    "cell_meaning": "none: no measured cell enters C. The source's collateral measure is IC90 fold change against the wild type on a 1.5-fold dilution scale, at least three biological replicates (reported by)",
+    "sign_convention": "not applicable; no values were extracted",
+    "off_block": "all zero, and unmeasured: the fold-change panel is not in an openly licensed machine-readable file (Supplementary Data 1-4 are mutation lists; the panel appears only in the Supplementary Information PDF, whose text layer encodes digits through a custom font mapping)",
+    "class_normalisation": "the drug class is Table 2's label with any parenthesis dropped, so the three beta-lactam subclasses (Penicillin, Cephalosporin, Carbapenem) form the one class the source names",
+    "rule": "decisions/2026-12-05-oc-mdp.md"
+  },
+  "mechanisms": [
+    "\u03b2-lactam",
+    "Macrolide",
+    "Amphenicol",
+    "Fluoroquinolone",
+    "Polymyxin",
+    "Phosphonic",
+    "Aminoglycoside",
+    "Nitrofuran",
+    "Antifolate",
+    "Tetracycline"
+  ],
+  "class_sizes": [
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2
+  ],
+  "drugs": [
+    {
+      "code": "AMX",
+      "name": "Amoxicillin",
+      "mechanism": "\u03b2-lactam",
+      "target": "Cell wall synthesis"
+    },
+    {
+      "code": "CAZ",
+      "name": "Ceftazidime",
+      "mechanism": "\u03b2-lactam",
+      "target": "Cell wall synthesis"
+    },
+    {
+      "code": "ETP",
+      "name": "Ertapenem",
+      "mechanism": "\u03b2-lactam",
+      "target": "Cell wall synthesis"
+    },
+    {
+      "code": "MEC",
+      "name": "Mecillinam",
+      "mechanism": "\u03b2-lactam",
+      "target": "Cell wall synthesis (PBP2)"
+    },
+    {
+      "code": "TEM",
+      "name": "Temocillin",
+      "mechanism": "\u03b2-lactam",
+      "target": "Cell wall synthesis"
+    },
+    {
+      "code": "AZT",
+      "name": "Azithromycin",
+      "mechanism": "Macrolide",
+      "target": "Protein synthesis (50S)"
+    },
+    {
+      "code": "CHL",
+      "name": "Chloramphenicol",
+      "mechanism": "Amphenicol",
+      "target": "Protein synthesis (50S)"
+    },
+    {
+      "code": "CIP",
+      "name": "Ciprofloxacin",
+      "mechanism": "Fluoroquinolone",
+      "target": "DNA replication, cell division"
+    },
+    {
+      "code": "COL",
+      "name": "Colistin",
+      "mechanism": "Polymyxin",
+      "target": "Cell wall & cell membrane"
+    },
+    {
+      "code": "FOS",
+      "name": "Fosfomycin",
+      "mechanism": "Phosphonic",
+      "target": "Cell wall synthesis (MurA)"
+    },
+    {
+      "code": "GEN",
+      "name": "Gentamicin",
+      "mechanism": "Aminoglycoside",
+      "target": "Protein synthesis (30S)"
+    },
+    {
+      "code": "NIT",
+      "name": "Nitrofurantoin",
+      "mechanism": "Nitrofuran",
+      "target": "Multiplec"
+    },
+    {
+      "code": "TMP",
+      "name": "Trimethoprim",
+      "mechanism": "Antifolate",
+      "target": "Folate synthesis (FolA)"
+    },
+    {
+      "code": "SMX",
+      "name": "Sulfamethoxazole",
+      "mechanism": "Antifolate",
+      "target": "Folate synthesis (FolP)"
+    },
+    {
+      "code": "SXT",
+      "name": "TMP + SMX (1:19)",
+      "mechanism": "Antifolate",
+      "target": "Folate synthesis (FolA + FolP)"
+    },
+    {
+      "code": "TET",
+      "name": "Tetracycline",
+      "mechanism": "Tetracycline",
+      "target": "Protein synthesis (30S)"
+    },
+    {
+      "code": "TGC",
+      "name": "Tigecycline",
+      "mechanism": "Tetracycline",
+      "target": "Protein synthesis (30S)"
+    }
+  ],
+  "cross_resistance": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "unmeasured_mechanisms": [
+    "\u03b2-lactam",
+    "Macrolide",
+    "Amphenicol",
+    "Fluoroquinolone",
+    "Polymyxin",
+    "Phosphonic",
+    "Aminoglycoside",
+    "Nitrofuran",
+    "Antifolate",
+    "Tetracycline"
+  ],
+  "selecting_drugs": [
+    {
+      "code": "MEC",
+      "mechanism": "\u03b2-lactam"
+    },
+    {
+      "code": "CIP",
+      "mechanism": "Fluoroquinolone"
+    },
+    {
+      "code": "NIT",
+      "mechanism": "Nitrofuran"
+    },
+    {
+      "code": "TMP",
+      "mechanism": "Antifolate"
+    }
+  ]
+}

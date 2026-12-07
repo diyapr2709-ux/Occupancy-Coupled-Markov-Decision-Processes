@@ -1,0 +1,435 @@
+country,microorganism_resistance,is_subrow,n_isolates,n_tested,n_resistant,pct_resistant
+Austria,Staphylococcus aureus / MRSA,False,37,34,1,2.9
+Austria,Enterococci / VRE,False,65,61,1,1.6
+Austria,Enterococcus faecalis / VAN-R,True,39,38,0,0.0
+Austria,Enterococcus faecium / VAN-R,True,23,21,1,4.8
+Austria,Enterobacterales / 3GC-R,False,118,106,27,25.5
+Austria,Escherichia coli / 3GC-R,True,50,48,7,14.6
+Austria,Klebsiella spp. / 3GC-R,True,41,33,10,30.3
+Austria,Enterobacter spp. / 3GC-R,True,11,9,4,
+Austria,Enterobacterales / CAR-R,False,118,110,3,2.7
+Austria,Escherichia coli / CAR-R,True,50,48,0,0.0
+Austria,Klebsiella spp. / CAR-R,True,41,37,3,8.1
+Austria,Enterobacter spp. / CAR-R,True,11,9,0,
+Austria,Pseudomonas aeruginosa / CAR-R,False,30,28,6,21.4
+Austria,Acinetobacter baumannii / CAR-R,False,1,1,0,
+Belgium,Staphylococcus aureus / MRSA,False,94,92,20,21.7
+Belgium,Enterococci / VRE,False,69,64,4,6.3
+Belgium,Enterococcus faecalis / VAN-R,True,44,41,2,4.9
+Belgium,Enterococcus faecium / VAN-R,True,24,22,2,9.1
+Belgium,Enterobacterales / 3GC-R,False,346,310,81,26.1
+Belgium,Escherichia coli / 3GC-R,True,146,133,30,22.6
+Belgium,Klebsiella spp. / 3GC-R,True,89,80,26,32.5
+Belgium,Enterobacter spp. / 3GC-R,True,42,36,17,47.2
+Belgium,Enterobacterales / CAR-R,False,346,305,9,3.0
+Belgium,Escherichia coli / CAR-R,True,146,129,2,1.6
+Belgium,Klebsiella spp. / CAR-R,True,89,77,3,3.9
+Belgium,Enterobacter spp. / CAR-R,True,42,38,2,5.3
+Belgium,Pseudomonas aeruginosa / CAR-R,False,68,66,8,12.1
+Belgium,Acinetobacter baumannii / CAR-R,False,0,0,0,
+Bulgaria,Staphylococcus aureus / MRSA,False,10,10,2,20.0
+Bulgaria,Enterococci / VRE,False,19,18,1,5.6
+Bulgaria,Enterococcus faecalis / VAN-R,True,14,14,0,0.0
+Bulgaria,Enterococcus faecium / VAN-R,True,4,3,1,
+Bulgaria,Enterobacterales / 3GC-R,False,64,62,41,66.1
+Bulgaria,Escherichia coli / 3GC-R,True,12,12,5,41.7
+Bulgaria,Klebsiella spp. / 3GC-R,True,30,28,24,85.7
+Bulgaria,Enterobacter spp. / 3GC-R,True,7,7,4,
+Bulgaria,Enterobacterales / CAR-R,False,64,60,21,35.0
+Bulgaria,Escherichia coli / CAR-R,True,12,10,0,0.0
+Bulgaria,Klebsiella spp. / CAR-R,True,30,29,20,69.0
+Bulgaria,Enterobacter spp. / CAR-R,True,7,6,1,
+Bulgaria,Pseudomonas aeruginosa / CAR-R,False,22,22,14,63.6
+Bulgaria,Acinetobacter baumannii / CAR-R,False,29,29,24,82.8
+Croatia,Staphylococcus aureus / MRSA,False,35,35,16,45.7
+Croatia,Enterococci / VRE,False,54,52,8,15.4
+Croatia,Enterococcus faecalis / VAN-R,True,25,25,1,4.0
+Croatia,Enterococcus faecium / VAN-R,True,27,25,6,24.0
+Croatia,Enterobacterales / 3GC-R,False,188,181,69,38.1
+Croatia,Escherichia coli / 3GC-R,True,56,56,14,25.0
+Croatia,Klebsiella spp. / 3GC-R,True,75,72,47,65.3
+Croatia,Enterobacter spp. / 3GC-R,True,18,16,5,31.3
+Croatia,Enterobacterales / CAR-R,False,188,169,30,17.8
+Croatia,Escherichia coli / CAR-R,True,56,52,0,0.0
+Croatia,Klebsiella spp. / CAR-R,True,75,64,29,45.3
+Croatia,Enterobacter spp. / CAR-R,True,18,16,1,6.3
+Croatia,Pseudomonas aeruginosa / CAR-R,False,65,64,17,26.6
+Croatia,Acinetobacter baumannii / CAR-R,False,48,47,29,61.7
+Cyprus,Staphylococcus aureus / MRSA,False,14,14,7,50.0
+Cyprus,Enterococci / VRE,False,14,14,6,42.9
+Cyprus,Enterococcus faecalis / VAN-R,True,7,7,0,
+Cyprus,Enterococcus faecium / VAN-R,True,7,7,6,
+Cyprus,Enterobacterales / 3GC-R,False,32,32,21,65.6
+Cyprus,Escherichia coli / 3GC-R,True,9,9,5,
+Cyprus,Klebsiella spp. / 3GC-R,True,15,15,12,80.0
+Cyprus,Enterobacter spp. / 3GC-R,True,3,3,2,
+Cyprus,Enterobacterales / CAR-R,False,32,31,7,22.6
+Cyprus,Escherichia coli / CAR-R,True,9,8,0,
+Cyprus,Klebsiella spp. / CAR-R,True,15,15,6,40.0
+Cyprus,Enterobacter spp. / CAR-R,True,3,3,1,
+Cyprus,Pseudomonas aeruginosa / CAR-R,False,13,13,8,61.5
+Cyprus,Acinetobacter baumannii / CAR-R,False,11,11,11,100.0
+Czechia,Staphylococcus aureus / MRSA,False,89,89,10,11.2
+Czechia,Enterococci / VRE,False,76,64,9,14.1
+Czechia,Enterococcus faecalis / VAN-R,True,49,41,5,12.2
+Czechia,Enterococcus faecium / VAN-R,True,25,21,4,19.0
+Czechia,Enterobacterales / 3GC-R,False,337,298,115,38.6
+Czechia,Escherichia coli / 3GC-R,True,127,108,27,25.0
+Czechia,Klebsiella spp. / 3GC-R,True,120,108,64,59.3
+Czechia,Enterobacter spp. / 3GC-R,True,20,18,9,50.0
+Czechia,Enterobacterales / CAR-R,False,337,298,10,3.4
+Czechia,Escherichia coli / CAR-R,True,127,109,3,2.8
+Czechia,Klebsiella spp. / CAR-R,True,120,106,6,5.7
+Czechia,Enterobacter spp. / CAR-R,True,20,18,1,5.6
+Czechia,Pseudomonas aeruginosa / CAR-R,False,63,59,14,23.7
+Czechia,Acinetobacter baumannii / CAR-R,False,6,5,5,
+Estonia,Staphylococcus aureus / MRSA,False,16,16,2,12.5
+Estonia,Enterococci / VRE,False,8,8,0,
+Estonia,Enterococcus faecalis / VAN-R,True,3,3,0,
+Estonia,Enterococcus faecium / VAN-R,True,5,5,0,
+Estonia,Enterobacterales / 3GC-R,False,74,74,18,24.3
+Estonia,Escherichia coli / 3GC-R,True,32,32,6,18.8
+Estonia,Klebsiella spp. / 3GC-R,True,15,15,5,33.3
+Estonia,Enterobacter spp. / 3GC-R,True,8,8,4,
+Estonia,Enterobacterales / CAR-R,False,74,74,0,0.0
+Estonia,Escherichia coli / CAR-R,True,32,32,0,0.0
+Estonia,Klebsiella spp. / CAR-R,True,15,15,0,0.0
+Estonia,Enterobacter spp. / CAR-R,True,8,8,0,
+Estonia,Pseudomonas aeruginosa / CAR-R,False,15,14,2,14.3
+Estonia,Acinetobacter baumannii / CAR-R,False,3,3,3,
+Finland,Staphylococcus aureus / MRSA,False,60,53,2,3.8
+Finland,Enterococci / VRE,False,35,24,1,4.2
+Finland,Enterococcus faecalis / VAN-R,True,26,18,0,0.0
+Finland,Enterococcus faecium / VAN-R,True,5,4,0,
+Finland,Enterobacterales / 3GC-R,False,101,77,17,22.1
+Finland,Escherichia coli / 3GC-R,True,52,37,4,10.8
+Finland,Klebsiella spp. / 3GC-R,True,16,14,4,28.6
+Finland,Enterobacter spp. / 3GC-R,True,15,12,8,66.7
+Finland,Enterobacterales / CAR-R,False,101,74,5,6.8
+Finland,Escherichia coli / CAR-R,True,52,37,2,5.4
+Finland,Klebsiella spp. / CAR-R,True,16,12,1,8.3
+Finland,Enterobacter spp. / CAR-R,True,15,11,1,9.1
+Finland,Pseudomonas aeruginosa / CAR-R,False,12,11,0,0.0
+Finland,Acinetobacter baumannii / CAR-R,False,2,2,0,
+France,Staphylococcus aureus / MRSA,False,117,117,22,18.8
+France,Enterococci / VRE,False,106,84,2,2.4
+France,Enterococcus faecalis / VAN-R,True,79,65,1,1.5
+France,Enterococcus faecium / VAN-R,True,22,19,1,5.3
+France,Enterobacterales / 3GC-R,False,422,412,89,21.6
+France,Escherichia coli / 3GC-R,True,185,182,25,13.7
+France,Klebsiella spp. / 3GC-R,True,90,90,22,24.4
+France,Enterobacter spp. / 3GC-R,True,55,51,27,52.9
+France,Enterobacterales / CAR-R,False,422,409,10,2.4
+France,Escherichia coli / CAR-R,True,185,182,0,0.0
+France,Klebsiella spp. / CAR-R,True,90,89,4,4.5
+France,Enterobacter spp. / CAR-R,True,55,48,1,2.1
+France,Pseudomonas aeruginosa / CAR-R,False,76,74,14,18.9
+France,Acinetobacter baumannii / CAR-R,False,1,1,0,
+Germany,Staphylococcus aureus / MRSA,False,37,36,4,11.1
+Germany,Enterococci / VRE,False,42,42,10,23.8
+Germany,Enterococcus faecalis / VAN-R,True,19,19,1,5.3
+Germany,Enterococcus faecium / VAN-R,True,22,22,9,40.9
+Germany,Enterobacterales / 3GC-R,False,93,84,14,16.7
+Germany,Escherichia coli / 3GC-R,True,36,33,8,24.2
+Germany,Klebsiella spp. / 3GC-R,True,31,29,2,6.9
+Germany,Enterobacter spp. / 3GC-R,True,6,6,2,
+Germany,Enterobacterales / CAR-R,False,93,88,0,0.0
+Germany,Escherichia coli / CAR-R,True,36,33,0,0.0
+Germany,Klebsiella spp. / CAR-R,True,31,30,0,0.0
+Germany,Enterobacter spp. / CAR-R,True,6,6,0,
+Germany,Pseudomonas aeruginosa / CAR-R,False,6,6,1,
+Germany,Acinetobacter baumannii / CAR-R,False,1,1,0,
+Greece,Staphylococcus aureus / MRSA,False,40,36,21,58.3
+Greece,Enterococci / VRE,False,69,62,34,54.8
+Greece,Enterococcus faecalis / VAN-R,True,21,20,5,25.0
+Greece,Enterococcus faecium / VAN-R,True,39,36,26,72.2
+Greece,Enterobacterales / 3GC-R,False,220,206,122,59.2
+Greece,Escherichia coli / 3GC-R,True,34,28,5,17.9
+Greece,Klebsiella spp. / 3GC-R,True,144,140,106,75.7
+Greece,Enterobacter spp. / 3GC-R,True,11,10,2,20.0
+Greece,Enterobacterales / CAR-R,False,220,184,75,40.8
+Greece,Escherichia coli / CAR-R,True,34,28,1,3.6
+Greece,Klebsiella spp. / CAR-R,True,144,122,70,57.4
+Greece,Enterobacter spp. / CAR-R,True,11,10,1,10.0
+Greece,Pseudomonas aeruginosa / CAR-R,False,123,117,72,61.5
+Greece,Acinetobacter baumannii / CAR-R,False,149,145,136,93.8
+Hungary,Staphylococcus aureus / MRSA,False,67,47,21,44.7
+Hungary,Enterococci / VRE,False,97,68,15,22.1
+Hungary,Enterococcus faecalis / VAN-R,True,66,44,3,6.8
+Hungary,Enterococcus faecium / VAN-R,True,24,18,12,66.7
+Hungary,Enterobacterales / 3GC-R,False,217,158,51,32.3
+Hungary,Escherichia coli / 3GC-R,True,81,66,19,28.8
+Hungary,Klebsiella spp. / 3GC-R,True,69,44,20,45.5
+Hungary,Enterobacter spp. / 3GC-R,True,12,7,1,
+Hungary,Enterobacterales / CAR-R,False,217,166,2,1.2
+Hungary,Escherichia coli / CAR-R,True,81,64,1,1.6
+Hungary,Klebsiella spp. / CAR-R,True,69,50,1,2.0
+Hungary,Enterobacter spp. / CAR-R,True,12,7,0,
+Hungary,Pseudomonas aeruginosa / CAR-R,False,50,49,12,24.5
+Hungary,Acinetobacter baumannii / CAR-R,False,29,29,25,86.2
+Iceland,Staphylococcus aureus / MRSA,False,8,8,0,
+Iceland,Enterococci / VRE,False,6,6,1,
+Iceland,Enterococcus faecalis / VAN-R,True,3,3,0,
+Iceland,Enterococcus faecium / VAN-R,True,3,3,1,
+Iceland,Enterobacterales / 3GC-R,False,8,8,1,
+Iceland,Escherichia coli / 3GC-R,True,4,4,1,
+Iceland,Klebsiella spp. / 3GC-R,True,0,0,0,
+Iceland,Enterobacter spp. / 3GC-R,True,1,1,0,
+Iceland,Enterobacterales / CAR-R,False,8,8,0,
+Iceland,Escherichia coli / CAR-R,True,4,4,0,
+Iceland,Klebsiella spp. / CAR-R,True,0,0,0,
+Iceland,Enterobacter spp. / CAR-R,True,1,1,0,
+Iceland,Pseudomonas aeruginosa / CAR-R,False,1,1,0,
+Iceland,Acinetobacter baumannii / CAR-R,False,1,1,0,
+Ireland,Staphylococcus aureus / MRSA,False,71,64,15,23.4
+Ireland,Enterococci / VRE,False,52,49,9,18.4
+Ireland,Enterococcus faecalis / VAN-R,True,18,16,1,6.3
+Ireland,Enterococcus faecium / VAN-R,True,29,28,7,25.0
+Ireland,Enterobacterales / 3GC-R,False,139,114,10,8.8
+Ireland,Escherichia coli / 3GC-R,True,73,64,6,9.4
+Ireland,Klebsiella spp. / 3GC-R,True,36,26,0,0.0
+Ireland,Enterobacter spp. / 3GC-R,True,8,6,2,
+Ireland,Enterobacterales / CAR-R,False,139,114,1,0.9
+Ireland,Escherichia coli / CAR-R,True,73,65,1,1.5
+Ireland,Klebsiella spp. / CAR-R,True,36,27,0,0.0
+Ireland,Enterobacter spp. / CAR-R,True,8,4,0,
+Ireland,Pseudomonas aeruginosa / CAR-R,False,21,20,1,5.0
+Ireland,Acinetobacter baumannii / CAR-R,False,0,0,0,
+Italy,Staphylococcus aureus / MRSA,False,114,109,28,25.7
+Italy,Enterococci / VRE,False,131,119,22,18.5
+Italy,Enterococcus faecalis / VAN-R,True,80,72,3,4.2
+Italy,Enterococcus faecium / VAN-R,True,46,43,17,39.5
+Italy,Enterobacterales / 3GC-R,False,516,485,204,42.1
+Italy,Escherichia coli / 3GC-R,True,160,151,49,32.5
+Italy,Klebsiella spp. / 3GC-R,True,226,213,111,52.1
+Italy,Enterobacter spp. / 3GC-R,True,53,48,21,43.8
+Italy,Enterobacterales / CAR-R,False,516,483,77,15.9
+Italy,Escherichia coli / CAR-R,True,160,150,3,2.0
+Italy,Klebsiella spp. / CAR-R,True,226,211,63,29.9
+Italy,Enterobacter spp. / CAR-R,True,53,49,5,10.2
+Italy,Pseudomonas aeruginosa / CAR-R,False,125,117,54,46.2
+Italy,Acinetobacter baumannii / CAR-R,False,49,44,42,95.5
+Latvia,Staphylococcus aureus / MRSA,False,1,1,0,
+Latvia,Enterococci / VRE,False,1,1,0,
+Latvia,Enterococcus faecalis / VAN-R,True,1,1,0,
+Latvia,Enterococcus faecium / VAN-R,True,0,0,0,
+Latvia,Enterobacterales / 3GC-R,False,4,4,3,
+Latvia,Escherichia coli / 3GC-R,True,1,1,0,
+Latvia,Klebsiella spp. / 3GC-R,True,1,1,1,
+Latvia,Enterobacter spp. / 3GC-R,True,0,0,0,
+Latvia,Enterobacterales / CAR-R,False,4,4,0,
+Latvia,Escherichia coli / CAR-R,True,1,1,0,
+Latvia,Klebsiella spp. / CAR-R,True,1,1,0,
+Latvia,Enterobacter spp. / CAR-R,True,0,0,0,
+Latvia,Pseudomonas aeruginosa / CAR-R,False,0,0,0,
+Latvia,Acinetobacter baumannii / CAR-R,False,1,0,0,
+Lithuania,Staphylococcus aureus / MRSA,False,16,16,3,18.8
+Lithuania,Enterococci / VRE,False,22,22,13,59.1
+Lithuania,Enterococcus faecalis / VAN-R,True,7,7,2,
+Lithuania,Enterococcus faecium / VAN-R,True,15,15,11,73.3
+Lithuania,Enterobacterales / 3GC-R,False,45,42,17,40.5
+Lithuania,Escherichia coli / 3GC-R,True,15,14,5,35.7
+Lithuania,Klebsiella spp. / 3GC-R,True,16,15,7,46.7
+Lithuania,Enterobacter spp. / 3GC-R,True,8,7,3,
+Lithuania,Enterobacterales / CAR-R,False,45,26,0,0.0
+Lithuania,Escherichia coli / CAR-R,True,15,9,0,
+Lithuania,Klebsiella spp. / CAR-R,True,16,9,0,
+Lithuania,Enterobacter spp. / CAR-R,True,8,4,0,
+Lithuania,Pseudomonas aeruginosa / CAR-R,False,9,8,1,
+Lithuania,Acinetobacter baumannii / CAR-R,False,7,7,6,
+Luxembourg,Staphylococcus aureus / MRSA,False,14,14,1,7.1
+Luxembourg,Enterococci / VRE,False,6,4,0,
+Luxembourg,Enterococcus faecalis / VAN-R,True,1,1,0,
+Luxembourg,Enterococcus faecium / VAN-R,True,4,2,0,
+Luxembourg,Enterobacterales / 3GC-R,False,37,37,12,32.4
+Luxembourg,Escherichia coli / 3GC-R,True,18,18,5,27.8
+Luxembourg,Klebsiella spp. / 3GC-R,True,5,5,1,
+Luxembourg,Enterobacter spp. / 3GC-R,True,6,6,4,
+Luxembourg,Enterobacterales / CAR-R,False,37,37,1,2.7
+Luxembourg,Escherichia coli / CAR-R,True,18,18,1,5.6
+Luxembourg,Klebsiella spp. / CAR-R,True,5,5,0,
+Luxembourg,Enterobacter spp. / CAR-R,True,6,6,0,
+Luxembourg,Pseudomonas aeruginosa / CAR-R,False,6,6,0,
+Luxembourg,Acinetobacter baumannii / CAR-R,False,0,0,0,
+Malta,Staphylococcus aureus / MRSA,False,6,6,1,
+Malta,Enterococci / VRE,False,7,7,1,
+Malta,Enterococcus faecalis / VAN-R,True,2,2,0,
+Malta,Enterococcus faecium / VAN-R,True,5,5,1,
+Malta,Enterobacterales / 3GC-R,False,23,23,0,0.0
+Malta,Escherichia coli / 3GC-R,True,6,6,0,
+Malta,Klebsiella spp. / 3GC-R,True,11,11,0,0.0
+Malta,Enterobacter spp. / 3GC-R,True,2,2,0,
+Malta,Enterobacterales / CAR-R,False,23,23,0,0.0
+Malta,Escherichia coli / CAR-R,True,6,6,0,
+Malta,Klebsiella spp. / CAR-R,True,11,11,0,0.0
+Malta,Enterobacter spp. / CAR-R,True,2,2,0,
+Malta,Pseudomonas aeruginosa / CAR-R,False,2,2,1,
+Malta,Acinetobacter baumannii / CAR-R,False,0,0,0,
+Netherlands,Staphylococcus aureus / MRSA,False,53,29,1,3.4
+Netherlands,Enterococci / VRE,False,47,12,0,0.0
+Netherlands,Enterococcus faecalis / VAN-R,True,19,0,0,
+Netherlands,Enterococcus faecium / VAN-R,True,28,12,0,0.0
+Netherlands,Enterobacterales / 3GC-R,False,82,51,12,23.5
+Netherlands,Escherichia coli / 3GC-R,True,44,30,3,10.0
+Netherlands,Klebsiella spp. / 3GC-R,True,14,10,4,40.0
+Netherlands,Enterobacter spp. / 3GC-R,True,6,3,3,
+Netherlands,Enterobacterales / CAR-R,False,82,51,2,3.9
+Netherlands,Escherichia coli / CAR-R,True,44,30,0,0.0
+Netherlands,Klebsiella spp. / CAR-R,True,14,10,2,20.0
+Netherlands,Enterobacter spp. / CAR-R,True,6,3,0,
+Netherlands,Pseudomonas aeruginosa / CAR-R,False,15,8,1,
+Netherlands,Acinetobacter baumannii / CAR-R,False,0,0,0,
+Norway,Staphylococcus aureus / MRSA,False,0,0,0,
+Norway,Enterococci / VRE,False,0,0,0,
+Norway,Enterococcus faecalis / VAN-R,True,0,0,0,
+Norway,Enterococcus faecium / VAN-R,True,0,0,0,
+Norway,Enterobacterales / 3GC-R,False,0,0,0,
+Norway,Escherichia coli / 3GC-R,True,0,0,0,
+Norway,Klebsiella spp. / 3GC-R,True,0,0,0,
+Norway,Enterobacter spp. / 3GC-R,True,0,0,0,
+Norway,Enterobacterales / CAR-R,False,0,0,0,
+Norway,Escherichia coli / CAR-R,True,0,0,0,
+Norway,Klebsiella spp. / CAR-R,True,0,0,0,
+Norway,Enterobacter spp. / CAR-R,True,0,0,0,
+Norway,Pseudomonas aeruginosa / CAR-R,False,0,0,0,
+Norway,Acinetobacter baumannii / CAR-R,False,0,0,0,
+Poland,Staphylococcus aureus / MRSA,False,86,84,16,19.0
+Poland,Enterococci / VRE,False,114,112,29,25.9
+Poland,Enterococcus faecalis / VAN-R,True,52,52,5,9.6
+Poland,Enterococcus faecium / VAN-R,True,52,51,23,45.1
+Poland,Enterobacterales / 3GC-R,False,363,355,147,41.4
+Poland,Escherichia coli / 3GC-R,True,122,119,32,26.9
+Poland,Klebsiella spp. / 3GC-R,True,157,154,91,59.1
+Poland,Enterobacter spp. / 3GC-R,True,31,30,8,26.7
+Poland,Enterobacterales / CAR-R,False,363,330,31,9.4
+Poland,Escherichia coli / CAR-R,True,122,112,4,3.6
+Poland,Klebsiella spp. / CAR-R,True,157,136,24,17.6
+Poland,Enterobacter spp. / CAR-R,True,31,30,1,3.3
+Poland,Pseudomonas aeruginosa / CAR-R,False,69,68,24,35.3
+Poland,Acinetobacter baumannii / CAR-R,False,53,53,38,71.7
+Portugal,Staphylococcus aureus / MRSA,False,154,150,59,39.3
+Portugal,Enterococci / VRE,False,194,174,19,10.9
+Portugal,Enterococcus faecalis / VAN-R,True,106,93,2,2.2
+Portugal,Enterococcus faecium / VAN-R,True,75,70,14,20.0
+Portugal,Enterobacterales / 3GC-R,False,824,757,302,39.9
+Portugal,Escherichia coli / 3GC-R,True,323,298,74,24.8
+Portugal,Klebsiella spp. / 3GC-R,True,303,284,186,65.5
+Portugal,Enterobacter spp. / 3GC-R,True,48,43,24,55.8
+Portugal,Enterobacterales / CAR-R,False,824,756,67,8.9
+Portugal,Escherichia coli / CAR-R,True,323,297,4,1.3
+Portugal,Klebsiella spp. / CAR-R,True,303,281,58,20.6
+Portugal,Enterobacter spp. / CAR-R,True,48,44,3,6.8
+Portugal,Pseudomonas aeruginosa / CAR-R,False,182,168,26,15.5
+Portugal,Acinetobacter baumannii / CAR-R,False,12,12,8,66.7
+Romania,Staphylococcus aureus / MRSA,False,43,41,30,73.2
+Romania,Enterococci / VRE,False,45,42,19,45.2
+Romania,Enterococcus faecalis / VAN-R,True,18,16,3,18.8
+Romania,Enterococcus faecium / VAN-R,True,15,14,9,64.3
+Romania,Enterobacterales / 3GC-R,False,206,194,136,70.1
+Romania,Escherichia coli / 3GC-R,True,42,38,14,36.8
+Romania,Klebsiella spp. / 3GC-R,True,122,116,101,87.1
+Romania,Enterobacter spp. / 3GC-R,True,7,7,4,
+Romania,Enterobacterales / CAR-R,False,206,170,73,42.9
+Romania,Escherichia coli / CAR-R,True,42,36,1,2.8
+Romania,Klebsiella spp. / CAR-R,True,122,97,61,62.9
+Romania,Enterobacter spp. / CAR-R,True,7,5,1,
+Romania,Pseudomonas aeruginosa / CAR-R,False,63,59,35,59.3
+Romania,Acinetobacter baumannii / CAR-R,False,49,47,42,89.4
+Slovakia,Staphylococcus aureus / MRSA,False,32,25,10,40.0
+Slovakia,Enterococci / VRE,False,81,69,13,18.8
+Slovakia,Enterococcus faecalis / VAN-R,True,40,30,2,6.7
+Slovakia,Enterococcus faecium / VAN-R,True,29,27,10,37.0
+Slovakia,Enterobacterales / 3GC-R,False,214,179,70,39.1
+Slovakia,Escherichia coli / 3GC-R,True,64,58,10,17.2
+Slovakia,Klebsiella spp. / 3GC-R,True,71,61,39,63.9
+Slovakia,Enterobacter spp. / 3GC-R,True,25,20,10,50.0
+Slovakia,Enterobacterales / CAR-R,False,214,180,19,10.6
+Slovakia,Escherichia coli / CAR-R,True,64,58,0,0.0
+Slovakia,Klebsiella spp. / CAR-R,True,71,61,17,27.9
+Slovakia,Enterobacter spp. / CAR-R,True,25,20,2,10.0
+Slovakia,Pseudomonas aeruginosa / CAR-R,False,52,45,16,35.6
+Slovakia,Acinetobacter baumannii / CAR-R,False,16,12,9,75.0
+Slovenia,Staphylococcus aureus / MRSA,False,30,30,6,20.0
+Slovenia,Enterococci / VRE,False,42,39,1,2.6
+Slovenia,Enterococcus faecalis / VAN-R,True,22,21,0,0.0
+Slovenia,Enterococcus faecium / VAN-R,True,19,17,1,5.9
+Slovenia,Enterobacterales / 3GC-R,False,117,107,18,16.8
+Slovenia,Escherichia coli / 3GC-R,True,47,41,6,14.6
+Slovenia,Klebsiella spp. / 3GC-R,True,28,27,6,22.2
+Slovenia,Enterobacter spp. / 3GC-R,True,17,15,5,33.3
+Slovenia,Enterobacterales / CAR-R,False,117,107,2,1.9
+Slovenia,Escherichia coli / CAR-R,True,47,41,0,0.0
+Slovenia,Klebsiella spp. / CAR-R,True,28,27,1,3.7
+Slovenia,Enterobacter spp. / CAR-R,True,17,15,1,6.7
+Slovenia,Pseudomonas aeruginosa / CAR-R,False,32,28,8,28.6
+Slovenia,Acinetobacter baumannii / CAR-R,False,2,2,1,
+Spain,Staphylococcus aureus / MRSA,False,141,133,32,24.1
+Spain,Enterococci / VRE,False,193,172,5,2.9
+Spain,Enterococcus faecalis / VAN-R,True,123,108,2,1.9
+Spain,Enterococcus faecium / VAN-R,True,69,63,3,4.8
+Spain,Enterobacterales / 3GC-R,False,681,609,165,27.1
+Spain,Escherichia coli / 3GC-R,True,274,250,51,20.4
+Spain,Klebsiella spp. / 3GC-R,True,194,182,65,35.7
+Spain,Enterobacter spp. / 3GC-R,True,71,61,19,31.1
+Spain,Enterobacterales / CAR-R,False,681,612,23,3.8
+Spain,Escherichia coli / CAR-R,True,274,247,2,0.8
+Spain,Klebsiella spp. / CAR-R,True,194,178,15,8.4
+Spain,Enterobacter spp. / CAR-R,True,71,62,3,4.8
+Spain,Pseudomonas aeruginosa / CAR-R,False,187,162,31,19.1
+Spain,Acinetobacter baumannii / CAR-R,False,9,8,3,
+Sweden,Staphylococcus aureus / MRSA,False,139,126,5,4.0
+Sweden,Enterococci / VRE,False,92,42,0,0.0
+Sweden,Enterococcus faecalis / VAN-R,True,53,19,0,0.0
+Sweden,Enterococcus faecium / VAN-R,True,37,22,0,0.0
+Sweden,Enterobacterales / 3GC-R,False,240,200,31,15.5
+Sweden,Escherichia coli / 3GC-R,True,142,115,21,18.3
+Sweden,Klebsiella spp. / 3GC-R,True,58,53,5,9.4
+Sweden,Enterobacter spp. / 3GC-R,True,14,10,3,30.0
+Sweden,Enterobacterales / CAR-R,False,240,201,3,1.5
+Sweden,Escherichia coli / CAR-R,True,142,115,2,1.7
+Sweden,Klebsiella spp. / CAR-R,True,58,54,1,1.9
+Sweden,Enterobacter spp. / CAR-R,True,14,12,0,0.0
+Sweden,Pseudomonas aeruginosa / CAR-R,False,31,24,2,8.3
+Sweden,Acinetobacter baumannii / CAR-R,False,1,1,0,
+Montenegro,Staphylococcus aureus / MRSA,False,2,2,0,
+Montenegro,Enterococci / VRE,False,1,1,0,
+Montenegro,Enterococcus faecalis / VAN-R,True,1,1,0,
+Montenegro,Enterococcus faecium / VAN-R,True,0,0,0,
+Montenegro,Enterobacterales / 3GC-R,False,10,10,6,60.0
+Montenegro,Escherichia coli / 3GC-R,True,5,5,2,
+Montenegro,Klebsiella spp. / 3GC-R,True,2,2,2,
+Montenegro,Enterobacter spp. / 3GC-R,True,0,0,0,
+Montenegro,Enterobacterales / CAR-R,False,10,10,4,40.0
+Montenegro,Escherichia coli / CAR-R,True,5,5,0,
+Montenegro,Klebsiella spp. / CAR-R,True,2,2,2,
+Montenegro,Enterobacter spp. / CAR-R,True,0,0,0,
+Montenegro,Pseudomonas aeruginosa / CAR-R,False,2,2,2,
+Montenegro,Acinetobacter baumannii / CAR-R,False,1,1,1,
+Kosovo,Staphylococcus aureus / MRSA,False,6,0,0,
+Kosovo,Enterococci / VRE,False,9,3,0,
+Kosovo,Enterococcus faecalis / VAN-R,True,5,2,0,
+Kosovo,Enterococcus faecium / VAN-R,True,4,1,0,
+Kosovo,Enterobacterales / 3GC-R,False,22,0,0,
+Kosovo,Escherichia coli / 3GC-R,True,1,0,0,
+Kosovo,Klebsiella spp. / 3GC-R,True,16,0,0,
+Kosovo,Enterobacter spp. / 3GC-R,True,2,0,0,
+Kosovo,Enterobacterales / CAR-R,False,22,0,0,
+Kosovo,Escherichia coli / CAR-R,True,1,0,0,
+Kosovo,Klebsiella spp. / CAR-R,True,16,0,0,
+Kosovo,Enterobacter spp. / CAR-R,True,2,0,0,
+Kosovo,Pseudomonas aeruginosa / CAR-R,False,6,1,1,
+Kosovo,Acinetobacter baumannii / CAR-R,False,13,2,0,
+Serbia,Staphylococcus aureus / MRSA,False,24,24,11,45.8
+Serbia,Enterococci / VRE,False,58,56,12,21.4
+Serbia,Enterococcus faecalis / VAN-R,True,8,7,0,
+Serbia,Enterococcus faecium / VAN-R,True,5,5,2,
+Serbia,Enterobacterales / 3GC-R,False,258,255,189,74.1
+Serbia,Escherichia coli / 3GC-R,True,42,42,15,35.7
+Serbia,Klebsiella spp. / 3GC-R,True,153,152,136,89.5
+Serbia,Enterobacter spp. / 3GC-R,True,17,17,12,70.6
+Serbia,Enterobacterales / CAR-R,False,258,253,117,46.2
+Serbia,Escherichia coli / CAR-R,True,42,40,0,0.0
+Serbia,Klebsiella spp. / CAR-R,True,153,151,105,69.5
+Serbia,Enterobacter spp. / CAR-R,True,17,17,5,29.4
+Serbia,Pseudomonas aeruginosa / CAR-R,False,73,70,40,57.1
+Serbia,Acinetobacter baumannii / CAR-R,False,30,30,29,96.7

@@ -1,0 +1,261 @@
+{
+  "args": {
+    "class_sizes": [
+      8,
+      5,
+      4,
+      2,
+      1
+    ],
+    "alphas": [
+      0.0,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "from_report": null,
+    "gamma": 0.97,
+    "reward_scale": 10.0,
+    "steps": 400,
+    "random_starts": 8,
+    "seed": 0,
+    "out": "runs/predict"
+  },
+  "git": {
+    "commit": "8d78c0892700a02a825cfc50a0a2e302cdf894b1",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "class_sizes": [
+    8,
+    5,
+    4,
+    2,
+    1
+  ],
+  "gamma": 0.97,
+  "reward_scale": 10.0,
+  "predictions": [
+    {
+      "class entropy": {
+        "soft_return": -27.882562647057163,
+        "expected_failure_rate": 0.13085683106239795,
+        "mean_class_entropy": 0.0135510207716795,
+        "mean_mass_by_class": [
+          0.19995943269422112,
+          0.17506036798831387,
+          0.19996640297918775,
+          0.17575208153909602,
+          0.24926171479918127
+        ]
+      },
+      "drug entropy": {
+        "soft_return": -27.882562647057163,
+        "expected_failure_rate": 0.13085683106239795,
+        "mean_class_entropy": 0.0135510207716795,
+        "mean_mass_by_class": [
+          0.19995943269422112,
+          0.17506036798831387,
+          0.19996640297918775,
+          0.17575208153909602,
+          0.24926171479918127
+        ]
+      },
+      "alphas": {
+        "class entropy": 0.0,
+        "drug entropy": 0.0
+      },
+      "class entropy minus drug entropy": 0.0
+    },
+    {
+      "class entropy": {
+        "soft_return": -27.880268784955437,
+        "expected_failure_rate": 0.13086449472022854,
+        "mean_class_entropy": 0.01966988651302017,
+        "mean_mass_by_class": [
+          0.1999626087407336,
+          0.17506599115581464,
+          0.19996156372536683,
+          0.17758961182104374,
+          0.24742022455704124
+        ]
+      },
+      "drug entropy": {
+        "soft_return": -27.45445939007633,
+        "expected_failure_rate": 0.13073952247429022,
+        "mean_class_entropy": 0.013822397145332349,
+        "mean_mass_by_class": [
+          0.19975655286817,
+          0.17509372792536299,
+          0.2249527852204431,
+          0.1749881531403728,
+          0.22520878084565105
+        ]
+      },
+      "alphas": {
+        "class entropy": 0.01,
+        "drug entropy": 0.01
+      },
+      "class entropy minus drug entropy": 0.00012497224593832623
+    },
+    {
+      "class entropy": {
+        "soft_return": -27.8647759082245,
+        "expected_failure_rate": 0.13094592759533574,
+        "mean_class_entropy": 0.036228224009823604,
+        "mean_mass_by_class": [
+          0.19996483503482532,
+          0.17506672172941168,
+          0.19989493901507432,
+          0.19080081377954858,
+          0.23427269044114007
+        ]
+      },
+      "drug entropy": {
+        "soft_return": -27.347557674431705,
+        "expected_failure_rate": 0.13187979800386604,
+        "mean_class_entropy": 0.04751416765214347,
+        "mean_mass_by_class": [
+          0.20116903529666663,
+          0.15188529199084783,
+          0.19840823398239388,
+          0.25108843558159044,
+          0.1974490031485012
+        ]
+      },
+      "alphas": {
+        "class entropy": 0.03,
+        "drug entropy": 0.03
+      },
+      "class entropy minus drug entropy": -0.0009338704085302962
+    },
+    {
+      "class entropy": {
+        "soft_return": -27.68348034701308,
+        "expected_failure_rate": 0.13024668835580328,
+        "mean_class_entropy": 0.04658849775464172,
+        "mean_mass_by_class": [
+          0.1988829488895453,
+          0.1552805913026106,
+          0.1748599725302304,
+          0.22610896137416686,
+          0.24486752590344682
+        ]
+      },
+      "drug entropy": {
+        "soft_return": -25.14800204841176,
+        "expected_failure_rate": 0.1298900970318916,
+        "mean_class_entropy": 0.0672180503100841,
+        "mean_mass_by_class": [
+          0.2077994088843796,
+          0.17533072959116008,
+          0.2088434980031258,
+          0.23277373793357,
+          0.17525262558776453
+        ]
+      },
+      "alphas": {
+        "class entropy": 0.1,
+        "drug entropy": 0.1
+      },
+      "class entropy minus drug entropy": 0.0003565913239116647
+    },
+    {
+      "class entropy": {
+        "soft_return": -26.610187643348517,
+        "expected_failure_rate": 0.1372233491436695,
+        "mean_class_entropy": 0.37619407171083985,
+        "mean_mass_by_class": [
+          0.19468025427160868,
+          0.17995461577864996,
+          0.17456750724261064,
+          0.23391411928288391,
+          0.21688350342424675
+        ]
+      },
+      "drug entropy": {
+        "soft_return": -18.68847511624793,
+        "expected_failure_rate": 0.13800132017631825,
+        "mean_class_entropy": 0.35541615811898425,
+        "mean_mass_by_class": [
+          0.2097058319340917,
+          0.22615581783168043,
+          0.18125963086957872,
+          0.2156546638337525,
+          0.16722405553089667
+        ]
+      },
+      "alphas": {
+        "class entropy": 0.3,
+        "drug entropy": 0.3
+      },
+      "class entropy minus drug entropy": -0.000777971032648761
+    },
+    {
+      "class entropy": {
+        "soft_return": -5.257229164007615,
+        "expected_failure_rate": 0.20429640889662498,
+        "mean_class_entropy": 1.602417549048326,
+        "mean_mass_by_class": [
+          0.1848539264947814,
+          0.19562678764347124,
+          0.1995034696322199,
+          0.20778135018753421,
+          0.2122344660419933
+        ]
+      },
+      "drug entropy": {
+        "soft_return": 23.09797182839411,
+        "expected_failure_rate": 0.21129982389780091,
+        "mean_class_entropy": 1.5801409333522063,
+        "mean_mass_by_class": [
+          0.25179422553979613,
+          0.22493311911312425,
+          0.2122549469436982,
+          0.17358705517210232,
+          0.13743065323127907
+        ]
+      },
+      "alphas": {
+        "class entropy": 1.0,
+        "drug entropy": 1.0
+      },
+      "class entropy minus drug entropy": -0.007003415001175933
+    },
+    {
+      "class entropy": {
+        "soft_return": 70.16499454253247,
+        "expected_failure_rate": 0.2051764518343402,
+        "mean_class_entropy": 1.6085139271974114,
+        "mean_mass_by_class": [
+          0.19031371948719839,
+          0.1973690401421732,
+          0.19983049703984138,
+          0.20492535946902768,
+          0.20756138386175932
+        ]
+      },
+      "drug entropy": {
+        "soft_return": 160.90839186683354,
+        "expected_failure_rate": 0.22642607313361635,
+        "mean_class_entropy": 1.5302451798159928,
+        "mean_mass_by_class": [
+          0.3102132792791786,
+          0.2426766259949773,
+          0.21472537814420312,
+          0.1425680876783615,
+          0.08981662890327946
+        ]
+      },
+      "alphas": {
+        "class entropy": 3.0,
+        "drug entropy": 3.0
+      },
+      "class entropy minus drug entropy": -0.021249621299276156
+    }
+  ]
+}

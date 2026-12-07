@@ -1,0 +1,242 @@
+Fix for experiments/check_v3_share_entropy.py inside pending/2026-12-05-v3-environment.patch (2026-12-06).
+Apply after that patch, from the repository root:
+    git apply pending/2026-12-05-v3-environment.patch
+    git apply pending/2026-12-06-v3-check-reference-fix.patch
+
+Defects fixed (decisions/2026-12-06.md, the v3 headroom check entry; pending/2026-12-06-remediation-tracker.md):
+1. G's one-hot reference was the best fixed-period rotation over single drugs. On unequal classes that rotation cycles
+   through drugs of the large class, so the epsilon-0 control read G = +0.04766 on (8,5,4,2,1)
+   (runs/v3_check/v3_check_20261206_184911.json) where a quarter's own mix is worth nothing. G now uses the best
+   one-hot-per-quarter schedule that coordinate descent over quarters reaches (the search experiments/predict_robust_gap.py
+   uses), started from both rotations, seeded random one-hot schedules and the rounded plans; the planner also starts from it.
+   The old quantity stays in the report as drug_rotation_minus_best_plan.
+2. The report recorded absolute paths (--out and --seeds-file); a path inside the repository is now recorded relative to
+   it and any other by its last component, so no report names the machine or its user.
+3. main() imported train_agent only if experiments/ happened to be on sys.path, so the patch's own
+   tests/test_stewardship_env.py::test_the_check_script_writes_a_report failed when run alone; the script now puts its own
+   folder on sys.path as the other experiments/ scripts do.
+
+Verification (scratch worktree at 8d78c08 with both patches applied):
+    tests/test_check_v3_share_entropy.py: the epsilon-0 control gives |G| < 1e-3 on (8,5,4,2,1) at 40 quarters, 300 steps,
+    4 random starts, dev seed 0; coordinate descent equals brute force on three tiny instances; report paths.
+    tests/test_stewardship_env.py passes in full and test_the_check_script_writes_a_report passes alone.
+The corrected check itself has not been run for a reading; the rule fixed before the first run applies unchanged.
+
+diff --git a/experiments/check_v3_share_entropy.py b/experiments/check_v3_share_entropy.py
+index c2b72db..72043cb 100644
+--- a/experiments/check_v3_share_entropy.py
++++ b/experiments/check_v3_share_entropy.py
+@@ -11,9 +11,19 @@ result about any agent:
+   positive entropy here says the kernel rewards mixing, not that an optimal policy must
+   randomise.
+ - G = (best one-hot-per-quarter schedule) - (best free schedule), both as mean failure
+-  rates. The planner starts from the one-hot rotation itself, so G >= 0 up to the 1e-9 with
+-  which a softmax reproduces a one-hot block; G > 0 says a quarter's own mix pays something
+-  a rotation of one-hot quarters cannot imitate.
++  rates. The one-hot reference is found by coordinate descent over quarters (each quarter's
++  drug chosen among all drugs while the others stay fixed, repeated until no quarter
++  improves), started from the drug rotation, the class rotation rendered one drug per
++  quarter, seeded random one-hot schedules, and the per-quarter argmax of every planned
++  schedule. A fixed-period rotation over single drugs is not that reference: on unequal
++  classes it cycles through drugs of the large class and fails far more than the best
++  one-hot schedule, so it would credit a quarter's own mix with what is only a better
++  sequence. The planner also starts from the coordinate-descent schedule, so G >= 0 up to
++  the 1e-9 with which a softmax reproduces a one-hot block unless rounding a plan finds a
++  one-hot schedule the planner missed, in which case G < 0 and the kernel shows no
++  headroom; G > 0 says a quarter's own mix pays something no one-hot-per-quarter schedule
++  that was found can imitate. The drug rotation's own gap is kept beside it as
++  drug_rotation_minus_best_plan.
+ - the failure rate of the share that is uniform over drugs minus that of the share uniform
+   over mechanisms, which is exactly 0 when the classes are equal and is the part of the
+   entropy-space difference that needs no planner at all.
+@@ -26,12 +36,14 @@ under runs/v3_check/ and prints a table. It trains nothing.
+ import argparse
+ import json
+ import math
++import sys
+ import time
+ from pathlib import Path
+ 
+ import numpy as np
+ import torch
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parent))  # train_agent sits beside this script, also when it is imported as a module
+ ROOT = Path(__file__).resolve().parents[1]
+ 
+ 
+@@ -55,6 +67,37 @@ def uniform_shares(class_sizes: tuple[int, ...]) -> tuple[np.ndarray, np.ndarray
+     return over_drugs, over_mechanisms
+ 
+ 
++def best_one_hot_schedule(model, state, starts: list[np.ndarray], n_drugs: int, max_sweeps: int = 20) -> tuple[np.ndarray, float, int]:
++    """The one-drug-per-quarter schedule with the lowest mean failure rate that coordinate descent over quarters reaches from `starts`.
++
++    Each start is a (Q,) array of drug indices. A sweep visits every quarter and puts there the
++    drug that lowers the mean failure rate most with every other quarter fixed, all drugs of a
++    quarter evaluated in one batch; the descent stops when a sweep changes nothing. Returns the
++    best drugs per quarter, its mean failure rate and the sweeps that start took.
++    """
++    eye = np.eye(n_drugs)
++    best = (None, float("inf"), 0)
++    for start in starts:
++        choice = np.array(start, dtype=int)
++        with torch.no_grad():
++            value = model.simulate(torch.from_numpy(eye[choice][None]), state)[0].mean(-1).item()
++        for sweep in range(1, max_sweeps + 1):
++            improved = False
++            for q in range(len(choice)):
++                candidates = np.repeat(choice[None], n_drugs, axis=0)
++                candidates[:, q] = np.arange(n_drugs)
++                with torch.no_grad():
++                    values = model.simulate(torch.from_numpy(eye[candidates]), state)[0].mean(-1)
++                a = int(values.argmin())
++                if values[a].item() < value - 1e-12:
++                    choice[q], value, improved = a, values[a].item(), True
++            if not improved:
++                break
++        if value < best[1]:
++            best = (choice.copy(), value, sweep)
++    return best
++
++
+ def check_cell(class_sizes: tuple[int, ...], epsilon: float, threshold: float, quarters: int, seeds: list[int],
+                steps: int, random_starts: int, **toy_fields) -> dict:  # fmt: skip
+     """One cell: the planner's shares and entropies per seed, G, and the two uniform shares' failure rates."""
+@@ -76,16 +119,21 @@ def check_cell(class_sizes: tuple[int, ...], epsilon: float, threshold: float, q
+         uniform_values = model.simulate(constant, state)[0].mean(-1).tolist()
+     one_hot, one_hot_value, one_hot_description = best_rotation(model, state, singletons, quarters)
+     class_rotation, class_rotation_value, _ = best_rotation(model, state, classes, quarters)
+-    # the planner starts from both rotations as well, exactly as FullInformationOracle does, so its
+-    # value is never worse than either and G below cannot be negative through the optimiser alone
+-    rotation_logits = torch.from_numpy(np.stack([one_hot, class_rotation])).clamp_min(1e-9).log()
+-
+-    per_seed = []
++    random_choices = [np.random.default_rng(seed).integers(n_drugs, size=quarters) for seed in seeds]
++    descent_starts = [one_hot.argmax(-1), class_rotation.argmax(-1), *random_choices]
++    descended, descended_value, _ = best_one_hot_schedule(model, state, descent_starts, n_drugs)
++    # the planner starts from both rotations and the descended one-hot schedule, so its value is
++    # never worse than any of them and G below cannot be negative through the optimiser alone
++    reference = np.eye(n_drugs)[descended]
++    rotation_logits = torch.from_numpy(np.stack([one_hot, class_rotation, reference])).clamp_min(1e-9).log()
++
++    per_seed, plans = [], []
+     for seed in seeds:
+         generator = torch.Generator().manual_seed(seed)
+         init = torch.cat([rotation_logits, starting_logits(quarters, n_drugs, random_starts, generator)])
+         logits, value = plan_schedule(model, state, init, steps)
+         schedule = torch.softmax(logits, -1).detach().numpy()
++        plans.append(schedule.argmax(-1))
+         shares = mechanism_share(schedule, class_sizes)
+         per_seed.append({
+             "seed": seed,
+@@ -96,6 +144,9 @@ def check_cell(class_sizes: tuple[int, ...], epsilon: float, threshold: float, q
+             "first_quarter_mechanism_share": shares[0].tolist(),
+         })  # fmt: skip
+     best_plan = min(run["planned_failure_rate"] for run in per_seed)
++    rounded, rounded_value, _ = best_one_hot_schedule(model, state, plans, n_drugs)
++    if rounded_value < descended_value:
++        descended, descended_value = rounded, rounded_value
+     return {
+         "class_sizes": list(class_sizes),
+         "fast_epsilon": epsilon,
+@@ -107,13 +158,25 @@ def check_cell(class_sizes: tuple[int, ...], epsilon: float, threshold: float, q
+         "one_hot_rotation_failure_rate": one_hot_value,
+         "one_hot_rotation": {"order": list(one_hot_description[0]), "period": one_hot_description[1], "first": one_hot_description[2]},
+         "class_rotation_failure_rate": class_rotation_value,
+-        "G_one_hot_minus_best_plan": one_hot_value - best_plan,
++        "best_one_hot_per_quarter_failure_rate": descended_value,
++        "best_one_hot_per_quarter_drugs": descended.tolist(),
++        "G_one_hot_minus_best_plan": descended_value - best_plan,
++        "drug_rotation_minus_best_plan": one_hot_value - best_plan,
+         "uniform_over_drugs_failure_rate": uniform_values[0],
+         "uniform_over_mechanisms_failure_rate": uniform_values[1],
+         "uniform_drugs_minus_uniform_mechanisms": uniform_values[0] - uniform_values[1],
+     }
+ 
+ 
++def recorded_path(path: Path) -> str:
++    """A path as the report records it: relative to the repository when inside it, else its last component only.
++
++    An absolute path names the machine and often its user, so it is never written into a report.
++    """
++    resolved = path.resolve()
++    return resolved.relative_to(ROOT).as_posix() if resolved.is_relative_to(ROOT) else f"{resolved.name} (outside the repository)"
++
++
+ def main(argv: list[str] | None = None) -> int:
+     import train_agent  # for the tier definitions, so the seeds come from seeds.yaml and nowhere else
+ 
+@@ -167,7 +230,7 @@ def main(argv: list[str] | None = None) -> int:
+         "what": "mean-field check of the v3 kernel's share incentive; no agent trained, no policy learned",
+         "tier": args.tier,
+         "seeds": seeds,
+-        "args": {k: (v.as_posix() if isinstance(v, Path) else v) for k, v in vars(args).items()},
++        "args": {k: (recorded_path(v) if isinstance(v, Path) else v) for k, v in vars(args).items()},
+         "git_commit": train_agent.git_state()["commit"],
+         "cells": results,
+     }
+diff --git a/tests/test_check_v3_share_entropy.py b/tests/test_check_v3_share_entropy.py
+new file mode 100644
+index 0000000..51844c2
+--- /dev/null
++++ b/tests/test_check_v3_share_entropy.py
+@@ -0,0 +1,59 @@
++"""experiments/check_v3_share_entropy.py: G's one-hot reference is the best one-hot-per-quarter schedule coordinate descent reaches, so the
++epsilon-0 control reads about 0 on unequal classes; the descent matches brute force on tiny instances; the report records no path outside
++the repository."""
++
++import itertools
++import json
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++import torch
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def _script(name: str):
++    sys.path.insert(0, str(ROOT / "experiments"))
++    try:
++        return __import__(name)
++    finally:
++        sys.path.remove(str(ROOT / "experiments"))
++
++
++def test_the_epsilon_0_control_gives_g_near_0_on_unequal_classes():
++    """Without the within-quarter channel a quarter's own mix is worth nothing, so G must vanish; the drug rotation alone does not."""
++    check = _script("check_v3_share_entropy")
++    cell = check.check_cell((8, 5, 4, 2, 1), epsilon=0.0, threshold=0.0, quarters=40, seeds=[0], steps=300, random_starts=4)
++    assert abs(cell["G_one_hot_minus_best_plan"]) < 1e-3
++    assert cell["best_one_hot_per_quarter_failure_rate"] <= min(cell["one_hot_rotation_failure_rate"], cell["class_rotation_failure_rate"])
++    assert cell["drug_rotation_minus_best_plan"] > 1e-3  # the old reference's gap, kept beside G
++
++
++@pytest.mark.parametrize("class_sizes, epsilon", [((2, 1), 0.0), ((2, 1), 0.3), ((1, 1, 1), 0.2)])
++def test_coordinate_descent_reaches_the_brute_force_one_hot_optimum_on_tiny_instances(class_sizes, epsilon):
++    check = _script("check_v3_share_entropy")
++    from ocmdp.envs.stewardship import StewardshipConfig
++    from ocmdp.theory.stewardship_mean_field import StewardshipMeanField
++
++    quarters, n_drugs = 4, sum(class_sizes)
++    model = StewardshipMeanField(StewardshipConfig.from_class_sizes(class_sizes, fast_epsilon=epsilon, use_threshold=0.0, horizon_quarters=quarters))
++    state = model.initial_state()
++    every = np.array(list(itertools.product(range(n_drugs), repeat=quarters)))
++    with torch.no_grad():
++        exhaustive = float(model.simulate(torch.from_numpy(np.eye(n_drugs)[every]), state)[0].mean(-1).min())
++    _, value, _ = check.best_one_hot_schedule(model, state, [np.zeros(quarters, dtype=int)], n_drugs)
++    assert value == pytest.approx(exhaustive, abs=1e-12)
++
++
++def test_the_report_records_paths_inside_the_repository_relative_and_others_by_name_only(tmp_path):
++    check = _script("check_v3_share_entropy")
++    assert check.recorded_path(ROOT / "runs" / "v3_check") == "runs/v3_check"
++    assert check.recorded_path(tmp_path / "out") == "out (outside the repository)"
++    code = check.main(["--instances", "toy", "--epsilons", "0.2", "--quarters", "3", "--steps", "5", "--random-starts", "1", "--seeds", "0",
++                       "--out", str(tmp_path)])  # fmt: skip
++    assert code == 0
++    (path,) = tmp_path.glob("v3_check_*.json")
++    report = json.loads(path.read_text(encoding="utf-8"))
++    assert str(tmp_path) not in path.read_text(encoding="utf-8") and report["args"]["seeds_file"] == "seeds.yaml"

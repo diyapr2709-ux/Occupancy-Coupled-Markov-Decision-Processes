@@ -1,0 +1,26 @@
+{
+ "source": "SATURN ICU trial, post-hoc individual-patient analysis (PLOS ONE 2022) and appendix",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "PMC9064081.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9064081/fullTextXML",
+   "sha256": "c350bb59080f718e19163c5b755c53cf8f3538598e02577a3855c1685283c0ad",
+   "bytes": 92581,
+   "role": "article"
+  },
+  {
+   "file": "pone.0265720.s002.docx",
+   "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0265720.s002&type=supplementary",
+   "sha256": "0b7004104e1a196ac290a19de3eeef98d19b197ad4cbcadb19c1f969a9560d6e",
+   "bytes": 24069,
+   "role": "appendix"
+  }
+ ],
+ "tables": {
+  "plos_table3_rows": 12,
+  "plos_table4_rows": 2,
+  "appendix_table2_rows": 14,
+  "appendix_table3_rows": 7
+ }
+}

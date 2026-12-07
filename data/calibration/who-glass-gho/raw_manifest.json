@@ -1,0 +1,25 @@
+{
+ "source": "WHO Global Health Observatory, GLASS indicators",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "AMR_INFECT_ECOLI.json",
+   "url": "https://ghoapi.azureedge.net/api/AMR_INFECT_ECOLI",
+   "sha256": "c84b47975a935fa9e6a666eb36dc3890434c639b0422bdfc381d8c7a278300a9",
+   "bytes": 407008
+  },
+  {
+   "file": "AMR_INFECT_MRSA.json",
+   "url": "https://ghoapi.azureedge.net/api/AMR_INFECT_MRSA",
+   "sha256": "ba5ddb14223821ed0804c4cdf7f8733362cafd401cfe7e73c9900976b2cb72c3",
+   "bytes": 385234
+  },
+  {
+   "file": "GLASSAMC_AWARE.json",
+   "url": "https://ghoapi.azureedge.net/api/GLASSAMC_AWARE",
+   "sha256": "35eff59bd664630837d9af513792a5c067190919a56847c71594ade09e88178a",
+   "bytes": 1526178
+  }
+ ],
+ "panel_rows": 3405
+}

@@ -10,3 +10,9 @@ wandb/
 CLAUDE.local.md
 # Modal driver logs: they carry the workspace's app URL, which names its account
 runs/train/launches/step1_2026_11_30/*.log
+
+# Raw downloads behind data/calibration/<slug>/: re-fetched by experiments/data/pull_*.py, pinned by raw_manifest.json
+data/calibration/*/raw/
+
+# Raw downloads behind data/stewardship/<slug>/: re-fetched by experiments/data/pull_*.py, pinned by raw_manifest.json
+data/stewardship/*/raw/

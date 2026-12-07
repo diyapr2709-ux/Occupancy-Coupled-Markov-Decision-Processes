@@ -418,6 +418,9 @@ REPORTS_WITH_A_HOME_PATH = {  # reports that recorded an absolute path; runs/ is
     "runs/claim_a/2026-11-27-claim-a-boundary-kappa-3/secondary.json": "79344edb3d7587bbb26b1cbe0699a0438494a8f74ff54efa606283a5e848c5af",
     "runs/phase/phase_20261123_184302_13496.json": "d89bc092d7eeed6b3519904eec858530d3d8d4e27158182a61b980fe9e44c345",
     "runs/phase/phase_20261123_190013_15752.json": "b1bda038b5aaa3bd780265e10f36f3e4836e1cbc8e4c2822048f6785207891fd",
+    "runs/predict/predict_20261206_190552_77203.json": "18b0f39cb9912b38bb14a2bf61e0cc48386b7e87f16c7d5f45e34a9012631b22",
+    "runs/predict/predict_20261206_190632_77377.json": "18851fb3842ccec9eba8a9b22f6ddcecdc59218e0d00d263bfcea3e7eef61420",
+    "runs/predict/predict_20261206_190708_77518.json": "152f952faa204b66883c1df90a9fba91e9b688bc7d396433bf7f4a7f3ec04312",
     "runs/train/train_20261116_190634_8365.json": "2549945dff723963c918f747ddbb68c7d8bf6677ee2a610b28b418907a3c1dca",
     "runs/train/train_20261116_192212_10213.json": "a7c6272ae21875216a9fb184ba7e2cd036481594d988701b3429a23fca5bca31",
     "runs/train/train_20261116_233400_32604.json": "074d75abfc79551ce3de497fcc28b5dbdf2e258d7f1f99abd8fe59c41b004290",
@@ -427,6 +430,7 @@ REPORTS_WITH_A_HOME_PATH = {  # reports that recorded an absolute path; runs/ is
     "runs/train/train_20261123_190750_20538.json": "bacadf036cf15d0f635b46a6e293716feac200cfa4959205ccb7c6a5f545fa89",
     "runs/train/train_20261123_194806_29133.json": "3e658011cf5c6e6bfea147afe0eeeea3601c8875a0fbc1bf6104e5862b1d5a06",
     "runs/train/train_20261124_155259_10168.json": "a23fe6bdf78c69195aef8e7281ccb24f02ea25937e315edfff4b362380d8d55b",
+    "runs/v3_check/v3_check_20261206_184911.json": "c06f166beab19f376216066bd11b5e5aa35c6f06f7f20e874d3abaaeb5a5212c",
 }
 
 
@@ -592,7 +596,7 @@ def test_train_cli_writes_a_manifest_on_the_tiers_own_episodes(tmp_path):
     assert report["backend"]["name"] == "local" and report["backend"]["workers"] == 2
     assert report["instance"]["markov_observation"] is True and "resistance_noise" not in report["instance"]
     assert {r["variant"] for r in report["runs"]} == {"oc-sac", "sac"}
-    assert report["class_structure"] == {"class_sizes": [2, 2], "imbalance_kl_nats": pytest.approx(0.0, abs=1e-12)}
+    assert report["class_structure"] == {"class_sizes": [2, 2], "imbalance_kl_nats": pytest.approx(0.0, abs=1e-12), "data_instance": None}
     assert report["instance"]["cross_resistance"] == [[1.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 1.0]]
 
     # every agent is saved next to the report, and the saved agent is the one that was evaluated
@@ -641,7 +645,7 @@ def test_train_cli_builds_unequal_classes_and_logs_the_entropy_spent_inside_them
     report = json.loads(path.read_text(encoding="utf-8"))
     assert report["instance"]["cross_resistance"] == [[1.0, 0.0]] * 3 + [[0.0, 1.0]]
     kl = math.log(2) + 0.75 * math.log(0.75) + 0.25 * math.log(0.25)
-    assert report["class_structure"] == {"class_sizes": [3, 1], "imbalance_kl_nats": pytest.approx(kl)}
+    assert report["class_structure"] == {"class_sizes": [3, 1], "imbalance_kl_nats": pytest.approx(kl), "data_instance": None}
     ranges = {r["variant"]: r["entropy_range"] for r in report["runs"]}
     # three tied drugs and a singleton: drug entropy can reach 0 here, class entropy reaches at most log 2
     assert ranges["sac"]["floor"] == pytest.approx(0.0, abs=1e-6) and ranges["sac"]["maximum"] == pytest.approx(math.log(4), abs=1e-4)

@@ -1,0 +1,56 @@
+{
+ "source": "Stewardship effect sizes and cohort descriptions as reported by their papers",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "epmc_van_duijn_2018.json",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/S1473-3099%2818%2930056-2%22&resultType=core&format=json",
+   "sha256": "57766330900bdfd2eafbb5cbc1699864ed79d90d434a79e3be2e4e8d69b62c89",
+   "bytes": 13792,
+   "source": "van_duijn_2018",
+   "citation": "van Duijn et al. The effects of antibiotic cycling and mixing on antibiotic resistance in intensive care units: a cluster-randomised crossover trial. Lancet Infect Dis 18(4):401-409 (2018). doi:10.1016/S1473-3099(18)30056-2"
+  },
+  {
+   "file": "epmc_baur_2017.json",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/S1473-3099%2817%2930325-0%22&resultType=core&format=json",
+   "sha256": "23598691ec11ce8b8dec0c6575d6f7a860eaef2788fffad5e226f3a3c535b41d",
+   "bytes": 9885,
+   "source": "baur_2017",
+   "citation": "Baur et al. Effect of antibiotic stewardship on the incidence of infection and colonisation with antibiotic-resistant bacteria and Clostridium difficile infection: a systematic review and meta-analysis. Lancet Infect Dis 17(9):990-1001 (2017). doi:10.1016/S1473-3099(17)30325-0"
+  },
+  {
+   "file": "epmc_versporten_2018.json",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/S2214-109X%2818%2930186-4%22&resultType=core&format=json",
+   "sha256": "7b58919716e18c33f7db1d312ec135cd5016d6aac0494fe452345b18e98abbee",
+   "bytes": 23049,
+   "source": "versporten_2018",
+   "citation": "Versporten et al. Antimicrobial consumption and resistance in adult hospital inpatients in 53 countries: results of an internet-based global point prevalence survey. Lancet Glob Health 6(6):e619-e629 (2018). doi:10.1016/S2214-109X(18)30186-4"
+  },
+  {
+   "file": "PMC516561.html",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC516561/",
+   "sha256": "a1464a0c28161218eb3a6dbc0ed309836a9d6b63faedde6fd20187d072697695",
+   "bytes": 167252,
+   "source": "bergstrom_2004",
+   "citation": "Bergstrom, Lo, Lipsitch. Ecological theory suggests that antimicrobial cycling will not reduce antimicrobial resistance in hospitals. PNAS 101(36):13285-13290 (2004). doi:10.1073/pnas.0402298101"
+  },
+  {
+   "file": "PMC9527766.html",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9527766/",
+   "sha256": "26859ccdc4f43e94dd79f03852d71ebd2a28c63d297ae66447418696cbf2ec38",
+   "bytes": 207690,
+   "source": "kanjilal_2020",
+   "citation": "Kanjilal et al. A decision algorithm to promote outpatient antimicrobial stewardship for uncomplicated urinary tract infection. Sci Transl Med 12(568):eaay5067 (2020). doi:10.1126/scitranslmed.aay5067"
+  },
+  {
+   "file": "PMC8120336.html",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8120336/",
+   "sha256": "a47339cceebb452f33cc93b9f7d8ef5551c96fa45c5cba24d1016f67008e21eb",
+   "bytes": 202685,
+   "source": "pauwels_2021",
+   "citation": "Pauwels et al. Hospital antibiotic prescribing patterns in adult patients according to the WHO Access, Watch and Reserve classification (AWaRe): results from a worldwide point prevalence survey in 69 countries. J Antimicrob Chemother 76(6):1614-1624 (2021). doi:10.1093/jac/dkab050"
+  }
+ ],
+ "reported_effects_rows": 21,
+ "amr_uti_rows": 36
+}

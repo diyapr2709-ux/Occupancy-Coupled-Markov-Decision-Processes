@@ -1,0 +1,69 @@
+{
+  "args": {
+    "class_sizes": [
+      2,
+      2
+    ],
+    "alphas": [
+      0.0,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "from_report": "/Users/diyap/Occupancy-Coupled-Markov-Decision-Processes/runs/train/train_20261130_102152_1697314.json",
+    "gamma": 0.97,
+    "reward_scale": 10.0,
+    "steps": 400,
+    "random_starts": 8,
+    "seed": 0,
+    "out": "/Users/diyap/Occupancy-Coupled-Markov-Decision-Processes/runs/predict"
+  },
+  "git": {
+    "commit": "8a9849d06fe1ce9cc091fc709262f44dd5215830",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "class_sizes": [
+    8,
+    5,
+    4,
+    2,
+    1
+  ],
+  "gamma": 0.97,
+  "reward_scale": 10.0,
+  "predictions": [
+    {
+      "class entropy": {
+        "soft_return": -27.86477591020625,
+        "expected_failure_rate": 0.13094592757158896,
+        "mean_class_entropy": 0.03622822270714131,
+        "mean_mass_by_class": [
+          0.19996483503390974,
+          0.17506672172962384,
+          0.19989493901888916,
+          0.1908008141596234,
+          0.23427269005795387
+        ]
+      },
+      "drug entropy": {
+        "soft_return": -27.34755769518503,
+        "expected_failure_rate": 0.13187979799176636,
+        "mean_class_entropy": 0.04751415856413516,
+        "mean_mass_by_class": [
+          0.2011690353235541,
+          0.15188529185710023,
+          0.1984082339623879,
+          0.25108843547303766,
+          0.19744900338392007
+        ]
+      },
+      "alphas": {
+        "class entropy": 0.029999999329447746,
+        "drug entropy": 0.029999999329447746
+      },
+      "class entropy minus drug entropy": -0.0009338704201773962
+    }
+  ]
+}

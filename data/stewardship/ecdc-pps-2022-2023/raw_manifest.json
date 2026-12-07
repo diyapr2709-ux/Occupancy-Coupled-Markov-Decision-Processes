@@ -1,0 +1,31 @@
+{
+ "source": "ECDC PPS of HAIs and antimicrobial use in European acute care hospitals 2022-2023",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "healthcare-associated-point-prevalence-survey-acute-care-hospitals-2022-2023.pdf",
+   "url": "https://www.ecdc.europa.eu/sites/default/files/documents/healthcare-associated-point-prevalence-survey-acute-care-hospitals-2022-2023.pdf",
+   "sha256": "968bd2750b9ec7396dd2f8d39b54888ec4aad65bdd062ec829f388c8596db864",
+   "bytes": 7525226
+  },
+  {
+   "file": "healthcare-associated-acute-care-hospitals-point-prevalence-survey-annex-country-summary-sheets-2022-2023.xlsx",
+   "url": "https://www.ecdc.europa.eu/sites/default/files/documents/healthcare-associated-acute-care-hospitals-point-prevalence-survey-annex-country-summary-sheets-2022-2023.xlsx",
+   "sha256": "8fa3ecda73e8b4aba5d9f401d1c8d0b1e7c623a93fda7ab32367cdf918953274",
+   "bytes": 35933009
+  }
+ ],
+ "table15_number_of_antimicrobials": {
+  "community_infection": 68195,
+  "hospital_infection": 25384,
+  "ltcf_infection": 3494,
+  "surgical_prophylaxis": 20571,
+  "medical_prophylaxis": 14084,
+  "other_indication": 2974,
+  "unknown": 3506,
+  "total": 138208
+ },
+ "table15_rows": 41,
+ "table6_rows": 434,
+ "table6_countries": 31
+}

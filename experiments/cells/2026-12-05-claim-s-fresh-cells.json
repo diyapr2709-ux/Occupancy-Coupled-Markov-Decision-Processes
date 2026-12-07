@@ -1,0 +1,1406 @@
+{
+ "schema": 1,
+ "written": "2026-12-05",
+ "purpose": "Fresh cells for the reduced Claim S diagnostic (experiments/claim_s_fresh.py): families A (per-drug comonotone sign, Theorem 6.2 of pending/2026-11-30-claim-s-proof-note.md), C (second-order sign and root in lam, section 9) and D (the lam bound of Proposition 9.4, a G2 statement, checked against the exact gap). S-X2 (M = 2, lam = 0, oppositely monotone columns) is exact and gets no cell. Fixed before any prediction was written and before any simulation; a changed cell is a new dated file.",
+ "freshness_rule": "A cell is fresh when no value of its kappa vector appears as a kappa in any seen cell and no value of its delta vector appears as a delta in any seen cell. The seen cells are every cell of every report under runs/sampling/ (all one-hot C with class-proportional p; their kappa and delta values are listed in seen_kappas and seen_deltas) and the scratch instances the 2026-11-30 adversarial review named as already seen (design cells A1, B1, B2, C1, D1 of pending/2026-11-30-claim-s-extension-design.md, whose rate sets R0, RH2, RH3, RS, RS' and RF are all added to the seen lists, and the proof note's section-12 scratch, which used the default rates). Because the kappa coordinate alone differs, every cell's (C, kappa, delta, lam, delay, p) tuple differs from every seen cell whatever its other coordinates. In addition no cell's C is one-hot, no C equals a matrix in excluded_matrices (those of the named scratch instances), and no two-drug cell uses p = (1/2, 1/2), the mix of every scratch two_drug check. tests/test_claim_s_fresh.py checks all of this against runs/sampling/ at test time.",
+ "seen_kappas": [
+  0.05,
+  0.08,
+  0.1,
+  0.2,
+  0.3,
+  0.4
+ ],
+ "seen_deltas": [
+  0.01,
+  0.02,
+  0.03,
+  0.05,
+  0.07,
+  0.1,
+  0.7
+ ],
+ "excluded_matrices": {
+  "I2": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "TD(0.25)": [
+   [
+    1.0,
+    0.25
+   ],
+   [
+    0.25,
+    1.0
+   ]
+  ],
+  "TD(0.4)": [
+   [
+    1.0,
+    0.4
+   ],
+   [
+    0.4,
+    1.0
+   ]
+  ],
+  "TD(0.5)": [
+   [
+    1.0,
+    0.5
+   ],
+   [
+    0.5,
+    1.0
+   ]
+  ],
+  "TD(0.9)": [
+   [
+    1.0,
+    0.9
+   ],
+   [
+    0.9,
+    1.0
+   ]
+  ],
+  "CM2": [
+   [
+    1,
+    1
+   ],
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "CM3": [
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    0.6,
+    0.5,
+    0.4
+   ],
+   [
+    0.3,
+    0.2,
+    0.1
+   ]
+  ],
+  "proof-note 6.3 example": [
+   [
+    1,
+    0.6,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0.3,
+    0.2,
+    0
+   ]
+  ],
+  "BM3(0.6)": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0.6,
+    1,
+    0
+   ],
+   [
+    0.6,
+    0,
+    1
+   ]
+  ],
+  "BD3(0.5)": [
+   [
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1
+   ],
+   [
+    0.5,
+    0.5,
+    0.5
+   ]
+  ],
+  "EP4(0.5)": [
+   [
+    1,
+    0.5,
+    0,
+    0
+   ],
+   [
+    0.5,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    1
+   ]
+  ]
+ },
+ "lam_rules": "low and high: lam = 0.5 and 2 times the first root of G2 in lam for the cell's (C, p, kappa, delta), rounded to 5 decimals; the predictor recomputes the root and refuses a cell off by more than 5e-5. above_bound and below_bound: lam = 1/(2 + min a) plus 0.02 or 0.05, or minus 0.2, rounded likewise; the predictor checks the side. Cells without a rule hold a fixed lam.",
+ "window_rule": "window 40000 when |G2| (or the exact lam = 0 value) is at least 3 predicted Bonferroni half-widths at 40000 quarters under the linearised noise of experiments/claim_s_fresh.py:linear_noise_sd with 100 seeds; 200000 otherwise; every D cell 200000. The predictor refuses a cell whose window breaks the rule. Burn-in is 2000 quarters for every cell.",
+ "mild_rule": "a cell is mild when every kappa_j <= 0.1; only mild cells carry an accuracy prediction (|mean gap - G2| / (|J| + |X|) inside [-0.15, 0.15]); stress cells are reported without one. The eps sweep (cells with rates scaled by 1, 1/2 and 1/4 at one C, p and lam) reports whether the relative error falls with eps, without a verdict.",
+ "seeds": "dev tier of seeds.yaml, all 100 seeds, one draw sequence per (seed, instance); no val or test seed",
+ "statistics": "per cell, the two-sided Student-t interval of the mean per-seed conditional gap at level 1 - 0.05 / n_F, n_F the family's cell count: A 8, C 25, D 6",
+ "family_counts": {
+  "A": 8,
+  "C": 25,
+  "D": 6
+ },
+ "cells": [
+  {
+   "id": "A01",
+   "family": "A",
+   "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+   "C": [
+    [
+     1.0,
+     0.7
+    ],
+    [
+     0.5,
+     0.2
+    ],
+    [
+     0.2,
+     0.1
+    ]
+   ],
+   "p": [
+    0.5,
+    0.3,
+    0.2
+   ],
+   "kappa": 0.12,
+   "delta": 0.04,
+   "lam": 0.0,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A02",
+   "family": "A",
+   "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+   "C": [
+    [
+     1.0,
+     0.7
+    ],
+    [
+     0.5,
+     0.2
+    ],
+    [
+     0.2,
+     0.1
+    ]
+   ],
+   "p": [
+    0.5,
+    0.3,
+    0.2
+   ],
+   "kappa": 0.12,
+   "delta": 0.04,
+   "lam": 0.4,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A03",
+   "family": "A",
+   "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+   "C": [
+    [
+     1.0,
+     0.7
+    ],
+    [
+     0.5,
+     0.2
+    ],
+    [
+     0.2,
+     0.1
+    ]
+   ],
+   "p": [
+    0.5,
+    0.3,
+    0.2
+   ],
+   "kappa": 0.12,
+   "delta": 0.04,
+   "lam": 0.85,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A04",
+   "family": "A",
+   "label": "CM-B: M = 3 globally comonotone, strong saturation (kappa 0.35)",
+   "C": [
+    [
+     1.0,
+     0.8,
+     0.6
+    ],
+    [
+     0.7,
+     0.4,
+     0.1
+    ],
+    [
+     0.2,
+     0.2,
+     0.05
+    ]
+   ],
+   "p": [
+    0.4,
+    0.35,
+    0.25
+   ],
+   "kappa": 0.35,
+   "delta": 0.04,
+   "lam": 0.2,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A05",
+   "family": "A",
+   "label": "CM-B: M = 3 globally comonotone, strong saturation (kappa 0.35)",
+   "C": [
+    [
+     1.0,
+     0.8,
+     0.6
+    ],
+    [
+     0.7,
+     0.4,
+     0.1
+    ],
+    [
+     0.2,
+     0.2,
+     0.05
+    ]
+   ],
+   "p": [
+    0.4,
+    0.35,
+    0.25
+   ],
+   "kappa": 0.35,
+   "delta": 0.04,
+   "lam": 0.6,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A06",
+   "family": "A",
+   "label": "CM-B: M = 3 globally comonotone, heterogeneous rates",
+   "C": [
+    [
+     1.0,
+     0.8,
+     0.6
+    ],
+    [
+     0.7,
+     0.4,
+     0.1
+    ],
+    [
+     0.2,
+     0.2,
+     0.05
+    ]
+   ],
+   "p": [
+    0.4,
+    0.35,
+    0.25
+   ],
+   "kappa": [
+    0.25,
+    0.12,
+    0.06
+   ],
+   "delta": [
+    0.04,
+    0.06,
+    0.08
+   ],
+   "lam": 0.45,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A07",
+   "family": "A",
+   "label": "CM-C: per-drug comonotone, not globally (columns 1 and 3 opposite, never in one support)",
+   "C": [
+    [
+     1.0,
+     0.5,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.4,
+     0.1,
+     0.0
+    ]
+   ],
+   "p": [
+    0.45,
+    0.35,
+    0.2
+   ],
+   "kappa": 0.15,
+   "delta": 0.06,
+   "lam": 0.0,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "A08",
+   "family": "A",
+   "label": "CM-C: per-drug comonotone, not globally (columns 1 and 3 opposite, never in one support)",
+   "C": [
+    [
+     1.0,
+     0.5,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.4,
+     0.1,
+     0.0
+    ]
+   ],
+   "p": [
+    0.45,
+    0.35,
+    0.2
+   ],
+   "kappa": 0.15,
+   "delta": 0.06,
+   "lam": 0.5,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C01",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), mild, 0.5 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.06,
+   "delta": 0.048,
+   "lam": 0.05334,
+   "delay": 1,
+   "window": 40000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C02",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), mild, 2 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.06,
+   "delta": 0.048,
+   "lam": 0.21334,
+   "delay": 1,
+   "window": 40000,
+   "lam_rule": "high"
+  },
+  {
+   "id": "C03",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), mild, lam 0.8",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.06,
+   "delta": 0.048,
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C04",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.06,
+   "delta": 0.048,
+   "lam": 0.3,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C05",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), delay 2 at 0.5 x lam_root (same G2 as delay 1)",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.06,
+   "delta": 0.048,
+   "lam": 0.05334,
+   "delay": 2,
+   "window": 40000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C06",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1/2",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.03,
+   "delta": 0.024,
+   "lam": 0.3,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C07",
+   "family": "C",
+   "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1/4",
+   "C": [
+    [
+     1.0,
+     0.35
+    ],
+    [
+     0.35,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.015,
+   "delta": 0.012,
+   "lam": 0.3,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C08",
+   "family": "C",
+   "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, 0.5 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "p": [
+    0.8,
+    0.2
+   ],
+   "kappa": [
+    0.09,
+    0.06
+   ],
+   "delta": [
+    0.04,
+    0.08
+   ],
+   "lam": 0.0841,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C09",
+   "family": "C",
+   "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, 2 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "p": [
+    0.8,
+    0.2
+   ],
+   "kappa": [
+    0.09,
+    0.06
+   ],
+   "delta": [
+    0.04,
+    0.08
+   ],
+   "lam": 0.33641,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "high"
+  },
+  {
+   "id": "C10",
+   "family": "C",
+   "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, lam 0.8",
+   "C": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "p": [
+    0.8,
+    0.2
+   ],
+   "kappa": [
+    0.09,
+    0.06
+   ],
+   "delta": [
+    0.04,
+    0.08
+   ],
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C11",
+   "family": "C",
+   "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), 0.5 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.45,
+     1.0
+    ]
+   ],
+   "p": [
+    0.55,
+    0.45
+   ],
+   "kappa": 0.35,
+   "delta": 0.04,
+   "lam": 0.02784,
+   "delay": 1,
+   "window": 40000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C12",
+   "family": "C",
+   "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), 2 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.45,
+     1.0
+    ]
+   ],
+   "p": [
+    0.55,
+    0.45
+   ],
+   "kappa": 0.35,
+   "delta": 0.04,
+   "lam": 0.11136,
+   "delay": 1,
+   "window": 40000,
+   "lam_rule": "high"
+  },
+  {
+   "id": "C13",
+   "family": "C",
+   "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), lam 0.8",
+   "C": [
+    [
+     1.0,
+     0.45
+    ],
+    [
+     0.45,
+     1.0
+    ]
+   ],
+   "p": [
+    0.55,
+    0.45
+   ],
+   "kappa": 0.35,
+   "delta": 0.04,
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C14",
+   "family": "C",
+   "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), 0.5 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.4,
+     1.0,
+     0.0
+    ],
+    [
+     0.4,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.01514,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C15",
+   "family": "C",
+   "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), 2 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.4,
+     1.0,
+     0.0
+    ],
+    [
+     0.4,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.06057,
+   "delay": 1,
+   "window": 40000,
+   "lam_rule": "high"
+  },
+  {
+   "id": "C16",
+   "family": "C",
+   "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), lam 0.8",
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.4,
+     1.0,
+     0.0
+    ],
+    [
+     0.4,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.3,
+    0.4,
+    0.3
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C17",
+   "family": "C",
+   "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), 0.5 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     0.45
+    ]
+   ],
+   "p": [
+    0.15,
+    0.2,
+    0.25,
+    0.4
+   ],
+   "kappa": 0.09,
+   "delta": 0.04,
+   "lam": 0.01355,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C18",
+   "family": "C",
+   "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), 2 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     0.45
+    ]
+   ],
+   "p": [
+    0.15,
+    0.2,
+    0.25,
+    0.4
+   ],
+   "kappa": 0.09,
+   "delta": 0.04,
+   "lam": 0.05421,
+   "delay": 1,
+   "window": 40000,
+   "lam_rule": "high"
+  },
+  {
+   "id": "C19",
+   "family": "C",
+   "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), lam 0.8",
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.45,
+     0.45,
+     0.45
+    ]
+   ],
+   "p": [
+    0.15,
+    0.2,
+    0.25,
+    0.4
+   ],
+   "kappa": 0.09,
+   "delta": 0.04,
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C20",
+   "family": "C",
+   "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+   "C": [
+    [
+     1.0,
+     0.3,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.15,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C21",
+   "family": "C",
+   "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+   "C": [
+    [
+     1.0,
+     0.3,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.4,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C22",
+   "family": "C",
+   "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+   "C": [
+    [
+     1.0,
+     0.3,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "C23",
+   "family": "C",
+   "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, 0.5 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.3,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.45,
+    0.45,
+    0.05,
+    0.05
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.01889,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "low"
+  },
+  {
+   "id": "C24",
+   "family": "C",
+   "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, 2 x lam_root",
+   "C": [
+    [
+     1.0,
+     0.3,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.45,
+    0.45,
+    0.05,
+    0.05
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.07555,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "high"
+  },
+  {
+   "id": "C25",
+   "family": "C",
+   "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, lam 0.8",
+   "C": [
+    [
+     1.0,
+     0.3,
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "p": [
+    0.45,
+    0.45,
+    0.05,
+    0.05
+   ],
+   "kappa": 0.09,
+   "delta": 0.06,
+   "lam": 0.8,
+   "delay": 1,
+   "window": 40000
+  },
+  {
+   "id": "D01",
+   "family": "D",
+   "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound + 0.02",
+   "C": [
+    [
+     1.0,
+     0.85
+    ],
+    [
+     0.85,
+     1.0
+    ]
+   ],
+   "p": [
+    0.55,
+    0.45
+   ],
+   "kappa": 0.25,
+   "delta": 0.72,
+   "lam": 0.50855,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "above_bound"
+  },
+  {
+   "id": "D02",
+   "family": "D",
+   "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound + 0.05",
+   "C": [
+    [
+     1.0,
+     0.85
+    ],
+    [
+     0.85,
+     1.0
+    ]
+   ],
+   "p": [
+    0.55,
+    0.45
+   ],
+   "kappa": 0.25,
+   "delta": 0.72,
+   "lam": 0.53855,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "above_bound"
+  },
+  {
+   "id": "D03",
+   "family": "D",
+   "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound - 0.2",
+   "C": [
+    [
+     1.0,
+     0.85
+    ],
+    [
+     0.85,
+     1.0
+    ]
+   ],
+   "p": [
+    0.55,
+    0.45
+   ],
+   "kappa": 0.25,
+   "delta": 0.72,
+   "lam": 0.28855,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "below_bound"
+  },
+  {
+   "id": "D04",
+   "family": "D",
+   "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound + 0.02",
+   "C": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.25,
+   "delta": 0.72,
+   "lam": 0.50309,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "above_bound"
+  },
+  {
+   "id": "D05",
+   "family": "D",
+   "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound + 0.05",
+   "C": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.25,
+   "delta": 0.72,
+   "lam": 0.53309,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "above_bound"
+  },
+  {
+   "id": "D06",
+   "family": "D",
+   "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound - 0.2",
+   "C": [
+    [
+     1.0,
+     0.6
+    ],
+    [
+     0.6,
+     1.0
+    ]
+   ],
+   "p": [
+    0.6,
+    0.4
+   ],
+   "kappa": 0.25,
+   "delta": 0.72,
+   "lam": 0.28309,
+   "delay": 1,
+   "window": 200000,
+   "lam_rule": "below_bound"
+  }
+ ]
+}

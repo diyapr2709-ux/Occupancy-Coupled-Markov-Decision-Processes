@@ -1,0 +1,8 @@
+antibiotic_class,cycling,mixing,p_value
+Carbapenems,21.98,19.25,0.07
+3rd/4th generation cephalosporins,14.48,17.18,0.84
+Broad-spectrum penicillins w/ betalactamase-inhibitor,13.89,13.11,0.15
+Piperacillin-tazobactam,9.61,9.45,0.17
+Fluoroquinolones,9.06,10.37,0.89
+Aminoglycosides,2.55,2.50,0.15
+Cotrimoxazole,1.77,2.67,0.53

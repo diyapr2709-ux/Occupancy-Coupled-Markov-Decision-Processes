@@ -1,10 +1,12 @@
 "use strict";
 /* OC-MDP Lab front end. Hash-routed tabs; every number shown comes from the JSON API, and charts are SVG drawn here. */
 
-// Series hues in fixed order, validated against the page surface #ecd8cc with the dataviz palette validator.
-const PALETTE = ["#1f7a4d", "#7a5aa0", "#b0601c", "#2563b8", "#b8354f", "#00879f", "#7d6a00", "#a33a9c"];
-const SURFACE = "#ecd8cc";
-const NEUTRAL = "#aeabc0";
+// Series hues in fixed order, validated against the card surface #ffffff and the page #f4f8fd with the dataviz palette validator.
+const PALETTE = ["#1f7a4d", "#2563b8", "#b0601c", "#7a5aa0", "#b8354f", "#00879f", "#7d6a00", "#a33a9c"];
+const SURFACE = "#ffffff";
+const NEUTRAL = "#c9dcf4";
+// Ordered green ramp (validated, light to dark) for quantities with an order, and the diverging classes for differences.
+const RAMP = ["#7db08f", "#5f9a74", "#44845c", "#2d6e47", "#1c5a37", "#0f4528"];
 const SVGNS = "http://www.w3.org/2000/svg";
 
 /* ------------------------------------------------------------------ DOM helpers */
@@ -54,6 +56,32 @@ function fmtSigned(value, digits = 4) {
   if (value == null || !Number.isFinite(value)) return "not measured";
   return (value < 0 ? "−" : "+") + Math.abs(value).toFixed(digits);
 }
+/* A paired difference in failure (lower is better): green when the interval lies below zero, warm when above, neutral when it includes zero. */
+function deltaClass(mean, lo, hi) {
+  if (![mean, lo, hi].every(Number.isFinite) || (lo <= 0 && hi >= 0)) return "neutral";
+  const strong = Math.abs(mean) >= 0.02;
+  return mean < 0 ? (strong ? "better-2" : "better-1") : (strong ? "worse-2" : "worse-1");
+}
+function points(value, digits = null) {
+  if (value == null || !Number.isFinite(value)) return "not measured";
+  const v = Math.abs(value * 100);
+  return `${value < 0 ? "−" : "+"}${v.toFixed(digits ?? (v > 0 && v < 0.1 ? 3 : 2))}`;
+}
+function deltaChip(mean, lo, hi) {
+  return el("span", { class: `delta ${deltaClass(mean, lo, hi)}`, text: points(mean) });
+}
+function divergingKey(node) {
+  clear(node);
+  for (const [cls, text] of [["better-2", "lower failure, interval excludes 0"], ["neutral", "interval includes 0"], ["worse-2", "higher failure, interval excludes 0"]]) {
+    node.append(el("span", { class: "legend-item" }, el("span", { class: `delta ${cls}`, style: "min-width:18px;height:12px;padding:0", text: "" }), text));
+  }
+}
+function when(seconds) {
+  if (!Number.isFinite(seconds)) return "";
+  const d = new Date(seconds * 1000);
+  return `${d.toLocaleDateString(undefined, { month: "short", day: "numeric" })} ${d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" })}`;
+}
+
 function levelText(level) {
   return `${+(level * 100).toFixed(1)}%`;
 }
@@ -444,7 +472,7 @@ function scatter(container, cfg) {
     const corners = [[t.lo, (1 - m) * t.lo], [t.hi, (1 - m) * t.hi], [t.hi, (1 + m) * t.hi], [t.lo, (1 + m) * t.lo]];
     svgEl("polygon", { points: corners.map(([a, b]) => `${x(a)},${y(b)}`).join(" "), fill: NEUTRAL, opacity: 0.4 }, g);
   }
-  svgEl("line", { x1: x(t.lo), y1: y(t.lo), x2: x(t.hi), y2: y(t.hi), stroke: "#282c3b", "stroke-width": 1.25 }, g);
+  svgEl("line", { x1: x(t.lo), y1: y(t.lo), x2: x(t.hi), y2: y(t.hi), stroke: "#1d2433", "stroke-width": 1.25 }, g);
   for (const p of cfg.points) {
     svgEl("circle", { cx: x(p.x), cy: y(p.y), r: 4.5, fill: PALETTE[0], stroke: SURFACE, "stroke-width": 2 }, F.svg);
   }
@@ -497,6 +525,55 @@ function route() {
   if (currentTab === "sim") Sim.show();
   if (currentTab === "board") Board.show();
   if (currentTab === "caps") Caps.show();
+}
+
+/* ------------------------------------------------------------------ plain-language counterfactuals */
+
+/* The "what if" in everyday words, from the changed parameter and its value against the current one. */
+function whatIf(r) {
+  const up = r.value > r.baseline_value;
+  switch (r.parameter) {
+    case "lam": return up ? "If past prescribing were remembered longer" : "If past prescribing were forgotten faster";
+    case "delay": return r.value === 0 ? "If prescribing affected resistance straight away" : "If prescribing took one more quarter to show";
+    case "kappa": return up ? "If resistance built up twice as fast" : "If resistance built up half as fast";
+    case "delta": return up ? "If resistance faded faster" : "If resistance faded more slowly";
+    case "rho": return r.value === 0 ? "If the drugs did not share resistance" : "If the drugs shared resistance strongly";
+    case "resistance_noise": return r.value === 0 ? "Without random swings in resistance" : "With random swings in resistance";
+    default: return `If ${r.short}`;
+  }
+}
+
+/* The outcome in everyday words: direction and size when the interval excludes zero, otherwise no clear change. */
+function outcome(diff) {
+  if (diff.mean === 0 && diff.lo === 0 && diff.hi === 0) return { text: "nothing would change", tone: "neutral" };
+  const size = Math.abs(diff.mean * 100);
+  const amount = size < 0.1 ? size.toFixed(2) : size.toFixed(1);
+  if (diff.lo > 0) return { text: `failure would rise by ${amount} points: clearly worse`, tone: "worse" };
+  if (diff.hi < 0) return { text: `failure would drop by ${amount} points: clearly better`, tone: "better" };
+  return { text: "no clear change: these seeds cannot tell the difference", tone: "neutral" };
+}
+
+/* One spoken summary per policy: the biggest clear lever, and the settings that make no clear difference. */
+function spokenSummary(label, rows) {
+  const clear = rows.filter((r) => r.available && (r.diff.lo > 0 || r.diff.hi < 0))
+    .sort((a, b) => Math.abs(b.diff.mean) - Math.abs(a.diff.mean));
+  const unclear = rows.filter((r) => r.available && !(r.diff.lo > 0 || r.diff.hi < 0));
+  const parts = [];
+  if (clear.length) {
+    const top = clear[0];
+    parts.push(`For ${label}, the biggest lever: ${whatIf(top).toLowerCase()}, ${outcome(top.diff).text.split(":")[0]}.`);
+    const helps = clear.filter((r) => r.diff.mean < 0 && r !== top).map((r) => whatIf(r).replace(/^If /, "").replace(/^Without /, "without "));
+    if (helps.length) parts.push(`It would also improve ${helps.length === 1 ? "if" : "if, for example,"} ${helps[0].charAt(0).toLowerCase() + helps[0].slice(1)}.`);
+  } else {
+    parts.push(`For ${label}, none of the changes makes a clear difference on these seeds.`);
+  }
+  if (unclear.length) {
+    const names = { lam: "the memory of past prescribing", delay: "the delay", kappa: "how fast resistance builds", delta: "how fast resistance fades",
+      rho: "shared resistance", resistance_noise: "random swings" };
+    const list = [...new Set(unclear.map((r) => names[r.parameter] || r.label))];
+    parts.push(`No clear effect from ${list.join(", ")}.`);
+  }
+  return parts.join(" ");
 }
 
 /* ================================================================== Simulator */
@@ -763,7 +840,12 @@ const Sim = {
       const colors = {};
       [...keys].sort((a, b) => order.indexOf(a) - order.indexOf(b)).forEach((key, i) => { colors[key] = PALETTE[i % PALETTE.length]; });
       this.run = { plan: payload, results: {}, status: Object.fromEntries(keys.map((k) => [k, "queued"])), colors, done: false,
-        focus: keys[0], quarter: payload.params.horizon_quarters };
+        focus: keys[0], whyFocus: keys[0], interpFocus: null, quarter: payload.params.horizon_quarters, summary: null, cf: {}, interp: {}, interpNote: null,
+        workerOrder: [...payload.policies.map((p) => ({ key: p.key, label: p.label })), { key: "counterfactual", label: "Counterfactuals" }, { key: "interpretability", label: "Interpretability" }],
+        workers: Object.fromEntries([...keys, "counterfactual", "interpretability"].map((k) => [k, { status: "queued" }])) };
+      if (this.workerTimer) clearInterval(this.workerTimer);
+      this.workerTimer = setInterval(() => this.renderWorkers(), 500);
+      byId("summary-strip").hidden = true;
       byId("sim-empty").hidden = true;
       byId("sim-results").hidden = true;
       byId("playback").hidden = true;
@@ -774,13 +856,39 @@ const Sim = {
       this.renderCards();
     } else if (event === "running") {
       this.run.status[payload.key] = "running";
+      this.run.workers[payload.key] = { status: "running", started: performance.now() };
       this.renderCards();
+      this.renderWorkers();
     } else if (event === "result") {
       this.run.results[payload.key] = payload;
       this.run.status[payload.key] = "done";
+      this.run.workers[payload.key] = { status: "done", seconds: payload.seconds };
       byId("sim-results").hidden = false;
       this.renderAll();
+    } else if (event === "summary") {
+      this.run.summary = payload;
+      this.renderSummaryStrip();
+      this.renderPairs();
+      this.renderSummary();
+      this.renderFailure();
+    } else if (event === "worker") {
+      const w = this.run.workers[payload.key] || {};
+      this.run.workers[payload.key] = { ...w, ...payload, started: payload.status === "running" ? performance.now() : w.started };
+      this.renderWorkers();
+      if (payload.key === "counterfactual" && payload.status !== "running") this.renderWhy();
+    } else if (event === "counterfactual") {
+      this.run.cf[payload.key] = payload;
+      this.renderWhy();
+    } else if (event === "interpretability") {
+      if (payload.key == null) this.run.interpNote = payload.note;
+      else {
+        this.run.interp[payload.key] = payload;
+        if (!this.run.interpFocus) this.run.interpFocus = payload.key;
+      }
+      this.renderInterp();
     } else if (event === "done") {
+      if (this.workerTimer) clearInterval(this.workerTimer);
+      this.workerTimer = null;
       this.run.done = true;
       this.run.seconds = payload.seconds;
       const scrubber = byId("scrubber");
@@ -809,6 +917,196 @@ const Sim = {
     this.renderFailure();
     this.renderFocus();
     this.renderSummary();
+    this.renderWorkers();
+    this.renderSummaryStrip();
+    this.renderPairs();
+    this.renderWhy();
+    this.renderInterp();
+  },
+
+  renderWorkers() {
+    const run = this.run;
+    if (!run) return;
+    const root = byId("workers");
+    root.hidden = false;
+    clear(root);
+    root.append(el("span", { class: "workers-label", text: "Workers" }));
+    for (const w of run.workerOrder) {
+      const state = run.workers[w.key] || { status: "queued" };
+      const status = state.status;
+      const time = status === "done" && Number.isFinite(state.seconds) ? `${state.seconds.toFixed(1)} s`
+        : status === "running" && state.started ? `${((performance.now() - state.started) / 1000).toFixed(1)} s` : status;
+      root.append(el("span", { class: `worker ${status}`, title: `${w.label}: ${status}` },
+        el("span", { class: "dot" }), el("span", { text: w.label }), el("span", { class: "t", text: time })));
+    }
+  },
+
+  renderSummaryStrip() {
+    const run = this.run;
+    const strip = byId("summary-strip");
+    if (!run || !run.summary || !run.summary.ranking.length) { strip.hidden = true; return; }
+    const best = run.summary.ranking[0];
+    const leaders = best.filter((r) => r.rank === 1);
+    const separated = run.summary.pairs.filter((p) => p.separated).length;
+    clear(strip);
+    const item = (k, v) => el("div", { class: "item" }, el("span", { class: "k", text: k }), el("span", { class: "v", text: v }));
+    strip.append(
+      item(leaders.length > 1 ? "Lowest failure (tied)" : "Lowest failure", `${leaders.map((r) => r.label).join(", ")} · ${(leaders[0].mean * 100).toFixed(2)}%`),
+      item("Paired seeds", String(run.summary.n)),
+      item("Reference", this.label(run.plan.reference)),
+      item("Pairs separated", `${separated} of ${run.summary.pairs.length}`));
+    strip.hidden = false;
+  },
+
+  renderPairs() {
+    const run = this.run;
+    if (!run || !run.summary) return;
+    const s = run.summary;
+    byId("pairs-sentence").textContent = s.sentence;
+    byId("pairs-title").textContent = s.findings && s.findings.summary ? s.findings.summary : "Baseline comparisons";
+    const ranking = byId("ranking");
+    clear(ranking);
+    s.ranking.forEach((group) => {
+      ranking.append(el("div", { class: "rank-group" },
+        group.map((r, i) => el("span", { class: "rank-item" },
+          i === 0 || group[i - 1].rank !== r.rank ? el("span", { class: "rank-no", text: `#${r.rank}` }) : null,
+          el("span", { class: "key-rect", style: `background:${run.colors[r.key]};margin:0 4px -1px 2px` }),
+          `${r.label} ${(r.mean * 100).toFixed(2)}%`, r.tied ? el("span", { class: "tie", text: " (tied)" }) : null))));
+    });
+    const columns = [{ key: "pair", label: "Pair (A − B)" }, { key: "d", label: "A − B, points", num: true }, { key: "ci", label: "95% interval, points", num: true },
+      { key: "sep", label: "Separated?" }, { key: "why", label: "Reading" }];
+    // the API gives both orientations of every pair; show each pair once, in the run's policy order
+    const order = run.plan.policies.map((p) => p.key);
+    const rows = s.pairs.filter((p) => order.indexOf(p.a) < order.indexOf(p.b)).map((p) => ({
+      pair: el("span", {}, swatch(run.colors[p.a], p.a_label, "rect"), " − ", swatch(run.colors[p.b], p.b_label, "rect")),
+      d: deltaChip(p.mean, p.lo, p.hi),
+      ci: `[${points(p.lo)}, ${points(p.hi)}]`,
+      sep: el("span", { class: p.separated ? "sep-yes" : "sep-no", text: p.separated ? "yes" : "no" }),
+      why: el("span", { class: "why", text: p.sentence }),
+    }));
+    const holder = byId("pairs-table");
+    clear(holder);
+    holder.append(table(columns, rows));
+  },
+
+  renderWhy() {
+    const run = this.run;
+    if (!run) return;
+    const keys = this.doneKeys();
+    if (!keys.length) return;
+    if (!keys.includes(run.whyFocus)) run.whyFocus = keys[0];
+    const select = byId("why-policy");
+    clear(select);
+    for (const key of keys) select.append(el("option", { value: key, selected: key === run.whyFocus }, this.label(key)));
+    select.onchange = (e) => { run.whyFocus = e.target.value; this.renderWhy(); };
+    const result = run.results[run.whyFocus];
+    byId("why-sentence").textContent = result.sentence || "";
+    const a = result.attribution;
+    byId("attr-title").textContent = a && a.finding ? a.finding : "What carries the failure";
+    byId("attr-sentence").textContent = a ? a.sentence : "not measured";
+    if (a) {
+      const rows = a.contributions.map((c) => ({ label: `Mechanism ${c.mechanism + 1}`, value: c.mean * 100, lo: c.lo * 100, hi: c.hi * 100, color: RAMP[3],
+        tip: { title: `Mechanism ${c.mechanism + 1}, quarter ${a.quarter}`, rows: [{ value: `${(c.mean * 100).toFixed(2)} points [${(c.lo * 100).toFixed(2)}, ${(c.hi * 100).toFixed(2)}]`, label: "failure drop if reset, 95% CI" }],
+          notes: `over ${c.n} seeds; exact, from ocmdp.core.selection.failure_probability` } }))
+        .sort((x, y) => y.value - x.value);
+      barChart(byId("chart-attribution"), { rows, xTitle: "Drop in final-quarter failure if the mechanism were reset (points)", format: (v) => v.toFixed(2),
+        ariaLabel: "Failure carried by each mechanism" });
+    }
+    const d = result.diversity;
+    const boxes = byId("diversity-boxes");
+    clear(boxes);
+    if (d) {
+      const stat = (label, x, max) => el("div", { class: "stat" }, el("div", { class: "stat-label", text: label }),
+        el("div", { class: "stat-value", text: `${fmt(x.mean, 2)} nats` }),
+        el("div", { class: "stat-ci", text: `95% ${fmtInterval(x.lo, x.hi, 2)}${max != null ? ` · max ${fmt(max, 2)}` : ""}` }));
+      boxes.append(stat("Entropy over drugs given", d.drug, d.drug_max), stat("Entropy over classes given", d.class, d.class_max),
+        stat("Occupancy entropy, drugs", d.occupancy, d.drug_max), stat("Occupancy entropy, classes", d.occupancy_class, d.class_max));
+    }
+    byId("diversity-sentence").textContent = d ? d.sentence : "not measured";
+    divergingKey(byId("cf-key"));
+    const cf = run.cf[run.whyFocus];
+    const holder = byId("cf-table");
+    clear(holder);
+    const cfWorker = run.workers.counterfactual || {};
+    if (!cf) {
+      byId("cf-title").textContent = "What would change it";
+      holder.append(el("p", { class: "muted", text: cfWorker.status === "done" ? "No counterfactuals for this policy in this run." : "Counterfactuals are running…" }));
+      return;
+    }
+    byId("cf-title").textContent = cf.finding || "What would change it";
+    if (cf.skipped) {
+      holder.append(el("p", { class: "muted", text: `Skipped: the estimated ${fmt(cf.estimate_s, 1)} s exceeds the panel's time cap for this policy.` }));
+      return;
+    }
+    holder.append(el("p", { class: "explain good spoken", text: spokenSummary(cf.label, cf.rows) }));
+    const columns = [{ key: "change", label: "What if…" }, { key: "say", label: "In plain words" }, { key: "d", label: "Change, points", num: true },
+      { key: "efr", label: "Expected failure", num: true }];
+    const rows = cf.rows.map((r) => {
+      const o = r.available ? outcome(r.diff) : null;
+      return {
+        change: el("span", {}, el("strong", { text: whatIf(r) }), el("span", { class: "why", text: r.short })),
+        say: r.available
+          ? el("span", {}, el("span", { class: `say ${o.tone}`, text: `${o.text.charAt(0).toUpperCase()}${o.text.slice(1)}.` }),
+            el("details", { class: "detail" }, el("summary", { text: "details" }), el("span", { class: "why", text: r.sentence })))
+          : el("span", { class: "why", text: r.sentence }),
+        d: r.available ? el("span", {}, deltaChip(r.diff.mean, r.diff.lo, r.diff.hi), el("span", { class: "ci", text: `[${points(r.diff.lo)}, ${points(r.diff.hi)}]` })) : "—",
+        efr: r.available ? valueCell(r.expected_failure_rate.mean, r.expected_failure_rate.lo, r.expected_failure_rate.hi) : "not measured",
+      };
+    });
+    holder.append(table(columns, rows));
+    holder.append(el("p", { class: "provenance-line", text: `Now: ${fmt(cf.base.mean)} ${fmtInterval(cf.base.lo, cf.base.hi)} over ${cf.base.n} seeds; each row re-runs this policy on the same seeds with one setting changed (${fmt(cf.seconds, 1)} s).` }));
+  },
+
+  renderInterp() {
+    const run = this.run;
+    if (!run) return;
+    const body = byId("interp-body");
+    const keys = Object.keys(run.interp);
+    const wrap = byId("interp-select-wrap");
+    clear(body);
+    if (!keys.length) {
+      wrap.hidden = true;
+      const w = run.workers.interpretability || {};
+      body.append(el("p", { class: "muted", text: run.interpNote || (w.status === "running" ? "Interpreting the learned agents…" : "Interpretability runs after the counterfactuals.") }));
+      return;
+    }
+    wrap.hidden = false;
+    if (!keys.includes(run.interpFocus)) run.interpFocus = keys[0];
+    const select = byId("interp-policy");
+    clear(select);
+    for (const key of keys) select.append(el("option", { value: key, selected: key === run.interpFocus }, run.interp[key].label));
+    select.onchange = (e) => { run.interpFocus = e.target.value; this.renderInterp(); };
+    const it = run.interp[run.interpFocus];
+    byId("interp-title").textContent = it.sensitivity && it.sensitivity.finding ? it.sensitivity.finding : "Inside the learned agent";
+    const left = el("div", {}, el("h4", { text: "Which inputs move the policy" }), el("div", { class: "chart" }), el("p", { class: "explain small", text: it.sensitivity.sentence }));
+    const right = el("div", {}, el("h4", { text: it.over_time.finding || "Class masses over time" }), el("div", { class: "chart" }), el("div", { class: "chart" }),
+      el("p", { class: "explain small", text: it.over_time.sentence }));
+    body.append(el("div", { class: "two-up" }, left, right));
+    const blocks = it.sensitivity.blocks.map((b, i) => ({ label: `${b.label} (${b.size} inputs)`, value: b.mean_abs_gradient, color: RAMP[5 - Math.min(5, i)],
+      tip: { title: b.label, rows: [{ value: fmt(b.mean_abs_gradient, 4), label: "mean |∂π/∂o| per input" }], notes: `over ${it.sensitivity.states} sampled states` } }))
+      .sort((x, y) => y.value - x.value);
+    barChart(left.querySelector(".chart"), { rows: blocks, xTitle: "mean |∂π/∂o| per input", format: (v) => fmt(v, 3), ariaLabel: "Policy sensitivity by observation block" });
+    const ot = it.over_time;
+    const classes = run.plan.classes;
+    const layers = classes.map((c, k) => ({ label: c.label, short: `Class ${k + 1}`, color: PALETTE[k % PALETTE.length], values: ot.class_mass_mean.map((row) => row[k]) }));
+    const charts = right.querySelectorAll(".chart");
+    stackedArea(charts[0], { x: ot.quarters, layers, height: 200, xTitle: "Quarter", yTitle: "Policy mass", ariaLabel: "Policy class masses per quarter",
+      tooltip: (i) => ({ title: `Quarter ${ot.quarters[i]}`, rows: layers.map((l) => ({ color: l.color, kind: "rect", value: fmt(l.values[i], 3), label: l.label })) }) });
+    lineChart(charts[1], { series: [{ key: "h", label: "Class entropy", color: RAMP[3],
+      points: ot.quarters.map((q, i) => ({ x: q, y: ot.class_entropy[i], lo: ot.class_entropy_lo[i], hi: ot.class_entropy_hi[i] })) }],
+      bands: true, height: 170, yMin: 0, yMax: ot.class_max, xTitle: "Quarter", yTitle: "Class entropy (nats)", valueFormat: (v) => fmt(v, 3),
+      tooltipTitle: (x) => `Quarter ${x} · mean [95% CI]`, ariaLabel: "Policy class entropy per quarter" });
+    const local = it.local;
+    if (local) {
+      body.append(el("h4", { class: "section-gap", text: local.finding || "Local counterfactual on the state" }));
+      const columns = [{ key: "m", label: "Raise resistance of" }, { key: "top", label: "Top class now" }, { key: "before", label: "Its probability now", num: true },
+        { key: "after", label: "After +" + local.bump, num: true }, { key: "d", label: "Change, points", num: true }, { key: "flip", label: "Top class changes", num: true }];
+      body.append(el("div", { class: "table-wrap" }, table(columns, local.rows.map((r) => ({
+        m: `Mechanism ${r.mechanism + 1}`, top: r.top_class_before, before: fmt(r.top_probability_before, 3), after: fmt(r.top_probability_after, 3),
+        d: el("span", { class: "delta neutral", text: `${points(r.change.mean)} [${points(r.change.lo)}, ${points(r.change.hi)}]` }),
+        flip: `${r.top_class_changes} of ${r.n} seeds` })))));
+      body.append(el("p", { class: "explain small", text: local.sentence }));
+    }
   },
 
   renderCards() {
@@ -829,6 +1127,7 @@ const Sim = {
         body.push(el("div", { class: "meta", text: result.paired
           ? `vs ${this.label(result.paired.reference)}: ${fmtSigned(result.paired.mean)} ${fmtInterval(result.paired.lo, result.paired.hi)}`
           : "reference for paired differences" }));
+        if (result.sentence) body.push(el("div", { class: "card-why", text: result.sentence }));
         if (run.done && run.quarter < Q && run.quarter >= 1) {
           const b = result.bands.failure;
           const i = run.quarter - 1;
@@ -856,6 +1155,7 @@ const Sim = {
         points: b.mean.map((m, i) => ({ x: i + 1, y: m, lo: b.lo[i], hi: b.hi[i] })) };
     });
     legend(byId("legend-failure"), series);
+    byId("failure-title").textContent = run.summary && run.summary.findings && run.summary.findings.failure ? run.summary.findings.failure : "Expected failure per quarter";
     const Q = run.plan.params.horizon_quarters;
     lineChart(byId("chart-failure"), {
       series, bands: true, directLabels: true, height: 300, xDomain: [1, Q], yMin: 0, yMax: 1, upto: run.done ? run.quarter : null,
@@ -889,6 +1189,8 @@ const Sim = {
     const xs = Array.from({ length: Q + 1 }, (_, i) => i);
     const upto = run.done ? run.quarter : null;
     const cursor = run.done && run.quarter < Q ? run.quarter : null;
+    byId("resistance-title").textContent = result.findings && result.findings.resistance ? result.findings.resistance : "Resistance per mechanism";
+    byId("occupancy-title").textContent = result.findings && result.findings.occupancy ? result.findings.occupancy : "Occupancy by drug class";
     const r = result.bands.resistance;
     const mech = Array.from({ length: M }, (_, m) => ({
       key: `m${m}`, label: `Mechanism ${m + 1}`, color: PALETTE[m % PALETTE.length],
@@ -942,6 +1244,8 @@ const Sim = {
       return { key, label: this.label(key), value: e.mean, lo: e.lo, hi: e.hi, color: run.colors[key],
         tip: { title: this.label(key), rows: tipRows, notes: r.name !== r.label ? `policy ${r.name}` : null } };
     }).sort((a, b) => a.value - b.value);
+    byId("summary-sentence").textContent = run.summary ? run.summary.sentence : "";
+    byId("summary-title").textContent = run.summary && run.summary.findings && run.summary.findings.summary ? run.summary.findings.summary : "Summary";
     barChart(byId("chart-summary"), { rows, xTitle: "Expected failure rate", ariaLabel: "Mean expected failure rate by policy" });
     const columns = [
       { key: "policy", label: "Policy" }, { key: "mean", label: "Mean", num: true }, { key: "ci", label: "95% CI", num: true },
@@ -1006,6 +1310,8 @@ const Board = {
   timer: null,
   ticker: null,
   receivedAt: 0,
+  previous: {},
+  filter: "all",
 
   show() {
     this.load();
@@ -1015,7 +1321,9 @@ const Board = {
 
   async load() {
     try {
-      this.data = await getJSON("/api/board");
+      const data = await getJSON("/api/board");
+      this.previous = this.data ? Object.fromEntries(this.data.agents.map((a) => [a.key, a.state])) : {};
+      this.data = data;
       this.receivedAt = Date.now() / 1000;
       showMessage("board-message", "");
       this.render();
@@ -1027,45 +1335,66 @@ const Board = {
   render() {
     const data = this.data;
     byId("board-updated").textContent = `Updated ${new Date(data.generated_at * 1000).toLocaleTimeString()}`;
+    this.renderAgents();
     const root = byId("board");
     clear(root);
-    const all = data.epics.flatMap((e) => e.tickets);
-    root.append(el("div", { class: "board-columns", "aria-hidden": "true" },
-      data.columns.map((c) => el("div", { class: "column-head" }, el("span", { text: c }), el("span", { text: String(all.filter((t) => t.column === c).length) })))));
+    const names = data.columns.map((c) => c.name);
+    root.append(el("div", { class: "board-columns" },
+      data.columns.map((c) => el("div", { class: "column-head", title: c.sentence },
+        el("span", {}, c.name, el("span", { class: "col-why", text: c.sentence })), el("span", { text: String(c.count) })))));
     for (const epic of data.epics) {
-      const lane = el("section", { class: "lane", "aria-label": epic.title },
-        el("div", { class: "lane-head" }, el("h3", { text: epic.title }), el("span", { class: "muted", text: `${epic.tickets.length} ticket${epic.tickets.length === 1 ? "" : "s"}` })));
+      const empty = !epic.tickets.length;
+      const lane = el("section", { class: `lane${empty ? " collapsed" : ""}`, "aria-label": epic.title },
+        el("div", { class: "lane-head" }, el("h3", { text: epic.title }),
+          el("span", { class: "muted", text: empty ? "no tickets" : `${epic.tickets.length} ticket${epic.tickets.length === 1 ? "" : "s"}` })));
       const grid = el("div", { class: "lane-grid" });
-      for (const column of data.columns) {
+      for (const column of names) {
         const tickets = epic.tickets.filter((t) => t.column === column);
         grid.append(el("div", { class: "lane-cell", "aria-label": `${epic.title}, ${column}` },
           el("span", { class: "cell-name", text: column }),
-          tickets.length ? tickets.map((t) => this.ticket(t, data.stages)) : el("span", { class: "cell-empty", text: "Nothing here" })));
+          tickets.length ? tickets.map((t) => this.ticket(t, data.stages)) : el("span", { class: "cell-empty", text: "—" })));
       }
       lane.append(grid);
       root.append(lane);
     }
     this.renderCluster();
-    this.renderActivity();
+    this.renderTimeline();
+  },
+
+  renderAgents() {
+    const root = byId("agents");
+    clear(root);
+    const live = (state) => /running|scored|audited|live|serving/i.test(state) && !/not running/i.test(state);
+    for (const a of this.data.agents) {
+      const changed = this.previous[a.key] != null && this.previous[a.key] !== a.state;
+      const cls = live(a.state) ? "on" : /idle|waiting|unavailable/i.test(a.state) ? "info" : "";
+      root.append(el("article", { class: `actor${live(a.state) ? " live" : ""}${changed ? " changed" : ""}` },
+        el("div", { class: "actor-top" }, el("span", { class: "actor-role", text: a.role }), el("span", { class: `state ${cls}`, text: a.state })),
+        a.does ? el("div", { class: "actor-does", text: a.does }) : null,
+        el("div", { class: "actor-work", text: a.work }),
+        a.last_change && Number.isFinite(a.last_change.time)
+          ? el("div", { class: "actor-when", text: `last change ${when(a.last_change.time)} · ${a.last_change.basis}` }) : null));
+    }
   },
 
   ticket(t, stages) {
-    const names = { written: "written", committed: "committed", approved: "approved", launched: "launched", report: "report", scored: "scored" };
-    const pills = stages.map((s) => el("span", { class: `pill${t.stages[s] ? " on" : ""}`, title: `${names[s]}: ${t.stages[s] ? "yes" : "no"}`,
-      text: `${t.stages[s] ? "✓ " : ""}${names[s]}` }));
     const initial = { owner: "O", cluster: "C", scorer: "S" }[t.assignee] || "?";
     const top = el("div", { class: "ticket-top" }, el("span", { class: "ticket-key", text: t.key }),
       el("span", { class: `assignee ${t.assignee}` }, el("span", { class: "avatar", text: initial }), t.assignee));
+    const reached = t.progress ? t.progress.reached : stages.filter((st) => t.stages[st]).length;
+    const bar = el("div", { class: "progress", "aria-label": `${reached} of ${stages.length} stages` },
+      stages.map((st, i) => el("span", { class: i < reached ? `s${i + 1}` : "", title: `${st}: ${t.stages[st] ? "yes" : "no"}` })));
     const card = t.superseded_by
-      ? el("article", { class: "ticket compact", tabindex: 0 }, top, el("div", { class: "slug", text: t.slug }),
+      ? el("article", { class: "ticket compact", tabindex: 0 }, top, el("div", { class: "slug", text: t.slug }), bar,
         el("div", { class: "pills" }, el("span", { class: "pill superseded", text: `superseded by ${t.superseded_by.replace(/^\d{4}-\d{2}-\d{2}-/, "")}` })))
       : el("article", { class: "ticket", tabindex: 0 }, top,
         el("div", { class: "ticket-title", text: t.title }),
-        el("div", { class: "slug", text: t.slug }),
-        el("div", { class: "pills" }, pills));
+        el("div", { class: "slug", text: t.slug }), bar,
+        t.progress ? el("div", { class: "progress-text", text: t.progress.sentence }) : null);
     attachTip(card, () => ({
       title: `${t.key} · ${t.file}`,
-      rows: [{ value: t.column, label: "column" }, { value: t.assignee, label: "waiting on" }],
+      rows: [{ value: t.column, label: "column" }, { value: t.assignee, label: "waiting on" },
+        ...stages.map((st) => ({ value: t.stages[st] ? "yes" : "no", label: st }))],
       notes: [
         t.superseded_by ? `superseded by ${t.superseded_by}` : null,
         t.reports.length ? `report present: ${t.reports.map((r) => `${r.path}${r.tier ? ` (${r.tier} tier)` : ""}`).join(", ")}` : null,
@@ -1079,15 +1408,14 @@ const Board = {
     const cluster = this.data.cluster;
     const root = byId("cluster");
     clear(root);
-    const fetched = new Date(cluster.fetched_at * 1000).toLocaleTimeString();
-    byId("cluster-sub").textContent = `This project's jobs on ${cluster.host}, names starting test- or launcher-check-. Fetched ${fetched}, cached ${cluster.ttl_s} s.`;
+    const fetched = Number.isFinite(cluster.fetched_at) ? new Date(cluster.fetched_at * 1000).toLocaleTimeString() : "never";
+    byId("cluster-sub").textContent = `This project's jobs on ${cluster.host || "the cluster"}, names starting test- or launcher-check-. Fetched ${fetched}, cached ${cluster.ttl_s ?? 60} s.`;
     if (!cluster.available) {
-      root.append(el("div", { class: "unavailable" }, el("strong", { text: "cluster status unavailable" }),
-        el("span", { class: "muted", text: cluster.detail || "" })));
+      root.append(el("div", { class: "unavailable" }, el("strong", { text: "cluster status unavailable" }), el("span", { class: "muted", text: cluster.detail || cluster.message || "" })));
       return;
     }
     if (!cluster.jobs.length) {
-      root.append(el("p", { class: "muted", text: "No project jobs in the queue." }));
+      root.append(el("p", { class: "muted", text: "No project jobs in the queue: the Claim B test arms have finished." }));
       return;
     }
     for (const job of cluster.jobs) {
@@ -1103,28 +1431,35 @@ const Board = {
 
   tick() {
     if (!this.data || currentTab !== "board") return;
-    const serverLag = this.data.generated_at - this.data.cluster.fetched_at;
     const since = Date.now() / 1000 - this.receivedAt;
+    byId("board-countdown").textContent = `next refresh in ${Math.max(0, Math.round(60 - since))} s`;
+    const lag = Number.isFinite(this.data.cluster.fetched_at) ? this.data.generated_at - this.data.cluster.fetched_at : 0;
     for (const node of document.querySelectorAll("#cluster .timer")) {
       const base = Number(node.dataset.elapsed);
       if (node.dataset.elapsed === "" || !Number.isFinite(base) || node.dataset.state !== "running") continue;
-      const total = Math.max(0, Math.round(base + serverLag + since));
-      const h = Math.floor(total / 3600);
-      const m = Math.floor((total % 3600) / 60);
-      const s = total % 60;
-      node.textContent = `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const total = Math.max(0, Math.round(base + lag + since));
+      node.textContent = `${Math.floor(total / 3600)}:${String(Math.floor((total % 3600) / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
     }
   },
 
-  renderActivity() {
-    const activity = this.data.activity;
+  renderTimeline() {
+    const tl = this.data.timeline;
+    byId("activity-sub").textContent = tl.decisions_file ? `Decisions log ${tl.decisions_file} and git commits, newest first.` : "No decisions file.";
+    const filters = byId("timeline-filters");
+    clear(filters);
+    for (const actor of ["all", ...tl.actors]) {
+      filters.append(el("button", { type: "button", class: "filter", "aria-pressed": this.filter === actor ? "true" : "false",
+        onclick: () => { this.filter = actor; this.renderTimeline(); } }, actor));
+    }
     const root = byId("activity");
     clear(root);
-    byId("activity-sub").textContent = activity.decisions_file ? `Newest notes: ${activity.decisions_file}, most recent first.` : "No decisions file.";
-    root.append(el("div", { class: "feed-head", text: "Decisions" }),
-      el("ul", { class: "feed" }, [...activity.bullets].reverse().map((b) => el("li", { text: b }))),
-      el("div", { class: "feed-head", text: "Commits" }),
-      el("ul", { class: "feed" }, activity.commits.map((c) => el("li", {}, el("span", { class: "sha", text: c.sha }), c.message))));
+    const events = tl.events.filter((e) => this.filter === "all" || e.actors.includes(this.filter));
+    if (!events.length) { root.append(el("p", { class: "muted", text: "Nothing for this actor." })); return; }
+    root.append(el("ul", { class: "feed" }, events.slice(0, 80).map((e) => el("li", {},
+      el("div", { class: "when" }, el("span", { text: e.exact === false ? `${when(e.time)} (time from the line)` : when(e.time) }),
+        el("span", { class: `tag${e.kind === "commit" ? " commit" : ""}`, text: e.kind }),
+        e.actors.map((a) => el("span", { class: "tag", text: a }))),
+      e.sha ? el("span", { class: "sha", text: e.sha }) : null, e.text))));
   },
 };
 
@@ -1166,9 +1501,10 @@ const Caps = {
     const root = byId("caps-sections");
     clear(root);
     for (const entry of this.data.entries) {
-      const panel = el("section", { class: `panel${entry.chart === "claim" || entry.chart === "scatter" ? " wide" : ""}` });
+      const panel = el("section", { class: `panel${["claim", "scatter", "equivalence"].includes(entry.chart) ? " wide" : ""}` });
       panel.append(el("header", { class: "panel-head" },
-        el("h3", {}, entry.label, el("span", { class: "badge", text: entry.provenance })),
+        el("h3", {}, entry.label, el("span", { class: `badge${/audited|scored/.test(entry.provenance) ? " good" : ""}`, text: entry.provenance })),
+        entry.finding ? el("p", { class: "finding", text: entry.finding }) : null,
         entry.note ? el("p", { class: "sub", text: entry.note }) : null));
       if (!entry.available) {
         panel.append(el("p", { class: "unavailable", text: entry.message || "not measured" }), el("p", { class: "provenance-line", text: `Source: ${entry.source}` }));
@@ -1180,6 +1516,12 @@ const Caps = {
       else if (entry.chart === "lines") this.linesSection(panel, entry);
       else if (entry.chart === "claim") this.claimSection(panel, entry);
       else if (entry.chart === "scatter") this.scatterSection(panel, entry);
+      else if (entry.chart === "equivalence") this.equivalenceSection(panel, entry);
+      if (entry.versus) {
+        const source = panel.querySelector(".provenance-line");
+        const box = el("div", { class: "versus" }, el("strong", { text: "Versus baseline: " }), entry.versus);
+        if (source) panel.insertBefore(box, source); else panel.append(box);
+      }
     }
   },
 
@@ -1187,6 +1529,16 @@ const Caps = {
     const root = byId("caps-headlines");
     clear(root);
     for (const entry of this.data.entries.filter((e) => e.headline)) {
+      if (entry.available && entry.claim === "B") {
+        const p = entry.primary;
+        root.append(el("div", { class: "tile verdict" },
+          el("div", { class: "tile-label", text: "Claim B: d = OC-SAC − SAC, expected failure, noise 0" }),
+          el("div", { class: "tile-value" }, this.prov(fmtSigned(p.mean, 4), { source: entry.source, key: p.keys.mean })),
+          el("div", { class: "tile-interval", text: `95% interval ${fmtInterval(p.ci95[0], p.ci95[1], 4, fmtSigned)} · verdict ${entry.verdict.text}` }),
+          el("div", { class: "tile-foot", text: `n = ${p.n} paired test seeds · ${entry.provenance}` }),
+          el("div", { class: "tile-why", text: entry.finding })));
+        continue;
+      }
       if (!entry.available) {
         root.append(el("div", { class: "tile" }, el("div", { class: "tile-label", text: entry.label }), el("div", { class: "tile-value", text: "not measured" })));
         continue;
@@ -1201,7 +1553,8 @@ const Caps = {
         el("div", { class: "tile-label", text: title }),
         el("div", { class: "tile-value" }, this.prov(fmt(item.value, digits), item)),
         el("div", { class: "tile-interval", text: `${levelText(item.level)} interval ${fmtInterval(item.lo, item.hi, digits)}` }),
-        el("div", { class: "tile-foot", text: `n = ${n.value} ${n.unit}${extra} · ${entry.provenance}` })));
+        el("div", { class: "tile-foot", text: `n = ${n.value} ${n.unit}${extra} · ${entry.provenance}` }),
+        item.sentence ? el("div", { class: "tile-why", text: item.sentence }) : null));
     }
     for (const card of this.data.pending) {
       root.append(el("div", { class: "tile pending" },
@@ -1232,7 +1585,8 @@ const Caps = {
       { key: "mean", label: "Mean", num: true }, { key: "ci", label: "95% CI", num: true }, { key: "n", label: "n", num: true }];
     const tableRows = entry.rows.map((r) => ({ label: r.label, ...Object.fromEntries(extraKeys.map((k) => [k, fmtSig(r.extra[k], 4)])),
       mean: this.prov(fmt(r.value), r), ci: fmtInterval(r.lo, r.hi), n: entry.n.value }));
-    panel.append(el("details", { class: "table-view", open: true }, el("summary", { text: "Table" }), el("div", {}, table(columns, tableRows))));
+    panel.append(el("ul", { class: "row-why" }, entry.rows.filter((r) => r.sentence).map((r) => el("li", { text: r.sentence }))));
+    panel.append(el("details", { class: "table-view" }, el("summary", { text: "Table" }), el("div", {}, table(columns, tableRows))));
     panel.append(this.sourceLine(entry, `; interval ${entry.rows[0] ? entry.rows[0].method : ""}`));
   },
 
@@ -1260,7 +1614,8 @@ const Caps = {
       boxes.append(el("div", { class: "field-box" },
         el("div", { class: "fb-label", text: f.label }),
         el("div", { class: "fb-value" }, this.prov(fmt(f.value, 3), f)),
-        el("div", { class: "fb-interval", text: `${levelText(f.level)} interval ${fmtInterval(f.lo, f.hi, 3)}` })));
+        el("div", { class: "fb-interval", text: `${levelText(f.level)} interval ${fmtInterval(f.lo, f.hi, 3)}` }),
+        f.sentence ? el("div", { class: "fb-why", text: f.sentence }) : null));
     }
     panel.append(boxes);
     const charts = el("div", { class: "two-up" });
@@ -1330,6 +1685,55 @@ const Caps = {
       l: p.meta.lam, delay: p.meta.delay, x: fmtSig(p.x, 5), y: fmtSig(p.y, 5) }));
     panel.append(el("details", { class: "table-view" }, el("summary", { text: `Table (${rows.length} cells)` }), el("div", {}, table(columns, rows))));
     panel.append(this.sourceLine(entry, `; keys ${entry.points_keys.x} and ${entry.points_keys.y} per cell`));
+  },
+
+  equivalenceSection(panel, entry) {
+    const p = entry.primary;
+    const margin = entry.margin.value;
+    const boxes = el("div", { class: "field-grid" });
+    const box = (label, value, interval, why) => el("div", { class: "field-box" }, el("div", { class: "fb-label", text: label }),
+      el("div", { class: "fb-value" }, value), el("div", { class: "fb-interval", text: interval }), why ? el("div", { class: "fb-why", text: why }) : null);
+    boxes.append(
+      box("Verdict, by the preregistered rule", this.prov(entry.verdict.text, { source: entry.source, key: entry.verdict.key }), `margin m = ${margin}`,
+        "The 90% interval must lie inside ±m and the 95% interval must contain 0."),
+      box("d = OC-SAC − SAC, noise 0", this.prov(fmtSigned(p.mean, 4), { source: entry.source, key: p.keys.mean }),
+        `95% ${fmtInterval(p.ci95[0], p.ci95[1], 4, fmtSigned)} · 90% ${fmtInterval(p.ci90[0], p.ci90[1], 4, fmtSigned)}`,
+        `IQM ${fmtSigned(p.iqm, 4)}; OC-SAC lower on ${p.seeds_oc_sac_lower} of ${p.n} seeds; sign-flip p = ${fmt(p.sign_flip_p, 3)}.`),
+      box("Seeds", this.prov(`${p.n}`, { source: entry.source, key: entry.n.key }), entry.n.unit, "Fresh test seeds, paired across the two agents."));
+    panel.append(boxes);
+    panel.append(el("div", { class: "flags" }, entry.flags.items.map((f) => el("span", { class: "flag", text: f }))));
+    panel.append(el("blockquote", { class: "claim-quote" }, this.prov(entry.sentence.text, { source: entry.sentence.source, key: entry.sentence.key })));
+    panel.append(el("div", { class: "caveat" }, el("strong", { text: "Caveat: " }), entry.caveat.text));
+    const chart = el("div", { class: "chart" });
+    panel.append(el("h4", { class: "section-gap", text: `Every comparison against zero (the preregistered margin is ±${margin}, outside this axis)` }), chart);
+    const arms = [p, ...entry.matched, entry.secondary];
+    const rows = arms.map((a) => ({ label: a.label, value: a.mean, lo: a.ci95[0], hi: a.ci95[1], color: a === p ? PALETTE[0] : PALETTE[1],
+      tip: { title: a.label, rows: [{ value: `${fmtSigned(a.mean, 4)} ${fmtInterval(a.ci95[0], a.ci95[1], 4, fmtSigned)}`, label: "mean [95% CI]" }], notes: a.sentence } }));
+    const draw = () => {
+      barChart(chart, { rows, mode: "dot", ref: 0, xTitle: "d = OC-SAC − SAC in expected failure (lower favours OC-SAC)", format: (v) => fmtSigned(v, 4),
+        ariaLabel: "Paired differences with 95% intervals" });
+      const svg = chart.querySelector("svg");
+      if (!svg) return;
+      const bounds = [...svg.querySelectorAll("line.ref")];
+      if (bounds.length) bounds[0].setAttribute("stroke-dasharray", "none");
+    };
+    draw();
+    this.redraws.push(draw);
+    panel.append(el("ul", { class: "row-why" }, arms.map((a) => el("li", { text: a.sentence }))));
+    const agentCols = [{ key: "agent", label: "Agent" }, { key: "noise", label: "Noise", num: true }, { key: "mean", label: "Expected failure", num: true },
+      { key: "iqm", label: "IQM", num: true }, { key: "learned", label: "Learned", num: true }, { key: "share", label: "Share of replanner's gain", num: true }];
+    const agentRows = entry.agents.map((a) => ({ agent: a.label, noise: a.noise, mean: valueCell(a.mean, a.ci95[0], a.ci95[1]), iqm: fmt(a.iqm),
+      learned: `${a.learned} of ${a.runs}`, share: valueCell(a.share, a.share_ci95[0], a.share_ci95[1], 3) }));
+    panel.append(el("h4", { class: "section-gap", text: "Each agent at its own selected temperature" }), el("div", { class: "table-wrap" }, table(agentCols, agentRows)));
+    if (entry.class_entropy && entry.class_entropy.available) {
+      const ceCols = [{ key: "arm", label: "Arm" }, { key: "agent", label: "Agent" }, { key: "noise", label: "Noise", num: true },
+        { key: "h", label: "Class entropy, nats", num: true }, { key: "runs", label: "Runs", num: true }];
+      const ceRows = entry.class_entropy.rows.map((r) => ({ arm: r.arm, agent: r.label, noise: r.noise, h: valueCell(r.mean, r.lo, r.hi, 3), runs: `${r.done} of ${r.total}` }));
+      panel.append(el("h4", { class: "section-gap", text: "How much mechanism diversity each agent kept (descriptive)" }),
+        el("div", { class: "table-wrap" }, table(ceCols, ceRows)),
+        el("p", { class: "provenance-line", text: `Source: ${entry.class_entropy.source}` }));
+    }
+    panel.append(this.sourceLine(entry));
   },
 
   redraws: [],

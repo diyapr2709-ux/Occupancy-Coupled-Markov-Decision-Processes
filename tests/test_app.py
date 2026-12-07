@@ -2,6 +2,7 @@
 
 import json
 import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -9,9 +10,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from app.board import ClusterStatus, parse_squeue
+from app import explain
+from app.board import ClusterStatus, parse_ps, parse_squeue
 from app.capabilities import MANIFEST, capabilities
-from app.repo import declares_test_tier
+from app.repo import declares_test_tier, read_header
 from app.server import serve
 from app.simulator import LearnedCatalog
 from ocmdp.baselines.heuristics import uniform_mixing
@@ -48,10 +50,26 @@ def get(url: str):
         return response.status, response.headers.get("Content-Type"), response.read()
 
 
+BUSY_RETRY_SECONDS = 60  # how long a request answered 429 is retried
+
+
 def post(url: str, body: dict):
-    request = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return response.status, response.headers.get("Content-Type"), response.read()
+    """POST and read the whole response, retrying while the server answers 429.
+
+    The server runs one simulation at a time and releases its lock only after the previous
+    response has been written, so under load the next test's request can arrive inside that
+    window; 429 means "try again when it finishes", which is what a client does.
+    """
+    deadline = time.monotonic() + BUSY_RETRY_SECONDS
+    while True:
+        request = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return response.status, response.headers.get("Content-Type"), response.read()
+        except urllib.error.HTTPError as refused:
+            if refused.code != 429 or time.monotonic() > deadline:
+                raise
+            time.sleep(0.2)
 
 
 def simulate(base_url: str, body: dict) -> dict:
@@ -80,7 +98,7 @@ def test_options_shape(base_url):
     assert options["seeds"]["tier"] == "dev" and options["seeds"]["max"] <= 20
     assert all(isinstance(note, str) for note in options["learned_notes"])
     for agent in options["learned"]:
-        assert agent["tier"] in ("dev", "val") and agent["env"] == "class_panel"
+        assert agent["tier"] in ("dev", "val", "test") and agent["env"] == "class_panel"  # test only once scored: see the tier test below
 
 
 def test_simulate_shape_and_exact_agreement_with_rollout(base_url):
@@ -165,7 +183,15 @@ def test_capabilities_values_equal_their_source_files(base_url):
 
 def test_no_test_tier_item_in_options_or_capabilities(base_url):
     options = json.loads(get(f"{base_url}/api/simulator/options")[2])
-    assert all(agent["tier"] != "test" and not declares_test_tier(ROOT / agent["report"]) for agent in options["learned"])
+    # a test-tier agent is offered only once a line B score printout lists its report's exact bytes, and only OC-SAC of the primary arm
+    from app.simulator import file_sha256, scored_test_reports
+
+    scored = scored_test_reports(ROOT)
+    for agent in options["learned"]:
+        report = ROOT / agent["report"]
+        if agent["tier"] == "test" or declares_test_tier(report):
+            assert agent["variant"] == "oc-sac" and scored.get(report.name) == file_sha256(report)
+            assert read_header(report)["prereg_slug"] == "2026-11-29-line-b-primary"
     caps = json.loads(get(f"{base_url}/api/capabilities")[2])
     forbidden = ("does not matter", "suffices", "equal treatment cost", "trend", "promising")
     for entry in caps["entries"]:
@@ -243,3 +269,56 @@ def test_learned_catalog_never_offers_a_test_tier_report(tmp_path):
     (report.parent / "checkpoints" / "test" / report.stem).mkdir(parents=True)
     sources, notes = LearnedCatalog(tmp_path).sources()
     assert sources == [] and not any("train_x" in note for note in notes)
+
+
+def test_pairwise_comparisons_are_antisymmetric_and_explained(base_url):
+    out = simulate(base_url, {"env": "two_drug", "params": SMALL, "policies": ["fixed", "uniform", "greedy"], "seeds": 3})
+    pairs = {(p["a"], p["b"]): p for p in out["summary"]["pairs"]}
+    assert len(pairs) == 6
+    for (a, b), p in pairs.items():
+        q = pairs[(b, a)]
+        assert p["mean"] == pytest.approx(-q["mean"]) and p["lo"] == pytest.approx(-q["hi"]) and p["hi"] == pytest.approx(-q["lo"])
+        assert p["separated"] == (p["lo"] > 0 or p["hi"] < 0) and p["sentence"]
+    ranks = [r for group in out["summary"]["ranking"] for r in group]
+    assert sorted(r["key"] for r in ranks) == ["fixed", "greedy", "uniform"]
+    assert all(r["sentence"] for r in out["results"])
+
+
+def test_counterfactual_equals_a_direct_rerun_on_the_same_seeds(base_url):
+    body = {"env": "two_drug", "params": SMALL, "policies": ["uniform"], "seeds": 3}
+    out = simulate(base_url, body)
+    cf = {c["key"]: c for c in out["counterfactuals"]}["uniform"]
+    row = next(r for r in cf["rows"] if r["parameter"] == "kappa" and r["available"] and r["value"] < 0.1)
+    rerun = simulate(base_url, body | {"params": SMALL | {"kappa": row["value"]}})
+    again = {r["key"]: r for r in rerun["results"]}["uniform"]["expected_failure_rate"]["per_seed"]
+    assert row["expected_failure_rate"]["per_seed"] == pytest.approx(again, abs=1e-12)
+    base = {r["key"]: r for r in out["results"]}["uniform"]["expected_failure_rate"]["per_seed"]
+    assert row["diff"]["mean"] == pytest.approx(np.mean(np.array(again) - np.array(base)), abs=1e-12)
+
+
+def test_explanation_templates_branch_on_sign_and_interval():
+    assert explain.separation(0.1, 0.3) == "excludes zero"
+    assert explain.separation(-0.1, 0.3).startswith("includes zero, so this run cannot separate them")
+    lower = explain.counterfactual_sentence("Uniform mixing", "no delay", 0.4, 0.38, -0.02, -0.03, -0.01, 4)
+    higher = explain.counterfactual_sentence("Uniform mixing", "no delay", 0.4, 0.42, 0.02, 0.01, 0.03, 4)
+    unclear = explain.counterfactual_sentence("Uniform mixing", "no delay", 0.4, 0.41, 0.01, -0.01, 0.03, 4)
+    assert "lower" in lower and "excludes zero" in lower
+    assert "higher" in higher and "excludes zero" in higher
+    assert "cannot separate" in unclear and "lower" not in unclear and "higher" not in unclear
+    for sentence in (lower, higher, unclear):
+        assert "trend" not in sentence and "promising" not in sentence
+
+
+def test_agents_lane_matches_processes_by_command_only():
+    ps = """  PID COMMAND
+  101 bash /tmp/scratch/watch_slurm.sh
+  102 /bin/zsh -c caffeinate -dimsu -t 100
+  103 caffeinate -dimsu -t 100
+  104 .venv/bin/python -m app.server --host 127.0.0.1 --port 8000
+  105 python -m somethingelse
+"""
+    found = parse_ps(ps)
+    assert [p["pid"] for p in found["watcher"]] == [101]
+    assert [p["pid"] for p in found["caffeinate"]] == [103]
+    assert [p["pid"] for p in found["server"]] == [104]
+

@@ -1,0 +1,42 @@
+atc_group_label,atc_code,pct_community_infection,pct_hospital_infection,pct_ltcf_infection,pct_surgical_prophylaxis,pct_medical_prophylaxis,pct_other_indication,pct_unknown,pct_total
+"Intestinal anti-infectives, antibiotics",A07AA,1.1,4.3,2.8,0.2,3.7,3.4,1.6,1.9
+Antifungals for systemic use,D01BA,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Tetracyclines,J01AA,1.3,1.6,1.0,0.5,0.7,1.3,1.3,1.2
+Amphenicols,J01BA,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+"Penicillins, extended spectrum without anti-pseudomonal activity",J01CA,5.1,3.2,2.9,2.9,5.7,6.0,4.8,4.4
+Beta-lactamase sensitive penicillins,J01CE,1.7,0.5,0.8,0.3,1.0,0.7,1.4,1.2
+Beta-lactamase resistant penicillins,J01CF,2.1,2.3,1.1,1.6,0.4,0.5,1.3,1.8
+Beta-lactamase inhibitors,J01CG,0.4,0.4,0.7,0.3,0.5,0.6,0.9,0.4
+"Combinations of penicillins, incl. beta-lactamase inhibitors",J01CR,22.9,18.9,28.9,13.4,13.9,19.7,26.2,20.0
+First-generation cephalosporins,J01DB,0.9,1.0,0.5,30.4,2.5,1.7,2.5,5.5
+Second-generation cephalosporins,J01DC,4.3,2.3,1.7,16.9,4.4,4.6,5.9,5.8
+Third-generation cephalosporins,J01DD,18.4,9.3,15.9,10.7,12.0,12.9,17.9,14.7
+Fourth-generation cephalosporins,J01DE,0.4,1.0,0.7,0.1,0.3,0.4,0.3,0.5
+Monobactams,J01DF,0.1,0.4,0.2,0.0,0.0,0.1,0.0,0.1
+Carbapenems,J01DH,6.2,12.0,9.0,1.1,3.8,5.9,4.8,6.3
+Other cephalosporins and penems,J01DI,0.2,0.5,0.4,0.1,0.1,0.3,0.2,0.2
+Trimethoprim and derivatives,J01EA,0.2,0.3,0.1,0.1,1.4,0.2,0.4,0.3
+Short-acting sulfonamides,J01EB,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Intermediate-acting sulfonamides,J01EC,0.1,0.1,0.0,0.0,0.1,0.0,0.0,0.1
+Long-acting sulfonamides,J01ED,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0
+"Combinations of sulfonamides and trimethoprim, incl. derivatives",J01EE,1.5,2.3,2.1,1.1,15.1,1.8,2.2,3.0
+Macrolides,J01FA,3.1,0.7,3.1,0.3,2.6,8.4,2.1,2.3
+Lincosamides,J01FF,2.7,1.4,1.7,2.5,1.3,1.8,1.8,2.2
+Streptogramins,J01FG,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0
+Streptomycins,J01GA,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Aminoglycosides,J01GB,3.1,3.3,2.0,3.1,3.5,4.5,2.0,3.1
+First-generation quinolones,J01M1,0.1,0.1,0.0,0.0,0.3,0.2,0.2,0.1
+Second-generation quinolones,J01M2,7.7,6.1,8.1,3.0,6.4,5.2,6.7,6.5
+Third-generation quinolones,J01M3,0.8,0.4,0.5,0.1,0.4,0.9,0.5,0.6
+Combinations of antibacterials,J01RA,0.4,0.1,0.1,0.3,0.4,0.3,0.2,0.3
+Glycopeptide antibacterials,J01XA,2.9,8.1,4.0,2.4,2.2,4.1,3.3,3.8
+Polymyxins,J01XB,0.3,2.2,0.9,0.1,0.6,0.5,0.3,0.7
+Steroid antibacterials,J01XC,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.0
+Imidazole derivatives,J01XD,4.9,3.0,3.1,7.0,4.4,5.7,4.7,4.8
+Nitrofuran derivatives,J01XE,0.3,0.7,0.8,0.1,0.5,0.1,0.4,0.3
+Other antibacterials,J01XX,2.3,5.8,3.2,0.5,1.7,3.1,1.9,2.7
+"Antimycotics, antibiotics",J02AA,0.1,0.4,0.1,0.0,0.5,0.3,0.1,0.2
+Imidazole derivatives,J02AB,0.0,0.0,0.0,0.0,0.0,0.1,0.1,0.0
+Triazole derivatives,J02AC,1.4,3.5,1.3,0.2,7.0,2.0,2.0,2.2
+Other antimycotics for systemic use,J02AX,0.3,1.8,0.4,0.1,1.2,0.6,0.6,0.7
+Antimycobacterials,J04,1.7,0.6,0.4,0.0,0.4,0.6,0.3,1.0

@@ -19,7 +19,7 @@
     </div>
     <nav class="tabs" aria-label="Pages">
       <a href="#sim" data-tab="sim">Simulator</a>
-      <a href="#board" data-tab="board">Board</a>
+      <a href="#board" data-tab="board">Agents board</a>
       <a href="#caps" data-tab="caps">Capabilities</a>
     </nav>
   </header>
@@ -35,8 +35,10 @@
           <div id="sim-message" class="message" role="status" hidden></div>
           <div id="sim-empty" class="empty">
             <h3>Run a simulation</h3>
-            <p>Choose an environment and policies on the left, then press Run. Every policy meets the same seeds, so the differences are paired.</p>
+            <p>Choose an environment and policies on the left, then press Run. Every policy meets the same seeds, so the differences are paired. After the run, each result is explained beneath it: what drives it, what would change it, and how it compares with every other policy.</p>
           </div>
+          <div id="workers" class="workers" aria-live="polite" hidden></div>
+          <div id="summary-strip" class="summary-strip" hidden></div>
           <div id="agent-cards" class="agent-cards" aria-live="polite"></div>
           <div id="playback" class="playback" hidden>
             <button type="button" id="play" class="button secondary" aria-label="Play">Play</button>
@@ -49,40 +51,90 @@
           <div id="sim-results" hidden>
             <section class="panel">
               <header class="panel-head">
-                <h3>Expected failure per quarter</h3>
+                <h3 id="failure-title">Expected failure per quarter</h3>
                 <p class="sub">Mean failure probability of the drugs given in each quarter; the band is the 95% t-interval over seeds.</p>
               </header>
               <div class="legend" id="legend-failure"></div>
               <div class="chart" id="chart-failure"></div>
               <details class="table-view"><summary>Table</summary><div id="table-failure"></div></details>
             </section>
+
+            <section class="panel">
+              <header class="panel-head">
+                <h3 id="pairs-title">Baseline comparisons</h3>
+                <p class="sub" id="pairs-sub">Every pair of policies on the same seeds: the paired difference, its 95% interval, and whether the run separates them.</p>
+              </header>
+              <p class="explain" id="pairs-sentence"></p>
+              <div class="ranking" id="ranking"></div>
+              <div class="table-wrap" id="pairs-table"></div>
+            </section>
+
             <section class="panel">
               <header class="panel-head panel-head-row">
                 <div>
-                  <h3>Inside one policy</h3>
+                  <h3 id="why-title">Why this result</h3>
+                  <p class="sub">Counterfactual explanations computed by re-running the policy on the same seeds, and an exact decomposition of its failure.</p>
+                </div>
+                <label class="inline-select">Policy <select id="why-policy"></select></label>
+              </header>
+              <p class="explain" id="why-sentence"></p>
+              <div class="two-up">
+                <div>
+                  <h4 id="attr-title">What carries the failure</h4>
+                  <div class="chart" id="chart-attribution"></div>
+                  <p class="explain small" id="attr-sentence"></p>
+                </div>
+                <div>
+                  <h4>How spread out the prescribing is</h4>
+                  <div id="diversity-boxes" class="stat-grid"></div>
+                  <p class="explain small" id="diversity-sentence"></p>
+                </div>
+              </div>
+              <h4 id="cf-title" class="section-gap">What would change it</h4>
+              <div class="diverging-key" id="cf-key"></div>
+              <div class="table-wrap" id="cf-table"><p class="muted">Counterfactuals run after the policies finish.</p></div>
+            </section>
+
+            <section class="panel" id="interp-panel">
+              <header class="panel-head panel-head-row">
+                <div>
+                  <h3 id="interp-title">Inside the learned agent</h3>
+                  <p class="sub">Gradients of the real policy network, its class masses over time, and how it reacts to a change in one input.</p>
+                </div>
+                <label class="inline-select" id="interp-select-wrap" hidden>Agent <select id="interp-policy"></select></label>
+              </header>
+              <div id="interp-body"><p class="muted">Interpretability runs after the counterfactuals.</p></div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-head panel-head-row">
+                <div>
+                  <h3 id="focus-title">Inside one policy</h3>
                   <p class="sub">Resistance per mechanism and occupancy by drug class, mean over seeds.</p>
                 </div>
                 <label class="inline-select">Policy <select id="focus-policy"></select></label>
               </header>
               <div class="two-up">
                 <div>
-                  <h4>Resistance per mechanism</h4>
+                  <h4 id="resistance-title">Resistance per mechanism</h4>
                   <div class="legend" id="legend-resistance"></div>
                   <div class="chart" id="chart-resistance"></div>
                 </div>
                 <div>
-                  <h4>Occupancy by drug class</h4>
+                  <h4 id="occupancy-title">Occupancy by drug class</h4>
                   <div class="legend" id="legend-occupancy"></div>
                   <div class="chart" id="chart-occupancy"></div>
                 </div>
               </div>
               <details class="table-view"><summary>Table</summary><div id="table-focus"></div></details>
             </section>
+
             <section class="panel">
               <header class="panel-head">
-                <h3>Summary</h3>
+                <h3 id="summary-title">Summary</h3>
                 <p class="sub" id="summary-sub">Mean expected failure rate over seeds with its 95% t-interval.</p>
               </header>
+              <p class="explain" id="summary-sentence"></p>
               <div class="chart" id="chart-summary"></div>
               <div class="table-wrap" id="table-summary"></div>
             </section>
@@ -98,24 +150,32 @@
     <section id="tab-board" class="tab" aria-labelledby="board-title" hidden>
       <div class="page-head">
         <div>
-          <h2 id="board-title">Board</h2>
-          <p class="sub">Tickets are preregistrations; every stage is read from the repository. Refreshes every 60 s.</p>
+          <h2 id="board-title">Agents board</h2>
+          <p class="sub">Every actor in the pipeline and every preregistration, read from this machine and the repository. Nothing here opens a run's outputs.</p>
         </div>
         <div class="page-actions">
           <span id="board-updated" class="muted"></span>
+          <span id="board-countdown" class="countdown"></span>
           <button type="button" id="board-refresh" class="button secondary">Refresh</button>
         </div>
       </div>
       <div id="board-message" class="message" role="status" hidden></div>
+      <section class="panel">
+        <header class="panel-head"><h3>Agents</h3><p class="sub" id="agents-sub">Processes on this machine, cluster jobs, and the review roles, with what each is working on.</p></header>
+        <div id="agents" class="agents-grid"></div>
+      </section>
       <div class="board-layout">
-        <div id="board" class="board" aria-live="polite"><p class="loading">Loading board…</p></div>
+        <div>
+          <div id="board" class="board" aria-live="polite"><p class="loading">Loading board…</p></div>
+        </div>
         <aside class="board-side">
           <section class="panel">
             <header class="panel-head"><h3>Cluster lane</h3><p class="sub" id="cluster-sub">This project's jobs only.</p></header>
             <div id="cluster"></div>
           </section>
           <section class="panel">
-            <header class="panel-head"><h3>Activity</h3><p class="sub" id="activity-sub"></p></header>
+            <header class="panel-head"><h3>Activity timeline</h3><p class="sub" id="activity-sub"></p></header>
+            <div id="timeline-filters" class="filters" role="group" aria-label="Filter by actor"></div>
             <div id="activity"></div>
           </section>
         </aside>
@@ -126,7 +186,7 @@
       <div class="page-head">
         <div>
           <h2 id="caps-title">Capabilities</h2>
-          <p class="sub">Read at request time from files under runs/. Hover or focus a value for its source file and key.</p>
+          <p class="sub">What the project has shown, read at request time from files under runs/. Each value is explained beneath it, against its baseline; hover or focus a value for its source file and key.</p>
         </div>
       </div>
       <div id="caps-message" class="message" role="status" hidden></div>

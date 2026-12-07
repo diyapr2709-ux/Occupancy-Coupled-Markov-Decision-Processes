@@ -1,0 +1,26 @@
+drug,atc_group,n_tested,n_resistant,fraction_resistant
+amikacin,J01GB,2913,46,0.015791
+amoxicillin-clavulanic acid,J01CR,2766,260,0.093999
+ampicillin,J01CA,3267,1856,0.568105
+ampicillin-sulbactam,J01CR,451,185,0.4102
+aztreonam,J01DF,2359,275,0.116575
+cefazolin,J01DB,2663,855,0.321066
+cefepime,J01DE,3165,320,0.101106
+cefotaxime,J01DD,228,150,0.657895
+cefoxitin,J01DC,711,285,0.400844
+ceftazidime,J01DD,2854,432,0.151367
+ceftriaxone,J01DD,2847,802,0.2817
+ciprofloxacin,J01M2,3221,1031,0.320087
+colistin,J01XB,107,9,0.084112
+ertapenem,J01DH,3143,55,0.017499
+fosfomycin,J01XX,104,7,0.067308
+gentamicin,J01GB,2915,385,0.132075
+imipenem,J01DH,2621,29,0.011064
+levofloxacin,J01M2,3091,911,0.294727
+meropenem,J01DH,2963,64,0.0216
+nitrofurantoin,J01XE,607,27,0.044481
+piperacillin-tazobactam,J01CR,2716,102,0.037555
+tetracycline,J01AA,2656,831,0.312877
+tigecycline,J01AA,177,6,0.033898
+tobramycin,J01GB,3104,266,0.085696
+trimethoprim-sulfamethoxazole,J01EE,3104,924,0.29768

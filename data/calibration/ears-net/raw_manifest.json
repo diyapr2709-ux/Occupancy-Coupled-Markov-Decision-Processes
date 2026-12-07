@@ -1,0 +1,348 @@
+{
+ "source": "ECDC Surveillance Atlas of Infectious Diseases, EARS-Net",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "populations.json",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/GetPopulationsForHealthTopicAndDataset",
+   "sha256": "13dbec30e52a5e3529c20d1d919a74ec082264affe70316a767a6043cfaea039",
+   "bytes": 4058
+  },
+  {
+   "file": "Acinetobacter_spp_Aminoglycosides.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "e0da46faf6eae04f70eeed5ddbe5b4f7f20dfce58d52bc4ca44066ed7c1b00a8",
+   "bytes": 276653,
+   "population": "Acinetobacter spp.|Aminoglycosides"
+  },
+  {
+   "file": "Acinetobacter_spp_Carbapenems.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "9cc91001808a022f0b685f37a507a97b7c9e86590d21e50191d8c222119f48db",
+   "bytes": 268741,
+   "population": "Acinetobacter spp.|Carbapenems"
+  },
+  {
+   "file": "Acinetobacter_spp_Combined_resistance_fluoroquinolones_aminoglycosides_and_carbapenems.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "b40614feea586139b541bd2290b24918bde7c64628e7efdf1edfb9ec1a446f73",
+   "bytes": 228104,
+   "population": "Acinetobacter spp.|Combined resistance (fluoroquinolones, aminoglycosides and carbapenems)"
+  },
+  {
+   "file": "Acinetobacter_spp_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "1dc73dd567be4405f6f18a633b4e06ac5b1e45c6bdca1e823ef809243c5fc9ef",
+   "bytes": 99591,
+   "population": "Acinetobacter spp.|Data quality"
+  },
+  {
+   "file": "Acinetobacter_spp_Fluoroquinolones.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "4e98739ab292b23c00cf3d9c826a75e6877759ba377d5a6762be056adc9e22f0",
+   "bytes": 278715,
+   "population": "Acinetobacter spp.|Fluoroquinolones"
+  },
+  {
+   "file": "Enterococcus_faecalis_Aminopenicillins.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "1e154a34bd6ef8b84d38f6c39e0565560b3624d6789ad4a5e33e980e29cac988",
+   "bytes": 515868,
+   "population": "Enterococcus faecalis|Aminopenicillins"
+  },
+  {
+   "file": "Enterococcus_faecalis_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "aac295566e03dca155d006d384f3575b0124d967e76b4e7230eb59c2d4d2ca79",
+   "bytes": 184800,
+   "population": "Enterococcus faecalis|Data quality"
+  },
+  {
+   "file": "Enterococcus_faecalis_High_level_gentamicin.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "d66643cf2ad089fdb1271dee69756ac7ffdff94fc2dd735b228be39fa7bb3e7e",
+   "bytes": 294695,
+   "population": "Enterococcus faecalis|High-level gentamicin"
+  },
+  {
+   "file": "Enterococcus_faecalis_Vancomycin.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "854e10d6d2b8314c4c2f705528168a1032e8e46e8c9a89825339943dec71df3d",
+   "bytes": 495596,
+   "population": "Enterococcus faecalis|Vancomycin"
+  },
+  {
+   "file": "Enterococcus_faecium_Aminopenicillins.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "3900eb893415b748c4b03c29072bbedc571979c7072c8b4a1e6130c2af14c2a7",
+   "bytes": 511310,
+   "population": "Enterococcus faecium|Aminopenicillins"
+  },
+  {
+   "file": "Enterococcus_faecium_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "367d49b32c6e1a1643983c7b3113376c3f044bf4fd3ed25203c92b1d7bf9f76a",
+   "bytes": 182902,
+   "population": "Enterococcus faecium|Data quality"
+  },
+  {
+   "file": "Enterococcus_faecium_High_level_gentamicin.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "8e94b910202c0d843b2754d303ade53d42984a813e27a052feea052f94a74811",
+   "bytes": 290326,
+   "population": "Enterococcus faecium|High-level gentamicin"
+  },
+  {
+   "file": "Enterococcus_faecium_Vancomycin.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "09c722e559e922665660edf5093d68362985c8db754026f25c4510cfe495bc51",
+   "bytes": 490087,
+   "population": "Enterococcus faecium|Vancomycin"
+  },
+  {
+   "file": "Escherichia_coli_Aminoglycosides.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "6a617282c871db7cd6e153b479f76a83d448c2f18a09999cf49410ec486ee215",
+   "bytes": 503514,
+   "population": "Escherichia coli|Aminoglycosides"
+  },
+  {
+   "file": "Escherichia_coli_Aminopenicillins.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "4d450f9be6e75694dd3bb918b650834d4eb82c94e540e587344f2e6630c7b32e",
+   "bytes": 499516,
+   "population": "Escherichia coli|Aminopenicillins"
+  },
+  {
+   "file": "Escherichia_coli_Carbapenems.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "ebaf34499f8c378024e6a5f9be2b3a9eb6fb21728b70b50d9a06172678f5976c",
+   "bytes": 460201,
+   "population": "Escherichia coli|Carbapenems"
+  },
+  {
+   "file": "Escherichia_coli_Third_generation_cephalosporins.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "d75e84bb9de24f82bd3d849e1932cf564b7abfc625a69f142fd3c49a2c2e6c97",
+   "bytes": 562450,
+   "population": "Escherichia coli|Third-generation cephalosporins"
+  },
+  {
+   "file": "Escherichia_coli_Combined_resistance_third_generation_cephalosporin_fluoroquinolones_and_aminoglycoside.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "c31b11f8b608b62de1d1b22486c124bb51f32c477da795c1fa43e01ee0eae891",
+   "bytes": 454838,
+   "population": "Escherichia coli|Combined resistance (third-generation cephalosporin, fluoroquinolones and aminoglycoside)"
+  },
+  {
+   "file": "Escherichia_coli_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "a690f6dcf1f3b8d92339b1ea681733ee9448ed95e59eaddd8f40d0a2580ba948",
+   "bytes": 179485,
+   "population": "Escherichia coli|Data quality"
+  },
+  {
+   "file": "Escherichia_coli_Fluoroquinolones.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "7d58a6abb992cad8fe4d98eea0b98305cd059d0edf2d0efc2052ab69a5bf74a3",
+   "bytes": 508509,
+   "population": "Escherichia coli|Fluoroquinolones"
+  },
+  {
+   "file": "Klebsiella_pneumoniae_Aminoglycosides.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "e7cbb7904aba1460d86a99eb7df639529d87b1087be0979b17c77e1e3b7f8988",
+   "bytes": 438041,
+   "population": "Klebsiella pneumoniae|Aminoglycosides"
+  },
+  {
+   "file": "Klebsiella_pneumoniae_Carbapenems.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "6829e4d94c5e62cfc79e47a5037420172f9a755891a63cb30f898ac69d2b98f3",
+   "bytes": 418793,
+   "population": "Klebsiella pneumoniae|Carbapenems"
+  },
+  {
+   "file": "Klebsiella_pneumoniae_Third_generation_cephalosporins.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "ed4983bc681280a969a70c22566b363d30c139945dd545407d98311b16912c98",
+   "bytes": 486386,
+   "population": "Klebsiella pneumoniae|Third-generation cephalosporins"
+  },
+  {
+   "file": "Klebsiella_pneumoniae_Combined_resistance_third_generation_cephalosporin_fluoroquinolones_and_aminoglycoside.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "0a3bf64c4ade5760690ffda0185817797187019d8e721407ee3e0a3edcfe01c8",
+   "bytes": 391149,
+   "population": "Klebsiella pneumoniae|Combined resistance (third-generation cephalosporin, fluoroquinolones and aminoglycoside)"
+  },
+  {
+   "file": "Klebsiella_pneumoniae_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "d5fbed66094cd48c328da15c5c0b2d23098d147d1778ae7cbbf7fb5f69548ec3",
+   "bytes": 157110,
+   "population": "Klebsiella pneumoniae|Data quality"
+  },
+  {
+   "file": "Klebsiella_pneumoniae_Fluoroquinolones.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "523b3eccfecc5f1e52fdc1e843b0b67c63988d5cf1486f6da98dee77b3850414",
+   "bytes": 441492,
+   "population": "Klebsiella pneumoniae|Fluoroquinolones"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_Aminoglycosides.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "a616459590238aaa64944d80b035adf218f950185f39354f09f4af2570eff3f9",
+   "bytes": 427725,
+   "population": "Pseudomonas aeruginosa|Aminoglycosides"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_Carbapenems.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "0db91f82a1c3fc83a22f39cae989754f8d0daaf8500a69b3e004df1201d9f674",
+   "bytes": 425626,
+   "population": "Pseudomonas aeruginosa|Carbapenems"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_Ceftazidime.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "ba57f4eee0e827b71e504e610389b68b2fcabaec36f4c618f80622b085f0eb42",
+   "bytes": 425324,
+   "population": "Pseudomonas aeruginosa|Ceftazidime"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_Combined_resistance_at_least_three_of_piperac_and_tazob_fluoroq_ceftaz_aminogl_and_carbapenems.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "8e3fd864b91cb0d910e29ea70b934d92c70a885ee9837c92fb4566615cefe97d",
+   "bytes": 393522,
+   "population": "Pseudomonas aeruginosa|Combined resistance (at least three of piperac. and tazob., fluoroq., ceftaz., aminogl. and carbapenems)"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "8af6ea369602abfdd4c0d57fc4eab07cb6f7f7ded9f413c4cae41967cb65e9e7",
+   "bytes": 157347,
+   "population": "Pseudomonas aeruginosa|Data quality"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_Fluoroquinolones.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "584e1ba72ba5a29034a1910db397d5a7d99a9d737676585227817db9e085dbd9",
+   "bytes": 440727,
+   "population": "Pseudomonas aeruginosa|Fluoroquinolones"
+  },
+  {
+   "file": "Pseudomonas_aeruginosa_PiperacillinTazobactam.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "5b02544d29e9dac9b25ece88b4c2d8955ee634a040002a7ee268b31ec4153812",
+   "bytes": 444477,
+   "population": "Pseudomonas aeruginosa|PiperacillinTazobactam"
+  },
+  {
+   "file": "Staphylococcus_aureus_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "90d1827e3086c50b8024c19c9b577240a91c9dae7b5dce760317d4e55c285944",
+   "bytes": 192388,
+   "population": "Staphylococcus aureus|Data quality"
+  },
+  {
+   "file": "Staphylococcus_aureus_Meticillin_MRSA.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "af183d73bd1357e77f4202249044b1183b6cc775ff13a2ddeb39d216cf83cc69",
+   "bytes": 319196,
+   "population": "Staphylococcus aureus|Meticillin (MRSA)"
+  },
+  {
+   "file": "Streptococcus_pneumoniae_Data_quality.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "f5d0830812d32b11856341b16acfbf0865bf7f0ea3e0a9b856cafceefbec61c7",
+   "bytes": 158586,
+   "population": "Streptococcus pneumoniae|Data quality"
+  },
+  {
+   "file": "Streptococcus_pneumoniae_Macrolides.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "e1ec792f0b6729a1d98cc76b21e453ba45772f0f45cacf08efe15696b7fb119b",
+   "bytes": 424668,
+   "population": "Streptococcus pneumoniae|Macrolides"
+  },
+  {
+   "file": "Streptococcus_pneumoniae_Penicillins.csv",
+   "url": "https://atlas.ecdc.europa.eu/public/AtlasService/rest/post/GetMeasuresResultsExportText",
+   "sha256": "8f92f7ef03aef0a98da2a1e637d1967e38d448e0f30513a4d014d5efbd83e0d9",
+   "bytes": 433768,
+   "population": "Streptococcus pneumoniae|Penicillins"
+  }
+ ],
+ "dataset_id": 27,
+ "health_topic_id": 4,
+ "countries": [
+  "AT",
+  "BE",
+  "BG",
+  "CY",
+  "CZ",
+  "DE",
+  "DK",
+  "EE",
+  "EL",
+  "ES",
+  "FI",
+  "FR",
+  "HR",
+  "HU",
+  "IE",
+  "IS",
+  "IT",
+  "LI",
+  "LT",
+  "LU",
+  "LV",
+  "MT",
+  "NL",
+  "NO",
+  "PL",
+  "PT",
+  "RO",
+  "SE",
+  "SI",
+  "SK",
+  "UK"
+ ],
+ "populations_without_sir_counts": {
+  "Acinetobacter spp.|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Enterococcus faecalis|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Enterococcus faecium|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Escherichia coli|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Klebsiella pneumoniae|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Pseudomonas aeruginosa|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Staphylococcus aureus|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ],
+  "Streptococcus pneumoniae|Data quality": [
+   "Completeness age",
+   "Completeness gender"
+  ]
+ },
+ "panel_rows": 18679
+}

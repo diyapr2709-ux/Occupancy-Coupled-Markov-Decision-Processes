@@ -1,0 +1,3337 @@
+{
+ "written": "20261206T233411Z",
+ "inputs": {
+  "table": "predictions/claim-a-2026-11-29/stage3_table.json",
+  "table_sha256": "b25452e73c664326acb007b26a0b1a64a614da3cccfeae1dd171099978903b4b",
+  "base_map": "runs/phase/phase_20261126_184038_27744.json",
+  "base_map_sha256": "0389151cc481ed8defa42d3c5b8f75fb8c73cf537d8d748c4da47c567f9acf79",
+  "lattice": "runs/claim_a_acc_design/lattice_seed20261205.json",
+  "lattice_sha256": "81e7d4047b535b65aed34073e0194fafe20a83778528b259d39b7a8773b66f2e"
+ },
+ "parameters": {
+  "n": 200,
+  "column_episodes": 40,
+  "datasets": 400,
+  "resamples": 2000,
+  "seed": 0,
+  "data_stream": 1,
+  "power_bar": 0.8,
+  "severity_bar": 0.8,
+  "draw": 4,
+  "alpha_one_sided": 0.025000000000000022,
+  "worlds": [
+   "theory",
+   "gain_x0.75",
+   "gain_x1.25",
+   "no_fold"
+  ],
+  "gate_worlds": [
+   "theory",
+   "gain_x0.75",
+   "gain_x1.25"
+  ],
+  "spread_models": [
+   "hold",
+   "linear"
+  ],
+  "grid": [
+   0.0,
+   0.025,
+   0.035,
+   0.05,
+   0.071,
+   0.1,
+   0.141,
+   0.2,
+   0.283,
+   0.4,
+   0.566,
+   0.8,
+   1.131,
+   1.6
+  ],
+  "residual_correlation_rho": 0.13061761900157706
+ },
+ "blindness": "no file under runs/claim_a/ was read; the true curves are stage-3 predictions and the noise is synthetic at the dev map's spreads",
+ "per_setting": [
+  {
+   "settings": [
+    {
+     "kappa": 0.05,
+     "delta": 0.1,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.18736071851748326,
+    "gain_x1.25": 0.11820815687308706,
+    "N2": 0.2664841011430268,
+    "no_fold": 0.02434455225055096
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.5275,
+      "monte_carlo_se": 0.02496215886096393,
+      "clopper_pearson_95": [
+       0.47727670488239093,
+       0.5773135216501482
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 211,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.5225,
+      "monte_carlo_se": 0.024974674672555798,
+      "clopper_pearson_95": [
+       0.47228958244547525,
+       0.5723751536812653
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 209,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.285,
+      "monte_carlo_se": 0.02257072218605333,
+      "clopper_pearson_95": [
+       0.24124583784778375,
+       0.33196858603498525
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 114,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.2975,
+      "monte_carlo_se": 0.022857917118582788,
+      "clopper_pearson_95": [
+       0.2530925478478594,
+       0.3449336666406081
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 119,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.5275,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.285,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.1,
+     "delta": 0.0125,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.2110398788186467,
+    "gain_x1.25": 0.1461377331104365,
+    "N2": 0.3904089085652396,
+    "no_fold": 0.030196842377404023
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.995,
+      "monte_carlo_se": 0.0035266839949164726,
+      "clopper_pearson_95": [
+       0.9820558553943959,
+       0.9993939021906777
+      ],
+      "share_with_no_fold_in_rule": 0.1325,
+      "datasets": 400,
+      "passes": 398,
+      "passes_with_no_fold_in_rule": 53,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.9975,
+      "monte_carlo_se": 0.002496873044429746,
+      "clopper_pearson_95": [
+       0.9861502300379679,
+       0.9999367074830952
+      ],
+      "share_with_no_fold_in_rule": 0.0025,
+      "datasets": 400,
+      "passes": 399,
+      "passes_with_no_fold_in_rule": 1,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.9875,
+      "monte_carlo_se": 0.005555121510822233,
+      "clopper_pearson_95": [
+       0.9710716562146977,
+       0.9959291641554
+      ],
+      "share_with_no_fold_in_rule": 0.09,
+      "datasets": 400,
+      "passes": 395,
+      "passes_with_no_fold_in_rule": 36,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.9275,
+      "monte_carlo_se": 0.012965699942540704,
+      "clopper_pearson_95": [
+       0.8975357094177816,
+       0.9509108985711241
+      ],
+      "share_with_no_fold_in_rule": 0.0025,
+      "datasets": 400,
+      "passes": 371,
+      "passes_with_no_fold_in_rule": 1,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": true,
+    "by_model": {
+     "hold": {
+      "power": 0.995,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.9875,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.1325,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.09,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.1,
+     "delta": 0.2,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.13264686132397718,
+    "gain_x1.25": 0.08905212615312424,
+    "N2": 0.3013549748739389,
+    "no_fold": 0.02613796112506704
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.135,
+      "monte_carlo_se": 0.017086178624841776,
+      "clopper_pearson_95": [
+       0.1030690991522924,
+       0.17244846733692232
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 54,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.1325,
+      "monte_carlo_se": 0.01695167764559013,
+      "clopper_pearson_95": [
+       0.10085046466503372,
+       0.1697068675794769
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 53,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.005,
+      "monte_carlo_se": 0.0035266839949164713,
+      "clopper_pearson_95": [
+       0.0006060978093212568,
+       0.017944144605584487
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 2,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.005,
+      "monte_carlo_se": 0.0035266839949164713,
+      "clopper_pearson_95": [
+       0.0006060978093212568,
+       0.017944144605584487
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 2,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.135,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.005,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.2,
+     "delta": 0.0125,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 18,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.3272238384800481,
+    "gain_x1.25": 0.21223916105799479,
+    "N2": 0.4585998703029599,
+    "no_fold": 0.03703118316434734
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.325,
+      "monte_carlo_se": 0.023418742493993994,
+      "clopper_pearson_95": [
+       0.27929394929712104,
+       0.3733191421695866
+      ],
+      "share_with_no_fold_in_rule": 0.0925,
+      "datasets": 400,
+      "passes": 130,
+      "passes_with_no_fold_in_rule": 37,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     },
+     "no_fold": {
+      "share": 0.1975,
+      "monte_carlo_se": 0.019905636764494625,
+      "clopper_pearson_95": [
+       0.15959801549592934,
+       0.23994561558504307
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 79,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 18,
+       "median": 18.0,
+       "max": 18
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.325,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0925,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.05,
+     "delta": 0.0125,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.20450576994095915,
+    "gain_x1.25": 0.16082940840438262,
+    "N2": 0.321025397759047,
+    "no_fold": 0.03414693997166533
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 1.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.9908201954163167,
+       1.0
+      ],
+      "share_with_no_fold_in_rule": 0.215,
+      "datasets": 400,
+      "passes": 400,
+      "passes_with_no_fold_in_rule": 86,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.995,
+      "monte_carlo_se": 0.0035266839949164726,
+      "clopper_pearson_95": [
+       0.9820558553943959,
+       0.9993939021906777
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 398,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 1.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.9908201954163167,
+       1.0
+      ],
+      "share_with_no_fold_in_rule": 0.21,
+      "datasets": 400,
+      "passes": 400,
+      "passes_with_no_fold_in_rule": 84,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.9925,
+      "monte_carlo_se": 0.004313858481684336,
+      "clopper_pearson_95": [
+       0.978239331485566,
+       0.9984506410500944
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 397,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": true,
+    "by_model": {
+     "hold": {
+      "power": 1.0,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 1.0,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.215,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.21,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.4,
+     "delta": 0.2,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.17849098798142338,
+    "gain_x1.25": 0.1019246063673445,
+    "N2": 0.4222933373963482,
+    "no_fold": 0.02672083059508582
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.375,
+      "monte_carlo_se": 0.024206145913796356,
+      "clopper_pearson_95": [
+       0.32738623872946604,
+       0.424478211338573
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 150,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.4625,
+      "monte_carlo_se": 0.02492958834397391,
+      "clopper_pearson_95": [
+       0.41282443208906383,
+       0.5127343730591092
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 185,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.2925,
+      "monte_carlo_se": 0.022745535276181124,
+      "clopper_pearson_95": [
+       0.2483489893199004,
+       0.339752473521316
+      ],
+      "share_with_no_fold_in_rule": 0.0025,
+      "datasets": 400,
+      "passes": 117,
+      "passes_with_no_fold_in_rule": 1,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.2975,
+      "monte_carlo_se": 0.022857917118582788,
+      "clopper_pearson_95": [
+       0.2530925478478594,
+       0.3449336666406081
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 119,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.375,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.2925,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0025,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.4,
+     "delta": 0.0125,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 12,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.3585992892495353,
+    "gain_x1.25": 0.21356686272598452,
+    "N2": 0.3795269168110315,
+    "no_fold": 0.1914197489321401
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 12,
+       "median": 12.0,
+       "max": 12
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.05,
+     "delta": 0.2,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 18,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.1526908598864203,
+    "gain_x1.25": 0.10227319601757094,
+    "N2": 0.5263541766550278,
+    "no_fold": 0.026708959150697743
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 14,
+       "median": 17.0,
+       "max": 18
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.05,
+     "delta": 0.05,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.18793777423798544,
+    "gain_x1.25": 0.12644693409269187,
+    "N2": 0.12398738482138952,
+    "no_fold": 0.027884837226073662
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.9425,
+      "monte_carlo_se": 0.01163977555625537,
+      "clopper_pearson_95": [
+       0.9149684047021591,
+       0.9632044804907283
+      ],
+      "share_with_no_fold_in_rule": 0.0725,
+      "datasets": 400,
+      "passes": 377,
+      "passes_with_no_fold_in_rule": 29,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.8925,
+      "monte_carlo_se": 0.01548739406743433,
+      "clopper_pearson_95": [
+       0.8579371760440726,
+       0.9211022023462361
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 357,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.94,
+      "monte_carlo_se": 0.011874342087037922,
+      "clopper_pearson_95": [
+       0.9120375765950721,
+       0.9611822508955741
+      ],
+      "share_with_no_fold_in_rule": 0.0675,
+      "datasets": 400,
+      "passes": 376,
+      "passes_with_no_fold_in_rule": 27,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.87,
+      "monte_carlo_se": 0.016815171720800236,
+      "clopper_pearson_95": [
+       0.8330385711920087,
+       0.9013642428711313
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 348,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": true,
+    "by_model": {
+     "hold": {
+      "power": 0.9425,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.94,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0725,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0675,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.8,
+     "delta": 0.0125,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 5,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.25896176006940247,
+    "gain_x1.25": 0.18688207675854587,
+    "N2": 0.8196138944899312,
+    "no_fold": 0.02060830309920089
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 1,
+       "median": 4.0,
+       "max": 5
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.2,
+     "delta": 0.2,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.1576466295279739,
+    "gain_x1.25": 0.10317912019135156,
+    "N2": 0.29742473825625215,
+    "no_fold": 0.03328485436491833
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.375,
+      "monte_carlo_se": 0.024206145913796356,
+      "clopper_pearson_95": [
+       0.32738623872946604,
+       0.424478211338573
+      ],
+      "share_with_no_fold_in_rule": 0.0125,
+      "datasets": 400,
+      "passes": 150,
+      "passes_with_no_fold_in_rule": 5,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.3775,
+      "monte_carlo_se": 0.024238076965799084,
+      "clopper_pearson_95": [
+       0.32980536867162824,
+       0.4270217138605743
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 151,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.2525,
+      "monte_carlo_se": 0.02172232434616517,
+      "clopper_pearson_95": [
+       0.21064301270085262,
+       0.2980623380734313
+      ],
+      "share_with_no_fold_in_rule": 0.0125,
+      "datasets": 400,
+      "passes": 101,
+      "passes_with_no_fold_in_rule": 5,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.2175,
+      "monte_carlo_se": 0.02062727260206739,
+      "clopper_pearson_95": [
+       0.17804054861029012,
+       0.2611968756929486
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 87,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.375,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.2525,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0125,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0125,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.8,
+     "delta": 0.025,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 6,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.25478622003184065,
+    "gain_x1.25": 0.17577912625695236,
+    "N2": 0.5663639019803385,
+    "no_fold": 0.037933722523139674
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 6,
+       "median": 6.0,
+       "max": 6
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.05,
+     "delta": 0.025,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 19,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.19819353118799712,
+    "gain_x1.25": 0.14021206294187397,
+    "N2": 0.14070420131137848,
+    "no_fold": 0.03637968150032903
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.9925,
+      "monte_carlo_se": 0.004313858481684336,
+      "clopper_pearson_95": [
+       0.978239331485566,
+       0.9984506410500944
+      ],
+      "share_with_no_fold_in_rule": 0.2025,
+      "datasets": 400,
+      "passes": 397,
+      "passes_with_no_fold_in_rule": 81,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.965,
+      "monte_carlo_se": 0.009188987974744557,
+      "clopper_pearson_95": [
+       0.9419727383175662,
+       0.9807355334141197
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 386,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.9925,
+      "monte_carlo_se": 0.004313858481684336,
+      "clopper_pearson_95": [
+       0.978239331485566,
+       0.9984506410500944
+      ],
+      "share_with_no_fold_in_rule": 0.2,
+      "datasets": 400,
+      "passes": 397,
+      "passes_with_no_fold_in_rule": 80,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     },
+     "no_fold": {
+      "share": 0.9575,
+      "monte_carlo_se": 0.010086345968684594,
+      "clopper_pearson_95": [
+       0.9328238855612849,
+       0.9750503807978848
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 383,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 19,
+       "median": 19.0,
+       "max": 19
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": true,
+    "by_model": {
+     "hold": {
+      "power": 0.9925,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.9925,
+      "power_ok": true,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.2025,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.2,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  },
+  {
+   "settings": [
+    {
+     "kappa": 0.8,
+     "delta": 0.2,
+     "horizon": 40
+    }
+   ],
+   "lines": 20,
+   "interior_fixed_predictors": 15,
+   "median_log_ratio_to_theory": {
+    "gain_x0.75": 0.176007679264937,
+    "gain_x1.25": 0.1256122345376466,
+    "N2": 0.3554922319573771,
+    "no_fold": 0.023812070196120177
+   },
+   "results": {
+    "hold": {
+     "theory": {
+      "share": 0.085,
+      "monte_carlo_se": 0.013944084767384343,
+      "clopper_pearson_95": [
+       0.05958241574855064,
+       0.11675384278483311
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 34,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     },
+     "no_fold": {
+      "share": 0.0675,
+      "monte_carlo_se": 0.0125442965127583,
+      "clopper_pearson_95": [
+       0.04495080119223582,
+       0.09669190685305085
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 27,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     }
+    },
+    "linear": {
+     "theory": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     },
+     "gain_x0.75": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     },
+     "gain_x1.25": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     },
+     "no_fold": {
+      "share": 0.0,
+      "monte_carlo_se": 0.0,
+      "clopper_pearson_95": [
+       0.0,
+       0.009179804583665265
+      ],
+      "share_with_no_fold_in_rule": 0.0,
+      "datasets": 400,
+      "passes": 0,
+      "passes_with_no_fold_in_rule": 0,
+      "empty_population": 0,
+      "population_size": {
+       "min": 15,
+       "median": 15.0,
+       "max": 15
+      }
+     }
+    }
+   },
+   "gate": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.085,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   },
+   "gate_with_no_fold_in_rule": {
+    "passes": false,
+    "by_model": {
+     "hold": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     },
+     "linear": {
+      "power": 0.0,
+      "power_ok": false,
+      "severity": {
+       "gain_x0.75": 1.0,
+       "gain_x1.25": 1.0
+      },
+      "severity_ok": true
+     }
+    }
+   }
+  }
+ ],
+ "draw": [
+  {
+   "kappa": 0.1,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.0125,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.05,
+   "horizon": 40
+  },
+  {
+   "kappa": 0.05,
+   "delta": 0.025,
+   "horizon": 40
+  }
+ ],
+ "joint": {
+  "settings": [
+   {
+    "kappa": 0.1,
+    "delta": 0.0125,
+    "horizon": 40
+   },
+   {
+    "kappa": 0.05,
+    "delta": 0.0125,
+    "horizon": 40
+   },
+   {
+    "kappa": 0.05,
+    "delta": 0.05,
+    "horizon": 40
+   },
+   {
+    "kappa": 0.05,
+    "delta": 0.025,
+    "horizon": 40
+   }
+  ],
+  "lines": 80,
+  "interior_fixed_predictors": 76,
+  "median_log_ratio_to_theory": {
+   "gain_x0.75": 0.19728674247861527,
+   "gain_x1.25": 0.14004670919042758,
+   "N2": 0.2368551473429621,
+   "no_fold": 0.03125048165140735
+  },
+  "results": {
+   "hold": {
+    "theory": {
+     "share": 1.0,
+     "monte_carlo_se": 0.0,
+     "clopper_pearson_95": [
+      0.9908201954163167,
+      1.0
+     ],
+     "share_with_no_fold_in_rule": 0.1775,
+     "datasets": 400,
+     "passes": 400,
+     "passes_with_no_fold_in_rule": 71,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    },
+    "gain_x0.75": {
+     "share": 0.0,
+     "monte_carlo_se": 0.0,
+     "clopper_pearson_95": [
+      0.0,
+      0.009179804583665265
+     ],
+     "share_with_no_fold_in_rule": 0.0,
+     "datasets": 400,
+     "passes": 0,
+     "passes_with_no_fold_in_rule": 0,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    },
+    "gain_x1.25": {
+     "share": 0.0,
+     "monte_carlo_se": 0.0,
+     "clopper_pearson_95": [
+      0.0,
+      0.009179804583665265
+     ],
+     "share_with_no_fold_in_rule": 0.0,
+     "datasets": 400,
+     "passes": 0,
+     "passes_with_no_fold_in_rule": 0,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    },
+    "no_fold": {
+     "share": 0.9925,
+     "monte_carlo_se": 0.004313858481684336,
+     "clopper_pearson_95": [
+      0.978239331485566,
+      0.9984506410500944
+     ],
+     "share_with_no_fold_in_rule": 0.0,
+     "datasets": 400,
+     "passes": 397,
+     "passes_with_no_fold_in_rule": 0,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    }
+   },
+   "linear": {
+    "theory": {
+     "share": 1.0,
+     "monte_carlo_se": 0.0,
+     "clopper_pearson_95": [
+      0.9908201954163167,
+      1.0
+     ],
+     "share_with_no_fold_in_rule": 0.17,
+     "datasets": 400,
+     "passes": 400,
+     "passes_with_no_fold_in_rule": 68,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    },
+    "gain_x0.75": {
+     "share": 0.0,
+     "monte_carlo_se": 0.0,
+     "clopper_pearson_95": [
+      0.0,
+      0.009179804583665265
+     ],
+     "share_with_no_fold_in_rule": 0.0,
+     "datasets": 400,
+     "passes": 0,
+     "passes_with_no_fold_in_rule": 0,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    },
+    "gain_x1.25": {
+     "share": 0.0,
+     "monte_carlo_se": 0.0,
+     "clopper_pearson_95": [
+      0.0,
+      0.009179804583665265
+     ],
+     "share_with_no_fold_in_rule": 0.0,
+     "datasets": 400,
+     "passes": 0,
+     "passes_with_no_fold_in_rule": 0,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    },
+    "no_fold": {
+     "share": 0.985,
+     "monte_carlo_se": 0.006077622890571612,
+     "clopper_pearson_95": [
+      0.9676387055192088,
+      0.994475890495419
+     ],
+     "share_with_no_fold_in_rule": 0.0,
+     "datasets": 400,
+     "passes": 394,
+     "passes_with_no_fold_in_rule": 0,
+     "empty_population": 0,
+     "population_size": {
+      "min": 76,
+      "median": 76.0,
+      "max": 76
+     }
+    }
+   }
+  },
+  "gate": {
+   "passes": true,
+   "by_model": {
+    "hold": {
+     "power": 1.0,
+     "power_ok": true,
+     "severity": {
+      "gain_x0.75": 1.0,
+      "gain_x1.25": 1.0
+     },
+     "severity_ok": true
+    },
+    "linear": {
+     "power": 1.0,
+     "power_ok": true,
+     "severity": {
+      "gain_x0.75": 1.0,
+      "gain_x1.25": 1.0
+     },
+     "severity_ok": true
+    }
+   }
+  },
+  "gate_with_no_fold_in_rule": {
+   "passes": false,
+   "by_model": {
+    "hold": {
+     "power": 0.1775,
+     "power_ok": false,
+     "severity": {
+      "gain_x0.75": 1.0,
+      "gain_x1.25": 1.0
+     },
+     "severity_ok": true
+    },
+    "linear": {
+     "power": 0.17,
+     "power_ok": false,
+     "severity": {
+      "gain_x0.75": 1.0,
+      "gain_x1.25": 1.0
+     },
+     "severity_ok": true
+    }
+   }
+  }
+ },
+ "summary": [
+  "kappa 0.05, delta 0.1, horizon 40: 20 lines, 19 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.187, gain_x1.25 0.118, N2 0.266, no_fold 0.024",
+  "  spread hold: theory power 0.5275 (211 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.4775 (209 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.2850 (114 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.7025 (119 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.1, delta 0.0125, horizon 40: 20 lines, 19 interior for the fixed predictors; gate PASS (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.211, gain_x1.25 0.146, N2 0.390, no_fold 0.030",
+  "  spread hold: theory power 0.9950 (398 of 400 pass, 53 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.0025 (399 of 400 pass, 1 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.9875 (395 of 400 pass, 36 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.0725 (371 of 400 pass, 1 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.1, delta 0.2, horizon 40: 20 lines, 19 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.133, gain_x1.25 0.089, N2 0.301, no_fold 0.026",
+  "  spread hold: theory power 0.1350 (54 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19}); no_fold severity 0.8675 (53 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.0050 (2 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19}); no_fold severity 0.9950 (2 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 19.0, 'max': 19})",
+  "kappa 0.2, delta 0.0125, horizon 40: 20 lines, 18 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.327, gain_x1.25 0.212, N2 0.459, no_fold 0.037",
+  "  spread hold: theory power 0.3250 (130 of 400 pass, 37 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18}); no_fold severity 0.8025 (79 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18})",
+  "  spread linear: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 18, 'median': 18.0, 'max': 18})",
+  "kappa 0.05, delta 0.0125, horizon 40: 20 lines, 19 interior for the fixed predictors; gate PASS (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.205, gain_x1.25 0.161, N2 0.321, no_fold 0.034",
+  "  spread hold: theory power 1.0000 (400 of 400 pass, 86 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.0050 (398 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 1.0000 (400 of 400 pass, 84 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.0075 (397 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.4, delta 0.2, horizon 40: 20 lines, 19 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.178, gain_x1.25 0.102, N2 0.422, no_fold 0.027",
+  "  spread hold: theory power 0.3750 (150 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.5375 (185 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.2925 (117 of 400 pass, 1 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.7025 (119 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.4, delta 0.0125, horizon 40: 20 lines, 12 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.359, gain_x1.25 0.214, N2 0.380, no_fold 0.191",
+  "  spread hold: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12})",
+  "  spread linear: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 12, 'median': 12.0, 'max': 12})",
+  "kappa 0.05, delta 0.2, horizon 40: 20 lines, 18 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.153, gain_x1.25 0.102, N2 0.526, no_fold 0.027",
+  "  spread hold: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18})",
+  "  spread linear: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 14, 'median': 17.0, 'max': 18})",
+  "kappa 0.05, delta 0.05, horizon 40: 20 lines, 19 interior for the fixed predictors; gate PASS (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.188, gain_x1.25 0.126, N2 0.124, no_fold 0.028",
+  "  spread hold: theory power 0.9425 (377 of 400 pass, 29 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.1075 (357 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.9400 (376 of 400 pass, 27 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.1300 (348 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.8, delta 0.0125, horizon 40: 20 lines, 5 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.259, gain_x1.25 0.187, N2 0.820, no_fold 0.021",
+  "  spread hold: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5})",
+  "  spread linear: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 1, 'median': 4.0, 'max': 5})",
+  "kappa 0.2, delta 0.2, horizon 40: 20 lines, 19 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.158, gain_x1.25 0.103, N2 0.297, no_fold 0.033",
+  "  spread hold: theory power 0.3750 (150 of 400 pass, 5 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.6225 (151 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.2525 (101 of 400 pass, 5 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.7825 (87 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.8, delta 0.025, horizon 40: 20 lines, 6 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.255, gain_x1.25 0.176, N2 0.566, no_fold 0.038",
+  "  spread hold: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6})",
+  "  spread linear: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 6, 'median': 6.0, 'max': 6})",
+  "kappa 0.05, delta 0.025, horizon 40: 20 lines, 19 interior for the fixed predictors; gate PASS (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.198, gain_x1.25 0.140, N2 0.141, no_fold 0.036",
+  "  spread hold: theory power 0.9925 (397 of 400 pass, 81 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.0350 (386 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "  spread linear: theory power 0.9925 (397 of 400 pass, 80 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19}); no_fold severity 0.0425 (383 of 400 pass, 0 with no-fold in the rule; population {'min': 19, 'median': 19.0, 'max': 19})",
+  "kappa 0.8, delta 0.2, horizon 40: 20 lines, 15 interior for the fixed predictors; gate FAIL (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.176, gain_x1.25 0.126, N2 0.355, no_fold 0.024",
+  "  spread hold: theory power 0.0850 (34 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15}); no_fold severity 0.9325 (27 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15})",
+  "  spread linear: theory power 0.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15}); no_fold severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 15, 'median': 15.0, 'max': 15})",
+  "joint draw [[0.1, 0.0125, 40], [0.05, 0.0125, 40], [0.05, 0.05, 40], [0.05, 0.025, 40]]: 80 lines, 76 interior for the fixed predictors; gate PASS (with no-fold in the rule FAIL); median |log ratio| to the theory gain_x0.75 0.197, gain_x1.25 0.140, N2 0.237, no_fold 0.031",
+  "  spread hold: theory power 1.0000 (400 of 400 pass, 71 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76}); no_fold severity 0.0075 (397 of 400 pass, 0 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76})",
+  "  spread linear: theory power 1.0000 (400 of 400 pass, 68 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76}); gain_x0.75 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76}); gain_x1.25 severity 1.0000 (0 of 400 pass, 0 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76}); no_fold severity 0.0150 (394 of 400 pass, 0 with no-fold in the rule; population {'min': 76, 'median': 76.0, 'max': 76})"
+ ]
+}

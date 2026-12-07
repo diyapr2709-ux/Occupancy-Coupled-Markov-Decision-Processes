@@ -19,9 +19,9 @@ from ocmdp.components.pairwise import PairwiseScorer
 
 
 class ReserveCritic(nn.Module):
-    def __init__(self, state_dim: int, embed_dim: int, hidden_dim: int = 128):
+    def __init__(self, state_dim: int, embed_dim: int, hidden_dim: int = 128, layer_norm: bool = False):
         super().__init__()
-        self.scorer = PairwiseScorer(state_dim, embed_dim, hidden_dim)
+        self.scorer = PairwiseScorer(state_dim, embed_dim, hidden_dim, layer_norm)
 
     def forward(self, state: torch.Tensor, action_embeddings: torch.Tensor) -> torch.Tensor:
         """(B, S) state, (A, d) embeddings -> (B, A) expected discounted option-value loss."""

@@ -1,0 +1,3115 @@
+{
+  "predictions_schema": 1,
+  "written": "2026-12-06T15:19:04-0500",
+  "cells_file": "experiments/cells/2026-12-05-claim-s-fresh-cells.json",
+  "cells_sha256": "915ece7dd6afe4e95bde5764261486cdd0d2a5e693c72072cbd62f7ad4a037fb",
+  "script": "experiments/claim_s_fresh.py",
+  "script_sha256": "8183230d0aea7f4b7d24e355480ad87a23cc1a231f435ac0ee506487ae34f23d",
+  "git": {
+    "commit": "8d78c0892700a02a825cfc50a0a2e302cdf894b1",
+    "dirty": true,
+    "code_diff_sha256": "07b45b14e20c805c5fa6dee5029aff3ba6046a79dff8b23826debac01c14e4b5",
+    "untracked_code": [
+      "experiments/cells/2026-12-05-claim-s-fresh-cells.json",
+      "experiments/cells/2026-12-05-robust-scenarios.json",
+      "experiments/claim_a_acc_calibration.py",
+      "experiments/claim_a_acc_grid.py",
+      "experiments/claim_a_acc_lattice.py",
+      "experiments/claim_a_acc_nulls.py",
+      "experiments/claim_a_acc_power.py",
+      "experiments/claim_a_acc_score.py",
+      "experiments/claim_s_fresh.py",
+      "experiments/data/calibrate_occupancy.py",
+      "experiments/data/extract.py",
+      "experiments/data/extract_lazar_2013.py",
+      "experiments/data/extract_maltas_wood_2019.py",
+      "experiments/data/extract_podnecky_2018.py",
+      "experiments/data/pull_common.py",
+      "experiments/data/pull_ears_net.py",
+      "experiments/data/pull_ecdc_pps_2022_2023.py",
+      "experiments/data/pull_esac_net_tables.py",
+      "experiments/data/pull_espaur_tables.py",
+      "experiments/data/pull_massachusetts_antibiogram.py",
+      "experiments/data/pull_ncbi_pathogen_ast.py",
+      "experiments/data/pull_saturn_trial.py",
+      "experiments/data/pull_stewardship_reported.py",
+      "experiments/data/pull_who_glass.py",
+      "experiments/data/spreadsheet.py",
+      "experiments/data/stewardship_common.py",
+      "experiments/data/stewardship_instances.py",
+      "experiments/data/xlsx_reader.py",
+      "experiments/evaluate_checkpoints.py",
+      "experiments/instances.py",
+      "experiments/observation_wrappers.py",
+      "experiments/predict_robust_gap.py",
+      "experiments/reference_policies.py",
+      "experiments/train_comparators.py"
+    ]
+  },
+  "family_counts": {
+    "A": 8,
+    "C": 25,
+    "D": 6
+  },
+  "family_levels": {
+    "A": 0.99375,
+    "C": 0.998,
+    "D": 0.9916666666666667
+  },
+  "cell_band": 0.15,
+  "mild_kappa": 0.1,
+  "windows": [
+    40000,
+    200000
+  ],
+  "power_target": 3.0,
+  "seeds_for_power": 100,
+  "instances": 12,
+  "cells": [
+    {
+      "id": "A01",
+      "family": "A",
+      "instance": 0,
+      "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+      "C": [
+        [
+          1.0,
+          0.7
+        ],
+        [
+          0.5,
+          0.2
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ],
+      "p": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "kappa": [
+        0.12,
+        0.12
+      ],
+      "delta": [
+        0.04,
+        0.04
+      ],
+      "lam": 0.0,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.0,
+      "X": -0.0003379979188745571,
+      "G2": -0.0003379979188745571,
+      "sign_G2": -1,
+      "scale": 0.0003379979188745571,
+      "Sigma": [
+        [
+          0.10689999999999988,
+          0.08729999999999999
+        ],
+        [
+          0.08729999999999999,
+          0.07409999999999997
+        ]
+      ],
+      "a": [
+        0.8772,
+        0.9084
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.34756012790212704,
+      "exact_lam0": -0.0003401025039634726,
+      "predicted_seed_sd": 0.00037803839116728013,
+      "predicted_half_width": 0.0001056272286374655,
+      "power_ratio": 3.2198374259233358,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": -0.0003401025039634726,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "A02",
+      "family": "A",
+      "instance": 0,
+      "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+      "C": [
+        [
+          1.0,
+          0.7
+        ],
+        [
+          0.5,
+          0.2
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ],
+      "p": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "kappa": [
+        0.12,
+        0.12
+      ],
+      "delta": [
+        0.04,
+        0.04
+      ],
+      "lam": 0.4,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.0007451386856008671,
+      "X": -0.0003058340785941046,
+      "G2": -0.0010509727641949717,
+      "sign_G2": -1,
+      "scale": 0.0010509727641949717,
+      "Sigma": [
+        [
+          0.10689999999999988,
+          0.08729999999999999
+        ],
+        [
+          0.08729999999999999,
+          0.07409999999999997
+        ]
+      ],
+      "a": [
+        0.8772,
+        0.9084
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.34756012790212704,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00037803839116728013,
+      "predicted_half_width": 0.0001056272286374655,
+      "power_ratio": 9.949828067553753,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "A03",
+      "family": "A",
+      "instance": 0,
+      "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+      "C": [
+        [
+          1.0,
+          0.7
+        ],
+        [
+          0.5,
+          0.2
+        ],
+        [
+          0.2,
+          0.1
+        ]
+      ],
+      "p": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "kappa": [
+        0.12,
+        0.12
+      ],
+      "delta": [
+        0.04,
+        0.04
+      ],
+      "lam": 0.85,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.0007872440048760411,
+      "X": -0.00020060047765259158,
+      "G2": -0.0009878444825286326,
+      "sign_G2": -1,
+      "scale": 0.0009878444825286326,
+      "Sigma": [
+        [
+          0.10689999999999988,
+          0.08729999999999999
+        ],
+        [
+          0.08729999999999999,
+          0.07409999999999997
+        ]
+      ],
+      "a": [
+        0.8772,
+        0.9084
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.34756012790212704,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00037803839116728013,
+      "predicted_half_width": 0.0001056272286374655,
+      "power_ratio": 9.352176472594195,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "A04",
+      "family": "A",
+      "instance": 1,
+      "label": "CM-B: M = 3 globally comonotone, strong saturation (kappa 0.35)",
+      "C": [
+        [
+          1.0,
+          0.8,
+          0.6
+        ],
+        [
+          0.7,
+          0.4,
+          0.1
+        ],
+        [
+          0.2,
+          0.2,
+          0.05
+        ]
+      ],
+      "p": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "kappa": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "delta": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "lam": 0.2,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.00045100740945109495,
+      "X": -0.00025432501945063936,
+      "G2": -0.0007053324289017344,
+      "sign_G2": -1,
+      "scale": 0.0007053324289017344,
+      "Sigma": [
+        [
+          0.09847499999999992,
+          0.07354999999999995,
+          0.06718750000000001
+        ],
+        [
+          0.07354999999999995,
+          0.061899999999999955,
+          0.061874999999999986
+        ],
+        [
+          0.06718750000000001,
+          0.06187500000000001,
+          0.06546874999999999
+        ]
+      ],
+      "a": [
+        0.71675,
+        0.7815,
+        0.859375
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.3680868685009662,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.0001406668374519783,
+      "predicted_half_width": 3.930354310145872e-05,
+      "power_ratio": 17.945772142755153,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "A05",
+      "family": "A",
+      "instance": 1,
+      "label": "CM-B: M = 3 globally comonotone, strong saturation (kappa 0.35)",
+      "C": [
+        [
+          1.0,
+          0.8,
+          0.6
+        ],
+        [
+          0.7,
+          0.4,
+          0.1
+        ],
+        [
+          0.2,
+          0.2,
+          0.05
+        ]
+      ],
+      "p": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "kappa": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "delta": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "lam": 0.6,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.0007920681821721896,
+      "X": -0.00019141008526039262,
+      "G2": -0.0009834782674325822,
+      "sign_G2": -1,
+      "scale": 0.0009834782674325822,
+      "Sigma": [
+        [
+          0.09847499999999992,
+          0.07354999999999995,
+          0.06718750000000001
+        ],
+        [
+          0.07354999999999995,
+          0.061899999999999955,
+          0.061874999999999986
+        ],
+        [
+          0.06718750000000001,
+          0.06187500000000001,
+          0.06546874999999999
+        ]
+      ],
+      "a": [
+        0.71675,
+        0.7815,
+        0.859375
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.3680868685009662,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.0001406668374519783,
+      "predicted_half_width": 3.930354310145872e-05,
+      "power_ratio": 25.02263637895997,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "A06",
+      "family": "A",
+      "instance": 1,
+      "label": "CM-B: M = 3 globally comonotone, heterogeneous rates",
+      "C": [
+        [
+          1.0,
+          0.8,
+          0.6
+        ],
+        [
+          0.7,
+          0.4,
+          0.1
+        ],
+        [
+          0.2,
+          0.2,
+          0.05
+        ]
+      ],
+      "p": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "kappa": [
+        0.25,
+        0.12,
+        0.06
+      ],
+      "delta": [
+        0.04,
+        0.06,
+        0.08
+      ],
+      "lam": 0.45,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.0008262111997654787,
+      "X": -0.0003255009534631728,
+      "G2": -0.0011517121532286514,
+      "sign_G2": -1,
+      "scale": 0.0011517121532286514,
+      "Sigma": [
+        [
+          0.09847499999999992,
+          0.07354999999999995,
+          0.06718750000000001
+        ],
+        [
+          0.07354999999999995,
+          0.061899999999999955,
+          0.061874999999999986
+        ],
+        [
+          0.06718750000000001,
+          0.06187500000000001,
+          0.06546874999999999
+        ]
+      ],
+      "a": [
+        0.7862499999999999,
+        0.8787999999999999,
+        0.90275
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.35890533871691344,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.0002735993061799458,
+      "predicted_half_width": 7.64460360221276e-05,
+      "power_ratio": 15.065688335956148,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "A07",
+      "family": "A",
+      "instance": 2,
+      "label": "CM-C: per-drug comonotone, not globally (columns 1 and 3 opposite, never in one support)",
+      "C": [
+        [
+          1.0,
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.4,
+          0.1,
+          0.0
+        ]
+      ],
+      "p": [
+        0.45,
+        0.35,
+        0.2
+      ],
+      "kappa": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.0,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.0,
+      "X": -0.0006475311987528137,
+      "G2": -0.0006475311987528137,
+      "sign_G2": -1,
+      "scale": 0.0006475311987528137,
+      "Sigma": [
+        [
+          0.2011,
+          0.10315000000000002,
+          -0.1855
+        ],
+        [
+          0.10315000000000002,
+          0.05447500000000001,
+          -0.08574999999999999
+        ],
+        [
+          -0.1855,
+          -0.08574999999999999,
+          0.22749999999999998
+        ]
+      ],
+      "a": [
+        0.8604999999999999,
+        0.90325,
+        0.8875
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.34958923265163433,
+      "exact_lam0": -0.0006543488820386512,
+      "predicted_seed_sd": 0.0003238980287170607,
+      "predicted_half_width": 9.049993845567525e-05,
+      "power_ratio": 7.230379304170865,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": -0.0006543488820386512,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "A08",
+      "family": "A",
+      "instance": 2,
+      "label": "CM-C: per-drug comonotone, not globally (columns 1 and 3 opposite, never in one support)",
+      "C": [
+        [
+          1.0,
+          0.5,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.4,
+          0.1,
+          0.0
+        ]
+      ],
+      "p": [
+        0.45,
+        0.35,
+        0.2
+      ],
+      "kappa": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.5,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "comonotone",
+      "mild": false,
+      "J": -0.004614493402635364,
+      "X": -0.0005566017181545167,
+      "G2": -0.005171095120789881,
+      "sign_G2": -1,
+      "scale": 0.005171095120789881,
+      "Sigma": [
+        [
+          0.2011,
+          0.10315000000000002,
+          -0.1855
+        ],
+        [
+          0.10315000000000002,
+          0.05447500000000001,
+          -0.08574999999999999
+        ],
+        [
+          -0.1855,
+          -0.08574999999999999,
+          0.22749999999999998
+        ]
+      ],
+      "a": [
+        0.8604999999999999,
+        0.90325,
+        0.8875
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.34958923265163433,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.0003238980287170607,
+      "predicted_half_width": 9.049993845567525e-05,
+      "power_ratio": 57.13921146280738,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V1",
+        "predicted_sign": -1,
+        "exact": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "C01",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), mild, 0.5 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delta": [
+        0.048,
+        0.048
+      ],
+      "lam": 0.05334,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00011536528138179832,
+      "X": 0.00022048604992814464,
+      "G2": 0.00010512076854634632,
+      "sign_G2": 1,
+      "scale": 0.000335851331309943,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9076,
+        0.9154
+      ],
+      "lam_root": 0.10667059998523215,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3439262622093823,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 10.018911981628287,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C02",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), mild, 2 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delta": [
+        0.048,
+        0.048
+      ],
+      "lam": 0.21334,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00039311653034844896,
+      "X": 0.00021398400781903843,
+      "G2": -0.00017913252252941053,
+      "sign_G2": -1,
+      "scale": 0.0006071005381674874,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9076,
+        0.9154
+      ],
+      "lam_root": 0.10667059998523215,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3439262622093823,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 17.072867722403927,
+      "lam_rule": "high",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": "high",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C03",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), mild, lam 0.8",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delta": [
+        0.048,
+        0.048
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.0007511670908917862,
+      "X": 0.00015794750152579298,
+      "G2": -0.0005932195893659933,
+      "sign_G2": -1,
+      "scale": 0.0009091145924175792,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9076,
+        0.9154
+      ],
+      "lam_root": 0.10667059998523215,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3439262622093823,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 56.5389212219771,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C04",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delta": [
+        0.048,
+        0.048
+      ],
+      "lam": 0.3,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.0005090133291251852,
+      "X": 0.0002100704030473038,
+      "G2": -0.00029894292607788144,
+      "sign_G2": -1,
+      "scale": 0.000719083732172489,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9076,
+        0.9154
+      ],
+      "lam_root": 0.10667059998523215,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3439262622093823,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 28.491828069010115,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C05",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), delay 2 at 0.5 x lam_root (same G2 as delay 1)",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delta": [
+        0.048,
+        0.048
+      ],
+      "lam": 0.05334,
+      "delay": 2,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00011536528138179832,
+      "X": 0.00022048604992814464,
+      "G2": 0.00010512076854634632,
+      "sign_G2": 1,
+      "scale": 0.000335851331309943,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9076,
+        0.9154
+      ],
+      "lam_root": 0.10667059998523215,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3439262622093823,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 10.018911981628287,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C06",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1/2",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.03,
+        0.03
+      ],
+      "delta": [
+        0.024,
+        0.024
+      ],
+      "lam": 0.3,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00025925417601469576,
+      "X": 0.00010566394762436373,
+      "G2": -0.00015359022839033204,
+      "sign_G2": -1,
+      "scale": 0.0003649181236390595,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9538,
+        0.9577
+      ],
+      "lam_root": 0.10451312902525017,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.33854695646286137,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 14.638467742960646,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C07",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1/4",
+      "C": [
+        [
+          1.0,
+          0.35
+        ],
+        [
+          0.35,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.015,
+        0.015
+      ],
+      "delta": [
+        0.012,
+        0.012
+      ],
+      "lam": 0.3,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00013084755157721588,
+      "X": 5.300483535821794e-05,
+      "G2": -7.784271621899795e-05,
+      "sign_G2": -1,
+      "scale": 0.0001838523869354338,
+      "Sigma": [
+        [
+          0.10140000000000005,
+          -0.10139999999999999
+        ],
+        [
+          -0.10139999999999999,
+          0.10140000000000005
+        ]
+      ],
+      "a": [
+        0.9769,
+        0.97885
+      ],
+      "lam_root": 0.1034667909329309,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.33591991669186066,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.305052994832978e-05,
+      "predicted_half_width": 1.0492233961043537e-05,
+      "power_ratio": 7.419079340779002,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C08",
+      "family": "C",
+      "instance": 4,
+      "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, 0.5 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          0.6,
+          1.0
+        ]
+      ],
+      "p": [
+        0.8,
+        0.2
+      ],
+      "kappa": [
+        0.09,
+        0.06
+      ],
+      "delta": [
+        0.04,
+        0.08
+      ],
+      "lam": 0.0841,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -4.094482255418562e-05,
+      "X": 7.661704944114985e-05,
+      "G2": 3.5672226886964233e-05,
+      "sign_G2": 1,
+      "scale": 0.00011756187199533547,
+      "Sigma": [
+        [
+          0.025599999999999956,
+          -0.025599999999999956
+        ],
+        [
+          -0.025599999999999956,
+          0.025600000000000067
+        ]
+      ],
+      "a": [
+        0.8772,
+        0.8792000000000001
+      ],
+      "lam_root": 0.16820252521168777,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.34756012790212704,
+      "exact_lam0": null,
+      "predicted_seed_sd": 2.885476269615814e-05,
+      "predicted_half_width": 9.16024407390122e-06,
+      "power_ratio": 3.8942441488649036,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C09",
+      "family": "C",
+      "instance": 4,
+      "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, 2 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          0.6,
+          1.0
+        ]
+      ],
+      "p": [
+        0.8,
+        0.2
+      ],
+      "kappa": [
+        0.09,
+        0.06
+      ],
+      "delta": [
+        0.04,
+        0.08
+      ],
+      "lam": 0.33641,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00012651159943776082,
+      "X": 7.140583620544561e-05,
+      "G2": -5.510576323231521e-05,
+      "sign_G2": -1,
+      "scale": 0.00019791743564320644,
+      "Sigma": [
+        [
+          0.025599999999999956,
+          -0.025599999999999956
+        ],
+        [
+          -0.025599999999999956,
+          0.025600000000000067
+        ]
+      ],
+      "a": [
+        0.8772,
+        0.8792000000000001
+      ],
+      "lam_root": 0.16820252521168777,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.34756012790212704,
+      "exact_lam0": null,
+      "predicted_seed_sd": 2.885476269615814e-05,
+      "predicted_half_width": 9.16024407390122e-06,
+      "power_ratio": 6.015752723152761,
+      "lam_rule": "high",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": "high",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C10",
+      "family": "C",
+      "instance": 4,
+      "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, lam 0.8",
+      "C": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          0.6,
+          1.0
+        ]
+      ],
+      "p": [
+        0.8,
+        0.2
+      ],
+      "kappa": [
+        0.09,
+        0.06
+      ],
+      "delta": [
+        0.04,
+        0.08
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": true,
+      "J": -0.00015929909436541214,
+      "X": 4.974424736890156e-05,
+      "G2": -0.00010955484699651058,
+      "sign_G2": -1,
+      "scale": 0.0002090433417343137,
+      "Sigma": [
+        [
+          0.025599999999999956,
+          -0.025599999999999956
+        ],
+        [
+          -0.025599999999999956,
+          0.025600000000000067
+        ]
+      ],
+      "a": [
+        0.8772,
+        0.8792000000000001
+      ],
+      "lam_root": 0.16820252521168777,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.34756012790212704,
+      "exact_lam0": null,
+      "predicted_seed_sd": 6.452121086323471e-05,
+      "predicted_half_width": 2.0482928439732733e-05,
+      "power_ratio": 5.348592967009364,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C11",
+      "family": "C",
+      "instance": 5,
+      "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), 0.5 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.45
+        ],
+        [
+          0.45,
+          1.0
+        ]
+      ],
+      "p": [
+        0.55,
+        0.45
+      ],
+      "kappa": [
+        0.35,
+        0.35
+      ],
+      "delta": [
+        0.04,
+        0.04
+      ],
+      "lam": 0.02784,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -7.662193022481449e-05,
+      "X": 0.00015033905599613726,
+      "G2": 7.371712577132277e-05,
+      "sign_G2": 1,
+      "scale": 0.00022696098622095176,
+      "Sigma": [
+        [
+          0.07486874999999993,
+          -0.07486874999999998
+        ],
+        [
+          -0.07486874999999993,
+          0.07486875000000004
+        ]
+      ],
+      "a": [
+        0.6966249999999999,
+        0.715875
+      ],
+      "lam_root": 0.05567817696720877,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.370833912761322,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.3369029469994574e-06,
+      "predicted_half_width": 1.059334494180578e-06,
+      "power_ratio": 69.58814819708559,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "C12",
+      "family": "C",
+      "instance": 5,
+      "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), 2 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.45
+        ],
+        [
+          0.45,
+          1.0
+        ]
+      ],
+      "p": [
+        0.55,
+        0.45
+      ],
+      "kappa": [
+        0.35,
+        0.35
+      ],
+      "delta": [
+        0.04,
+        0.04
+      ],
+      "lam": 0.11136,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -0.0002756856067320761,
+      "X": 0.00014305580011732657,
+      "G2": -0.00013262980661474954,
+      "sign_G2": -1,
+      "scale": 0.00041874140684940267,
+      "Sigma": [
+        [
+          0.07486874999999993,
+          -0.07486874999999998
+        ],
+        [
+          -0.07486874999999993,
+          0.07486875000000004
+        ]
+      ],
+      "a": [
+        0.6966249999999999,
+        0.715875
+      ],
+      "lam_root": 0.05567817696720877,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.370833912761322,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.3369029469994574e-06,
+      "predicted_half_width": 1.059334494180578e-06,
+      "power_ratio": 125.20106476598974,
+      "lam_rule": "high",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": "high",
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "C13",
+      "family": "C",
+      "instance": 5,
+      "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), lam 0.8",
+      "C": [
+        [
+          1.0,
+          0.45
+        ],
+        [
+          0.45,
+          1.0
+        ]
+      ],
+      "p": [
+        0.55,
+        0.45
+      ],
+      "kappa": [
+        0.35,
+        0.35
+      ],
+      "delta": [
+        0.04,
+        0.04
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -0.000582870582351304,
+      "X": 6.111328394872029e-05,
+      "G2": -0.0005217572984025838,
+      "sign_G2": -1,
+      "scale": 0.0006439838663000242,
+      "Sigma": [
+        [
+          0.07486874999999993,
+          -0.07486874999999998
+        ],
+        [
+          -0.07486874999999993,
+          0.07486875000000004
+        ]
+      ],
+      "a": [
+        0.6966249999999999,
+        0.715875
+      ],
+      "lam_root": 0.05567817696720877,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.370833912761322,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.3369029469994574e-06,
+      "predicted_half_width": 1.059334494180578e-06,
+      "power_ratio": 492.53309626830963,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "C14",
+      "family": "C",
+      "instance": 6,
+      "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), 0.5 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          1.0,
+          0.0
+        ],
+        [
+          0.4,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.01514,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.00013137701810526388,
+      "X": 0.00025934540796137553,
+      "G2": 0.00012796838985611165,
+      "sign_G2": 1,
+      "scale": 0.0003907224260666394,
+      "Sigma": [
+        [
+          0.07559999999999989,
+          -0.07200000000000001,
+          -0.05400000000000002
+        ],
+        [
+          -0.07200000000000001,
+          0.24,
+          -0.12
+        ],
+        [
+          -0.05400000000000002,
+          -0.12,
+          0.21
+        ]
+      ],
+      "a": [
+        0.8877999999999999,
+        0.9039999999999999,
+        0.9129999999999999
+      ],
+      "lam_root": 0.03028465792186332,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3462843687235958,
+      "exact_lam0": null,
+      "predicted_seed_sd": 6.27819639948443e-05,
+      "predicted_half_width": 1.993078645932595e-05,
+      "power_ratio": 6.4206392516053015,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C15",
+      "family": "C",
+      "instance": 6,
+      "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), 2 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          1.0,
+          0.0
+        ],
+        [
+          0.4,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.06057,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.0005007428610941582,
+      "X": 0.0002569350091934226,
+      "G2": -0.00024380785190073557,
+      "sign_G2": -1,
+      "scale": 0.0007576778702875808,
+      "Sigma": [
+        [
+          0.07559999999999989,
+          -0.07200000000000001,
+          -0.05400000000000002
+        ],
+        [
+          -0.07200000000000001,
+          0.24,
+          -0.12
+        ],
+        [
+          -0.05400000000000002,
+          -0.12,
+          0.21
+        ]
+      ],
+      "a": [
+        0.8877999999999999,
+        0.9039999999999999,
+        0.9129999999999999
+      ],
+      "lam_root": 0.03028465792186332,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3462843687235958,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00014038473925341612,
+      "predicted_half_width": 4.456659336808518e-05,
+      "power_ratio": 5.470641426125473,
+      "lam_rule": "high",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": "high",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C16",
+      "family": "C",
+      "instance": 6,
+      "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), lam 0.8",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          1.0,
+          0.0
+        ],
+        [
+          0.4,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.0028409310050219287,
+      "X": 0.00017637463449558685,
+      "G2": -0.002664556370526342,
+      "sign_G2": -1,
+      "scale": 0.0030173056395175154,
+      "Sigma": [
+        [
+          0.07559999999999989,
+          -0.07200000000000001,
+          -0.05400000000000002
+        ],
+        [
+          -0.07200000000000001,
+          0.24,
+          -0.12
+        ],
+        [
+          -0.05400000000000002,
+          -0.12,
+          0.21
+        ]
+      ],
+      "a": [
+        0.8877999999999999,
+        0.9039999999999999,
+        0.9129999999999999
+      ],
+      "lam_root": 0.03028465792186332,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3462843687235958,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00014038473925341612,
+      "predicted_half_width": 4.456659336808518e-05,
+      "power_ratio": 59.7881993922935,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C17",
+      "family": "C",
+      "instance": 7,
+      "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), 0.5 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.45,
+          0.45,
+          0.45
+        ]
+      ],
+      "p": [
+        0.15,
+        0.2,
+        0.25,
+        0.4
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "lam": 0.01355,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "general",
+      "mild": true,
+      "J": -9.931665686531416e-05,
+      "X": 0.00019623880041528792,
+      "G2": 9.692214354997377e-05,
+      "sign_G2": 1,
+      "scale": 0.0002955554572806021,
+      "Sigma": [
+        [
+          0.1221,
+          -0.044399999999999995,
+          -0.06089999999999998
+        ],
+        [
+          -0.044399999999999995,
+          0.13660000000000003,
+          -0.08239999999999997
+        ],
+        [
+          -0.06089999999999998,
+          -0.08239999999999997,
+          0.14610000000000004
+        ]
+      ],
+      "a": [
+        0.9303,
+        0.9258,
+        0.9213
+      ],
+      "lam_root": 0.027105027802575725,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3423133536439256,
+      "exact_lam0": null,
+      "predicted_seed_sd": 7.740763624575828e-05,
+      "predicted_half_width": 2.4573858002627686e-05,
+      "power_ratio": 3.944115878736252,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C18",
+      "family": "C",
+      "instance": 7,
+      "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), 2 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.45,
+          0.45,
+          0.45
+        ]
+      ],
+      "p": [
+        0.15,
+        0.2,
+        0.25,
+        0.4
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "lam": 0.05421,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.0003807781246011544,
+      "X": 0.00019504845138090316,
+      "G2": -0.00018572967322025123,
+      "sign_G2": -1,
+      "scale": 0.0005758265759820576,
+      "Sigma": [
+        [
+          0.1221,
+          -0.044399999999999995,
+          -0.06089999999999998
+        ],
+        [
+          -0.044399999999999995,
+          0.13660000000000003,
+          -0.08239999999999997
+        ],
+        [
+          -0.06089999999999998,
+          -0.08239999999999997,
+          0.14610000000000004
+        ]
+      ],
+      "a": [
+        0.9303,
+        0.9258,
+        0.9213
+      ],
+      "lam_root": 0.027105027802575725,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3423133536439256,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00017308873662309212,
+      "predicted_half_width": 5.4948816963302716e-05,
+      "power_ratio": 3.380048624964753,
+      "lam_rule": "high",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": "high",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C19",
+      "family": "C",
+      "instance": 7,
+      "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), lam 0.8",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.45,
+          0.45,
+          0.45
+        ]
+      ],
+      "p": [
+        0.15,
+        0.2,
+        0.25,
+        0.4
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.04,
+        0.04,
+        0.04
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.00254584847789384,
+      "X": 0.00014646928584643743,
+      "G2": -0.0023993791920474024,
+      "sign_G2": -1,
+      "scale": 0.0026923177637402772,
+      "Sigma": [
+        [
+          0.1221,
+          -0.044399999999999995,
+          -0.06089999999999998
+        ],
+        [
+          -0.044399999999999995,
+          0.13660000000000003,
+          -0.08239999999999997
+        ],
+        [
+          -0.06089999999999998,
+          -0.08239999999999997,
+          0.14610000000000004
+        ]
+      ],
+      "a": [
+        0.9303,
+        0.9258,
+        0.9213
+      ],
+      "lam_root": 0.027105027802575725,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3423133536439256,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00017308873662309212,
+      "predicted_half_width": 5.4948816963302716e-05,
+      "power_ratio": 43.6657115593556,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C20",
+      "family": "C",
+      "instance": 8,
+      "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+      "C": [
+        [
+          1.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.15,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.0015819113197774984,
+      "X": -0.0001390325085388218,
+      "G2": -0.0017209438283163202,
+      "sign_G2": -1,
+      "scale": 0.0017209438283163202,
+      "Sigma": [
+        [
+          0.166875,
+          0.044374999999999984,
+          -0.08125,
+          -0.08125
+        ],
+        [
+          0.044374999999999984,
+          0.166875,
+          -0.08125,
+          -0.08125
+        ],
+        [
+          -0.08125,
+          -0.08125,
+          0.1875,
+          -0.0625
+        ],
+        [
+          -0.08125,
+          -0.08125,
+          -0.0625,
+          0.1875
+        ]
+      ],
+      "a": [
+        0.91075,
+        0.91075,
+        0.9175,
+        0.9175
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.343554066821266,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00011187310333455064,
+      "predicted_half_width": 3.551527845299872e-05,
+      "power_ratio": 48.45643630793533,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C21",
+      "family": "C",
+      "instance": 8,
+      "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+      "C": [
+        [
+          1.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.4,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.003327633394395099,
+      "X": -0.0001314224274370636,
+      "G2": -0.0034590558218321626,
+      "sign_G2": -1,
+      "scale": 0.0034590558218321626,
+      "Sigma": [
+        [
+          0.166875,
+          0.044374999999999984,
+          -0.08125,
+          -0.08125
+        ],
+        [
+          0.044374999999999984,
+          0.166875,
+          -0.08125,
+          -0.08125
+        ],
+        [
+          -0.08125,
+          -0.08125,
+          0.1875,
+          -0.0625
+        ],
+        [
+          -0.08125,
+          -0.08125,
+          -0.0625,
+          0.1875
+        ]
+      ],
+      "a": [
+        0.91075,
+        0.91075,
+        0.9175,
+        0.9175
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.343554066821266,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00011187310333455064,
+      "predicted_half_width": 3.551527845299872e-05,
+      "power_ratio": 97.39627485702843,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C22",
+      "family": "C",
+      "instance": 8,
+      "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+      "C": [
+        [
+          1.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.004076652945820173,
+      "X": -0.00010111853246390872,
+      "G2": -0.004177771478284082,
+      "sign_G2": -1,
+      "scale": 0.004177771478284082,
+      "Sigma": [
+        [
+          0.166875,
+          0.044374999999999984,
+          -0.08125,
+          -0.08125
+        ],
+        [
+          0.044374999999999984,
+          0.166875,
+          -0.08125,
+          -0.08125
+        ],
+        [
+          -0.08125,
+          -0.08125,
+          0.1875,
+          -0.0625
+        ],
+        [
+          -0.08125,
+          -0.08125,
+          -0.0625,
+          0.1875
+        ]
+      ],
+      "a": [
+        0.91075,
+        0.91075,
+        0.9175,
+        0.9175
+      ],
+      "lam_root": null,
+      "G2_sign_changes": 0,
+      "lam_bound": 0.343554066821266,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00011187310333455064,
+      "predicted_half_width": 3.551527845299872e-05,
+      "power_ratio": 117.63307681264521,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C23",
+      "family": "C",
+      "instance": 9,
+      "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, 0.5 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.45,
+        0.45,
+        0.05,
+        0.05
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.01889,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.00010667258266682692,
+      "X": 0.00020986687279571234,
+      "G2": 0.00010319429012888542,
+      "sign_G2": 1,
+      "scale": 0.0003165394554625393,
+      "Sigma": [
+        [
+          0.14827500000000005,
+          -0.07222499999999993,
+          -0.029249999999999998,
+          -0.029249999999999998
+        ],
+        [
+          -0.07222499999999993,
+          0.14827500000000005,
+          -0.029249999999999998,
+          -0.029249999999999998
+        ],
+        [
+          -0.029249999999999998,
+          -0.029249999999999998,
+          0.0475,
+          -0.0025000000000000005
+        ],
+        [
+          -0.029249999999999998,
+          -0.029249999999999998,
+          -0.0025000000000000005,
+          0.0475
+        ]
+      ],
+      "a": [
+        0.88735,
+        0.88735,
+        0.9355,
+        0.9355
+      ],
+      "lam_root": 0.037773011599277595,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3463383379223163,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00012672362485096383,
+      "predicted_half_width": 4.022973073068731e-05,
+      "power_ratio": 2.5651250519101447,
+      "lam_rule": "low",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "bracket": "low",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C24",
+      "family": "C",
+      "instance": 9,
+      "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, 2 x lam_root",
+      "C": [
+        [
+          1.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.45,
+        0.45,
+        0.05,
+        0.05
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.07555,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.0004014559540625286,
+      "X": 0.00020718708565450788,
+      "G2": -0.0001942688684080207,
+      "sign_G2": -1,
+      "scale": 0.0006086430397170365,
+      "Sigma": [
+        [
+          0.14827500000000005,
+          -0.07222499999999993,
+          -0.029249999999999998,
+          -0.029249999999999998
+        ],
+        [
+          -0.07222499999999993,
+          0.14827500000000005,
+          -0.029249999999999998,
+          -0.029249999999999998
+        ],
+        [
+          -0.029249999999999998,
+          -0.029249999999999998,
+          0.0475,
+          -0.0025000000000000005
+        ],
+        [
+          -0.029249999999999998,
+          -0.029249999999999998,
+          -0.0025000000000000005,
+          0.0475
+        ]
+      ],
+      "a": [
+        0.88735,
+        0.88735,
+        0.9355,
+        0.9355
+      ],
+      "lam_root": 0.037773011599277595,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3463383379223163,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.00012672362485096383,
+      "predicted_half_width": 4.022973073068731e-05,
+      "power_ratio": 4.828987539303416,
+      "lam_rule": "high",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": "high",
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "C25",
+      "family": "C",
+      "instance": 9,
+      "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, lam 0.8",
+      "C": [
+        [
+          1.0,
+          0.3,
+          0.0,
+          0.0
+        ],
+        [
+          0.3,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "p": [
+        0.45,
+        0.45,
+        0.05,
+        0.05
+      ],
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delta": [
+        0.06,
+        0.06,
+        0.06,
+        0.06
+      ],
+      "lam": 0.8,
+      "delay": 1,
+      "window": 40000,
+      "support_class": "general",
+      "mild": true,
+      "J": -0.0017925555649645354,
+      "X": 0.0001380188024920381,
+      "G2": -0.0016545367624724973,
+      "sign_G2": -1,
+      "scale": 0.0019305743674565734,
+      "Sigma": [
+        [
+          0.14827500000000005,
+          -0.07222499999999993,
+          -0.029249999999999998,
+          -0.029249999999999998
+        ],
+        [
+          -0.07222499999999993,
+          0.14827500000000005,
+          -0.029249999999999998,
+          -0.029249999999999998
+        ],
+        [
+          -0.029249999999999998,
+          -0.029249999999999998,
+          0.0475,
+          -0.0025000000000000005
+        ],
+        [
+          -0.029249999999999998,
+          -0.029249999999999998,
+          -0.0025000000000000005,
+          0.0475
+        ]
+      ],
+      "a": [
+        0.88735,
+        0.88735,
+        0.9355,
+        0.9355
+      ],
+      "lam_root": 0.037773011599277595,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.3463383379223163,
+      "exact_lam0": null,
+      "predicted_seed_sd": 0.0002833626395219368,
+      "predicted_half_width": 8.99564126303291e-05,
+      "power_ratio": 18.392649440921176,
+      "lam_rule": null,
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": -1,
+        "bracket": null,
+        "accuracy_band": 0.15
+      }
+    },
+    {
+      "id": "D01",
+      "family": "D",
+      "instance": 10,
+      "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound + 0.02",
+      "C": [
+        [
+          1.0,
+          0.85
+        ],
+        [
+          0.85,
+          1.0
+        ]
+      ],
+      "p": [
+        0.55,
+        0.45
+      ],
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delta": [
+        0.72,
+        0.72
+      ],
+      "lam": 0.50855,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -6.759179500696457e-05,
+      "X": 5.8160024354990286e-05,
+      "G2": -9.431770651974281e-06,
+      "sign_G2": -1,
+      "scale": 0.00012575181936195487,
+      "Sigma": [
+        [
+          0.005568750000000011,
+          -0.005568750000000011
+        ],
+        [
+          -0.0055687499999999,
+          0.005568750000000011
+        ]
+      ],
+      "a": [
+        0.04687500000000003,
+        0.05062500000000003
+      ],
+      "lam_root": 0.4360776220871898,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.48854961832061067,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.940865505837551e-07,
+      "predicted_half_width": 1.0610016065256496e-07,
+      "power_ratio": 88.89497050677906,
+      "lam_rule": "above_bound",
+      "rule": {
+        "verdict": "V5",
+        "predicted_sign": -1,
+        "above_bound": true,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "D02",
+      "family": "D",
+      "instance": 10,
+      "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound + 0.05",
+      "C": [
+        [
+          1.0,
+          0.85
+        ],
+        [
+          0.85,
+          1.0
+        ]
+      ],
+      "p": [
+        0.55,
+        0.45
+      ],
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delta": [
+        0.72,
+        0.72
+      ],
+      "lam": 0.53855,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -6.59980931446383e-05,
+      "X": 5.3701847226907526e-05,
+      "G2": -1.2296245917730771e-05,
+      "sign_G2": -1,
+      "scale": 0.00011969994037154582,
+      "Sigma": [
+        [
+          0.005568750000000011,
+          -0.005568750000000011
+        ],
+        [
+          -0.0055687499999999,
+          0.005568750000000011
+        ]
+      ],
+      "a": [
+        0.04687500000000003,
+        0.05062500000000003
+      ],
+      "lam_root": 0.4360776220871898,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.48854961832061067,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.940865505837551e-07,
+      "predicted_half_width": 1.0610016065256496e-07,
+      "power_ratio": 115.89281149154897,
+      "lam_rule": "above_bound",
+      "rule": {
+        "verdict": "V5",
+        "predicted_sign": -1,
+        "above_bound": true,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "D03",
+      "family": "D",
+      "instance": 10,
+      "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound - 0.2",
+      "C": [
+        [
+          1.0,
+          0.85
+        ],
+        [
+          0.85,
+          1.0
+        ]
+      ],
+      "p": [
+        0.55,
+        0.45
+      ],
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delta": [
+        0.72,
+        0.72
+      ],
+      "lam": 0.28855,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -6.429185945797209e-05,
+      "X": 9.647799767483424e-05,
+      "G2": 3.2186138216862156e-05,
+      "sign_G2": 1,
+      "scale": 0.00016076985713280633,
+      "Sigma": [
+        [
+          0.005568750000000011,
+          -0.005568750000000011
+        ],
+        [
+          -0.0055687499999999,
+          0.005568750000000011
+        ]
+      ],
+      "a": [
+        0.04687500000000003,
+        0.05062500000000003
+      ],
+      "lam_root": 0.4360776220871898,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.48854961832061067,
+      "exact_lam0": null,
+      "predicted_seed_sd": 3.940865505837551e-07,
+      "predicted_half_width": 1.0610016065256496e-07,
+      "power_ratio": 303.3561685383184,
+      "lam_rule": "below_bound",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "above_bound": false,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "D04",
+      "family": "D",
+      "instance": 11,
+      "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound + 0.02",
+      "C": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          0.6,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delta": [
+        0.72,
+        0.72
+      ],
+      "lam": 0.50309,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -0.00047318559009872264,
+      "X": 0.00031808318856665007,
+      "G2": -0.00015510240153207257,
+      "sign_G2": -1,
+      "scale": 0.0007912687786653728,
+      "Sigma": [
+        [
+          0.0384000000000001,
+          -0.03839999999999999
+        ],
+        [
+          -0.03839999999999999,
+          0.03839999999999999
+        ]
+      ],
+      "a": [
+        0.07000000000000003,
+        0.09000000000000002
+      ],
+      "lam_root": 0.33374879759808207,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.48309178743961356,
+      "exact_lam0": null,
+      "predicted_seed_sd": 5.695514395901706e-06,
+      "predicted_half_width": 1.533406789724322e-06,
+      "power_ratio": 101.14889445608696,
+      "lam_rule": "above_bound",
+      "rule": {
+        "verdict": "V5",
+        "predicted_sign": -1,
+        "above_bound": true,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "D05",
+      "family": "D",
+      "instance": 11,
+      "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound + 0.05",
+      "C": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          0.6,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delta": [
+        0.72,
+        0.72
+      ],
+      "lam": 0.53309,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -0.00046306458081231655,
+      "X": 0.00029444526783860514,
+      "G2": -0.0001686193129737114,
+      "sign_G2": -1,
+      "scale": 0.0007575098486509216,
+      "Sigma": [
+        [
+          0.0384000000000001,
+          -0.03839999999999999
+        ],
+        [
+          -0.03839999999999999,
+          0.03839999999999999
+        ]
+      ],
+      "a": [
+        0.07000000000000003,
+        0.09000000000000002
+      ],
+      "lam_root": 0.33374879759808207,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.48309178743961356,
+      "exact_lam0": null,
+      "predicted_seed_sd": 5.695514395901706e-06,
+      "predicted_half_width": 1.533406789724322e-06,
+      "power_ratio": 109.96384919100693,
+      "lam_rule": "above_bound",
+      "rule": {
+        "verdict": "V5",
+        "predicted_sign": -1,
+        "above_bound": true,
+        "accuracy_band": null
+      }
+    },
+    {
+      "id": "D06",
+      "family": "D",
+      "instance": 11,
+      "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound - 0.2",
+      "C": [
+        [
+          1.0,
+          0.6
+        ],
+        [
+          0.6,
+          1.0
+        ]
+      ],
+      "p": [
+        0.6,
+        0.4
+      ],
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delta": [
+        0.72,
+        0.72
+      ],
+      "lam": 0.28309,
+      "delay": 1,
+      "window": 200000,
+      "support_class": "opposite-M2",
+      "mild": false,
+      "J": -0.00044194823508889746,
+      "X": 0.0005189636868057185,
+      "G2": 7.701545171682106e-05,
+      "sign_G2": 1,
+      "scale": 0.000960911921894616,
+      "Sigma": [
+        [
+          0.0384000000000001,
+          -0.03839999999999999
+        ],
+        [
+          -0.03839999999999999,
+          0.03839999999999999
+        ]
+      ],
+      "a": [
+        0.07000000000000003,
+        0.09000000000000002
+      ],
+      "lam_root": 0.33374879759808207,
+      "G2_sign_changes": 1,
+      "lam_bound": 0.48309178743961356,
+      "exact_lam0": null,
+      "predicted_seed_sd": 5.695514395901706e-06,
+      "predicted_half_width": 1.533406789724322e-06,
+      "power_ratio": 50.22506241195593,
+      "lam_rule": "below_bound",
+      "rule": {
+        "verdict": "V3",
+        "predicted_sign": 1,
+        "above_bound": false,
+        "accuracy_band": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "source": "UKHSA, English surveillance programme for antimicrobial utilisation and resistance (ESPAUR) report 2024 to 2025, data tables",
+ "access_date": "2026-12-05",
+ "raw_files": [
+  {
+   "file": "ESPAUR-2024-2025-chapter-2-data-tables.xlsx",
+   "url": "https://assets.publishing.service.gov.uk/media/69d651392ea7bc150a394ad9/ESPAUR-2024-2025-chapter-2-data-tables-corrections-figures-2.10-and-2.11.xlsx",
+   "sha256": "8bc397651a10fff63dbfe4d9e2ccf55d592eedddd8cae1bd03545f9bff48ef24",
+   "bytes": 3055811
+  },
+  {
+   "file": "ESPAUR-2024-to-2025-chapter-3-data-tables.xlsx",
+   "url": "https://assets.publishing.service.gov.uk/media/69d64eb60c6c0aacee394ad1/ESPAUR-2024-to-2025-chapter-3-data-tables-version_3-April-2026.xlsx",
+   "sha256": "5ab735b97ed8589fddd5849250626cf7b770944fe4331f76be93c5f466ba88ba",
+   "bytes": 2689066
+  }
+ ],
+ "consumption_rows": 372,
+ "resistance_rows": 168
+}

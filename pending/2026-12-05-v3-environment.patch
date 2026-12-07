@@ -1,0 +1,1343 @@
+diff --git a/experiments/check_v3_share_entropy.py b/experiments/check_v3_share_entropy.py
+new file mode 100644
+index 0000000..c2b72db
+--- /dev/null
++++ b/experiments/check_v3_share_entropy.py
+@@ -0,0 +1,180 @@
++"""Does the v3 kernel make an interior share worth anything? A mean-field check, with no agent.
++
++    python experiments/check_v3_share_entropy.py --tier dev
++    python experiments/check_v3_share_entropy.py --tier dev --class-sizes 5 3 2 1 1 1 1 1 1 1 --epsilons 0 0.1 0.2
++
++Three quantities per cell, all on ocmdp.theory.stewardship_mean_field and none of them a
++result about any agent:
++
++- the planner's per-quarter mechanism share and its entropy. Necessary for the hypothesis
++  and not sufficient: an interior share can be realised deterministically by a quota, so a
++  positive entropy here says the kernel rewards mixing, not that an optimal policy must
++  randomise.
++- G = (best one-hot-per-quarter schedule) - (best free schedule), both as mean failure
++  rates. The planner starts from the one-hot rotation itself, so G >= 0 up to the 1e-9 with
++  which a softmax reproduces a one-hot block; G > 0 says a quarter's own mix pays something
++  a rotation of one-hot quarters cannot imitate.
++- the failure rate of the share that is uniform over drugs minus that of the share uniform
++  over mechanisms, which is exactly 0 when the classes are equal and is the part of the
++  entropy-space difference that needs no planner at all.
++
++Every cell is fixed by the arguments before it runs; the planner's random starts are seeded
++from the tier's seeds and the seeds used are written into the report. Writes one JSON file
++under runs/v3_check/ and prints a table. It trains nothing.
++"""
++
++import argparse
++import json
++import math
++import time
++from pathlib import Path
++
++import numpy as np
++import torch
++
++ROOT = Path(__file__).resolve().parents[1]
++
++
++def mechanism_share(schedule: np.ndarray, class_sizes: tuple[int, ...]) -> np.ndarray:
++    """(Q, A) drug shares -> (Q, M) mechanism shares, by summing each class's drugs."""
++    edges = np.cumsum((0,) + tuple(class_sizes))
++    return np.stack([schedule[:, edges[m] : edges[m + 1]].sum(axis=1) for m in range(len(class_sizes))], axis=1)
++
++
++def entropy(p: np.ndarray) -> np.ndarray:
++    """Entropy in nats along the last axis, with 0 log 0 read as 0."""
++    q = np.clip(p, 1e-300, None)
++    return -np.sum(np.where(p > 0, p * np.log(q), 0.0), axis=-1)
++
++
++def uniform_shares(class_sizes: tuple[int, ...]) -> tuple[np.ndarray, np.ndarray]:
++    """The share uniform over drugs and the share uniform over mechanisms (split evenly inside a class)."""
++    n_drugs = sum(class_sizes)
++    over_drugs = np.full(n_drugs, 1.0 / n_drugs)
++    over_mechanisms = np.concatenate([np.full(size, 1.0 / (len(class_sizes) * size)) for size in class_sizes])
++    return over_drugs, over_mechanisms
++
++
++def check_cell(class_sizes: tuple[int, ...], epsilon: float, threshold: float, quarters: int, seeds: list[int],
++               steps: int, random_starts: int, **toy_fields) -> dict:  # fmt: skip
++    """One cell: the planner's shares and entropies per seed, G, and the two uniform shares' failure rates."""
++    from ocmdp.baselines.oracle import best_rotation, plan_schedule, starting_logits
++    from ocmdp.envs.stewardship import StewardshipConfig, class_members
++    from ocmdp.theory.stewardship_mean_field import StewardshipMeanField
++
++    config = StewardshipConfig.from_class_sizes(class_sizes, fast_epsilon=epsilon, use_threshold=threshold,
++                                                horizon_quarters=quarters, **toy_fields)  # fmt: skip
++    model = StewardshipMeanField(config)
++    state = model.initial_state()
++    n_drugs = sum(class_sizes)
++    classes = class_members(class_sizes)
++    singletons = [(drug,) for drug in range(n_drugs)]
++
++    with torch.no_grad():
++        over_drugs, over_mechanisms = uniform_shares(class_sizes)
++        constant = torch.from_numpy(np.stack([np.tile(over_drugs, (quarters, 1)), np.tile(over_mechanisms, (quarters, 1))]))
++        uniform_values = model.simulate(constant, state)[0].mean(-1).tolist()
++    one_hot, one_hot_value, one_hot_description = best_rotation(model, state, singletons, quarters)
++    class_rotation, class_rotation_value, _ = best_rotation(model, state, classes, quarters)
++    # the planner starts from both rotations as well, exactly as FullInformationOracle does, so its
++    # value is never worse than either and G below cannot be negative through the optimiser alone
++    rotation_logits = torch.from_numpy(np.stack([one_hot, class_rotation])).clamp_min(1e-9).log()
++
++    per_seed = []
++    for seed in seeds:
++        generator = torch.Generator().manual_seed(seed)
++        init = torch.cat([rotation_logits, starting_logits(quarters, n_drugs, random_starts, generator)])
++        logits, value = plan_schedule(model, state, init, steps)
++        schedule = torch.softmax(logits, -1).detach().numpy()
++        shares = mechanism_share(schedule, class_sizes)
++        per_seed.append({
++            "seed": seed,
++            "planned_failure_rate": value,
++            "mechanism_entropy_nats": entropy(shares).tolist(),
++            "median_mechanism_entropy_nats": float(np.median(entropy(shares))),
++            "quarters_with_interior_share": int(np.sum(entropy(shares) > 1e-6)),
++            "first_quarter_mechanism_share": shares[0].tolist(),
++        })  # fmt: skip
++    best_plan = min(run["planned_failure_rate"] for run in per_seed)
++    return {
++        "class_sizes": list(class_sizes),
++        "fast_epsilon": epsilon,
++        "use_threshold": threshold,
++        "quarters": quarters,
++        "max_mechanism_entropy_nats": math.log(len(class_sizes)),
++        "planner": per_seed,
++        "best_planned_failure_rate": best_plan,
++        "one_hot_rotation_failure_rate": one_hot_value,
++        "one_hot_rotation": {"order": list(one_hot_description[0]), "period": one_hot_description[1], "first": one_hot_description[2]},
++        "class_rotation_failure_rate": class_rotation_value,
++        "G_one_hot_minus_best_plan": one_hot_value - best_plan,
++        "uniform_over_drugs_failure_rate": uniform_values[0],
++        "uniform_over_mechanisms_failure_rate": uniform_values[1],
++        "uniform_drugs_minus_uniform_mechanisms": uniform_values[0] - uniform_values[1],
++    }
++
++
++def main(argv: list[str] | None = None) -> int:
++    import train_agent  # for the tier definitions, so the seeds come from seeds.yaml and nowhere else
++
++    from ocmdp.envs.stewardship import LAZAR_CLASS_SIZES, PODNECKY_CLASS_SIZES, TOY_CLASS_SIZES
++
++    named = {"toy": TOY_CLASS_SIZES, "podnecky": PODNECKY_CLASS_SIZES, "lazar": LAZAR_CLASS_SIZES}
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--tier", choices=train_agent.TIERS, default="dev", help="seed tier the planner's random starts come from")
++    parser.add_argument("--seeds", type=int, nargs="+", help="seeds inside the tier (default: its first three)")
++    parser.add_argument("--seeds-file", type=Path, default=ROOT / "seeds.yaml")
++    parser.add_argument("--instances", nargs="+", default=["toy", "podnecky"], choices=sorted(named), help="named class structures")
++    parser.add_argument("--class-sizes", type=int, nargs="+", help="one more cell with these class sizes")
++    parser.add_argument("--epsilons", type=float, nargs="+", default=[0.0, 0.05, 0.1, 0.2], help="within-quarter channel weights")
++    parser.add_argument("--thresholds", type=float, nargs="+", default=[0.0], help="per-mechanism use thresholds")
++    parser.add_argument("--quarters", type=int, default=12, help="horizon the planner plans over")
++    parser.add_argument("--steps", type=int, default=200, help="planner optimisation steps")
++    parser.add_argument("--random-starts", type=int, default=4)
++    parser.add_argument("--out", type=Path, default=ROOT / "runs" / "v3_check")
++    args = parser.parse_args(argv)
++
++    tier = train_agent.load_tiers(args.seeds_file)[args.tier]
++    seeds = args.seeds if args.seeds is not None else list(tier[:3])
++    outside = sorted(set(seeds) - set(tier))
++    if outside:
++        parser.error(f"--seeds must lie in the {args.tier} tier [{tier.start}, {tier.stop - 1}]; rejected: {outside}")
++    if args.quarters < 1 or args.steps < 0 or args.random_starts < 0:
++        parser.error("--quarters must be positive and --steps and --random-starts non-negative")
++
++    cells = [(name, named[name]) for name in args.instances]
++    if args.class_sizes:
++        if len(args.class_sizes) < 2 or min(args.class_sizes) < 1:
++            parser.error("--class-sizes needs at least two classes of at least one drug each")
++        cells.append(("given", tuple(args.class_sizes)))
++
++    results = []
++    for name, class_sizes in cells:
++        for epsilon in args.epsilons:
++            for threshold in args.thresholds:
++                started = time.time()
++                cell = check_cell(class_sizes, epsilon, threshold, args.quarters, seeds, args.steps, args.random_starts)
++                cell.update(instance=name, seconds=round(time.time() - started, 2))
++                results.append(cell)
++                print(f"{name} {list(class_sizes)} eps={epsilon} T={threshold}: "
++                      f"median planner mechanism entropy {np.median([run['median_mechanism_entropy_nats'] for run in cell['planner']]):.4f} "
++                      f"of max {cell['max_mechanism_entropy_nats']:.4f}; G {cell['G_one_hot_minus_best_plan']:+.5f}; "
++                      f"uniform drugs - uniform mechanisms {cell['uniform_drugs_minus_uniform_mechanisms']:+.5f}")  # fmt: skip
++
++    args.out.mkdir(parents=True, exist_ok=True)
++    path = args.out / f"v3_check_{time.strftime('%Y%m%d_%H%M%S')}.json"
++    report = {
++        "what": "mean-field check of the v3 kernel's share incentive; no agent trained, no policy learned",
++        "tier": args.tier,
++        "seeds": seeds,
++        "args": {k: (v.as_posix() if isinstance(v, Path) else v) for k, v in vars(args).items()},
++        "git_commit": train_agent.git_state()["commit"],
++        "cells": results,
++    }
++    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
++    print(f"wrote {path}")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/ocmdp/baselines/heuristics.py b/ocmdp/baselines/heuristics.py
+index cefffd8..49bf7e5 100644
+--- a/ocmdp/baselines/heuristics.py
++++ b/ocmdp/baselines/heuristics.py
+@@ -96,3 +96,47 @@ class MyopicGreedy(HeuristicPolicy):
+         f = info["fail_prob"]
+         best = np.isclose(f, f.min())
+         return best / best.sum()
++
++
++class QuotaSchedule(HeuristicPolicy):
++    """Coordinated rotation: a per-quarter target share realised as a deterministic quota within the quarter.
++
++    The reference beside the planner for the v3 kernel. At each decision it gives the drug
++    whose realised count is furthest below its share of the decisions taken so far, ties to
++    the lowest index, so after N decisions the realised shares are the target rounded to
++    multiples of 1/N. That is what a ward rota does, and it is the comparison that says
++    whether a policy's value comes from the share it realises or from randomising to reach
++    it: the quota removes the within-quarter sampling noise and keeps the share.
++
++    It counts its own prescriptions, including the substitutions the feasibility filter
++    makes, so a contraindicated drug does not leave the quota permanently unmet.
++    """
++
++    def __init__(self, schedule: np.ndarray, name: str = "quota"):
++        schedule = np.asarray(schedule, dtype=np.float64)
++        if schedule.ndim != 2 or np.any(schedule < 0) or not np.allclose(schedule.sum(axis=1), 1.0):
++            raise ValueError("schedule must be a (quarters, drugs) array of distributions")
++        self._schedule = schedule
++        self.name = name
++        self.reset()
++
++    def reset(self) -> None:
++        self._counts = np.zeros(self._schedule.shape[1])
++        self._eye = np.eye(self._schedule.shape[1])
++        self._quarter = None
++
++    def target(self, quarter: int) -> np.ndarray:
++        return self._schedule[min(quarter, len(self._schedule) - 1)]
++
++    def probs(self, obs, info):
++        if info["quarter"] != self._quarter:  # a new quarter starts the quota again
++            self._counts[:] = 0.0
++            self._quarter = info["quarter"]
++        deficit = self.target(self._quarter) * (self._counts.sum() + 1.0) - self._counts
++        best = np.isclose(deficit, deficit.max())
++        return self._eye[int(np.flatnonzero(best)[0])]
++
++    def act(self, obs, info, rng):
++        drug = super().act(obs, info, rng)
++        self._counts[drug] += 1.0
++        return drug
+diff --git a/ocmdp/baselines/oracle.py b/ocmdp/baselines/oracle.py
+index 75262ba..f956a55 100644
+--- a/ocmdp/baselines/oracle.py
++++ b/ocmdp/baselines/oracle.py
+@@ -35,7 +35,7 @@ import torch
+ from ocmdp.baselines.heuristics import HeuristicPolicy, ScheduledPolicy
+ from ocmdp.core.coupling import CrossResistanceCoupling
+ from ocmdp.envs.toy import ToyConfig
+-from ocmdp.theory.mean_field import MeanFieldModel, MeanFieldState
++from ocmdp.theory.mean_field import MeanFieldModel, MeanFieldState, mean_field_for
+ 
+ 
+ def plan_schedule(
+@@ -117,14 +117,21 @@ def best_rotation(model: MeanFieldModel, state: MeanFieldState, classes: list[tu
+     return best
+ 
+ 
+-def tuned_cycling(config: ToyConfig) -> ScheduledPolicy:
++def tuned_cycling(config: ToyConfig, model: MeanFieldModel | None = None, classes: list[tuple[int, ...]] | None = None) -> ScheduledPolicy:
+     """The best blind rotation: order, period and phase chosen on the mean-field model from the nominal start.
+ 
+     Like the oracle it uses the true dynamics, but only once, before the episode, and
+     never looks at the state again.
++
++    `model` is the mean-field model to tune on; pass the environment's own
++    (ocmdp.theory.mean_field.mean_field_for) where the kernel is not the toy's, or the
++    rotation is tuned on dynamics it will not meet. `classes` are the groups of drugs a
++    block of the rotation splits its mass over; by default the drugs with identical rows of
++    C, which is every drug on its own once measured rows differ inside a mechanism class.
++    Pass the mechanism classes to rotate over mechanisms in that case.
+     """
+-    model = MeanFieldModel(config)
+-    classes = CrossResistanceCoupling(config.cross_resistance).identical_row_classes()
++    model = MeanFieldModel(config) if model is None else model
++    classes = CrossResistanceCoupling(config.cross_resistance).identical_row_classes() if classes is None else classes
+     schedule, _, (_, period, first) = best_rotation(model, model.initial_state(), classes, config.horizon_quarters)
+     return ScheduledPolicy(schedule, name=f"tuned-rotation[{period}q,first {first}q]")
+ 
+@@ -140,15 +147,22 @@ class FullInformationOracle(HeuristicPolicy):
+         n_random: int = 4,
+         seed: int = 0,
+         name: str | None = None,
++        classes: list[tuple[int, ...]] | None = None,
+     ):
+         if replan_every < 1:
+             raise ValueError(f"replan_every must be at least 1, got {replan_every}")
+         self.env = env.unwrapped
+-        self.model = MeanFieldModel(self.env.config, lam=lam)
++        self.model = mean_field_for(self.env, lam=lam)  # the environment's own model where its kernel is not the toy's
+         n_drugs = self.env.action_space.n
+-        self._classes = self.env.coupling.identical_row_classes()
++        # the groups of drugs a rotation block splits its mass over: identical rows of C by default, and the
++        # mechanism classes where a caller passes them, which is how a rotation still rotates over mechanisms
++        # once measured off-block entries make every row distinct
++        self._classes = self.env.coupling.identical_row_classes() if classes is None else [tuple(c) for c in classes]
++        if sorted(d for c in self._classes for d in c) != list(range(n_drugs)):
++            raise ValueError(f"classes must partition the {n_drugs} drugs, got {self._classes}")
++        # averaging the plan is value-neutral only across identical rows, so it never follows the given classes
+         self._class_average = np.zeros((n_drugs, n_drugs))
+-        for members in self._classes:
++        for members in self.env.coupling.identical_row_classes():
+             self._class_average[np.ix_(members, members)] = 1.0 / len(members)
+         self.name = name or ("oracle" if lam is None else f"oracle[lam={lam:.2f}]")
+         self.replan_every = replan_every
+diff --git a/ocmdp/core/selection.py b/ocmdp/core/selection.py
+index 479868a..c6838bb 100644
+--- a/ocmdp/core/selection.py
++++ b/ocmdp/core/selection.py
+@@ -44,3 +44,24 @@ def failure_probability(r, cross_resistance):
+     the same kind of array.
+     """
+     return 1.0 - (1.0 - cross_resistance * r[..., None, :]).prod(-1)
++
++
++def threshold_pressure(pressure, threshold):
++    """Selection pressure under a per-mechanism use threshold: h(x) = max(0, x - T) / (1 - T), T in [0, 1).
++
++    Below the threshold, use of a mechanism's drugs exerts no pressure at all; above it,
++    the surplus is rescaled so that full use (x = 1) still gives full pressure. T = 0 is the
++    identity on [0, 1], which is why the environment leaves this out of the arithmetic
++    entirely when every threshold is zero.
++
++    Thresholds in the use-resistance relation are reported for several resistance problems
++    (reported by: Nat Microbiol 4:1160-1172 (2019), doi:10.1038/s41564-019-0410-0; and
++    Infect Drug Resist 18:6737-6745 (2025), which gives per-class DDD-per-100-patient-day
++    thresholds). Neither has been promoted into references/, and neither states a total use
++    density, so a DDD threshold cannot be converted into the share of empiric use T is
++    defined on. T is therefore a swept axis, not a grounded value.
++
++    Written against the shared numpy/torch array API, like failure_probability, so the
++    mean-field model runs this exact function.
++    """
++    return (pressure - threshold).clip(0.0, None) / (1.0 - threshold)
+diff --git a/ocmdp/envs/__init__.py b/ocmdp/envs/__init__.py
+index e2f2239..97b070a 100644
+--- a/ocmdp/envs/__init__.py
++++ b/ocmdp/envs/__init__.py
+@@ -6,9 +6,13 @@
+ 
+ from gymnasium.envs.registration import register
+ 
++from ocmdp.envs.stewardship import StewardshipConfig, StewardshipOCMDPEnv
+ from ocmdp.envs.toy import ToyConfig, ToyOCMDPEnv
+ 
+ register(id="ocmdp/TwoDrug-v0", entry_point="ocmdp.envs.toy:ToyOCMDPEnv", kwargs={"config": ToyConfig.two_drug()})
+ register(id="ocmdp/PairedDrugs-v0", entry_point="ocmdp.envs.toy:ToyOCMDPEnv", kwargs={"config": ToyConfig.paired()})
+ 
+-__all__ = ["ToyConfig", "ToyOCMDPEnv"]
++# No id is registered for the stewardship environment: each of its terms is a swept axis with no
++# grounded value, so an id would hide a parameter choice behind a name. Build it from a config.
++
++__all__ = ["StewardshipConfig", "StewardshipOCMDPEnv", "ToyConfig", "ToyOCMDPEnv"]
+diff --git a/ocmdp/envs/stewardship.py b/ocmdp/envs/stewardship.py
+new file mode 100644
+index 0000000..f82c261
+--- /dev/null
++++ b/ocmdp/envs/stewardship.py
+@@ -0,0 +1,251 @@
++"""v3 stewardship OC-MDP: the toy kernel plus a within-quarter channel, use thresholds, importation and cost.
++
++Why a v3 at all. In the toy, a quarter's prescribing enters the kernel only through the
++delayed occupancy measure, so the quarter's own mix is payoff-neutral inside the quarter
++and a rotation of one-hot quarters can imitate any share. With equal class sizes a uniform
++policy over drugs is also uniform over mechanisms, so the two entropies cannot pull a
++policy in different directions at all. Four additions, each off by default:
++
++M1, the within-quarter channel (`fast_epsilon`). Patient k of a quarter meets
++    r~_j(k) = r_j + eps_j (1 - r_j) (C^T n(k))_j / N,
++where n(k) counts the drugs already given this quarter and N = decisions_per_quarter. The
++increment is cleared when the quarter closes (patient turnover: about nine mean stays per
++quarter at the 10-day mean stay of PNAS 101:13285 (2004), doi:10.1073/pnas.0402298101,
++reported by). The slow step
++through the delayed occupancy is untouched. This term has no memory, so a one-hot quarter
++pays it in full every quarter and the occupancy filter cannot smooth it away: it is the
++mechanism that makes an interior share pay, and it is an added action-history dependence
++inside the quarter, which this docstring states rather than hides.
++
++M1 is inert for an agent that gives one drug to every patient of a quarter. Such an agent's
++realised quarterly share is one-hot whatever its policy entropy, so it pays the term in full
++and no entropy regularisation can lower it. The term rewards a share, and reaching an
++interior share needs an execution model that can realise one: `QuarterlyShare` in
++ocmdp.envs.wrappers offers a share-valued action, and no agent here adopts it. Whether the
++learned agents' execution changes is an owner scope decision that comes before any v3
++comparison; without it, a v3 comparison measures the same one-drug-per-quarter execution
++that line B already measured, and the kernel's extra term cannot separate the two entropies.
++
++Robustness is not claimed. Theorem 4.1 of arXiv 2506.07085 states that no entropy
++regulariser solves kernel-robust reinforcement learning exactly (reported by; that paper is
++not promoted into references/). So any statement that mechanism-level entropy buys
++robustness on this kernel is empirical, and holds only over the scenario set it was measured
++on, which a preregistration has to fix in advance.
++
++M2, importation of carriage (`importation`, `imported_carriage`): after the slow step,
++r <- r + omega (q - r), a convex combination, so r stays in [0, 1] for any omega in [0, 1].
++No composition q is built in: the arena's suggested source for one is not promoted, so a
++caller must pass the composition it wants and name its source.
++
++M3, per-mechanism use thresholds (`use_threshold`): pressure becomes h(Phi(mu)) with
++ocmdp.core.selection.threshold_pressure. Off at T = 0, where h is the identity on [0, 1].
++
++M4, treatment cost (`drug_cost`, `failure_cost`, `cost_weight`): each decision reports
++`treatment_cost` in info, and with cost_weight > 0 the reward becomes -(failure + w cost).
++Costs are parameters, not constants of this module: the per-DDD figures the arena named are
++not promoted either. `equal_cost_budget` turns a config into the budget of the uniform
++mechanism share bought at the cheapest drug in each class, computed from the config and
++never from a run, which is what makes "at equal treatment cost" testable.
++
++What is deliberately absent. Lagged, sampled surveillance (binomial isolate counts behind a
++lag) is deferred: it is the one adopted item that did not fit this patch, and no stub stands
++in for it. The declared-policy adversary of the competing design is not here and is not
++planned: an adversary that reads the quarter's declared policy has no biological analogue.
++Nothing in this module changes how the learned agents execute a quarter; `QuarterlyShare`
++in ocmdp.envs.wrappers offers a share-valued action, and no agent adopts it.
++
++Relation to other released simulators. abx_amr_simulator (arXiv 2603.11369; SoftwareX 2026;
++BSD-3) is a released Gymnasium prescribing environment with per-drug leaky selection
++pressure and a drug-by-drug cross-resistance matrix. The differences that matter here, from
++a reading of its paper and shipped source (inbox/2026-12-05-abx-amr-simulator-recheck.md):
++its resistance is a static sigmoid of an accumulated pressure scalar per antibiotic, with no
++acquisition-reversion step; prescribing enters its dynamics in the same step, so there is no
++delay inside the kernel and nothing pending to observe; its cross-resistance matrix is
++antibiotic by antibiotic with no mechanism axis, and treatment success uses only the
++prescribed drug's own level, so failure is not shared through a mechanism; and it contains no
++entropy objective, no SAC and no comparison between entropy spaces. The occupancy-coupled
++kernel here, its mechanism axis and the entropy comparison the repository tests are therefore
++not the same object, and no priority is claimed over it.
++"""
++
++from dataclasses import dataclass, field
++
++import numpy as np
++
++from ocmdp.core.selection import failure_probability, resistance_step, threshold_pressure
++from ocmdp.envs.toy import PerMechanism, ToyConfig, ToyOCMDPEnv, per_mechanism
++
++# Measured class structures, from the promoted sources in references/2026-11-29-ocmdp-v2-data.md.
++# Drug counts per mechanism class, largest first; both are the source's own target or drug-class
++# column, not a reading of drug names, and neither is truncated.
++PODNECKY_CLASS_SIZES = (5, 3, 2, 1, 1, 1, 1, 1, 1, 1)  # Nat Commun 9:3673 (2018), Table 2: 17 drugs
++LAZAR_CLASS_SIZES = (5, 4, 3, 3, 3, 2, 2, 1, 1)  # Mol Syst Biol 9:700 (2013), Table 1: 24 drugs
++TOY_CLASS_SIZES = (2, 2)  # the line-B instance, the control cell where the two entropies coincide
++
++
++def block_matrix(class_sizes: tuple[int, ...], rho: float = 0.0) -> tuple[tuple[float, ...], ...]:
++    """C with one mechanism per class: 1 inside a drug's own class and rho elsewhere, drugs ordered by class."""
++    if not class_sizes or min(class_sizes) < 1:
++        raise ValueError(f"class_sizes must be positive, got {class_sizes}")
++    if not 0.0 <= rho <= 1.0:
++        raise ValueError(f"rho must lie in [0, 1], got {rho}")
++    return tuple(tuple(1.0 if j == m else rho for j in range(len(class_sizes)))
++                 for m, size in enumerate(class_sizes) for _ in range(size))  # fmt: skip
++
++
++def class_members(class_sizes: tuple[int, ...]) -> list[tuple[int, ...]]:
++    """The drug indices of each mechanism class, for drugs ordered by class.
++
++    This, not CrossResistanceCoupling.identical_row_classes(), is the partition to use once
++    rows differ inside a class: measured off-block entries make every row distinct, so
++    identical rows then return singletons while the mechanism classes are unchanged.
++    """
++    members, start = [], 0
++    for size in class_sizes:
++        members.append(tuple(range(start, start + size)))
++        start += size
++    return members
++
++
++def coarsened_mechanism_map(class_sizes: tuple[int, ...], groups: tuple[tuple[int, ...], ...]) -> np.ndarray:
++    """A drug-by-coarse-class map that merges mechanism classes, for the adverse cell where the agent's map is wrong.
++
++    `groups` partitions the mechanism classes; the map sends each drug to its group, so an
++    agent given this map through MechanismObservation sees a coarser mechanism space than the
++    kernel's. Entries stay in [0, 1], which is what the wrapper requires.
++    """
++    flat = [index for group in groups for index in group]
++    if sorted(flat) != list(range(len(class_sizes))):
++        raise ValueError(f"groups must partition the {len(class_sizes)} mechanism classes, got {groups}")
++    members = class_members(class_sizes)
++    mapping = np.zeros((sum(class_sizes), len(groups)))
++    for column, group in enumerate(groups):
++        for mechanism in group:
++            mapping[list(members[mechanism]), column] = 1.0
++    return mapping
++
++
++@dataclass(frozen=True)
++class StewardshipConfig:
++    """The toy configuration plus the v3 terms. Every default leaves the toy's arithmetic untouched."""
++
++    toy: ToyConfig = field(default_factory=ToyConfig)
++    fast_epsilon: PerMechanism = 0.0  # within-quarter channel: weight of this quarter's own prescribing
++    use_threshold: PerMechanism = 0.0  # per-mechanism use share below which prescribing exerts no pressure
++    importation: float = 0.0  # share of carriage replaced each quarter by what arrives from outside
++    imported_carriage: tuple[float, ...] | None = None  # mechanism prevalence among arrivals; required when importation > 0
++    drug_cost: tuple[float, ...] | None = None  # cost per course per drug, in any unit; None turns cost accounting off
++    failure_cost: float = 1.0  # cost of a treatment failure, in the same unit
++    cost_weight: float = 0.0  # w in reward = -(failure + w cost); 0 leaves the toy's reward
++
++    @classmethod
++    def from_class_sizes(cls, class_sizes: tuple[int, ...], rho: float = 0.0, cross_resistance=None, **kwargs) -> "StewardshipConfig":
++        """One mechanism per class. `cross_resistance` overrides the block matrix, for a measured C.
++
++        Toy fields may be passed by name (`kappa`, `delay`, `markov_observation`, ...) and go
++        to the inner ToyConfig; the rest are v3 fields.
++        """
++        toy_fields = {name: kwargs.pop(name) for name in list(kwargs) if name in ToyConfig.__dataclass_fields__}
++        matrix = block_matrix(class_sizes, rho) if cross_resistance is None else tuple(tuple(float(v) for v in row) for row in cross_resistance)
++        if len(matrix) != sum(class_sizes) or len(matrix[0]) != len(class_sizes):
++            raise ValueError(f"C is {len(matrix)} by {len(matrix[0])}, not {sum(class_sizes)} drugs by {len(class_sizes)} classes")
++        # a class label that the matrix does not back is worse than none: the class structure would be a fiction
++        own = [mechanism for mechanism, size in enumerate(class_sizes) for _ in range(size)]
++        if any(matrix[drug][mechanism] <= 0.0 for drug, mechanism in enumerate(own)):
++            raise ValueError("every drug must select for its own class's mechanism; the rows of C must be ordered by class")
++        return cls(toy=ToyConfig(cross_resistance=matrix, **toy_fields), **kwargs)
++
++
++def equal_cost_budget(config: StewardshipConfig, class_sizes: tuple[int, ...]) -> float:
++    """The per-decision treatment cost of the uniform mechanism share bought at the cheapest drug in each class.
++
++    Computed from the configuration alone, never from a run, so a preregistration can fix the
++    budget two policies are then held to. The failure part of the cost is not included: it is
++    the outcome being compared, not a budget.
++    """
++    if config.drug_cost is None:
++        raise ValueError("equal_cost_budget needs drug_cost; cost accounting is off in this configuration")
++    costs = np.asarray(config.drug_cost, dtype=np.float64)
++    if costs.shape != (sum(class_sizes),):
++        raise ValueError(f"drug_cost has {costs.shape[0]} entries, not {sum(class_sizes)} drugs")
++    return float(np.mean([costs[list(members)].min() for members in class_members(class_sizes)]))
++
++
++class StewardshipOCMDPEnv(ToyOCMDPEnv):
++    """The toy environment with the v3 terms. With a default StewardshipConfig it is the toy, bit for bit.
++
++    `self.config` stays the inner ToyConfig, so MechanismObservation, the mean-field model,
++    the planner and every existing check read it unchanged; the v3 fields live on
++    `self.stewardship`. Each term runs only when it is on, and each draws from the random
++    number generator only when it is on, exactly as the toy already does for noise and the
++    starting-state spreads.
++    """
++
++    def __init__(self, config: StewardshipConfig | None = None):
++        self.stewardship = cfg = config or StewardshipConfig()
++        super().__init__(cfg.toy)
++        n_drugs, n_mech = self.coupling.n_drugs, self.coupling.n_mechanisms
++        self._fast = per_mechanism(cfg.fast_epsilon, n_mech)
++        self._threshold = per_mechanism(cfg.use_threshold, n_mech)
++        if np.any(self._fast < 0) or np.any(self._fast > 1):
++            raise ValueError("fast_epsilon must lie in [0, 1]: beyond 1 a quarter's own prescribing could push resistance past 1")
++        if np.any(self._threshold < 0) or np.any(self._threshold >= 1):
++            raise ValueError("use_threshold must lie in [0, 1)")
++        if not 0.0 <= cfg.importation <= 1.0:
++            raise ValueError(f"importation must lie in [0, 1], got {cfg.importation}")
++        if (cfg.importation > 0) != (cfg.imported_carriage is not None):
++            raise ValueError("give imported_carriage exactly when importation > 0: there is no default composition in this module")
++        self._imported = None if cfg.imported_carriage is None else per_mechanism(tuple(cfg.imported_carriage), n_mech)
++        if self._imported is not None and (np.any(self._imported < 0) or np.any(self._imported > 1)):
++            raise ValueError("imported_carriage must lie in [0, 1]")
++        self._costs = None if cfg.drug_cost is None else np.asarray(cfg.drug_cost, dtype=np.float64)
++        if self._costs is not None and (self._costs.shape != (n_drugs,) or not np.isfinite(self._costs).all() or np.any(self._costs < 0)):
++            raise ValueError(f"drug_cost must be {n_drugs} finite non-negative costs, one per drug")
++        if not (np.isfinite(cfg.failure_cost) and cfg.failure_cost >= 0 and np.isfinite(cfg.cost_weight) and cfg.cost_weight >= 0):
++            raise ValueError("failure_cost and cost_weight must be finite and non-negative")
++        if cfg.cost_weight > 0 and self._costs is None:
++            raise ValueError("cost_weight > 0 needs drug_cost: a cost-weighted reward with no costs is not defined")
++        self._fast_on = bool(np.any(self._fast > 0))
++        self._threshold_on = bool(np.any(self._threshold > 0))
++
++    def mean_field_model(self, lam: float | None = None):
++        """The mean-field model matching this environment; ocmdp.theory.mean_field.mean_field_for finds it here."""
++        from ocmdp.theory.stewardship_mean_field import StewardshipMeanField
++
++        return StewardshipMeanField(self.stewardship, lam=lam)
++
++    def effective_resistance(self) -> np.ndarray:
++        """Resistance as the next patient of this quarter meets it: the slow state plus the within-quarter channel."""
++        if not self._fast_on:
++            return self._r.copy()
++        share = self._counts / self.config.decisions_per_quarter
++        return self._r + self._fast * (1.0 - self._r) * (share @ self.coupling.matrix)
++
++    def step(self, action):
++        if self._fast_on:  # this patient's risk reflects the drugs already given this quarter
++            self._fail_prob = failure_probability(self.effective_resistance(), self.coupling.matrix)
++        risk = self._fail_prob  # kept: the toy's step may close the quarter and replace it
++        obs, reward, terminated, truncated, info = super().step(action)
++        if self._fast_on:
++            info["counts"] = self._counts.copy()  # the quarter's own prescribing, which now changes the next patient's risk
++        if self._costs is not None:
++            drug = info["action"]
++            # the same convention as the reward: expected_reward trades the sampled failure for its expectation
++            failure = float(risk[drug]) if self.config.expected_reward else float(info["failed"])
++            cost = float(self._costs[drug]) + self.stewardship.failure_cost * failure
++            info["treatment_cost"] = cost
++            if self.stewardship.cost_weight > 0:
++                reward = reward - self.stewardship.cost_weight * cost
++        return obs, reward, terminated, truncated, info
++
++    def _resistance_update(self, r: np.ndarray, mu: np.ndarray) -> np.ndarray:
++        """The slow quarterly move with the use threshold and importation; with both off, the base class's own step."""
++        if not self._threshold_on and self._imported is None:
++            return super()._resistance_update(r, mu)
++        pressure = self.coupling(mu)
++        if self._threshold_on:
++            pressure = threshold_pressure(pressure, self._threshold)
++        r = resistance_step(r, pressure, self.kappa, self.delta)
++        if self._imported is not None:
++            r = r + self.stewardship.importation * (self._imported - r)
++        return r
+diff --git a/ocmdp/envs/toy.py b/ocmdp/envs/toy.py
+index 01c26c1..d405825 100644
+--- a/ocmdp/envs/toy.py
++++ b/ocmdp/envs/toy.py
+@@ -188,9 +188,17 @@ class ToyOCMDPEnv(gym.Env):
+             "action_mask": self._mask.copy(),
+         }
+ 
++    def _resistance_update(self, r: np.ndarray, mu: np.ndarray) -> np.ndarray:
++        """One quarter of the slow resistance move, from the occupancy the kernel can see.
++
++        A subclass bends the kernel here (ocmdp.envs.stewardship), so the noise, the failure
++        probabilities and the quarter bookkeeping below stay in one place.
++        """
++        return resistance_step(r, self.coupling(mu), self.kappa, self.delta)
++
+     def _close_quarter(self) -> None:
+         mu = self.occupancy.update(self._counts / self._counts.sum())
+-        self._r = resistance_step(self._r, self.coupling(mu), self.kappa, self.delta)
++        self._r = self._resistance_update(self._r, mu)
+         if self.config.resistance_noise > 0:  # draws only when on, so noise-free seeds are unchanged
+             shock = self.config.resistance_noise * np.sqrt(np.clip(self._r * (1.0 - self._r), 0.0, None))
+             shock *= self.np_random.standard_normal(self.coupling.n_mechanisms)
+diff --git a/ocmdp/envs/wrappers.py b/ocmdp/envs/wrappers.py
+index 99127b4..763c481 100644
+--- a/ocmdp/envs/wrappers.py
++++ b/ocmdp/envs/wrappers.py
+@@ -45,3 +45,67 @@ class MechanismObservation(gym.ObservationWrapper):
+             pending = obs[m + 2 * a + 1 :].reshape(self._delay, a)
+             parts += [obs[m + a : m + a + 1], counts @ self.mechanism_map, (pending @ self.mechanism_map).ravel()]
+         return np.clip(np.concatenate(parts), 0.0, 1.0).astype(np.float32)
++
++
++class QuarterlyShare(gym.Wrapper):
++    """One step is one quarter, and the action is the share of the quarter's patients each drug gets.
++
++    The agents in this repository give one drug to every patient of a quarter, so their
++    realised quarterly share is one-hot and an interior share is out of reach however they
++    are regularised. This wrapper offers the other execution model: the action is a point of
++    the simplex over drugs, each of the quarter's patients is drawn from it independently
++    (or served by a deterministic quota with `quota=True`), and the step returns the sum of
++    the quarter's rewards with the observation the quarter closed on.
++
++    No agent here adopts it: whether the learned agents' execution changes is a scope
++    decision for the owner, and a comparison across execution models is a comparison of
++    different agents. It exists so that the planner's interior shares and the heuristics'
++    mixing can be executed and measured on the same footing.
++
++    Patients are drawn from a stream of this wrapper's own, re-seeded by `reset(seed=...)` and
++    carried on by a reset without one, as a Gymnasium environment's own generator is, so the
++    environment's generator keeps only the state and outcome draws it has in the toy.
++    A contraindicated drug is replaced by a draw over the feasible drugs, as the heuristics
++    do through the constraint filter.
++    """
++
++    def __init__(self, env: gym.Env, quota: bool = False):
++        super().__init__(env)
++        toy = env.unwrapped
++        self.n_drugs = toy.action_space.n
++        self.decisions_per_quarter = toy.config.decisions_per_quarter
++        self.quota = bool(quota)
++        self.action_space = spaces.Box(0.0, 1.0, shape=(self.n_drugs,), dtype=np.float64)
++        self._rng = np.random.default_rng()
++
++    def reset(self, *, seed: int | None = None, options: dict | None = None):
++        if seed is not None:  # a reset without a seed carries the stream on, as Gymnasium's seeding does
++            self._rng = np.random.default_rng(seed)
++        return self.env.reset(seed=seed, options=options)
++
++    def step(self, share):
++        # local import: the environments do not depend on the baselines at import time
++        from ocmdp.components.constraint_filter import sample_feasible
++
++        share = np.asarray(share, dtype=np.float64)
++        if share.shape != (self.n_drugs,) or not np.isfinite(share).all() or np.any(share < 0) or share.sum() <= 0:
++            raise ValueError(f"the action must be a non-negative share over {self.n_drugs} drugs with a positive sum")
++        share = share / share.sum()
++        counts = np.zeros(self.n_drugs)
++        total, terminated, truncated = 0.0, False, False
++        obs, info = None, {}
++        for _ in range(self.decisions_per_quarter):
++            mask = info["action_mask"] if info else self.env.unwrapped.state()["action_mask"]
++            if self.quota:  # the drug furthest below its share of the decisions taken so far, ties to the lowest index
++                deficit = share * (counts.sum() + 1.0) - counts
++                feasible = np.where(mask, deficit, -np.inf)
++                drug = int(np.argmax(feasible)) if np.isfinite(feasible).any() else sample_feasible(share, mask, self._rng)
++            else:
++                drug = sample_feasible(share, mask, self._rng)
++            counts[drug] += 1.0
++            obs, reward, terminated, truncated, info = self.env.step(drug)
++            total += reward
++            if terminated or truncated:
++                break
++        info = {**info, "quarter_share": counts / max(counts.sum(), 1.0)}
++        return obs, total, terminated, truncated, info
+diff --git a/ocmdp/theory/mean_field.py b/ocmdp/theory/mean_field.py
+index 0c0b3a5..34a6416 100644
+--- a/ocmdp/theory/mean_field.py
++++ b/ocmdp/theory/mean_field.py
+@@ -19,6 +19,19 @@ from ocmdp.core.selection import check_rates, failure_probability, resistance_st
+ from ocmdp.envs.toy import ToyConfig, ToyOCMDPEnv, per_mechanism
+ 
+ 
++def mean_field_for(env, lam: float | None = None) -> "MeanFieldModel":
++    """The mean-field model that matches `env`.
++
++    An environment with dynamics beyond the toy's supplies its own model through a
++    `mean_field_model` method (ocmdp.envs.stewardship), so the planner and the replanner
++    plan on the kernel they will act in. Found by name, not by import, so this module stays
++    independent of the environments that extend it.
++    """
++    raw = getattr(env, "unwrapped", env)
++    build = getattr(raw, "mean_field_model", None)
++    return MeanFieldModel(raw.config, lam=lam) if build is None else build(lam=lam)
++
++
+ @dataclass(frozen=True)
+ class MeanFieldState:
+     resistance: torch.Tensor  # (..., M)
+@@ -66,14 +79,31 @@ class MeanFieldModel:
+         fails, rs = [], [r]
+         for q in range(schedule.shape[-2]):
+             p = schedule[..., q, :]
+-            fails.append((p * failure_probability(r, self.C)).sum(-1))
++            fails.append(self.quarter_failure(p, r))
+             pending.append(p)
+             if len(pending) > self.config.delay:
+                 mu = self.lam * mu + (1.0 - self.lam) * pending.pop(0)
+-            r = resistance_step(r, mu @ self.C, self.kappa, self.delta)
++            r = self.advance(r, self.pressure(mu))
+             rs.append(r)
+         return torch.stack(fails, -1), torch.stack(rs, -2), MeanFieldState(r, mu, tuple(pending))
+ 
++    def quarter_failure(self, p: torch.Tensor, r: torch.Tensor) -> torch.Tensor:
++        """Expected per-patient failure over a quarter whose action distribution is p, at resistance r.
++
++        One of the three steps a subclass bends (ocmdp.theory.stewardship_mean_field); here
++        the quarter's own prescribing does not reach the kernel, so the mix only picks which
++        drug meets the quarter's resistance.
++        """
++        return (p * failure_probability(r, self.C)).sum(-1)
++
++    def pressure(self, mu: torch.Tensor) -> torch.Tensor:
++        """Selection pressure per mechanism from the visible occupancy: Phi(mu) = mu C."""
++        return mu @ self.C
++
++    def advance(self, r: torch.Tensor, pressure: torch.Tensor) -> torch.Tensor:
++        """One quarter of the slow resistance move."""
++        return resistance_step(r, pressure, self.kappa, self.delta)
++
+     def _check_schedule(self, schedule) -> torch.Tensor:
+         schedule = torch.as_tensor(schedule)
+         if schedule.device.type != "cpu":
+diff --git a/ocmdp/theory/stewardship_mean_field.py b/ocmdp/theory/stewardship_mean_field.py
+new file mode 100644
+index 0000000..228b899
+--- /dev/null
++++ b/ocmdp/theory/stewardship_mean_field.py
+@@ -0,0 +1,79 @@
++"""Mean-field model of the v3 stewardship kernel: the planner's and replanner's model.
++
++It extends ocmdp.theory.mean_field.MeanFieldModel through that model's three hooks, so the
++planner (ocmdp.baselines.oracle) plans on the kernel it will act in, with no change to
++`plan_schedule`, `starting_logits` or `best_rotation`.
++
++- The slow step takes the use threshold and importation exactly as the environment does, so
++  with no process noise the two agree to floating point.
++- The within-quarter channel is where the model is an approximation. Patient k meets
++  r~(k) = r + eps (1 - r) (C^T n(k)) / N, and the model substitutes the mean count
++  E[n(k)] = k p for the realised one. For a diagonal C the failure probability is linear in
++  each r~_j, so this is exact up to the within-quarter variance of the counts, which is
++  O(1/N); for a general C the product over mechanisms makes it an O(eps^2 / N)
++  approximation. The docstring says so because the planner's value is then not an upper
++  bound on the environment's by construction, and the planner is in any case the best
++  schedule found rather than a proven optimum.
++- Under process noise the planner remains the noise-free planner and the every-quarter
++  replanner is the reference the gaps are normalised against, as in the toy.
++
++A quarter's cost is reported separately by `quarter_cost`, so a schedule's failure rate and
++its treatment cost can be compared under one budget without the cost entering the objective
++unless `cost_weight` is set.
++"""
++
++import torch
++
++from ocmdp.core.selection import failure_probability, resistance_step, threshold_pressure
++from ocmdp.envs.stewardship import StewardshipConfig
++from ocmdp.envs.toy import per_mechanism
++from ocmdp.theory.mean_field import MeanFieldModel
++
++
++class StewardshipMeanField(MeanFieldModel):
++    def __init__(self, config: StewardshipConfig, lam: float | None = None):
++        super().__init__(config.toy, lam=lam)
++        self.stewardship = config
++        n_mech = self.C.shape[1]
++        as_tensor = lambda value: torch.from_numpy(per_mechanism(value, n_mech))  # noqa: E731
++        self.fast = as_tensor(config.fast_epsilon)
++        self.threshold = as_tensor(config.use_threshold)
++        self.imported = None if config.imported_carriage is None else as_tensor(tuple(config.imported_carriage))
++        self.costs = None if config.drug_cost is None else torch.tensor(config.drug_cost, dtype=torch.float64)
++        self._fast_on = bool((self.fast > 0).any())
++        self._threshold_on = bool((self.threshold > 0).any())
++        # the per-patient positions inside a quarter, as shares of the quarter
++        decisions = config.toy.decisions_per_quarter
++        self.patient_share = torch.arange(decisions, dtype=torch.float64) / decisions
++
++    def quarter_failure(self, p: torch.Tensor, r: torch.Tensor) -> torch.Tensor:
++        """Expected per-patient failure over a quarter, averaged over the patients of the quarter."""
++        if not self._fast_on:
++            return super().quarter_failure(p, r)
++        share = self.patient_share[:, None] * p[..., None, :]  # (..., N, A): the mean counts before patient k, as shares
++        reached = r[..., None, :] + self.fast * (1.0 - r[..., None, :]) * (share @ self.C)
++        return (p[..., None, :] * failure_probability(reached, self.C)).sum(-1).mean(-1)
++
++    def pressure(self, mu: torch.Tensor) -> torch.Tensor:
++        if not self._threshold_on:
++            return super().pressure(mu)
++        return threshold_pressure(super().pressure(mu), self.threshold)
++
++    def advance(self, r: torch.Tensor, pressure: torch.Tensor) -> torch.Tensor:
++        moved = resistance_step(r, pressure, self.kappa, self.delta)
++        if self.imported is None:
++            return moved
++        return moved + self.stewardship.importation * (self.imported - moved)
++
++    def quarter_cost(self, schedule: torch.Tensor, state=None) -> torch.Tensor:
++        """Expected treatment cost per patient for each quarter of a schedule, shape (..., Q).
++
++        The drug part is the schedule's own mix; the failure part is the expected failure the
++        same schedule produces, so the two agree with the environment's `treatment_cost`
++        under `expected_reward`.
++        """
++        if self.costs is None:
++            raise ValueError("quarter_cost needs drug_cost; cost accounting is off in this configuration")
++        schedule = self._check_schedule(schedule)
++        fails = self.simulate(schedule, state)[0]
++        return (schedule * self.costs).sum(-1) + self.stewardship.failure_cost * fails
+diff --git a/tests/test_stewardship_env.py b/tests/test_stewardship_env.py
+new file mode 100644
+index 0000000..7717ef5
+--- /dev/null
++++ b/tests/test_stewardship_env.py
+@@ -0,0 +1,492 @@
++"""The v3 stewardship environment: the toy as a bitwise special case, each new term, and its planner.
++
++The first test is the one that licenses the rest: with a default StewardshipConfig the
++environment must be the toy bit for bit, observations, rewards, info, privileged state and
++random-number state included, so every result already logged against the toy still stands.
++"""
++
++import copy
++import json
++import math
++import sys
++from pathlib import Path
++
++import numpy as np
++import pytest
++import torch
++
++from ocmdp.baselines.heuristics import QuotaSchedule
++from ocmdp.baselines.oracle import FullInformationOracle
++from ocmdp.core.selection import threshold_pressure
++from ocmdp.envs.stewardship import (
++    LAZAR_CLASS_SIZES,
++    PODNECKY_CLASS_SIZES,
++    TOY_CLASS_SIZES,
++    StewardshipConfig,
++    StewardshipOCMDPEnv,
++    block_matrix,
++    class_members,
++    coarsened_mechanism_map,
++    equal_cost_budget,
++)
++from ocmdp.envs.toy import ToyConfig, ToyOCMDPEnv
++from ocmdp.envs.wrappers import MechanismObservation, QuarterlyShare
++from ocmdp.theory.mean_field import MeanFieldModel, mean_field_for
++from ocmdp.theory.stewardship_mean_field import StewardshipMeanField
++
++ROOT = Path(__file__).resolve().parents[1]
++
++# the toy configurations the bitwise check runs over: every switch the toy has
++TOY_CONFIGS = {
++    "default": ToyConfig(),
++    "paired": ToyConfig.paired(n_mechanisms=3, drugs_per_mechanism=2, rho=0.2),
++    "two_drug_rho": ToyConfig.two_drug(rho=0.4),
++    "markov_delay2": ToyConfig(delay=2, markov_observation=True),
++    "noise": ToyConfig(resistance_noise=0.3, markov_observation=True),
++    "spreads": ToyConfig(r0_spread=0.04, mu0_spread=0.5, markov_observation=True),
++    "contraindications": ToyConfig(contraindication_rate=0.3, markov_observation=True),
++    "expected_reward": ToyConfig(expected_reward=True, markov_observation=True, decisions_per_quarter=5, horizon_quarters=6),
++    "per_mechanism_rates": ToyConfig(kappa=(0.1, 0.2), delta=(0.05, 0.08), r0=(0.05, 0.1), lam=0.5),
++}
++
++
++def _script(name: str):
++    sys.path.insert(0, str(ROOT / "experiments"))
++    try:
++        return __import__(name)
++    finally:
++        sys.path.remove(str(ROOT / "experiments"))
++
++
++def _identical(left, right) -> None:
++    """Fail unless two step results are identical: same structure, same keys, arrays bit for bit."""
++    assert type(left) is type(right), f"{type(left)} against {type(right)}"
++    if isinstance(left, dict):
++        assert set(left) == set(right)
++        for key in left:
++            _identical(left[key], right[key])
++    elif isinstance(left, (tuple, list)):
++        assert len(left) == len(right)
++        for one, other in zip(left, right):
++            _identical(one, other)
++    elif isinstance(left, np.ndarray):
++        assert left.dtype == right.dtype and left.shape == right.shape
++        assert left.tobytes() == right.tobytes()
++    else:
++        assert left == right or (isinstance(left, float) and math.isnan(left) and math.isnan(right))
++
++
++@pytest.mark.parametrize("name", sorted(TOY_CONFIGS))
++def test_stewardship_env_is_the_toy_bit_for_bit(name):
++    """Default v3 fields leave the toy's arithmetic, info keys and random-number stream untouched."""
++    config = TOY_CONFIGS[name]
++    toy, v3 = ToyOCMDPEnv(config), StewardshipOCMDPEnv(StewardshipConfig(toy=config))
++    assert v3.config is config and v3.observation_space == toy.observation_space
++    for episode in range(2):
++        seed = 100 + episode
++        first = [toy.reset(seed=seed), v3.reset(seed=seed)]
++        _identical(first[0], first[1])
++        rng = np.random.default_rng(episode)
++        for _ in range(config.decisions_per_quarter * min(config.horizon_quarters, 4)):
++            action = int(rng.integers(toy.action_space.n))
++            left, right = toy.step(action), v3.step(action)
++            _identical(left, right)
++            _identical(toy.state(), v3.state())
++            assert toy.np_random.bit_generator.state == v3.np_random.bit_generator.state
++            if left[3]:  # truncated
++                break
++
++
++def test_the_mean_field_factory_returns_the_toy_model_for_a_toy_environment():
++    env = ToyOCMDPEnv(ToyConfig())
++    model = mean_field_for(env)
++    assert type(model) is MeanFieldModel
++    assert type(mean_field_for(StewardshipOCMDPEnv(StewardshipConfig()))) is StewardshipMeanField
++    assert type(mean_field_for(MechanismObservation(ToyOCMDPEnv(ToyConfig())))) is MeanFieldModel  # through a wrapper
++
++
++@pytest.mark.parametrize("class_sizes", [TOY_CLASS_SIZES, PODNECKY_CLASS_SIZES, LAZAR_CLASS_SIZES])
++@pytest.mark.parametrize("delay", [1, 2])
++def test_the_observation_carries_the_pending_occupancy_for_every_instance(class_sizes, delay):
++    """The repository's own check, run on the v3 environment with every term on."""
++    train_agent = _script("train_agent")
++    config = StewardshipConfig.from_class_sizes(
++        class_sizes,
++        fast_epsilon=0.1,
++        use_threshold=0.05,
++        importation=0.05,
++        imported_carriage=tuple(0.02 for _ in class_sizes),
++        drug_cost=tuple(1.0 + drug for drug in range(sum(class_sizes))),
++        cost_weight=0.01,
++        markov_observation=True,
++        delay=delay,
++        expected_reward=True,
++    )
++    env = MechanismObservation(StewardshipOCMDPEnv(config))
++    train_agent.assert_pending_occupancy(env)  # raises unless the last `delay` quarters of prescribing are in the observation
++
++
++def test_the_observation_carries_the_pending_occupancy_under_a_coarsened_mechanism_map():
++    """The adverse cell where the agent's map is coarser than the kernel's mechanisms."""
++    train_agent = _script("train_agent")
++    class_sizes = (3, 2, 1)
++    mapping = coarsened_mechanism_map(class_sizes, ((0, 1), (2,)))
++    assert mapping.shape == (6, 2) and mapping.min() >= 0 and mapping.max() <= 1
++    assert mapping.sum(axis=1).tolist() == [1.0] * 6  # every drug in exactly one coarse class
++    config = StewardshipConfig.from_class_sizes(class_sizes, fast_epsilon=0.1, markov_observation=True, expected_reward=True)
++    env = MechanismObservation(StewardshipOCMDPEnv(config), mechanism_map=mapping)
++    train_agent.assert_pending_occupancy(env)
++    assert env.observation_space.shape == (3 + 2 + 1 + 2 * 2,)  # mechanisms, coarse occupancy, elapsed, coarse counts and pending
++
++
++def test_the_within_quarter_channel_raises_the_risk_of_the_class_already_given():
++    config = StewardshipConfig.from_class_sizes((2, 2), fast_epsilon=0.2, expected_reward=True, r0=0.1)
++    env = StewardshipOCMDPEnv(config)
++    env.reset(seed=0)
++    start = env.unwrapped.state()["resistance"].copy()
++    for _ in range(5):
++        _, _, _, _, info = env.step(0)
++    reached = env.effective_resistance()
++    assert reached[0] > start[0] and reached[1] == pytest.approx(start[1])  # only the class that was used
++    assert info["fail_prob"][1] > info["fail_prob"][2]  # drug 1 shares drug 0's mechanism; drugs 2 and 3 do not
++    np.testing.assert_allclose(info["counts"], [5, 0, 0, 0])
++    assert env.unwrapped.state()["resistance"].tolist() == start.tolist()  # the slow state has not moved inside the quarter
++
++
++def test_the_within_quarter_increment_clears_when_the_quarter_closes():
++    config = StewardshipConfig.from_class_sizes((2, 2), fast_epsilon=0.5, expected_reward=True, decisions_per_quarter=4, kappa=0.0)
++    env = StewardshipOCMDPEnv(config)
++    env.reset(seed=0)
++    for _ in range(4):
++        env.step(0)
++    assert env.unwrapped.state()["decision"] == 0 and env.unwrapped.state()["quarter"] == 1
++    np.testing.assert_allclose(env.effective_resistance(), env.unwrapped.state()["resistance"])  # nothing pending from last quarter
++
++
++def test_the_mean_field_quarter_failure_is_the_sampling_expectation_for_a_diagonal_matrix():
++    """For one mechanism per drug the failure is linear in each r~_j, so the model's value is exact."""
++    class_sizes, epsilon, n = (1, 1, 1), 0.2, 25
++    config = StewardshipConfig.from_class_sizes(class_sizes, fast_epsilon=epsilon, decisions_per_quarter=n, r0=(0.1, 0.2, 0.3))
++    model = StewardshipMeanField(config)
++    p = torch.tensor([0.5, 0.3, 0.2], dtype=torch.float64)
++    r = model.r0
++    expected = sum(p[j] * (r[j] + epsilon * (1 - r[j]) * p[j] * (n - 1) / (2 * n)) for j in range(3))
++    assert model.quarter_failure(p, r).item() == pytest.approx(expected.item(), abs=1e-12)
++
++
++def test_the_environment_agrees_with_the_mean_field_on_the_realised_share():
++    """Fed the share it realises, the model reproduces the environment: exactly without the fast channel, closely with it."""
++    class_sizes = (2, 2)
++    for epsilon, tolerance in ((0.0, 1e-12), (0.2, 2e-3)):
++        config = StewardshipConfig.from_class_sizes(
++            class_sizes, fast_epsilon=epsilon, use_threshold=0.1, importation=0.05, imported_carriage=(0.02, 0.04),
++            expected_reward=True, horizon_quarters=8, decisions_per_quarter=25, markov_observation=True,
++        )  # fmt: skip
++        env = QuarterlyShare(StewardshipOCMDPEnv(config), quota=True)
++        share = np.array([0.4, 0.2, 0.2, 0.2])
++        env.reset(seed=3)
++        rewards, shares = [], []
++        for _ in range(config.toy.horizon_quarters):
++            _, reward, _, truncated, info = env.step(share)
++            rewards.append(-reward / config.toy.decisions_per_quarter)
++            shares.append(info["quarter_share"])
++            if truncated:
++                break
++        model = StewardshipMeanField(config)
++        fails, _, _ = model.simulate(torch.from_numpy(np.stack(shares)))
++        np.testing.assert_allclose(fails.numpy(), rewards, atol=tolerance)
++
++
++def test_a_quota_quarter_costs_no_more_than_the_sampling_expectation():
++    """Sampling patients independently costs more than a quota by O(eps / N), the term the model drops."""
++    class_sizes, epsilon, n = (1, 1), 0.3, 25
++    config = StewardshipConfig.from_class_sizes(class_sizes, fast_epsilon=epsilon, expected_reward=True, decisions_per_quarter=n,
++                                                horizon_quarters=1, r0=0.1)  # fmt: skip
++    share = np.array([0.6, 0.4])
++    env = QuarterlyShare(StewardshipOCMDPEnv(config), quota=True)
++    env.reset(seed=0)
++    _, reward, _, _, _ = env.step(share)
++    quota = -reward / n
++    sampled = StewardshipMeanField(config).quarter_failure(torch.from_numpy(share), StewardshipMeanField(config).r0).item()
++    assert quota <= sampled + 1e-12
++    assert sampled - quota < epsilon / (2 * n)  # the bound the model's docstring claims
++
++
++def test_threshold_pressure_is_the_identity_at_zero_and_cuts_use_below_the_threshold():
++    pressure = np.array([0.0, 0.1, 0.5, 1.0])
++    np.testing.assert_array_equal(threshold_pressure(pressure, 0.0), pressure)
++    np.testing.assert_allclose(threshold_pressure(pressure, 0.5), [0.0, 0.0, 0.0, 1.0])
++    with_torch = threshold_pressure(torch.tensor(pressure), torch.tensor(0.5))
++    np.testing.assert_allclose(with_torch.numpy(), [0.0, 0.0, 0.0, 1.0])
++
++
++def test_a_use_threshold_holds_resistance_down_until_use_crosses_it():
++    """Recomputed independently: pressure below the threshold adds nothing, above it the surplus is rescaled."""
++    from ocmdp.core.occupancy import OccupancyMeasure
++
++    threshold, quarters = 0.9, 12
++    config = StewardshipConfig.from_class_sizes((2, 2), use_threshold=threshold, expected_reward=True,
++                                                decisions_per_quarter=4, r0=0.2)  # fmt: skip
++    env = StewardshipOCMDPEnv(config)
++    env.reset(seed=0)
++    matrix = np.asarray(config.toy.cross_resistance)
++    occupancy = OccupancyMeasure(4, config.toy.lam, config.toy.delay)
++    occupancy.reset()
++    expected = np.full(2, config.toy.r0)
++    pressures = []
++    for _ in range(quarters):
++        for _ in range(config.toy.decisions_per_quarter):
++            env.step(0)  # every patient of every quarter gets drug 0, so mechanism 0's use share rises to 1
++        mu = occupancy.update(np.eye(4)[0])
++        pressure = mu @ matrix
++        pressures.append(pressure[0])
++        surplus = np.clip(pressure - threshold, 0.0, None) / (1.0 - threshold)
++        expected = expected + config.toy.kappa * surplus * (1.0 - expected) - config.toy.delta * expected
++    np.testing.assert_allclose(env.unwrapped.state()["resistance"], expected, atol=1e-12)
++    assert pressures[0] < threshold < pressures[-1]  # the threshold bites early and is crossed later
++    assert expected[1] == pytest.approx(config.toy.r0 * (1 - config.toy.delta) ** quarters)  # mechanism 1 only reverts
++
++
++def test_importation_is_a_convex_step_toward_the_imported_composition():
++    omega, imported = 0.2, (0.5, 0.9)
++    config = StewardshipConfig.from_class_sizes((1, 1), importation=omega, imported_carriage=imported, expected_reward=True,
++                                                decisions_per_quarter=2, r0=0.1, kappa=0.0, delta=0.5)  # fmt: skip
++    env = StewardshipOCMDPEnv(config)
++    env.reset(seed=0)
++    before = env.unwrapped.state()["resistance"].copy()
++    env.step(0), env.step(0)
++    selected = before * (1 - config.toy.delta)  # kappa = 0, so only reversion moves it
++    expected = selected + omega * (np.asarray(imported) - selected)
++    np.testing.assert_allclose(env.unwrapped.state()["resistance"], expected)
++
++
++def test_importation_without_a_composition_is_refused():
++    with pytest.raises(ValueError, match="imported_carriage"):
++        StewardshipOCMDPEnv(StewardshipConfig.from_class_sizes((1, 1), importation=0.1))
++    with pytest.raises(ValueError, match="imported_carriage"):
++        StewardshipOCMDPEnv(StewardshipConfig.from_class_sizes((1, 1), imported_carriage=(0.1, 0.1)))
++
++
++def test_treatment_cost_is_reported_per_decision_and_can_weight_the_reward():
++    costs = (1.0, 4.0, 9.0, 16.0)
++    config = StewardshipConfig.from_class_sizes((2, 2), drug_cost=costs, failure_cost=2.0, cost_weight=0.5,
++                                                expected_reward=True, r0=0.1)  # fmt: skip
++    env = StewardshipOCMDPEnv(config)
++    env.reset(seed=0)
++    _, reward, _, _, info = env.step(2)
++    failure = info["fail_prob"][2]
++    assert info["treatment_cost"] == pytest.approx(costs[2] + 2.0 * failure)
++    assert reward == pytest.approx(-(failure + 0.5 * info["treatment_cost"]))
++
++
++def test_cost_accounting_is_absent_unless_costs_are_given():
++    env = StewardshipOCMDPEnv(StewardshipConfig.from_class_sizes((2, 2)))
++    env.reset(seed=0)
++    assert "treatment_cost" not in env.step(0)[4]
++    with pytest.raises(ValueError, match="cost_weight > 0 needs drug_cost"):
++        StewardshipOCMDPEnv(StewardshipConfig.from_class_sizes((2, 2), cost_weight=0.5))
++
++
++def test_the_equal_cost_budget_is_the_cheapest_drug_of_each_class_under_a_uniform_mechanism_share():
++    config = StewardshipConfig.from_class_sizes((3, 1), drug_cost=(5.0, 2.0, 7.0, 10.0))
++    assert equal_cost_budget(config, (3, 1)) == pytest.approx((2.0 + 10.0) / 2)
++    with pytest.raises(ValueError, match="drug_cost"):
++        equal_cost_budget(StewardshipConfig.from_class_sizes((3, 1)), (3, 1))
++    with pytest.raises(ValueError, match="not 3 drugs"):
++        equal_cost_budget(config, (2, 1))
++
++
++def test_the_mean_field_cost_matches_the_environments_treatment_cost():
++    """Driven by a quota at the same share, the model's per-quarter cost is the environment's own, averaged."""
++    costs = (1.0, 3.0, 5.0, 7.0)
++    config = StewardshipConfig.from_class_sizes((2, 2), drug_cost=costs, failure_cost=2.0, expected_reward=True,
++                                                horizon_quarters=4, decisions_per_quarter=25, markov_observation=True)  # fmt: skip
++    share = np.array([0.4, 0.2, 0.2, 0.2])  # 10, 5, 5 and 5 of the 25 patients: a quota realises it exactly
++    env = StewardshipOCMDPEnv(config)
++    quota = QuotaSchedule(np.tile(share, (config.toy.horizon_quarters, 1)))
++    obs, info = env.reset(seed=1)
++    rng = np.random.default_rng(0)
++    per_quarter, realised, quarter = [], [], 0.0
++    for _ in range(config.toy.horizon_quarters * config.toy.decisions_per_quarter):
++        drug = quota.act(obs, info, rng)
++        obs, _, _, truncated, info = env.step(drug)
++        quarter += info["treatment_cost"]
++        if info["quarter"] != len(per_quarter):  # the quarter just closed
++            per_quarter.append(quarter / config.toy.decisions_per_quarter)
++            realised.append(share)
++            quarter = 0.0
++        if truncated:
++            break
++    model = StewardshipMeanField(config)
++    modelled = model.quarter_cost(torch.from_numpy(np.stack(realised)))
++    np.testing.assert_allclose(modelled.numpy(), per_quarter, atol=1e-12)
++    drug_part = float(np.dot(share, costs))
++    assert modelled[0].item() > drug_part  # the failure part sits on top of the drug part
++    with pytest.raises(ValueError, match="quarter_cost needs drug_cost"):
++        StewardshipMeanField(StewardshipConfig.from_class_sizes((2, 2))).quarter_cost(torch.from_numpy(np.stack(realised)))
++
++
++def test_the_quota_schedule_realises_its_target_share():
++    target = np.array([0.6, 0.4])
++    policy = QuotaSchedule(target[None])
++    rng = np.random.default_rng(0)
++    counts = np.zeros(2)
++    for _ in range(25):
++        drug = policy.act(None, {"quarter": 0, "action_mask": np.ones(2, dtype=bool)}, rng)
++        counts[drug] += 1
++    np.testing.assert_allclose(counts / 25, [0.6, 0.4], atol=1.0 / 25)
++    policy.reset()
++    blocked = np.array([True, False])  # drug 1 contraindicated for every patient
++    for _ in range(5):
++        assert policy.act(None, {"quarter": 1, "action_mask": blocked}, rng) == 0
++    np.testing.assert_allclose(policy._counts, [5.0, 0.0])  # the substitutions are counted, so the quota is not left unmet
++
++
++def test_the_quarterly_share_wrapper_runs_one_quarter_per_step():
++    config = StewardshipConfig.from_class_sizes((2, 2), expected_reward=True, horizon_quarters=3, markov_observation=True)
++    env = QuarterlyShare(StewardshipOCMDPEnv(config))
++    assert env.action_space.shape == (4,)
++    env.reset(seed=0)
++    _, reward, terminated, truncated, info = env.step(np.array([0.25, 0.25, 0.25, 0.25]))
++    assert info["quarter"] == 1 and not terminated and not truncated
++    assert reward < 0 and abs(reward) <= config.toy.decisions_per_quarter  # the quarter's rewards, summed
++    np.testing.assert_allclose(info["quarter_share"].sum(), 1.0)
++    with pytest.raises(ValueError, match="share over 4 drugs"):
++        env.step(np.array([1.0, 0.0]))
++    with pytest.raises(ValueError, match="share over 4 drugs"):
++        env.step(np.zeros(4))
++
++
++def test_measured_rows_inside_a_class_leave_the_mechanism_classes_intact():
++    """Off-block entries that differ inside a class break identical rows; the class list is what still holds."""
++    matrix = [list(row) for row in block_matrix((3, 1))]
++    matrix[1][1] = 0.3  # one drug of the first class also selects the second mechanism
++    config = StewardshipConfig.from_class_sizes((3, 1), cross_resistance=matrix, fast_epsilon=0.1, expected_reward=True,
++                                                horizon_quarters=4, markov_observation=True)  # fmt: skip
++    env = StewardshipOCMDPEnv(config)
++    assert len(env.coupling.identical_row_classes()) == 3  # drug 1 is on its own now
++    assert class_members((3, 1)) == [(0, 1, 2), (3,)]
++    env.reset(seed=0)
++    for _ in range(config.toy.decisions_per_quarter):
++        env.step(1)
++    assert env.unwrapped.state()["resistance"][1] > config.toy.r0  # using that drug moved the second mechanism too
++    oracle = FullInformationOracle(env, replan_every=2, steps=5, n_random=1, classes=class_members((3, 1)))
++    probs = oracle.probs(*env.reset(seed=0))
++    assert probs.shape == (4,) and probs.min() >= 0 and probs.sum() == pytest.approx(1.0)
++    with pytest.raises(ValueError, match="classes must partition"):
++        FullInformationOracle(env, steps=0, classes=[(0, 1)])
++
++
++def test_the_planner_mixes_over_mechanisms_when_the_within_quarter_channel_is_on():
++    """The regime check, on a tiny symmetric instance: an interior mechanism share, and a one-hot one without it."""
++    check = _script("check_v3_share_entropy")
++    shared = dict(class_sizes=(1, 1), quarters=4, seeds=[0], steps=60, random_starts=2, threshold=0.0,
++                  decisions_per_quarter=25)  # fmt: skip
++    off = check.check_cell(epsilon=0.0, **shared)
++    on = check.check_cell(epsilon=0.3, **shared)
++    assert on["planner"][0]["median_mechanism_entropy_nats"] > 0.1
++    assert on["planner"][0]["quarters_with_interior_share"] == shared["quarters"]
++    assert off["planner"][0]["median_mechanism_entropy_nats"] < on["planner"][0]["median_mechanism_entropy_nats"]
++    assert on["G_one_hot_minus_best_plan"] > 0.0
++    assert off["G_one_hot_minus_best_plan"] < on["G_one_hot_minus_best_plan"]
++
++
++def test_the_two_uniform_shares_are_equal_exactly_when_the_classes_are():
++    check = _script("check_v3_share_entropy")
++    shared = dict(epsilon=0.2, threshold=0.0, quarters=3, seeds=[0], steps=5, random_starts=1)
++    equal = check.check_cell(class_sizes=(2, 2), **shared)
++    unequal = check.check_cell(class_sizes=(3, 1), **shared)
++    assert equal["uniform_drugs_minus_uniform_mechanisms"] == pytest.approx(0.0, abs=1e-12)
++    assert unequal["uniform_drugs_minus_uniform_mechanisms"] > 0.0  # the mechanism-uniform share fails less
++
++
++def test_the_check_script_writes_a_report(tmp_path):
++    check = _script("check_v3_share_entropy")
++    code = check.main(["--instances", "toy", "--epsilons", "0.2", "--quarters", "3", "--steps", "5",
++                       "--random-starts", "1", "--seeds", "0", "--out", str(tmp_path)])  # fmt: skip
++    assert code == 0
++    (path,) = tmp_path.glob("v3_check_*.json")
++    report = json.loads(path.read_text(encoding="utf-8"))
++    assert report["tier"] == "dev" and report["seeds"] == [0] and len(report["cells"]) == 1
++    cell = report["cells"][0]
++    assert cell["class_sizes"] == list(TOY_CLASS_SIZES) and cell["fast_epsilon"] == 0.2
++    assert set(cell) >= {"G_one_hot_minus_best_plan", "uniform_drugs_minus_uniform_mechanisms", "planner"}
++
++
++def test_the_check_script_refuses_seeds_outside_the_tier(tmp_path):
++    check = _script("check_v3_share_entropy")
++    with pytest.raises(SystemExit):
++        check.main(["--tier", "dev", "--seeds", "999999", "--out", str(tmp_path)])
++
++
++def test_the_named_class_structures_are_the_measured_ones():
++    """The class sizes of the promoted sources, untruncated."""
++    assert sum(PODNECKY_CLASS_SIZES) == 17 and len(PODNECKY_CLASS_SIZES) == 10
++    assert sum(LAZAR_CLASS_SIZES) == 24 and len(LAZAR_CLASS_SIZES) == 9
++    assert TOY_CLASS_SIZES == (2, 2)
++    for sizes in (PODNECKY_CLASS_SIZES, LAZAR_CLASS_SIZES, TOY_CLASS_SIZES):
++        matrix = np.asarray(block_matrix(sizes))
++        assert matrix.shape == (sum(sizes), len(sizes))
++        assert matrix.min() >= 0.0 and matrix.max() <= 1.0
++        for mechanism, members in enumerate(class_members(sizes)):
++            assert matrix[list(members), mechanism].tolist() == [1.0] * len(members)
++
++
++def test_a_deep_copy_of_the_environment_keeps_its_terms():
++    """copy.deepcopy is how assert_pending_occupancy probes an environment, so the v3 fields must survive it."""
++    config = StewardshipConfig.from_class_sizes((2, 2), fast_epsilon=0.2, drug_cost=(1.0, 1.0, 2.0, 2.0), expected_reward=True)
++    env = StewardshipOCMDPEnv(config)
++    env.reset(seed=0)
++    clone = copy.deepcopy(env)
++    for _ in range(3):
++        left, right = env.step(0), clone.step(0)
++        _identical(left, right)
++    assert clone.stewardship == config
++
++
++def test_a_class_structure_the_matrix_does_not_back_is_refused():
++    """A measured C is accepted, but only with its rows ordered by class, so the class labels mean something."""
++    shuffled = [list(row) for row in block_matrix((2, 1))]
++    shuffled[0], shuffled[2] = shuffled[2], shuffled[0]  # the first drug now selects for the second class's mechanism
++    with pytest.raises(ValueError, match="own class's mechanism"):
++        StewardshipConfig.from_class_sizes((2, 1), cross_resistance=shuffled)
++    with pytest.raises(ValueError, match="not 3 drugs by 2 classes"):
++        StewardshipConfig.from_class_sizes((2, 1), cross_resistance=block_matrix((2, 2)))
++    graded = [list(row) for row in block_matrix((2, 1))]
++    graded[1][1] = 0.3  # a measured off-block entry is fine
++    assert StewardshipConfig.from_class_sizes((2, 1), cross_resistance=graded).toy.cross_resistance[1] == (1.0, 0.3)
++
++
++def test_the_planner_and_the_replanner_run_on_the_v3_kernel():
++    """The reference policies for the new kernel: both plan on its own mean-field model and roll out an episode.
++
++    The planner's own predicted value is compared with the uniform share's in the same model,
++    which is deterministic; its realised failure rate on one episode is not asserted, because
++    one episode of a sampled policy says nothing.
++    """
++    from ocmdp.baselines.heuristics import uniform_mixing
++
++    config = StewardshipConfig.from_class_sizes((2, 2), fast_epsilon=0.2, use_threshold=0.1, expected_reward=True,
++                                                horizon_quarters=4, decisions_per_quarter=5, markov_observation=True)  # fmt: skip
++    env = StewardshipOCMDPEnv(config)
++    model = StewardshipMeanField(config)
++    uniform = torch.full((config.toy.horizon_quarters, 4), 0.25, dtype=torch.float64)
++    with torch.no_grad():
++        uniform_value = model.simulate(uniform)[0].mean().item()
++
++    for name, policy in (("planner", FullInformationOracle(env, steps=20, n_random=1)),
++                         ("replanner", FullInformationOracle(env, replan_every=1, steps=20, n_random=1, name="replanner")),
++                         ("uniform", uniform_mixing(4))):  # fmt: skip
++        if isinstance(policy, FullInformationOracle):
++            assert type(policy.model) is StewardshipMeanField, name
++        observation, info = env.reset(seed=5)
++        policy.reset()
++        rng = np.random.default_rng(0)
++        decisions, truncated = 0, False
++        while not truncated:
++            drug = policy.act(observation, info, rng)
++            observation, _, _, truncated, info = env.step(drug)
++            decisions += 1
++        assert decisions == config.toy.horizon_quarters * config.toy.decisions_per_quarter, name
++        if isinstance(policy, FullInformationOracle):
++            assert policy.predicted_failure_rate <= uniform_value + 1e-12, name  # the plan is at least the uniform share

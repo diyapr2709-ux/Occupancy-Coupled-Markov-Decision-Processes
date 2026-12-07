@@ -652,7 +652,7 @@ Everything above holds under P1-P6 only.
 
 ## 12. Numerical sanity checks (scratch, not results)
 
-- **Where.** Scripts in /private/tmp/claude-501/-Users-diyap-Occupancy-Coupled-Markov-Decision-Processes/70bcbfa6-fb0f-4b49-bc5a-122c30b66fc5/scratchpad/proof_note/:
+- **Where.** Scripts in a session scratch folder outside the repository (proof_note/):
   theory.py, check_formulas.py and check_mc.py.
 - **How.**
   - Seeds: dev only. Monte Carlo used policy_rng(seed) for seeds 0-99. Random instances used

@@ -1,0 +1,1551 @@
+{
+ "schema": 1,
+ "kind": "stewardship-instance-proposal",
+ "slug": "ncbi-ecoli-hospital-panel",
+ "organism": "Escherichia coli, acute care hospital",
+ "rule": "decisions/2026-12-05-stewardship-data.md",
+ "script": "experiments/data/stewardship_instances.py",
+ "mechanisms": [
+  "J01GB",
+  "J01CR",
+  "J01CA",
+  "J01DF",
+  "J01DB",
+  "J01DE",
+  "J01DC",
+  "J01DD",
+  "J01M2",
+  "J01DH",
+  "J01XE",
+  "J01AA",
+  "J01EE"
+ ],
+ "mechanism_labels": [
+  "Aminoglycosides",
+  "Combinations of penicillins, incl. beta-lactamase inhibitors",
+  "Penicillins, extended spectrum without anti-pseudomonal activity",
+  "Monobactams",
+  "First-generation cephalosporins",
+  "Fourth-generation cephalosporins",
+  "Second-generation cephalosporins",
+  "Third-generation cephalosporins",
+  "Second-generation quinolones",
+  "Carbapenems",
+  "Nitrofuran derivatives",
+  "Tetracyclines",
+  "Combinations of sulfonamides and trimethoprim, incl. derivatives"
+ ],
+ "class_sizes": [
+  3,
+  3,
+  1,
+  1,
+  1,
+  1,
+  1,
+  2,
+  2,
+  3,
+  1,
+  2,
+  1
+ ],
+ "drugs": [
+  {
+   "name": "amikacin",
+   "mechanism": "J01GB",
+   "ncbi_fraction_resistant": 0.015791,
+   "ncbi_n_tested": 2913
+  },
+  {
+   "name": "amoxicillin-clavulanic acid",
+   "mechanism": "J01CR",
+   "ncbi_fraction_resistant": 0.093999,
+   "ncbi_n_tested": 2766
+  },
+  {
+   "name": "ampicillin",
+   "mechanism": "J01CA",
+   "ncbi_fraction_resistant": 0.568105,
+   "ncbi_n_tested": 3267
+  },
+  {
+   "name": "ampicillin-sulbactam",
+   "mechanism": "J01CR",
+   "ncbi_fraction_resistant": 0.4102,
+   "ncbi_n_tested": 451
+  },
+  {
+   "name": "aztreonam",
+   "mechanism": "J01DF",
+   "ncbi_fraction_resistant": 0.116575,
+   "ncbi_n_tested": 2359
+  },
+  {
+   "name": "cefazolin",
+   "mechanism": "J01DB",
+   "ncbi_fraction_resistant": 0.321066,
+   "ncbi_n_tested": 2663
+  },
+  {
+   "name": "cefepime",
+   "mechanism": "J01DE",
+   "ncbi_fraction_resistant": 0.101106,
+   "ncbi_n_tested": 3165
+  },
+  {
+   "name": "cefoxitin",
+   "mechanism": "J01DC",
+   "ncbi_fraction_resistant": 0.400844,
+   "ncbi_n_tested": 711
+  },
+  {
+   "name": "ceftazidime",
+   "mechanism": "J01DD",
+   "ncbi_fraction_resistant": 0.151367,
+   "ncbi_n_tested": 2854
+  },
+  {
+   "name": "ceftriaxone",
+   "mechanism": "J01DD",
+   "ncbi_fraction_resistant": 0.2817,
+   "ncbi_n_tested": 2847
+  },
+  {
+   "name": "ciprofloxacin",
+   "mechanism": "J01M2",
+   "ncbi_fraction_resistant": 0.320087,
+   "ncbi_n_tested": 3221
+  },
+  {
+   "name": "ertapenem",
+   "mechanism": "J01DH",
+   "ncbi_fraction_resistant": 0.017499,
+   "ncbi_n_tested": 3143
+  },
+  {
+   "name": "gentamicin",
+   "mechanism": "J01GB",
+   "ncbi_fraction_resistant": 0.132075,
+   "ncbi_n_tested": 2915
+  },
+  {
+   "name": "imipenem",
+   "mechanism": "J01DH",
+   "ncbi_fraction_resistant": 0.011064,
+   "ncbi_n_tested": 2621
+  },
+  {
+   "name": "levofloxacin",
+   "mechanism": "J01M2",
+   "ncbi_fraction_resistant": 0.294727,
+   "ncbi_n_tested": 3091
+  },
+  {
+   "name": "meropenem",
+   "mechanism": "J01DH",
+   "ncbi_fraction_resistant": 0.0216,
+   "ncbi_n_tested": 2963
+  },
+  {
+   "name": "nitrofurantoin",
+   "mechanism": "J01XE",
+   "ncbi_fraction_resistant": 0.044481,
+   "ncbi_n_tested": 607
+  },
+  {
+   "name": "piperacillin-tazobactam",
+   "mechanism": "J01CR",
+   "ncbi_fraction_resistant": 0.037555,
+   "ncbi_n_tested": 2716
+  },
+  {
+   "name": "tetracycline",
+   "mechanism": "J01AA",
+   "ncbi_fraction_resistant": 0.312877,
+   "ncbi_n_tested": 2656
+  },
+  {
+   "name": "tigecycline",
+   "mechanism": "J01AA",
+   "ncbi_fraction_resistant": 0.033898,
+   "ncbi_n_tested": 177
+  },
+  {
+   "name": "tobramycin",
+   "mechanism": "J01GB",
+   "ncbi_fraction_resistant": 0.085696,
+   "ncbi_n_tested": 3104
+  },
+  {
+   "name": "trimethoprim-sulfamethoxazole",
+   "mechanism": "J01EE",
+   "ncbi_fraction_resistant": 0.29768,
+   "ncbi_n_tested": 3104
+  }
+ ],
+ "cross_resistance": [
+  [
+   1.0,
+   0.07243,
+   0.010013,
+   0.047445,
+   0.014035,
+   0.071146,
+   0.064748,
+   0.031842,
+   0.024551,
+   0.323741,
+   0.0,
+   0.01199,
+   0.014778
+  ],
+  [
+   0.27572,
+   1.0,
+   0.168691,
+   0.354839,
+   0.267956,
+   0.363208,
+   0.748148,
+   0.320236,
+   0.147921,
+   0.843137,
+   0.0,
+   0.149199,
+   0.135417
+  ],
+  [
+   0.972625,
+   0.992509,
+   1.0,
+   0.992395,
+   0.968273,
+   0.993443,
+   0.978102,
+   0.983186,
+   0.886016,
+   0.962617,
+   0.0,
+   0.860123,
+   0.912088
+  ],
+  [
+   0.814815,
+   1.0,
+   0.603333,
+   0.872727,
+   0.849315,
+   0.811765,
+   0.0,
+   0.865169,
+   0.613054,
+   0.0,
+   0.0,
+   0.0,
+   0.595376
+  ],
+  [
+   0.513369,
+   0.547101,
+   0.231794,
+   1.0,
+   0.460854,
+   0.900621,
+   0.96875,
+   0.781496,
+   0.376323,
+   0.852632,
+   0.0,
+   0.200364,
+   0.253259
+  ],
+  [
+   0.774737,
+   0.955752,
+   0.577435,
+   1.0,
+   1.0,
+   0.989247,
+   0.968421,
+   0.990088,
+   0.692964,
+   0.946667,
+   0.0,
+   0.536111,
+   0.574286
+  ],
+  [
+   0.383148,
+   0.375238,
+   0.170225,
+   0.541045,
+   0.217494,
+   1.0,
+   0.377778,
+   0.365897,
+   0.271132,
+   0.709402,
+   0.0,
+   0.160891,
+   0.200224
+  ],
+  [
+   0.429167,
+   0.740566,
+   0.2643,
+   0.645833,
+   0.272997,
+   0.435897,
+   1.0,
+   0.380653,
+   0.256522,
+   0.841463,
+   0.0,
+   0.262821,
+   0.236667
+  ],
+  [
+   0.489712,
+   0.642077,
+   0.240445,
+   0.816456,
+   0.378378,
+   0.825472,
+   0.607018,
+   1.0,
+   0.353591,
+   0.852941,
+   0.0,
+   0.275093,
+   0.28628
+  ],
+  [
+   0.718861,
+   0.764151,
+   0.484484,
+   0.996283,
+   0.742958,
+   0.975309,
+   0.955882,
+   1.0,
+   0.649908,
+   0.906542,
+   0.0,
+   0.487593,
+   0.522901
+  ],
+  [
+   0.807339,
+   0.588889,
+   0.487805,
+   0.770073,
+   0.60047,
+   0.849057,
+   0.65942,
+   0.712069,
+   1.0,
+   0.793651,
+   0.0,
+   0.517943,
+   0.573753
+  ],
+  [
+   0.082645,
+   0.152174,
+   0.028862,
+   0.122222,
+   0.039053,
+   0.107639,
+   0.23622,
+   0.074107,
+   0.042208,
+   1.0,
+   0.0,
+   0.031133,
+   0.038288
+  ],
+  [
+   1.0,
+   0.310748,
+   0.207004,
+   0.415441,
+   0.255569,
+   0.380952,
+   0.304348,
+   0.291488,
+   0.294328,
+   0.475177,
+   0.0,
+   0.230861,
+   0.287469
+  ],
+  [
+   0.070922,
+   0.103175,
+   0.01502,
+   0.097458,
+   0.03006,
+   0.093023,
+   0.393939,
+   0.082609,
+   0.0272,
+   1.0,
+   0.0,
+   0.019573,
+   0.018779
+  ],
+  [
+   0.786555,
+   0.565385,
+   0.463188,
+   0.769231,
+   0.580726,
+   0.821918,
+   0.646617,
+   0.693309,
+   1.0,
+   0.776596,
+   0.0,
+   0.491294,
+   0.547511
+  ],
+  [
+   0.136076,
+   0.139073,
+   0.020171,
+   0.091575,
+   0.027059,
+   0.117216,
+   0.189781,
+   0.055118,
+   0.035465,
+   1.0,
+   0.0,
+   0.024691,
+   0.030788
+  ],
+  [
+   0.079812,
+   0.087302,
+   0.044402,
+   0.04878,
+   0.035714,
+   0.123457,
+   0.094595,
+   0.046589,
+   0.057471,
+   0.371429,
+   1.0,
+   0.073892,
+   0.064516
+  ],
+  [
+   0.167665,
+   1.0,
+   0.067255,
+   0.189744,
+   0.091153,
+   0.236111,
+   0.406015,
+   0.152047,
+   0.087708,
+   0.871287,
+   0.0,
+   0.066499,
+   0.079385
+  ],
+  [
+   0.636166,
+   0.536232,
+   0.495406,
+   0.666667,
+   0.554598,
+   0.61165,
+   0.602941,
+   0.619243,
+   0.573436,
+   0.578947,
+   0.0,
+   1.0,
+   0.729694
+  ],
+  [
+   0.096154,
+   0.053333,
+   0.0,
+   0.032258,
+   0.0,
+   0.063492,
+   0.0,
+   0.047619,
+   0.054795,
+   0.012658,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.355748,
+   0.148041,
+   0.302752,
+   0.172716,
+   0.434932,
+   0.382353,
+   0.248134,
+   0.258534,
+   0.556701,
+   0.0,
+   0.125475,
+   0.176056
+  ],
+  [
+   0.667791,
+   0.5,
+   0.487089,
+   0.686869,
+   0.533865,
+   0.621528,
+   0.518248,
+   0.595825,
+   0.556593,
+   0.663551,
+   0.0,
+   0.659446,
+   1.0
+  ]
+ ],
+ "cross_resistance_excess": [
+  [
+   1.0,
+   0.057548,
+   0.0,
+   0.032162,
+   0.0,
+   0.056243,
+   0.049743,
+   0.016308,
+   0.0089,
+   0.312891,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.200575,
+   1.0,
+   0.082441,
+   0.287902,
+   0.192005,
+   0.297139,
+   0.722018,
+   0.249709,
+   0.059516,
+   0.826863,
+   0.0,
+   0.060927,
+   0.045715
+  ],
+  [
+   0.936616,
+   0.982656,
+   1.0,
+   0.982393,
+   0.926539,
+   0.984817,
+   0.949298,
+   0.961069,
+   0.736084,
+   0.913444,
+   0.0,
+   0.676131,
+   0.79645
+  ],
+  [
+   0.68602,
+   1.0,
+   0.327456,
+   0.78421,
+   0.744515,
+   0.680849,
+   0.0,
+   0.771395,
+   0.343936,
+   0.0,
+   0.0,
+   0.0,
+   0.313964
+  ],
+  [
+   0.449154,
+   0.487338,
+   0.130423,
+   1.0,
+   0.389709,
+   0.887507,
+   0.964626,
+   0.752663,
+   0.294024,
+   0.833185,
+   0.0,
+   0.094846,
+   0.15472
+  ],
+  [
+   0.668211,
+   0.934828,
+   0.377605,
+   1.0,
+   1.0,
+   0.984162,
+   0.953487,
+   0.985401,
+   0.547767,
+   0.921445,
+   0.0,
+   0.316739,
+   0.372967
+  ],
+  [
+   0.313765,
+   0.304966,
+   0.076893,
+   0.489422,
+   0.129479,
+   1.0,
+   0.307791,
+   0.294574,
+   0.189151,
+   0.676716,
+   0.0,
+   0.06651,
+   0.110266
+  ],
+  [
+   0.047271,
+   0.567001,
+   0.0,
+   0.408891,
+   0.0,
+   0.058505,
+   1.0,
+   0.0,
+   0.0,
+   0.7354,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.398694,
+   0.578235,
+   0.104966,
+   0.783718,
+   0.267502,
+   0.794342,
+   0.536923,
+   1.0,
+   0.238294,
+   0.826711,
+   0.0,
+   0.145794,
+   0.158976
+  ],
+  [
+   0.608605,
+   0.671657,
+   0.282311,
+   0.994825,
+   0.642152,
+   0.965625,
+   0.93858,
+   1.0,
+   0.51261,
+   0.86989,
+   0.0,
+   0.286639,
+   0.335794
+  ],
+  [
+   0.716639,
+   0.395347,
+   0.246675,
+   0.661829,
+   0.412381,
+   0.777996,
+   0.499083,
+   0.576518,
+   1.0,
+   0.696506,
+   0.0,
+   0.291001,
+   0.373086
+  ],
+  [
+   0.066306,
+   0.137074,
+   0.011566,
+   0.106588,
+   0.021938,
+   0.091745,
+   0.222617,
+   0.057616,
+   0.025149,
+   1.0,
+   0.0,
+   0.013877,
+   0.02116
+  ],
+  [
+   1.0,
+   0.205862,
+   0.086332,
+   0.326487,
+   0.142286,
+   0.28675,
+   0.198488,
+   0.183671,
+   0.186944,
+   0.395313,
+   0.0,
+   0.113819,
+   0.179041
+  ],
+  [
+   0.060528,
+   0.093141,
+   0.004,
+   0.08736,
+   0.019209,
+   0.082876,
+   0.387159,
+   0.072345,
+   0.016317,
+   1.0,
+   0.0,
+   0.008604,
+   0.007802
+  ],
+  [
+   0.697358,
+   0.383763,
+   0.23886,
+   0.672794,
+   0.405515,
+   0.747499,
+   0.498941,
+   0.565145,
+   1.0,
+   0.683237,
+   0.0,
+   0.27871,
+   0.358421
+  ],
+  [
+   0.117003,
+   0.120066,
+   0.0,
+   0.07152,
+   0.005579,
+   0.097727,
+   0.171894,
+   0.034258,
+   0.014171,
+   1.0,
+   0.0,
+   0.00316,
+   0.009391
+  ],
+  [
+   0.036976,
+   0.044814,
+   0.0,
+   0.0045,
+   0.0,
+   0.082652,
+   0.052446,
+   0.002206,
+   0.013595,
+   0.342168,
+   1.0,
+   0.03078,
+   0.020968
+  ],
+  [
+   0.135187,
+   1.0,
+   0.030859,
+   0.158127,
+   0.055689,
+   0.206304,
+   0.382837,
+   0.118959,
+   0.05211,
+   0.866265,
+   0.0,
+   0.030074,
+   0.043463
+  ],
+  [
+   0.470496,
+   0.325058,
+   0.265643,
+   0.514885,
+   0.351787,
+   0.434818,
+   0.422143,
+   0.445867,
+   0.379203,
+   0.387224,
+   0.0,
+   1.0,
+   0.606612
+  ],
+  [
+   0.06444,
+   0.020117,
+   0.0,
+   0.0,
+   0.0,
+   0.030632,
+   0.0,
+   0.014202,
+   0.02163,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.295364,
+   0.068189,
+   0.237401,
+   0.095176,
+   0.381969,
+   0.324462,
+   0.177663,
+   0.189038,
+   0.515151,
+   0.0,
+   0.043508,
+   0.09883
+  ],
+  [
+   0.526983,
+   0.288074,
+   0.269691,
+   0.554147,
+   0.336292,
+   0.461111,
+   0.314057,
+   0.424515,
+   0.368654,
+   0.520947,
+   0.0,
+   0.515102,
+   1.0
+  ]
+ ],
+ "cross_resistance_denominators": [
+  [
+   null,
+   428,
+   1598,
+   274,
+   855,
+   253,
+   139,
+   1162,
+   1670,
+   139,
+   26,
+   834,
+   812
+  ],
+  [
+   486,
+   null,
+   1482,
+   186,
+   724,
+   212,
+   135,
+   1018,
+   1467,
+   102,
+   23,
+   811,
+   768
+  ],
+  [
+   621,
+   534,
+   null,
+   263,
+   851,
+   305,
+   137,
+   1130,
+   1895,
+   107,
+   27,
+   815,
+   910
+  ],
+  [
+   135,
+   null,
+   300,
+   55,
+   73,
+   85,
+   2,
+   89,
+   429,
+   6,
+   0,
+   21,
+   173
+  ],
+  [
+   374,
+   276,
+   1126,
+   null,
+   562,
+   161,
+   32,
+   508,
+   1039,
+   95,
+   5,
+   549,
+   537
+  ],
+  [
+   475,
+   339,
+   1427,
+   259,
+   null,
+   186,
+   95,
+   908,
+   1407,
+   75,
+   19,
+   720,
+   700
+  ],
+  [
+   629,
+   525,
+   1780,
+   268,
+   846,
+   null,
+   135,
+   1126,
+   1881,
+   117,
+   25,
+   808,
+   894
+  ],
+  [
+   240,
+   212,
+   507,
+   48,
+   337,
+   117,
+   null,
+   796,
+   690,
+   82,
+   22,
+   312,
+   300
+  ],
+  [
+   486,
+   366,
+   1439,
+   158,
+   703,
+   212,
+   285,
+   null,
+   1448,
+   102,
+   24,
+   807,
+   758
+  ],
+  [
+   562,
+   424,
+   1579,
+   269,
+   852,
+   243,
+   136,
+   null,
+   1631,
+   107,
+   27,
+   806,
+   786
+  ],
+  [
+   654,
+   540,
+   1804,
+   274,
+   851,
+   318,
+   138,
+   1160,
+   null,
+   126,
+   27,
+   836,
+   922
+  ],
+  [
+   605,
+   506,
+   1767,
+   270,
+   845,
+   288,
+   127,
+   1120,
+   1848,
+   null,
+   27,
+   803,
+   888
+  ],
+  [
+   null,
+   428,
+   1599,
+   272,
+   853,
+   252,
+   138,
+   1163,
+   1675,
+   141,
+   27,
+   836,
+   814
+  ],
+  [
+   423,
+   378,
+   1265,
+   236,
+   499,
+   215,
+   33,
+   460,
+   1250,
+   null,
+   4,
+   562,
+   639
+  ],
+  [
+   595,
+   520,
+   1725,
+   234,
+   799,
+   292,
+   133,
+   1076,
+   null,
+   94,
+   23,
+   804,
+   884
+  ],
+  [
+   632,
+   453,
+   1636,
+   273,
+   850,
+   273,
+   137,
+   1143,
+   1720,
+   null,
+   27,
+   810,
+   812
+  ],
+  [
+   213,
+   126,
+   518,
+   82,
+   392,
+   81,
+   74,
+   601,
+   609,
+   35,
+   null,
+   203,
+   217
+  ],
+  [
+   501,
+   null,
+   1472,
+   195,
+   746,
+   216,
+   133,
+   1026,
+   1505,
+   101,
+   23,
+   797,
+   781
+  ],
+  [
+   459,
+   345,
+   1415,
+   159,
+   696,
+   206,
+   136,
+   977,
+   1423,
+   95,
+   23,
+   null,
+   751
+  ],
+  [
+   104,
+   75,
+   150,
+   124,
+   146,
+   63,
+   32,
+   210,
+   219,
+   79,
+   3,
+   null,
+   38
+  ],
+  [
+   null,
+   461,
+   1736,
+   218,
+   799,
+   292,
+   136,
+   1072,
+   1787,
+   97,
+   25,
+   789,
+   852
+  ],
+  [
+   593,
+   538,
+   1704,
+   198,
+   753,
+   288,
+   137,
+   1054,
+   1820,
+   107,
+   23,
+   831,
+   null
+  ]
+ ],
+ "unmeasured_cells": [
+  {
+   "drug": "amikacin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 26
+  },
+  {
+   "drug": "amoxicillin-clavulanic acid",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  },
+  {
+   "drug": "ampicillin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "mechanism": "J01DC",
+   "n_resistant_to_mechanism": 2
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "mechanism": "J01DH",
+   "n_resistant_to_mechanism": 6
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 0
+  },
+  {
+   "drug": "ampicillin-sulbactam",
+   "mechanism": "J01AA",
+   "n_resistant_to_mechanism": 21
+  },
+  {
+   "drug": "aztreonam",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 5
+  },
+  {
+   "drug": "cefazolin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 19
+  },
+  {
+   "drug": "cefepime",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 25
+  },
+  {
+   "drug": "cefoxitin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 22
+  },
+  {
+   "drug": "ceftazidime",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 24
+  },
+  {
+   "drug": "ceftriaxone",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "ciprofloxacin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "ertapenem",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "gentamicin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "imipenem",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 4
+  },
+  {
+   "drug": "levofloxacin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  },
+  {
+   "drug": "meropenem",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 27
+  },
+  {
+   "drug": "piperacillin-tazobactam",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  },
+  {
+   "drug": "tetracycline",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  },
+  {
+   "drug": "tigecycline",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 3
+  },
+  {
+   "drug": "tobramycin",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 25
+  },
+  {
+   "drug": "trimethoprim-sulfamethoxazole",
+   "mechanism": "J01XE",
+   "n_resistant_to_mechanism": 23
+  }
+ ],
+ "min_denominator": 30,
+ "r0": [
+  0.067699,
+  0.168685,
+  0.42,
+  0.08,
+  0.16,
+  0.05,
+  0.07,
+  0.066634,
+  0.184663,
+  0.0,
+  0.03,
+  0.199693,
+  0.22
+ ],
+ "r0_provenance": [
+  {
+   "mechanism": "J01GB",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Amikacin",
+    "Gentamicin",
+    "Tobramycin"
+   ],
+   "n_tested": 209651
+  },
+  {
+   "mechanism": "J01CR",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Amoxicillin + Clavulanate",
+    "Ampicillin + Sulbactam",
+    "Piperacillin + Tazobactam"
+   ],
+   "n_tested": 210352
+  },
+  {
+   "mechanism": "J01CA",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Ampicillin"
+   ],
+   "n_tested": 89201
+  },
+  {
+   "mechanism": "J01DF",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Aztreonam"
+   ],
+   "n_tested": 19365
+  },
+  {
+   "mechanism": "J01DB",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Cefazolin"
+   ],
+   "n_tested": 72426
+  },
+  {
+   "mechanism": "J01DE",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Cefepime"
+   ],
+   "n_tested": 89345
+  },
+  {
+   "mechanism": "J01DC",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Cefoxitin"
+   ],
+   "n_tested": 18955
+  },
+  {
+   "mechanism": "J01DD",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Ceftazidime",
+    "Ceftriaxone"
+   ],
+   "n_tested": 129761
+  },
+  {
+   "mechanism": "J01M2",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Ciprofloxacin",
+    "Levofloxacin"
+   ],
+   "n_tested": 161168
+  },
+  {
+   "mechanism": "J01DH",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Ertapenem",
+    "Imipenem",
+    "Meropenem"
+   ],
+   "n_tested": 143285
+  },
+  {
+   "mechanism": "J01XE",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Nitrofurantoin"
+   ],
+   "n_tested": 83739
+  },
+  {
+   "mechanism": "J01AA",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Tetracycline",
+    "Tigecycline"
+   ],
+   "n_tested": 43390
+  },
+  {
+   "mechanism": "J01EE",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli"
+   ],
+   "drugs": [
+    "Trimethoprim + Sulfamethoxazole"
+   ],
+   "n_tested": 94711
+  }
+ ],
+ "mu0": [
+  0.017713,
+  0.101449,
+  0.05153,
+  0.101449,
+  0.006441,
+  0.016103,
+  0.016103,
+  0.037037,
+  0.074879,
+  0.074879,
+  0.049114,
+  0.064412,
+  0.017713,
+  0.064412,
+  0.049114,
+  0.064412,
+  0.011272,
+  0.101449,
+  0.012882,
+  0.012882,
+  0.017713,
+  0.037037
+ ],
+ "mu0_provenance": {
+  "source": "ecdc-pps-2022-2023",
+  "column": "pct_hospital_infection",
+  "group_pct_of_all_antimicrobials": {
+   "J01AA": 1.6,
+   "J01DC": 2.3,
+   "J01DB": 1.0,
+   "J01M2": 6.1,
+   "J01XE": 0.7,
+   "J01CR": 18.9,
+   "J01DE": 1.0,
+   "J01DF": 0.4,
+   "J01DD": 9.3,
+   "J01DH": 12.0,
+   "J01EE": 2.3,
+   "J01GB": 3.3,
+   "J01CA": 3.2
+  },
+  "within_group": "equal split"
+ },
+ "inputs": [
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/ecoli_prevalence.csv",
+   "sha256": "9b1b7e24a19c5ef97dd5f0fe27b0b62f48e0faeaff9d3ccac23d3492a54fb2af"
+  },
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/ecoli_co_resistance.csv",
+   "sha256": "7c9a9290c5d1feec4be2c820eb799b511161d3fdd605058ce79d60bf9ad6749f"
+  },
+  {
+   "file": "data/stewardship/massachusetts-antibiogram/percent_susceptible.csv",
+   "sha256": "20a26541991b74326c0c6fdc7fe53f64a21e2cc61acfac51951e9e71dfc7ab17"
+  },
+  {
+   "file": "data/stewardship/ecdc-pps-2022-2023/antimicrobial_distribution_by_indication.csv",
+   "sha256": "3cf262c997f9129dbcd2f5a9725f798d0b9ee74dd70f3c5b545072f7a9e38ff3"
+  }
+ ],
+ "panel_rule": "NCBI drugs kept for ecoli that the Massachusetts 2022 antibiogram reports for E. coli"
+}

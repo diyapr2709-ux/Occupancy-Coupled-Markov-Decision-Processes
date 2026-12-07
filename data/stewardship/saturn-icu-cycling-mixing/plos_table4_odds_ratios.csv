@@ -1,0 +1,3 @@
+analysis,model,mixing_vs_cycling_odds_ratio,ci_95,p_value
+Primary analysis a,Unadjusted model b,0.72,0.47 till 1.11,0.13
+,Adjusted model c,0.62,0.38 till 1.00,0.05

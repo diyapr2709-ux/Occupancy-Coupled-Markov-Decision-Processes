@@ -39,6 +39,23 @@ from ocmdp.eval.vv import comparators
 
 MAX_SEEDS = 20
 MIN_SEEDS = 2  # a t-interval needs at least two values
+SCORED_TEST_PREREG = "2026-11-29-line-b-primary"  # the one test arm whose agents are offered, and only after scoring
+SCORED_TEST_VARIANTS = ("oc-sac",)
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def scored_test_reports(root: Path) -> dict[str, str]:
+    """Report name -> SHA-256, for every input a line B score printout lists: those reports have been scored."""
+    out = {}
+    for printout in sorted((root / "runs" / "line_b").glob("score_line_b_*.txt")):
+        for line in printout.read_text(encoding="utf-8").splitlines():
+            parts = line.split()
+            if len(parts) == 4 and parts[0] == "input" and parts[2] == "sha256" and parts[1].endswith(".json"):
+                out[parts[1]] = parts[3]
+    return out
 MAX_POLICIES = 8  # one validated series colour per policy in a run
 MAX_MECHANISMS = 6
 MAX_DRUGS = 30
@@ -90,16 +107,16 @@ _TWO_DRUG = inspect.signature(ToyConfig.two_drug).parameters
 _PAIRED = inspect.signature(ToyConfig.paired).parameters
 
 COMMON_PARAMS = (
-    ParamSpec("kappa", "Acquisition rate κ", "float", 0.01, 0.95, 0.01, _TOY["kappa"], "per quarter under full selection pressure; κ + δ ≤ 1"),
-    ParamSpec("delta", "Reversion rate δ", "float", 0.005, 0.5, 0.005, _TOY["delta"], "per quarter, the fitness cost of carriage"),
-    ParamSpec("lam", "Occupancy memory λ", "float", 0.0, 0.99, 0.01, _TOY["lam"], "weight of past prescribing per quarter"),
-    ParamSpec("delay", "Delay", "int", 0, 8, 1, _TOY["delay"], "quarters before prescribing becomes selection pressure"),
-    ParamSpec("resistance_noise", "Resistance noise σ", "float", 0.0, 0.8, 0.01, _TOY["resistance_noise"], "drift shock per quarter"),
-    ParamSpec("horizon_quarters", "Horizon", "int", 4, 80, 1, _TOY["horizon_quarters"], "quarters per episode"),
-    ParamSpec("decisions_per_quarter", "Decisions per quarter", "int", 1, 50, 1, _TOY["decisions_per_quarter"], "patients treated per quarter"),
-    ParamSpec("contraindication_rate", "Contraindication rate", "float", 0.0, 0.9, 0.01, _TOY["contraindication_rate"], "per drug per patient"),
+    ParamSpec("kappa", "Acquisition rate κ", "float", 0.01, 0.95, 0.01, _TOY["kappa"], "how fast bacteria become resistant while a drug is used heavily (per quarter); κ + δ ≤ 1"),
+    ParamSpec("delta", "Reversion rate δ", "float", 0.005, 0.5, 0.005, _TOY["delta"], "how fast resistance fades when the drug is rested, because resistance costs the bacteria (per quarter)"),
+    ParamSpec("lam", "Occupancy memory λ", "float", 0.0, 0.99, 0.01, _TOY["lam"], "how long past prescribing keeps counting: 0 forgets at once, near 1 remembers for years"),
+    ParamSpec("delay", "Delay", "int", 0, 8, 1, _TOY["delay"], "quarters before today's prescribing starts to push resistance"),
+    ParamSpec("resistance_noise", "Resistance noise σ", "float", 0.0, 0.8, 0.01, _TOY["resistance_noise"], "random swings in resistance each quarter"),
+    ParamSpec("horizon_quarters", "Horizon", "int", 4, 80, 1, _TOY["horizon_quarters"], "how many quarters each simulated run lasts"),
+    ParamSpec("decisions_per_quarter", "Decisions per quarter", "int", 1, 50, 1, _TOY["decisions_per_quarter"], "patients treated each quarter"),
+    ParamSpec("contraindication_rate", "Contraindication rate", "float", 0.0, 0.9, 0.01, _TOY["contraindication_rate"], "chance a patient cannot take a given drug"),
 )
-RHO = ParamSpec("rho", "Cross-resistance ρ", "float", 0.0, 1.0, 0.01, _TWO_DRUG["rho"].default, "how strongly each drug selects for the other mechanisms")
+RHO = ParamSpec("rho", "Cross-resistance ρ", "float", 0.0, 1.0, 0.01, _TWO_DRUG["rho"].default, "how much using one drug also builds resistance to the other: 0 none, 1 fully shared")
 N_MECHANISMS = ParamSpec("n_mechanisms", "Mechanisms", "int", 2, MAX_MECHANISMS, 1, _PAIRED["n_mechanisms"].default, "one class of drugs per mechanism")
 DRUGS_PER_MECHANISM = ParamSpec("drugs_per_mechanism", "Drugs per mechanism", "int", 1, 4, 1, _PAIRED["drugs_per_mechanism"].default, "interchangeable drugs in each class")
 CLASS_SIZE = ParamSpec("class_sizes", "Class size", "int", 1, 10, 1, 1, "")
@@ -172,6 +189,8 @@ class LearnedSource:
     def label(self) -> str:
         cfg = self.config
         temperature = f"fixed α {cfg['alpha']:g}" if cfg.get("temperature") == "fixed" else f"learned α, c {cfg.get('target_fraction')}"
+        if self.tier == "test":
+            return f"{VARIANT_LABEL[self.variant]} (Claim B test agent, {temperature}, σ {self.sigma:g})"
         return f"{VARIANT_LABEL[self.variant]} ({self.tier}, {temperature})"
 
     def describe(self, root: Path) -> dict:
@@ -186,13 +205,14 @@ class LearnedSource:
 
 
 class LearnedCatalog:
-    """OC-SAC and SAC agents from dev or val training reports, loaded only after their files check out.
+    """OC-SAC and SAC agents from dev or val training reports, plus the scored Claim B test agent, loaded only after
+    their files check out.
 
-    A report is considered only when its header declares the dev or val tier and its
-    checkpoint folder checkpoints/<tier>/<report>/ exists next to it; a test-tier report is
-    never opened past its header and never listed. Each checkpoint must match the size and
-    SHA-256 the report records, and the rebuilt agent's weight hash must equal the run's
-    recorded final hash, before it acts.
+    A dev or val report is considered when its header declares that tier and its checkpoint folder
+    checkpoints/<tier>/<report>/ exists next to it. A test-tier report stays closed past its header until the scorer
+    has scored it: only the primary arm of line B, whose exact bytes a runs/line_b/score_line_b_*.txt printout lists
+    as an input, is opened, and only its OC-SAC agent is offered. Each checkpoint must match the size and SHA-256 the
+    report records, and the rebuilt agent's weight hash must equal the run's recorded final hash, before it acts.
     """
 
     MAX_LOADED = 120
@@ -218,10 +238,20 @@ class LearnedCatalog:
 
     def _discover(self, reports: list[Path]) -> tuple[list[LearnedSource], list[str]]:
         sources, archived, refused = [], 0, []
+        scored = scored_test_reports(self.root)
         for report in reports:
-            tier = read_header(report)["tier"]
+            header = read_header(report)
+            tier = header["tier"]
+            if tier == "test" and header["prereg_slug"] == SCORED_TEST_PREREG and scored.get(report.name) == file_sha256(report):
+                local = report.parent / "checkpoints" / tier / report.stem
+                if local.is_dir():
+                    try:
+                        sources += [s for s in self._read_report(report, tier) if s.variant in SCORED_TEST_VARIANTS]
+                    except (KeyError, TypeError, ValueError) as exc:
+                        refused.append(f"{report.name}: {exc}")
+                continue
             if tier not in LEARNED_TIERS:
-                continue  # test tier, or no tier in the header: never opened
+                continue  # an unscored test report, or no tier in the header: never opened
             local = report.parent / "checkpoints" / tier / report.stem
             if not local.is_dir():
                 archived += 1

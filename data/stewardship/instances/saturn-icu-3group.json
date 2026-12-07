@@ -1,0 +1,295 @@
+{
+ "schema": 1,
+ "kind": "stewardship-instance-proposal",
+ "slug": "saturn-icu-3group",
+ "organism": "Enterobacterales, adult ICU (SATURN trial rotation groups)",
+ "rule": "decisions/2026-12-05-stewardship-data.md",
+ "script": "experiments/data/stewardship_instances.py",
+ "mechanisms": [
+  "CEPH34",
+  "PIPTAZ",
+  "CARB"
+ ],
+ "mechanism_labels": [
+  "Third- or fourth-generation cephalosporins",
+  "Piperacillin-tazobactam",
+  "Carbapenems"
+ ],
+ "class_sizes": [
+  3,
+  1,
+  3
+ ],
+ "drugs": [
+  {
+   "name": "ceftriaxone",
+   "mechanism": "CEPH34",
+   "ncbi_fraction_resistant": 0.2817,
+   "ncbi_n_tested": 2847
+  },
+  {
+   "name": "ceftazidime",
+   "mechanism": "CEPH34",
+   "ncbi_fraction_resistant": 0.151367,
+   "ncbi_n_tested": 2854
+  },
+  {
+   "name": "cefepime",
+   "mechanism": "CEPH34",
+   "ncbi_fraction_resistant": 0.101106,
+   "ncbi_n_tested": 3165
+  },
+  {
+   "name": "piperacillin-tazobactam",
+   "mechanism": "PIPTAZ",
+   "ncbi_fraction_resistant": 0.037555,
+   "ncbi_n_tested": 2716
+  },
+  {
+   "name": "ertapenem",
+   "mechanism": "CARB",
+   "ncbi_fraction_resistant": 0.017499,
+   "ncbi_n_tested": 3143
+  },
+  {
+   "name": "imipenem",
+   "mechanism": "CARB",
+   "ncbi_fraction_resistant": 0.011064,
+   "ncbi_n_tested": 2621
+  },
+  {
+   "name": "meropenem",
+   "mechanism": "CARB",
+   "ncbi_fraction_resistant": 0.0216,
+   "ncbi_n_tested": 2963
+  }
+ ],
+ "cross_resistance": [
+  [
+   1.0,
+   0.80198,
+   0.906542
+  ],
+  [
+   1.0,
+   0.742574,
+   0.852941
+  ],
+  [
+   1.0,
+   0.515152,
+   0.709402
+  ],
+  [
+   0.166667,
+   1.0,
+   0.871287
+  ],
+  [
+   0.080966,
+   0.406593,
+   1.0
+  ],
+  [
+   0.085926,
+   0.351852,
+   1.0
+  ],
+  [
+   0.06709,
+   0.316832,
+   1.0
+  ]
+ ],
+ "cross_resistance_excess": [
+  [
+   1.0,
+   0.724322,
+   0.86989
+  ],
+  [
+   1.0,
+   0.696658,
+   0.826711
+  ],
+  [
+   1.0,
+   0.460617,
+   0.676716
+  ],
+  [
+   0.13415,
+   1.0,
+   0.866265
+  ],
+  [
+   0.064597,
+   0.396024,
+   1.0
+  ],
+  [
+   0.075699,
+   0.344601,
+   1.0
+  ],
+  [
+   0.046495,
+   0.301749,
+   1.0
+  ]
+ ],
+ "cross_resistance_denominators": [
+  [
+   null,
+   101,
+   107
+  ],
+  [
+   null,
+   101,
+   102
+  ],
+  [
+   null,
+   99,
+   117
+  ],
+  [
+   1242,
+   null,
+   101
+  ],
+  [
+   1408,
+   91,
+   null
+  ],
+  [
+   675,
+   54,
+   null
+  ],
+  [
+   1416,
+   101,
+   null
+  ]
+ ],
+ "unmeasured_cells": [],
+ "min_denominator": 30,
+ "r0": [
+  0.06677,
+  0.043762,
+  0.003602
+ ],
+ "r0_provenance": [
+  {
+   "mechanism": "CEPH34",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli",
+    "K. pneumoniae",
+    "K. oxytoca",
+    "K. aerogenes",
+    "E. cloacae",
+    "S. marcescens"
+   ],
+   "drugs": [
+    "Cefepime",
+    "Ceftazidime",
+    "Ceftriaxone"
+   ],
+   "n_tested": 294429
+  },
+  {
+   "mechanism": "PIPTAZ",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli",
+    "K. pneumoniae",
+    "K. oxytoca",
+    "K. aerogenes",
+    "E. cloacae",
+    "S. marcescens"
+   ],
+   "drugs": [
+    "Piperacillin + Tazobactam"
+   ],
+   "n_tested": 118175
+  },
+  {
+   "mechanism": "CARB",
+   "source": "massachusetts-antibiogram",
+   "year": 2022,
+   "organisms": [
+    "E. coli",
+    "K. pneumoniae",
+    "K. oxytoca",
+    "K. aerogenes",
+    "E. cloacae",
+    "S. marcescens"
+   ],
+   "drugs": [
+    "Ertapenem",
+    "Imipenem",
+    "Meropenem"
+   ],
+   "n_tested": 193765
+  }
+ ],
+ "mu0": [
+  0.114793,
+  0.114793,
+  0.114793,
+  0.207284,
+  0.149446,
+  0.149446,
+  0.149446
+ ],
+ "mu0_provenance": {
+  "source": "saturn-icu-cycling-mixing/appendix_table3_antibiotic_use.csv",
+  "rule": "mean of the cycling and mixing shares",
+  "variants": {
+   "cycling": [
+    0.104768,
+    0.104768,
+    0.104768,
+    0.208596,
+    0.159033,
+    0.159033,
+    0.159033
+   ],
+   "mixing": [
+    0.124818,
+    0.124818,
+    0.124818,
+    0.205972,
+    0.139858,
+    0.139858,
+    0.139858
+   ]
+  },
+  "within_group": "equal split"
+ },
+ "inputs": [
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/ecoli_prevalence.csv",
+   "sha256": "9b1b7e24a19c5ef97dd5f0fe27b0b62f48e0faeaff9d3ccac23d3492a54fb2af"
+  },
+  {
+   "file": "data/stewardship/ncbi-pathogen-ast/ecoli_co_resistance.csv",
+   "sha256": "7c9a9290c5d1feec4be2c820eb799b511161d3fdd605058ce79d60bf9ad6749f"
+  },
+  {
+   "file": "data/stewardship/massachusetts-antibiogram/percent_susceptible.csv",
+   "sha256": "20a26541991b74326c0c6fdc7fe53f64a21e2cc61acfac51951e9e71dfc7ab17"
+  },
+  {
+   "file": "data/stewardship/saturn-icu-cycling-mixing/appendix_table3_antibiotic_use.csv",
+   "sha256": "3ee77d78cef5dba9e0dfcc4c70c71ed595dfa3bac721ed0cfe91bc0c17f3e08e"
+  }
+ ],
+ "panel_rule": "the trial's three rotated groups, with the NCBI E. coli drugs that fall in them"
+}

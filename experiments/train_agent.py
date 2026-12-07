@@ -7,6 +7,7 @@
     python experiments/train_agent.py --tier dev --condition c-given --set-oc-sac temperature=fixed alpha=0.3 --set-sac target_fraction=0.77   # each agent its own
     python experiments/train_agent.py --tier val --condition c-given --platform modal-a --checkpoint-every 3000   # also save each agent at 3000, 6000, 9000
     python experiments/train_agent.py --tier dev --condition c-given --class-sizes 8 5 4 2 1   # 20 drugs in 5 unequal mechanism classes
+    python experiments/train_agent.py --tier dev --condition c-given --instance maltas-wood-2019-efaecalis-15drug   # a measured instance
     python experiments/train_agent.py --tier test --condition c-given --platform rtx-1 --seeds 1000 1001 ... --prereg preregistrations/<file>.yaml
 
 Seeds come in three disjoint tiers, read from seeds.yaml: dev for exploration, val for
@@ -73,9 +74,12 @@ this script under any preregistration. It writes into a folder directly under ru
 where every later launch looks for earlier test launch records.
 
 The instance is one mechanism class per entry of --class-sizes, each holding that many
-interchangeable drugs; the default, two classes of two, is PairedDrugs. The report
-carries the class sizes, their imbalance KL (log M - H(n / K), zero for equal classes)
-and, per trained agent, the entropy its policy spends inside the classes.
+interchangeable drugs; the default, two classes of two, is PairedDrugs. --instance <slug>
+instead loads a measured instance from data/instances/ (experiments/instances.py): its own
+class sizes and its drug-by-mechanism matrix C, whose off-block entries make the drugs of a
+class no longer interchangeable. The report carries the class sizes, their imbalance KL
+(log M - H(n / K), zero for equal classes), the instance slug if there is one, and, per
+trained agent, the entropy its policy spends inside the classes.
 
 Diagnostics of why an agent trails the planner. Every policy's failure rate is also
 reported discounted at the agent's gamma, the objective the agent is trained on. Without
@@ -134,8 +138,12 @@ def cross_resistance(class_sizes: tuple[int, ...]) -> tuple[tuple[float, ...], .
 
 
 def make_env(sigma: float, class_sizes: tuple[int, ...] = PAIRED_DRUGS, delay: int | None = None, lam: float | None = None,
-             condition: str = "c-given"):  # fmt: skip
+             matrix: tuple[tuple[float, ...], ...] | None = None, condition: str = "c-given"):  # fmt: skip
     """The training environment; delay and lam fall back to ToyConfig's defaults when None.
+
+    `matrix` is the cross-resistance matrix of a data instance (experiments/instances.py,
+    reached by --instance); without it C is the block matrix of `class_sizes`. Either way
+    `class_sizes` says how many drugs each mechanism class holds, in row order.
 
     Under "c-given" every drug-indexed block of the observation is mapped through the true
     C; under "no-c" the identity map leaves it drug-indexed. The pending occupancy is
@@ -147,7 +155,10 @@ def make_env(sigma: float, class_sizes: tuple[int, ...] = PAIRED_DRUGS, delay: i
     if condition not in CONDITIONS:
         raise ValueError(f"condition must be one of {sorted(CONDITIONS)}, got {condition!r}")
     coupling = {name: value for name, value in (("delay", delay), ("lam", lam)) if value is not None}
-    config = ToyConfig(cross_resistance=cross_resistance(class_sizes), resistance_noise=sigma, **coupling, **ENV_KWARGS)
+    C = cross_resistance(class_sizes) if matrix is None else tuple(tuple(float(v) for v in row) for row in matrix)
+    if len(C) != sum(class_sizes) or len(C[0]) != len(class_sizes):
+        raise ValueError(f"C is {len(C)} by {len(C[0])}, which is not {sum(class_sizes)} drugs by {len(class_sizes)} classes")
+    config = ToyConfig(cross_resistance=C, resistance_noise=sigma, **coupling, **ENV_KWARGS)
     toy = ToyOCMDPEnv(config)
     env = MechanismObservation(toy) if condition == "c-given" else MechanismObservation(toy, mechanism_map=np.eye(toy.coupling.n_drugs))
     assert_pending_occupancy(env)
@@ -720,6 +731,7 @@ def _continuation_return(snapshot, drug: int, agent, mask_rng: np.random.Generat
     """
     import torch
 
+    from ocmdp.agents.oc_sac import projected_occupancy_base
     from ocmdp.components.constraint_filter import sample_feasible
 
     cfg = agent.cfg
@@ -739,7 +751,10 @@ def _continuation_return(snapshot, drug: int, agent, mask_rng: np.random.Generat
         if not done:
             with torch.no_grad():
                 probs = agent.policy(torch.as_tensor(obs, dtype=torch.float32)[None])
-                bonus = float(agent.temperature() * agent.entropy(probs)[0])
+                # the projected occupancy at this state, read by the occupancy form of the entropy and ignored by the policy form
+                occupancy = env.unwrapped.occupancy
+                base = projected_occupancy_base(occupancy.value, occupancy.pending, env.unwrapped.config.lam)
+                bonus = float(agent.temperature() * agent.entropy(probs, torch.as_tensor(base, dtype=torch.float32)[None])[0])
                 bonuses.append(bonus if cfg.critic_entropy == 1.0 else cfg.critic_entropy * bonus)  # the target the critic was trained on
             drug = int(probs[0].argmax())
     return float(soft_returns(np.array([rewards]), np.array([bonuses]), cfg.gamma)[0, 0])
@@ -1166,6 +1181,7 @@ def main() -> int:
     parser.add_argument("--seeds-file", type=Path, default=ROOT / "seeds.yaml", help="tier definitions")
     parser.add_argument("--sigmas", type=float, nargs="+", default=[0.0, 0.2])
     parser.add_argument("--class-sizes", type=int, nargs="+", default=list(PAIRED_DRUGS), metavar="N", help="drugs per mechanism class")
+    parser.add_argument("--instance", help="a data instance under data/instances/ (experiments/instances.py), in place of --class-sizes")
     parser.add_argument("--delay", type=int, help="quarters before prescribing becomes selection pressure (ToyConfig's default when omitted)")
     parser.add_argument("--lam", type=float, help="occupancy memory per quarter (ToyConfig's default when omitted)")
     parser.add_argument("--quarters", type=int, default=12_000, help="agent decisions per training run")
@@ -1201,6 +1217,17 @@ def main() -> int:
         parser.error(f"--episodes must lie in [1, {len(tier)}]: evaluation episodes are drawn from the {args.tier} tier")
     if len(args.class_sizes) < 2 or min(args.class_sizes) < 1:
         parser.error("--class-sizes needs at least two classes of at least one drug each")
+    data_instance = None
+    if args.instance is not None:
+        if args.class_sizes != list(PAIRED_DRUGS):
+            parser.error("--instance brings its own class sizes; drop --class-sizes")
+        import instances
+
+        try:
+            data_instance = instances.load(args.instance)
+        except ValueError as exc:
+            parser.error(str(exc))
+        args.class_sizes = list(data_instance.class_sizes)
     if args.equivalence_margin is not None and not args.equivalence_margin > 0:
         parser.error("--equivalence-margin must be positive")
     if (args.delay is not None and args.delay < 0) or (args.lam is not None and not 0.0 <= args.lam < 1.0):
@@ -1237,7 +1264,7 @@ def main() -> int:
 
     config = SACConfig(**{"total_quarters": args.quarters, **shared})  # read for gamma, which no agent sets on its own
     sizes = tuple(args.class_sizes)
-    instance = (sizes, args.delay, args.lam)
+    instance = (sizes, args.delay, args.lam, data_instance.cross_resistance if data_instance else None)
     jobs = training_jobs(args, overrides, tier.start, instance, fields["platform_fingerprint"])
     baseline_jobs = [(s, args.episodes, tier.start, instance, config.gamma) for s in args.sigmas]
     if args.backend == "modal":
@@ -1272,7 +1299,7 @@ def main() -> int:
         "backend": backend,
         "evaluation_episode_seeds": [eval_seed(tier.start + e) for e in range(args.episodes)],
         "instance": {k: v for k, v in asdict(toy.config).items() if k != "resistance_noise"},
-        "class_structure": {"class_sizes": list(sizes), "imbalance_kl_nats": imbalance_kl(sizes)},
+        "class_structure": {"class_sizes": list(sizes), "imbalance_kl_nats": imbalance_kl(sizes), "data_instance": args.instance},
         "sac_config": {v: asdict(SACConfig(**{"total_quarters": args.quarters, **overrides[v], **VARIANTS[v], "drug_embedding": CONDITIONS[args.condition]}))
                        for v in VARIANTS},  # fmt: skip
         "pairing_defects": pairing_defects(runs),
