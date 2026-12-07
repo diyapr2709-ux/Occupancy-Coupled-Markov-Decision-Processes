@@ -1,0 +1,22 @@
+quadratic-correction check 6.938893903907228e-18
+0.1 0.05 H40 0 0.00 done
+0.1 0.05 H40 0 0.50 done
+0.1 0.05 H40 0 0.80 done
+0.1 0.05 H40 0 0.95 done
+0.1 0.05 H40 1 0.00 done
+0.1 0.05 H40 1 0.50 done
+0.1 0.05 H40 1 0.80 done
+0.1 0.05 H40 1 0.95 done
+0.1 0.05 H40 2 0.00 done
+0.1 0.05 H40 2 0.50 done
+0.1 0.05 H40 2 0.80 done
+0.1 0.05 H40 2 0.95 done
+0.1 0.05 H40 4 0.00 done
+0.1 0.05 H40 4 0.50 done
+0.1 0.05 H40 4 0.80 done
+0.1 0.05 H40 4 0.95 done
+0.1 0.05 H40 8 0.00 done
+0.1 0.05 H40 8 0.50 done
+0.1 0.05 H40 8 0.80 done
+0.1 0.05 H40 8 0.95 done
+wrote predictions/claim-a-acc-2026-12-07/parts/results_0.json

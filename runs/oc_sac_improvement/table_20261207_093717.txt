@@ -1,0 +1,10 @@
+OC-SAC strengthening, table reading (rule: decisions/2026-12-06-oc-sac-improvement.md); dev diagnostic, not a result
+runs/train/train_20261206_152843_3251627.json sha256 a00634722efd9ee3e532460c83b2023673e60cad83f178376f7f1417841fd6ba
+runs/train/comparators_20261206_205632_1714034.json sha256 47b25b128490063780d2cf8dfc806b157c698d0e8904ea30c37b54f4d056abf2
+noise 0.0; check (a) oc-sac reproduces the --off report: True
+  uniform 0.2508, replanner 0.1263
+  oc-sac           sampled 0.1308 [+0.1304, +0.1311] IQM 0.1305 learned 40/40 diverged 0; argmax 0.1308 [+0.1304, +0.1311] learned 40
+  sac (from L1)    sampled 0.1302 [+0.1300, +0.1305] IQM 0.1303 learned 40/40 diverged 0; argmax 0.1298 [+0.1296, +0.1300] learned 40; minus oc-sac -0.0005 [-0.0010, -0.0000] IQM -0.0004 P(fails less) 0.63, argmax -0.0010 [-0.0014, -0.0005]
+  sac              sampled 0.1302 [+0.1300, +0.1305] IQM 0.1303 learned 40/40 diverged 0; argmax 0.1298 [+0.1296, +0.1300] learned 40; minus oc-sac -0.0005 [-0.0010, -0.0000] IQM -0.0004 P(fails less) 0.63, argmax -0.0010 [-0.0014, -0.0005]
+  mech-sac         sampled 0.1357 [+0.1308, +0.1406] IQM 0.1305 learned 40/40 diverged 0; argmax 0.1356 [+0.1308, +0.1405] learned 40; minus oc-sac +0.0049 [+0.0000, +0.0099] IQM +0.0000 P(fails less) 0.49, argmax +0.0048 [-0.0000, +0.0097]
+  mech-sac minus oc-sac, two one-sided tests at margin 0.01: 90% interval [+0.0009, +0.0090] -> equivalent within m

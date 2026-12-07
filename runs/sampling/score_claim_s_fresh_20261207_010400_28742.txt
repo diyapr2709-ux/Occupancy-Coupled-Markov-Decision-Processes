@@ -1,0 +1,59 @@
+V1_comonotone_sign: supported
+V3_second_order_sign: pass
+V4_mild_accuracy: inconclusive
+V4_exact_lam0_accuracy: inconclusive
+V5_bound_for_exact_gap: consistent
+root bracket instance 3 (C01, C02): located
+root bracket instance 4 (C08, C09): located
+root bracket instance 5 (C11, C12): located
+root bracket instance 6 (C14, C15): located
+root bracket instance 7 (C17, C18): located
+root bracket instance 9 (C23, C24): located
+R1_comonotone_sign_refuted: no
+R3_second_order_sign_disagrees: no
+R4_root_missed: no
+R5_bound_fails_for_exact_gap: no
+R6_no_predicted_harm_observed: no
+sign cells 27, resolved at the predicted sign 27; predicted-positive cells 9, agreeing 9
+seeds 100, family levels {'A': 0.99375, 'C': 0.998, 'D': 0.9916666666666667}
+          id fam     lam  pred                 gap interval        sign         error interval    accuracy
+         A01   A  0.0000    -1 [-3.907e-04, -1.604e-04]      agrees       [-0.149, +0.528]  unresolved
+         A02   A  0.4000    -1 [-1.111e-03, -8.789e-04]      agrees                                   
+         A03   A  0.8500    -1 [-1.050e-03, -8.173e-04]      agrees                                   
+         A04   A  0.2000    -1 [-7.439e-04, -6.777e-04]      agrees                                   
+         A05   A  0.6000    -1 [-1.036e-03, -9.691e-04]      agrees                                   
+         A06   A  0.4500    -1 [-1.210e-03, -1.084e-03]      agrees                                   
+         A07   A  0.0000    -1 [-7.975e-04, -5.892e-04]      agrees       [-0.219, +0.100]  unresolved
+         A08   A  0.5000    -1 [-5.373e-03, -5.165e-03]      agrees                                   
+         C01   C  0.0533    +1 [+8.838e-05, +1.155e-04]      agrees       [-0.050, +0.031]    accurate
+         C02   C  0.2133    -1 [-1.959e-04, -1.687e-04]      agrees       [-0.028, +0.017]    accurate
+         C03   C  0.8000    -1 [-6.104e-04, -5.835e-04]      agrees       [-0.019, +0.011]    accurate
+         C04   C  0.3000    -1 [-3.158e-04, -2.886e-04]      agrees       [-0.024, +0.014]    accurate
+         C05   C  0.0533    +1 [+8.838e-05, +1.155e-04]      agrees       [-0.050, +0.031]    accurate
+         C06   C  0.3000    -1 [-1.695e-04, -1.447e-04]      agrees       [-0.044, +0.024]    accurate
+         C07   C  0.3000    -1 [-9.391e-05, -7.083e-05]      agrees       [-0.087, +0.038]    accurate
+         C08   C  0.0841    +1 [+3.081e-05, +4.638e-05]      agrees       [-0.041, +0.091]    accurate
+         C09   C  0.3364    -1 [-6.008e-05, -4.432e-05]      agrees       [-0.025, +0.055]    accurate
+         C10   C  0.8000    -1 [-1.158e-04, -7.832e-05]      agrees       [-0.030, +0.149]    accurate
+         C11   C  0.0278    +1 [+6.571e-05, +7.812e-05]      agrees                                   
+         C12   C  0.1114    -1 [-1.400e-04, -1.281e-04]      agrees                                   
+         C13   C  0.8000    -1 [-5.312e-04, -5.225e-04]      agrees                                   
+         C14   C  0.0151    +1 [+1.043e-04, +1.515e-04]      agrees       [-0.060, +0.060]    accurate
+         C15   C  0.0606    -1 [-2.967e-04, -1.964e-04]      agrees       [-0.070, +0.063]    accurate
+         C16   C  0.8000    -1 [-2.724e-03, -2.624e-03]      agrees       [-0.020, +0.013]    accurate
+         C17   C  0.0135    +1 [+6.518e-05, +1.197e-04]      agrees       [-0.107, +0.077]    accurate
+         C18   C  0.0542    -1 [-2.425e-04, -1.321e-04]      agrees       [-0.099, +0.093]    accurate
+         C19   C  0.8000    -1 [-2.466e-03, -2.350e-03]      agrees       [-0.025, +0.018]    accurate
+         C20   C  0.1500    -1 [-1.770e-03, -1.684e-03]      agrees       [-0.029, +0.021]    accurate
+         C21   C  0.4000    -1 [-3.511e-03, -3.425e-03]      agrees       [-0.015, +0.010]    accurate
+         C22   C  0.8000    -1 [-4.220e-03, -4.134e-03]      agrees       [-0.010, +0.010]    accurate
+         C23   C  0.0189    +1 [+7.276e-05, +1.653e-04]      agrees       [-0.096, +0.196]  unresolved
+         C24   C  0.0756    -1 [-2.254e-04, -1.324e-04]      agrees       [-0.051, +0.102]    accurate
+         C25   C  0.8000    -1 [-1.754e-03, -1.554e-03]      agrees       [-0.052, +0.052]    accurate
+         D01   D  0.5085    -1 [-9.579e-06, -9.298e-06]      agrees                                   
+         D02   D  0.5385    -1 [-1.244e-05, -1.216e-05]      agrees                                   
+         D03   D  0.2885    +1 [+3.200e-05, +3.233e-05]      agrees                                   
+         D04   D  0.5031    -1 [-1.571e-04, -1.539e-04]      agrees                                   
+         D05   D  0.5331    -1 [-1.706e-04, -1.674e-04]      agrees                                   
+         D06   D  0.2831    +1 [+7.483e-05, +7.818e-05]      agrees                                   
+report 05ed6e959108fc1f30db134c7898f237f6fb4098c2a54870bfd1c904d1178ff1, predictions 4c8d8ff5e34ceb68cb7d902364ca41bfb056c1b19798bc1149d34b188bdb0b70, scorer 8183230d0aea7f4b7d24e355480ad87a23cc1a231f435ac0ee506487ae34f23d, tier dev

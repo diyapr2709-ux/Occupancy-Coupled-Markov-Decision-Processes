@@ -1,0 +1,735 @@
+{
+  "sources": [
+    {
+      "path": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+      "sha256": "1534d90b84e580aa096263d1c40663d870bc71673e3381e92433ac518cc8d95b"
+    }
+  ],
+  "calibration_check": null,
+  "delay_aware_check": null,
+  "learner_check": null,
+  "merge_problems": [],
+  "planner": null,
+  "ablation": {
+    "noise 0.0, oc-sac": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            0.002044983762393565,
+            0.01699447049040259,
+            0.017135201808778228,
+            0.012816453257423088,
+            0.012900346891536685,
+            0.017983345120633903,
+            0.0177816893706704,
+            0.01655838605408677,
+            0.02025990983774348,
+            0.01948909554729103
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.015396388214095974,
+          "ci95": [
+            0.01161964722105658,
+            0.01917312920713537
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 10,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.015396388214095974,
+            "ci95": [
+              0.01161964722105658,
+              0.01917312920713537
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false
+        },
+        "0.0:0": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.00012489211016869506,
+            0.0001720147646455672,
+            2.749064543203228e-05,
+            0.0003768320127321423,
+            -0.00038369379957312044,
+            -0.0006670454778963941,
+            -0.00023864042259949536,
+            -0.0005365088334257639,
+            -0.0007501439618635142,
+            -9.20718400121423e-05
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.00022166590227293837,
+          "ci95": [
+            -0.0004833929418682077,
+            4.006113732233098e-05
+          ],
+          "material_size": 0.0035731205838386323,
+          "reading": "no evidence",
+          "sign_count_second_fails_less": 3,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.00022166590227293837,
+            "ci95": [
+              -0.0004833929418682077,
+              4.006113732233098e-05
+            ],
+            "reading": "no evidence"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false,
+          "control": "holds",
+          "control_nonzero": false,
+          "ci90": [
+            -0.00043375338628950184,
+            -9.578418256374924e-06
+          ]
+        },
+        "0.9:3": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.0054748244268058854,
+            0.010176745268755782,
+            0.010464997640835055,
+            0.011766808884612512,
+            0.004667497470478399,
+            0.0314231613758906,
+            0.03499820325573219,
+            0.013759553270063174,
+            0.03567648389144748,
+            0.015318418655381694
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.0162777045286391,
+          "ci95": [
+            0.006554396320150717,
+            0.026001012737127488
+          ],
+          "material_size": 0.007339984459371536,
+          "reading": "larger, below material size",
+          "sign_count_second_fails_less": 9,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.0162777045286391,
+            "ci95": [
+              0.006554396320150717,
+              0.026001012737127488
+            ],
+            "reading": "larger, below material size"
+          },
+          "runs_learned": {
+            "full": "9 of 10",
+            "plain-mdp": "6 of 10"
+          },
+          "learned_counts_differ": true,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": "holds",
+      "attributable_d_minus_control": {
+        "0.8:1": {
+          "mean": 0.015618054116368912,
+          "ci95": [
+            0.011837738111086168,
+            0.019398370121651656
+          ],
+          "reading": "larger, material"
+        },
+        "0.9:3": {
+          "mean": 0.01649937043091204,
+          "ci95": [
+            0.006774685414915431,
+            0.026224055446908652
+          ],
+          "reading": "larger, below material size"
+        }
+      },
+      "prediction_holds": true
+    },
+    "noise 0.0, sac": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            0.01616830903145805,
+            0.01862919686896089,
+            0.016980267962739354,
+            0.016817809136766726,
+            0.013585788152302325,
+            0.025335416848452114,
+            0.021497285920090925,
+            0.015057021628736456,
+            0.016157368649609732,
+            0.020106087970060194
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.018033455216917675,
+          "ci95": [
+            0.015553163241938358,
+            0.020513747191896994
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 10,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.018033455216917675,
+            "ci95": [
+              0.015553163241938358,
+              0.020513747191896994
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false
+        },
+        "0.0:0": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            6.240502239404644e-05,
+            -0.00035534147253557524,
+            -0.00033976684176265093,
+            -9.968829001250068e-05,
+            0.00035871032150239235,
+            0.0010786462202190539,
+            0.00010344095413969412,
+            -1.0958931035864872e-05,
+            2.2032228110396845e-05,
+            -6.038960006457539e-05
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 7.590896109544165e-05,
+          "ci95": [
+            -0.00021662281489822163,
+            0.0003684407370891049
+          ],
+          "material_size": 0.0035731205838386323,
+          "reading": "no evidence",
+          "sign_count_second_fails_less": 5,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 7.590896109544165e-05,
+            "ci95": [
+              -0.00021662281489822163,
+              0.0003684407370891049
+            ],
+            "reading": "no evidence"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false,
+          "control": "holds",
+          "control_nonzero": false,
+          "ci90": [
+            -0.00016114078531721132,
+            0.00031295870750809465
+          ]
+        },
+        "0.9:3": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            0.010766432592798775,
+            0.031044690369275263,
+            0.01770639376744751,
+            0.01594025300025012,
+            0.022726629401524617,
+            0.014759802340346406,
+            0.02242324343211477,
+            0.02459024026580703,
+            0.017939576073788988,
+            0.017373386418676168
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.019527064766202966,
+          "ci95": [
+            0.015398805340895955,
+            0.023655324191509976
+          ],
+          "material_size": 0.007339984459371536,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 10,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.019527064766202966,
+            "ci95": [
+              0.015398805340895955,
+              0.023655324191509976
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "5 of 10"
+          },
+          "learned_counts_differ": true,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": "holds",
+      "attributable_d_minus_control": {
+        "0.8:1": {
+          "mean": 0.017957546255822233,
+          "ci95": [
+            0.015470327942740208,
+            0.020444764568904258
+          ],
+          "reading": "larger, material"
+        },
+        "0.9:3": {
+          "mean": 0.019451155805107524,
+          "ci95": [
+            0.015318808736037134,
+            0.023583502874177913
+          ],
+          "reading": "larger, material"
+        }
+      },
+      "prediction_holds": true
+    },
+    "noise 0.2, oc-sac": {
+      "cells": {
+        "0.9:3": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.017544203940006595,
+            -0.018797891383266874,
+            -0.020014888898051947,
+            -0.017919517466012128,
+            -0.027277756257338803,
+            -0.0193256772713742,
+            -0.01633400572655834,
+            -0.016947749193552186,
+            -0.01982653168619715,
+            -0.01030021798513256
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.01842884398074908,
+          "ci95": [
+            -0.021420554549368292,
+            -0.015437133412129867
+          ],
+          "material_size": 0.009776217705252202,
+          "reading": "smaller, material",
+          "sign_count_second_fails_less": 0,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.01842884398074908,
+            "ci95": [
+              -0.021420554549368292,
+              -0.015437133412129867
+            ],
+            "reading": "smaller, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": true
+        },
+        "0.0:0": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.008309752233336049,
+            -0.0005048575274684691,
+            0.004035817303585598,
+            -0.004310961758201642,
+            -0.003563721563417624,
+            -0.00623586899135134,
+            -0.0022869680689580063,
+            0.0021458192545423804,
+            0.0032418088135153927,
+            0.0013505256353955608
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.0014438159135694198,
+          "ci95": [
+            -0.004432444430376789,
+            0.0015448126032379494
+          ],
+          "material_size": 0.006189533257010773,
+          "reading": "no evidence",
+          "sign_count_second_fails_less": 4,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.0014438159135694198,
+            "ci95": [
+              -0.004432444430376789,
+              0.0015448126032379494
+            ],
+            "reading": "no evidence"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": true,
+          "control": "holds",
+          "control_nonzero": false,
+          "ci90": [
+            -0.0038656165183904023,
+            0.000977984691251563
+          ]
+        },
+        "0.8:1": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.008270426339890877,
+            -0.01940089492038538,
+            -0.005521969943205182,
+            -0.02066712822047663,
+            -0.0121039862329302,
+            -0.005298622560744509,
+            -0.008187970548088383,
+            -0.010671094876260057,
+            -0.007919782004016482,
+            -0.004470446313811979
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.010251232195980968,
+          "ci95": [
+            -0.014310137622232447,
+            -0.006192326769729491
+          ],
+          "material_size": 0.008672666790485327,
+          "reading": "smaller, below material size",
+          "sign_count_second_fails_less": 0,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.010251232195980968,
+            "ci95": [
+              -0.014310137622232447,
+              -0.006192326769729491
+            ],
+            "reading": "smaller, below material size"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": true
+        }
+      },
+      "control": "holds",
+      "attributable_d_minus_control": {
+        "0.9:3": {
+          "mean": -0.01698502806717966,
+          "ci95": [
+            -0.02091236412662762,
+            -0.013057692007731698
+          ],
+          "reading": "smaller, material"
+        },
+        "0.8:1": {
+          "mean": -0.00880741628241155,
+          "ci95": [
+            -0.013518403712719413,
+            -0.004096428852103685
+          ],
+          "reading": "smaller, below material size"
+        }
+      },
+      "prediction_holds": false
+    },
+    "noise 0.2, sac": {
+      "cells": {
+        "0.9:3": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.017258713524706912,
+            -0.006337557528100987,
+            -0.025139754224133365,
+            -0.02459027576182027,
+            -0.028953477662269467,
+            -0.0037428115873506945,
+            -0.011183405079563141,
+            -0.009817770795047656,
+            -0.02833926857851385,
+            -0.013722713123073146
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.016908574786457947,
+          "ci95": [
+            -0.02357208755980606,
+            -0.01024506201310983
+          ],
+          "material_size": 0.009776217705252202,
+          "reading": "smaller, material",
+          "sign_count_second_fails_less": 0,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.016908574786457947,
+            "ci95": [
+              -0.02357208755980606,
+              -0.01024506201310983
+            ],
+            "reading": "smaller, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": true
+        },
+        "0.0:0": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.004827439663822153,
+            -0.00017340576731048052,
+            0.006964145318631099,
+            -0.001132211882137607,
+            -0.001107365591297843,
+            0.003836183269859045,
+            0.003911312008675033,
+            -0.006683708112693504,
+            -0.010928517666515897,
+            -0.01890140328246076
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.002904241136907307,
+          "ci95": [
+            -0.008452436047201299,
+            0.0026439537733866855
+          ],
+          "material_size": 0.006189533257010773,
+          "reading": "no evidence",
+          "sign_count_second_fails_less": 3,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.002904241136907307,
+            "ci95": [
+              -0.008452436047201299,
+              0.0026439537733866855
+            ],
+            "reading": "no evidence"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": true,
+          "control": "inconclusive",
+          "control_nonzero": false,
+          "ci90": [
+            -0.007400156809882445,
+            0.0015916745360678311
+          ]
+        },
+        "0.8:1": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.010475837018913386,
+            -0.008301047838746412,
+            -0.010107851545610988,
+            -0.020687727223212216,
+            -0.01225324909307611,
+            -0.01548439782782561,
+            -0.018938767795512193,
+            -0.007082939406598696,
+            -0.017747953520218226,
+            -0.014784343007629264
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.01358641142773431,
+          "ci95": [
+            -0.01691805876648742,
+            -0.010254764088981199
+          ],
+          "material_size": 0.008672666790485327,
+          "reading": "smaller, material",
+          "sign_count_second_fails_less": 0,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.01358641142773431,
+            "ci95": [
+              -0.01691805876648742,
+              -0.010254764088981199
+            ],
+            "reading": "smaller, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": true
+        }
+      },
+      "control": "inconclusive",
+      "attributable_d_minus_control": {
+        "0.9:3": {
+          "mean": -0.01400433364955064,
+          "ci95": [
+            -0.022076219471031534,
+            -0.005932447828069743
+          ],
+          "reading": "smaller, below material size"
+        },
+        "0.8:1": {
+          "mean": -0.010682170290827003,
+          "ci95": [
+            -0.016789136117722425,
+            -0.004575204463931582
+          ],
+          "reading": "smaller, below material size"
+        }
+      },
+      "prediction_holds": false
+    }
+  }
+}

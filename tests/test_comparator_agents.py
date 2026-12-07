@@ -214,3 +214,17 @@ def test_the_driver_summary_survives_a_variant_whose_every_run_diverged():
     assert summary["m-dqn"] == {"runs": 3, "diverged": 3, "runs_learned": 0}
     assert summary["m-dqn minus oc-sac (paired by seed)"] == {"n": 0, "seeds": []}
     assert summary["sac"]["ci95"] is None and summary["sac minus oc-sac (paired by seed)"]["ci95"] is None  # one seed: no interval, not a zero-width one
+
+
+def test_driver_runs_on_a_measured_instance_with_the_hard_class_map_and_the_similarity_form(tmp_path):
+    cmd = [sys.executable, "experiments/train_comparators.py", "--tier", "dev", "--condition", "c-given", "--instance",
+           "maltas-wood-2019-efaecalis-15drug", "--seeds", "0", "--quarters", "240", "--episodes", "2", "--workers", "1", "--comparator",
+           "sac", "sim-sac", "--set", "temperature=fixed", "alpha=0.1", "class_map=1,3,1,3,1,1,1,2,1,1", *TINY_SAC, "--out", str(tmp_path)]  # fmt: skip
+    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env={**os.environ, "OCMDP_CANARY": "tiny"})
+    assert result.returncode == 0, result.stderr
+    (report_path,) = tmp_path.glob("comparators_*.json")
+    report = json.loads(report_path.read_text())
+    assert report["class_structure"]["data_instance"] == "maltas-wood-2019-efaecalis-15drug"
+    assert report["class_structure"]["class_sizes"] == [1, 3, 1, 3, 1, 1, 1, 2, 1, 1]
+    assert report["agent_config"]["oc-sac"]["class_map"] == "1,3,1,3,1,1,1,2,1,1" and report["agent_config"]["sim-sac"]["entropy"] == "similarity"
+    assert len(report["instance"]["cross_resistance"]) == 15

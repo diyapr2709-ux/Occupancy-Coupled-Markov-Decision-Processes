@@ -1,0 +1,291 @@
+{
+ "written": "20261207T144036Z",
+ "inputs": {
+  "table": "predictions/claim-a-acc-2026-12-07/stage3e5_table.json",
+  "table_sha256": "05d400ac14f28d1dc61d7822367c067f33e77bb03756cde41781f44724b389a3",
+  "settings": "predictions/claim-a-acc-2026-12-07/grid_0.8/settings.json",
+  "settings_sha256": "391c3fe3e6aa2e1bd718593c0c7aea734cb35c685fd65cd0cca00ce71030506d",
+  "base_map": "runs/phase/phase_20261128_225704_2057779.json",
+  "base_map_sha256": "e21a49c7ed4cf58b930388007d58d6b314ca4f2658465a4492b1b7a8dbfa29bf",
+  "code_sha256": "c70ac5bd22ad3be43370bdf2df30fcfdea7b3e05a0b363e07dc4730e47db847a",
+  "plan": "runs/claim_a_acc_design/prefix_gate_20261207T082701Z.json",
+  "plan_sha256": "c834cabb498712671bf07f462a05247bc5f3fa0605e5773b9e2d8dbaa29bc467"
+ },
+ "parameters": {
+  "design": [
+   400,
+   14
+  ],
+  "prefixes": 20,
+  "datasets_per_prefix": 50,
+  "resamples": 2000,
+  "planted_log_shift": 0.22314355131420976,
+  "models": [
+   "corner",
+   "empirical",
+   "gauss"
+  ],
+  "grid": [
+   0.0,
+   0.025,
+   0.035,
+   0.05,
+   0.071,
+   0.1,
+   0.141,
+   0.2,
+   0.283,
+   0.4,
+   0.566,
+   0.8
+  ]
+ },
+ "blindness": "no file under runs/claim_a/ and no runs/phase/phase_20261126_* file was read; theory-true design-time world",
+ "results": {
+  "corner": {
+   "populations": [
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233
+   ],
+   "shares": {
+    "covers_E_P": {
+     "share": 0.943,
+     "count": 943,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.92677727053929,
+      0.9565464180630403
+     ],
+     "nominal": 0.95
+    },
+    "covers_D_one_sided": {
+     "share": 1.0,
+     "count": 1000,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9963179161031224,
+      1.0
+     ],
+     "nominal": 0.975
+    },
+    "rejects_P_vs_Q": {
+     "share": 0.042,
+     "count": 42,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.030434706263121468,
+      0.05635029157574373
+     ],
+     "nominal": 0.025
+    },
+    "rejects_Q_vs_P": {
+     "share": 0.009,
+     "count": 9,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.0041233956603349,
+      0.017015783069894222
+     ],
+     "nominal": 0.025
+    },
+    "rejects_T_vs_P": {
+     "share": 0.986,
+     "count": 986,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9766218439896768,
+      0.9923254984349792
+     ],
+     "nominal": null
+    }
+   },
+   "E_P_bias": {
+    "mean": 0.002412314100240242,
+    "sd": 0.021151252775696
+   }
+  },
+  "empirical": {
+   "populations": [
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233
+   ],
+   "shares": {
+    "covers_E_P": {
+     "share": 0.948,
+     "count": 948,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9323649859494392,
+      0.9609234650560181
+     ],
+     "nominal": 0.95
+    },
+    "covers_D_one_sided": {
+     "share": 1.0,
+     "count": 1000,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9963179161031224,
+      1.0
+     ],
+     "nominal": 0.975
+    },
+    "rejects_P_vs_Q": {
+     "share": 0.024,
+     "count": 24,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.015436383233502465,
+      0.03550063853135954
+     ],
+     "nominal": 0.025
+    },
+    "rejects_Q_vs_P": {
+     "share": 0.022,
+     "count": 22,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.013837414172067838,
+      0.033119664514988253
+     ],
+     "nominal": 0.025
+    },
+    "rejects_T_vs_P": {
+     "share": 1.0,
+     "count": 1000,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9963179161031224,
+      1.0
+     ],
+     "nominal": null
+    }
+   },
+   "E_P_bias": {
+    "mean": 0.0017019483052624796,
+    "sd": 0.020466020707521657
+   }
+  },
+  "gauss": {
+   "populations": [
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233,
+    233
+   ],
+   "shares": {
+    "covers_E_P": {
+     "share": 0.955,
+     "count": 955,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9402471673065329,
+      0.9669903745688506
+     ],
+     "nominal": 0.95
+    },
+    "covers_D_one_sided": {
+     "share": 1.0,
+     "count": 1000,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9963179161031224,
+      1.0
+     ],
+     "nominal": 0.975
+    },
+    "rejects_P_vs_Q": {
+     "share": 0.038,
+     "count": 38,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.027028815982970238,
+      0.0517871036219634
+     ],
+     "nominal": 0.025
+    },
+    "rejects_Q_vs_P": {
+     "share": 0.01,
+     "count": 10,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.004805510691043518,
+      0.01831324305511149
+     ],
+     "nominal": 0.025
+    },
+    "rejects_T_vs_P": {
+     "share": 1.0,
+     "count": 1000,
+     "datasets": 1000,
+     "clopper_pearson_95": [
+      0.9963179161031224,
+      1.0
+     ],
+     "nominal": null
+    }
+   },
+   "E_P_bias": {
+    "mean": 0.0008291031937325655,
+    "sd": 0.01035621243044265
+   }
+  }
+ },
+ "summary": [
+  "corner: covers_E_P 0.9430 (943 of 1000; exact 95% [0.9268, 0.9565]; nominal 0.95); covers_D_one_sided 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]; nominal 0.975); rejects_P_vs_Q 0.0420 (42 of 1000; exact 95% [0.0304, 0.0564]; nominal 0.025); rejects_Q_vs_P 0.0090 (9 of 1000; exact 95% [0.0041, 0.0170]; nominal 0.025); rejects_T_vs_P 0.9860 (986 of 1000; exact 95% [0.9766, 0.9923]; nominal None); E_P bias mean 0.0024",
+  "empirical: covers_E_P 0.9480 (948 of 1000; exact 95% [0.9324, 0.9609]; nominal 0.95); covers_D_one_sided 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]; nominal 0.975); rejects_P_vs_Q 0.0240 (24 of 1000; exact 95% [0.0154, 0.0355]; nominal 0.025); rejects_Q_vs_P 0.0220 (22 of 1000; exact 95% [0.0138, 0.0331]; nominal 0.025); rejects_T_vs_P 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]; nominal None); E_P bias mean 0.0017",
+  "gauss: covers_E_P 0.9550 (955 of 1000; exact 95% [0.9402, 0.9670]; nominal 0.95); covers_D_one_sided 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]; nominal 0.975); rejects_P_vs_Q 0.0380 (38 of 1000; exact 95% [0.0270, 0.0518]; nominal 0.025); rejects_Q_vs_P 0.0100 (10 of 1000; exact 95% [0.0048, 0.0183]; nominal 0.025); rejects_T_vs_P 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]; nominal None); E_P bias mean 0.0008"
+ ]
+}

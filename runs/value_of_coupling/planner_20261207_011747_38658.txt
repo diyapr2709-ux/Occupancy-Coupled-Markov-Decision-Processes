@@ -1,0 +1,96 @@
+planner_20261207_011747_38658  dev tier, 20 episodes per cell, planners only (nothing trained; runs learned: not applicable)
+control check (d exactly 0 at lam 0, delay 0 on every episode): passed
+
+class sizes [2, 2], noise 0.0  (control d +0.0000)
+  lam  delay   aware    memoryless  d = memoryless - aware [95% t]   IQM d     P(aware less)  aware less  reading      greedy-aware  rotation-aware
+  0.0      0   0.3797   0.3797      +0.0000 [+0.0000, +0.0000]   +0.0000   0.50           0/20      no evidence  +0.0000       +0.0001
+  0.0      1   0.3625   0.3693      +0.0068 [+0.0057, +0.0079]   +0.0062   0.87          20/20      larger       +0.0068       +0.0005
+  0.0      3   0.3329   0.3477      +0.0147 [+0.0140, +0.0155]   +0.0147   0.98          20/20      larger       +0.0147       +0.0012
+  0.5      0   0.3702   0.3818      +0.0116 [+0.0110, +0.0122]   +0.0111   0.97          20/20      larger       +0.0116       +0.0004
+  0.5      1   0.3529   0.3689      +0.0160 [+0.0156, +0.0163]   +0.0158   1.00          20/20      larger       +0.0160       +0.0006
+  0.5      3   0.3257   0.3445      +0.0188 [+0.0172, +0.0204]   +0.0185   1.00          20/20      larger       +0.0188       +0.0013
+  0.8      0   0.3569   0.3846      +0.0277 [+0.0270, +0.0284]   +0.0277   1.00          20/20      larger       +0.0277       +0.0016
+  0.8      1   0.3447   0.3720      +0.0273 [+0.0262, +0.0283]   +0.0271   1.00          20/20      larger       +0.0273       +0.0022
+  0.8      3   0.3243   0.3507      +0.0264 [+0.0256, +0.0273]   +0.0262   1.00          20/20      larger       +0.0264       +0.0017
+  0.9      0   0.3540   0.3850      +0.0310 [+0.0297, +0.0323]   +0.0304   1.00          20/20      larger       +0.0310       +0.0036
+  0.9      1   0.3454   0.3751      +0.0297 [+0.0285, +0.0310]   +0.0299   1.00          20/20      larger       +0.0297       +0.0040
+  0.9      3   0.3332   0.3588      +0.0256 [+0.0241, +0.0272]   +0.0257   1.00          20/20      larger       +0.0256       +0.0054
+  along lam, delay 0: grows  (end to end +0.0310 [+0.0297, +0.0323] larger; lam 0.0->lam 0.5 +0.0116 [+0.0110, +0.0122] larger; lam 0.5->lam 0.8 +0.0161 [+0.0152, +0.0170] larger; lam 0.8->lam 0.9 +0.0033 [+0.0023, +0.0043] larger)
+  along lam, delay 1: grows  (end to end +0.0230 [+0.0218, +0.0241] larger; lam 0.0->lam 0.5 +0.0092 [+0.0083, +0.0101] larger; lam 0.5->lam 0.8 +0.0113 [+0.0103, +0.0123] larger; lam 0.8->lam 0.9 +0.0025 [+0.0013, +0.0036] larger)
+  along lam, delay 3: grows  (end to end +0.0109 [+0.0095, +0.0123] larger; lam 0.0->lam 0.5 +0.0040 [+0.0026, +0.0055] larger; lam 0.5->lam 0.8 +0.0076 [+0.0060, +0.0092] larger; lam 0.8->lam 0.9 -0.0008 [-0.0020, +0.0005] no evidence)
+  along delay, lam 0.0: grows  (end to end +0.0147 [+0.0140, +0.0155] larger; delay 0->delay 1 +0.0068 [+0.0057, +0.0079] larger; delay 1->delay 3 +0.0080 [+0.0068, +0.0091] larger)
+  along delay, lam 0.5: grows  (end to end +0.0072 [+0.0055, +0.0089] larger; delay 0->delay 1 +0.0044 [+0.0036, +0.0051] larger; delay 1->delay 3 +0.0028 [+0.0012, +0.0044] larger)
+  along delay, lam 0.8: shrinks  (end to end -0.0013 [-0.0023, -0.0003] smaller; delay 0->delay 1 -0.0004 [-0.0016, +0.0008] no evidence; delay 1->delay 3 -0.0009 [-0.0019, +0.0002] no evidence)
+  along delay, lam 0.9: shrinks  (end to end -0.0053 [-0.0064, -0.0043] smaller; delay 0->delay 1 -0.0012 [-0.0021, -0.0004] smaller; delay 1->delay 3 -0.0041 [-0.0052, -0.0030] smaller)
+  grows with lam: True; grows with delay: False
+
+class sizes [2, 2], noise 0.2  (control d +0.0000)
+  lam  delay   aware    memoryless  d = memoryless - aware [95% t]   IQM d     P(aware less)  aware less  reading      greedy-aware  rotation-aware
+  0.0      0   0.3624   0.3624      +0.0000 [+0.0000, +0.0000]   +0.0000   0.50           0/20      no evidence  +0.0000       +0.0340
+  0.0      1   0.3470   0.3462      -0.0008 [-0.0047, +0.0031]   -0.0009   0.51          10/20      no evidence  -0.0008       +0.0344
+  0.0      3   0.3191   0.3287      +0.0096 [-0.0016, +0.0208]   +0.0071   0.54          12/20      no evidence  +0.0096       +0.0329
+  0.5      0   0.3521   0.3511      -0.0010 [-0.0058, +0.0038]   -0.0004   0.49          10/20      no evidence  -0.0010       +0.0278
+  0.5      1   0.3375   0.3393      +0.0018 [-0.0042, +0.0078]   +0.0009   0.51          10/20      no evidence  +0.0018       +0.0336
+  0.5      3   0.3129   0.3200      +0.0071 [-0.0021, +0.0162]   +0.0063   0.53          12/20      no evidence  +0.0071       +0.0268
+  0.8      0   0.3372   0.3385      +0.0013 [-0.0052, +0.0077]   +0.0031   0.52          11/20      no evidence  +0.0013       +0.0322
+  0.8      1   0.3234   0.3288      +0.0053 [-0.0008, +0.0115]   +0.0055   0.53          14/20      no evidence  +0.0053       +0.0361
+  0.8      3   0.3160   0.3153      -0.0007 [-0.0082, +0.0069]   -0.0017   0.50          10/20      no evidence  -0.0007       +0.0276
+  0.9      0   0.3270   0.3272      +0.0003 [-0.0085, +0.0090]   +0.0032   0.51          13/20      no evidence  +0.0003       +0.0470
+  0.9      1   0.3214   0.3220      +0.0005 [-0.0084, +0.0095]   +0.0023   0.52          11/20      no evidence  +0.0005       +0.0458
+  0.9      3   0.3127   0.3152      +0.0026 [-0.0094, +0.0145]   +0.0009   0.53          12/20      no evidence  +0.0026       +0.0457
+  along lam, delay 0: no evidence  (end to end +0.0003 [-0.0085, +0.0090] no evidence; lam 0.0->lam 0.5 -0.0010 [-0.0058, +0.0038] no evidence; lam 0.5->lam 0.8 +0.0023 [-0.0039, +0.0084] no evidence; lam 0.8->lam 0.9 -0.0010 [-0.0098, +0.0078] no evidence)
+  along lam, delay 1: no evidence  (end to end +0.0013 [-0.0076, +0.0102] no evidence; lam 0.0->lam 0.5 +0.0026 [-0.0042, +0.0095] no evidence; lam 0.5->lam 0.8 +0.0035 [-0.0017, +0.0087] no evidence; lam 0.8->lam 0.9 -0.0048 [-0.0125, +0.0028] no evidence)
+  along lam, delay 3: no evidence  (end to end -0.0070 [-0.0217, +0.0076] no evidence; lam 0.0->lam 0.5 -0.0025 [-0.0149, +0.0098] no evidence; lam 0.5->lam 0.8 -0.0077 [-0.0203, +0.0048] no evidence; lam 0.8->lam 0.9 +0.0032 [-0.0070, +0.0135] no evidence)
+  along delay, lam 0.0: no evidence  (end to end +0.0096 [-0.0016, +0.0208] no evidence; delay 0->delay 1 -0.0008 [-0.0047, +0.0031] no evidence; delay 1->delay 3 +0.0104 [-0.0027, +0.0235] no evidence)
+  along delay, lam 0.5: no evidence  (end to end +0.0081 [-0.0017, +0.0178] no evidence; delay 0->delay 1 +0.0028 [-0.0033, +0.0089] no evidence; delay 1->delay 3 +0.0053 [-0.0054, +0.0159] no evidence)
+  along delay, lam 0.8: no evidence  (end to end -0.0019 [-0.0121, +0.0083] no evidence; delay 0->delay 1 +0.0041 [-0.0009, +0.0090] no evidence; delay 1->delay 3 -0.0060 [-0.0139, +0.0019] no evidence)
+  along delay, lam 0.9: no evidence  (end to end +0.0023 [-0.0044, +0.0090] no evidence; delay 0->delay 1 +0.0003 [-0.0034, +0.0039] no evidence; delay 1->delay 3 +0.0020 [-0.0038, +0.0079] no evidence)
+  grows with lam: False; grows with delay: False
+
+class sizes [8, 5, 4, 2, 1], noise 0.0  (control d +0.0000)
+  lam  delay   aware    memoryless  d = memoryless - aware [95% t]   IQM d     P(aware less)  aware less  reading      greedy-aware  rotation-aware
+  0.0      0   0.1805   0.1805      +0.0000 [+0.0000, +0.0000]   +0.0000   0.50           0/20      no evidence  -0.0001       +0.0003
+  0.0      1   0.1508   0.1534      +0.0026 [+0.0017, +0.0034]   +0.0021   0.64          20/20      larger       +0.0058       +0.0010
+  0.0      3   0.1064   0.1161      +0.0097 [+0.0063, +0.0132]   +0.0083   0.81          20/20      larger       +0.0077       +0.0034
+  0.5      0   0.1694   0.1806      +0.0112 [+0.0096, +0.0128]   +0.0110   0.96          20/20      larger       +0.0185       +0.0012
+  0.5      1   0.1394   0.1451      +0.0057 [+0.0041, +0.0073]   +0.0049   0.77          20/20      larger       +0.0231       +0.0020
+  0.5      3   0.1000   0.1128      +0.0128 [+0.0075, +0.0180]   +0.0085   0.87          20/20      larger       +0.0186       +0.0032
+  0.8      0   0.1485   0.1708      +0.0222 [+0.0191, +0.0253]   +0.0218   1.00          20/20      larger       +0.0453       +0.0068
+  0.8      1   0.1273   0.1433      +0.0160 [+0.0134, +0.0185]   +0.0160   0.97          20/20      larger       +0.0408       +0.0062
+  0.8      3   0.0986   0.1203      +0.0217 [+0.0149, +0.0285]   +0.0167   0.98          20/20      larger       +0.0284       +0.0050
+  0.9      0   0.1409   0.1714      +0.0305 [+0.0269, +0.0341]   +0.0310   1.00          20/20      larger       +0.0529       +0.0061
+  0.9      1   0.1261   0.1522      +0.0261 [+0.0209, +0.0313]   +0.0240   1.00          20/20      larger       +0.0474       +0.0069
+  0.9      3   0.1050   0.1335      +0.0284 [+0.0212, +0.0356]   +0.0255   1.00          20/20      larger       +0.0319       +0.0075
+  along lam, delay 0: grows  (end to end +0.0305 [+0.0269, +0.0341] larger; lam 0.0->lam 0.5 +0.0112 [+0.0096, +0.0128] larger; lam 0.5->lam 0.8 +0.0110 [+0.0080, +0.0140] larger; lam 0.8->lam 0.9 +0.0083 [+0.0050, +0.0115] larger)
+  along lam, delay 1: grows  (end to end +0.0235 [+0.0184, +0.0285] larger; lam 0.0->lam 0.5 +0.0031 [+0.0018, +0.0044] larger; lam 0.5->lam 0.8 +0.0103 [+0.0083, +0.0123] larger; lam 0.8->lam 0.9 +0.0101 [+0.0064, +0.0138] larger)
+  along lam, delay 3: grows  (end to end +0.0187 [+0.0140, +0.0234] larger; lam 0.0->lam 0.5 +0.0031 [+0.0001, +0.0060] larger; lam 0.5->lam 0.8 +0.0089 [+0.0060, +0.0119] larger; lam 0.8->lam 0.9 +0.0067 [+0.0038, +0.0096] larger)
+  along delay, lam 0.0: grows  (end to end +0.0097 [+0.0063, +0.0132] larger; delay 0->delay 1 +0.0026 [+0.0017, +0.0034] larger; delay 1->delay 3 +0.0071 [+0.0038, +0.0104] larger)
+  along delay, lam 0.5: non-monotone  (end to end +0.0016 [-0.0037, +0.0069] no evidence; delay 0->delay 1 -0.0055 [-0.0077, -0.0032] smaller; delay 1->delay 3 +0.0071 [+0.0023, +0.0118] larger)
+  along delay, lam 0.8: non-monotone  (end to end -0.0005 [-0.0060, +0.0050] no evidence; delay 0->delay 1 -0.0062 [-0.0094, -0.0031] smaller; delay 1->delay 3 +0.0057 [+0.0006, +0.0108] larger)
+  along delay, lam 0.9: no evidence  (end to end -0.0021 [-0.0072, +0.0031] no evidence; delay 0->delay 1 -0.0044 [-0.0075, -0.0013] smaller; delay 1->delay 3 +0.0023 [-0.0010, +0.0056] no evidence)
+  grows with lam: True; grows with delay: False
+
+class sizes [8, 5, 4, 2, 1], noise 0.2  (control d +0.0000)
+  lam  delay   aware    memoryless  d = memoryless - aware [95% t]   IQM d     P(aware less)  aware less  reading      greedy-aware  rotation-aware
+  0.0      0   0.1368   0.1368      +0.0000 [+0.0000, +0.0000]   +0.0000   0.50           0/20      no evidence  -0.0295       +0.0454
+  0.0      1   0.1116   0.1142      +0.0026 [-0.0042, +0.0093]   +0.0041   0.52          12/20      no evidence  -0.0243       +0.0376
+  0.0      3   0.0675   0.0789      +0.0114 [+0.0024, +0.0204]   +0.0113   0.60          15/20      larger       -0.0134       +0.0470
+  0.5      0   0.1250   0.1231      -0.0019 [-0.0106, +0.0068]   +0.0007   0.49          12/20      no evidence  -0.0264       +0.0476
+  0.5      1   0.0947   0.1062      +0.0115 [+0.0062, +0.0167]   +0.0120   0.60          16/20      larger       -0.0146       +0.0517
+  0.5      3   0.0624   0.0788      +0.0163 [+0.0063, +0.0264]   +0.0159   0.66          16/20      larger       -0.0128       +0.0383
+  0.8      0   0.1015   0.1073      +0.0058 [-0.0046, +0.0161]   +0.0022   0.53          10/20      no evidence  -0.0186       +0.0539
+  0.8      1   0.0869   0.0940      +0.0071 [-0.0031, +0.0172]   +0.0031   0.52          12/20      no evidence  -0.0169       +0.0460
+  0.8      3   0.0637   0.0885      +0.0247 [+0.0134, +0.0361]   +0.0180   0.72          18/20      larger       -0.0095       +0.0401
+  0.9      0   0.0958   0.1045      +0.0087 [-0.0052, +0.0226]   -0.0003   0.55          11/20      no evidence  -0.0214       +0.0572
+  0.9      1   0.0836   0.1003      +0.0167 [+0.0025, +0.0310]   +0.0107   0.62          13/20      larger       -0.0166       +0.0602
+  0.9      3   0.0678   0.0967      +0.0289 [+0.0153, +0.0425]   +0.0258   0.79          17/20      larger       -0.0135       +0.0533
+  along lam, delay 0: no evidence  (end to end +0.0087 [-0.0052, +0.0226] no evidence; lam 0.0->lam 0.5 -0.0019 [-0.0106, +0.0068] no evidence; lam 0.5->lam 0.8 +0.0077 [-0.0055, +0.0210] no evidence; lam 0.8->lam 0.9 +0.0029 [-0.0082, +0.0141] no evidence)
+  along lam, delay 1: no evidence  (end to end +0.0142 [-0.0005, +0.0288] no evidence; lam 0.0->lam 0.5 +0.0089 [+0.0014, +0.0164] larger; lam 0.5->lam 0.8 -0.0044 [-0.0165, +0.0077] no evidence; lam 0.8->lam 0.9 +0.0097 [-0.0007, +0.0201] no evidence)
+  along lam, delay 3: grows  (end to end +0.0175 [+0.0039, +0.0311] larger; lam 0.0->lam 0.5 +0.0049 [-0.0045, +0.0144] no evidence; lam 0.5->lam 0.8 +0.0084 [-0.0023, +0.0191] no evidence; lam 0.8->lam 0.9 +0.0042 [-0.0091, +0.0174] no evidence)
+  along delay, lam 0.0: grows  (end to end +0.0114 [+0.0024, +0.0204] larger; delay 0->delay 1 +0.0026 [-0.0042, +0.0093] no evidence; delay 1->delay 3 +0.0088 [-0.0029, +0.0206] no evidence)
+  along delay, lam 0.5: grows  (end to end +0.0183 [+0.0043, +0.0322] larger; delay 0->delay 1 +0.0134 [+0.0042, +0.0226] larger; delay 1->delay 3 +0.0049 [-0.0063, +0.0160] no evidence)
+  along delay, lam 0.8: grows  (end to end +0.0189 [+0.0044, +0.0335] larger; delay 0->delay 1 +0.0013 [-0.0054, +0.0080] no evidence; delay 1->delay 3 +0.0177 [+0.0054, +0.0299] larger)
+  along delay, lam 0.9: grows  (end to end +0.0202 [+0.0100, +0.0303] larger; delay 0->delay 1 +0.0080 [+0.0014, +0.0146] larger; delay 1->delay 3 +0.0122 [+0.0041, +0.0202] larger)
+  grows with lam: False; grows with delay: True
+
+cell readings across the launch: larger 28, no evidence 20

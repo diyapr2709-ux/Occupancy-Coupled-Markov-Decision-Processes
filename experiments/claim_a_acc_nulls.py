@@ -33,11 +33,15 @@ from sweep_phase_diagram import CONTRASTS
 SETTING_KEYS = ("kappa", "delta", "horizon")
 
 
-def _base_lines(base_map: dict, contrast: str, beyond: int) -> dict[tuple[int, float], dict]:
-    """(delay, lam) -> the base line's measured crossing, its sign at the largest sigma and its noise-free gap."""
+def _base_lines(base_map: dict, contrast: str, beyond: int, max_sigma: float | None = None) -> dict[tuple[int, float], dict]:
+    """(delay, lam) -> the base line's measured crossing, its sign at the largest sigma and its noise-free gap; with
+    max_sigma, the map is first cut to sigma <= max_sigma, so the crossing is the one the test grid would place."""
     lines, _ = measured_lines([base_map], contrast)
     out = {}
     for (_, _, _, delay, lam), (sigmas, values) in sorted(lines.items()):
+        if max_sigma is not None:
+            keep = sigmas <= max_sigma
+            sigmas, values = sigmas[keep], values[keep]
         means = values.mean(axis=1)
         sigma_star, sign = crossing(sigmas, means, beyond)
         at_zero = [float(m) for s, m in zip(sigmas, means) if s == 0.0]
@@ -79,10 +83,10 @@ def _rows(base: dict, settings: list[dict], placement, beyond: int, carried: lis
     return rows
 
 
-def n2_predictions(base_map: dict, contrast: str, beyond: int, settings: list[dict]) -> dict:
+def n2_predictions(base_map: dict, contrast: str, beyond: int, settings: list[dict], max_sigma: float | None = None) -> dict:
     """The relaxation-time null: sigma*_base scaled by sqrt((kappa + delta) / (kappa_base + delta_base))."""
     _check_base(base_map)
-    base = _base_lines(base_map, contrast, beyond)
+    base = _base_lines(base_map, contrast, beyond, max_sigma)
     kappa_base, delta_base, _ = _setting(base_map)
     carried: list[dict] = []
     rows = _rows(base, settings, lambda key, _line_key, _line: math.sqrt((key[0] + key[1]) / (kappa_base + delta_base)), beyond, carried)
@@ -104,10 +108,10 @@ def gap_at_zero(column: dict, contrast: str, beyond: int) -> dict[tuple[int, flo
     return gaps
 
 
-def n1_predictions(base_map: dict, columns: list[dict], contrast: str, beyond: int, settings: list[dict]) -> dict:
+def n1_predictions(base_map: dict, columns: list[dict], contrast: str, beyond: int, settings: list[dict], max_sigma: float | None = None) -> dict:
     """The noise-free-gap null: sigma*_base scaled by sqrt(gap_new / gap_base), gap_new from the setting's sigma = 0 column."""
     _check_base(base_map)
-    base = _base_lines(base_map, contrast, beyond)
+    base = _base_lines(base_map, contrast, beyond, max_sigma)
     by_setting = {}
     for column in columns:
         key = _setting(column)
@@ -142,6 +146,7 @@ def main() -> int:
     parser.add_argument("--column", type=Path, action="append", default=[], help="n1 only: a dev-tier sigma = 0 report at one new setting")
     parser.add_argument("--contrast", required=True, choices=sorted(CONTRASTS))
     parser.add_argument("--sign-beyond-crossing", type=int, required=True, choices=(1, -1))
+    parser.add_argument("--max-sigma", type=float, help="cut the base map to sigma <= this before its crossings are taken (the test grid's largest sigma)")
     args = parser.parse_args()
     base_map = json.loads(args.base_map.read_text(encoding="utf-8"))
     try:
@@ -149,12 +154,12 @@ def main() -> int:
         if args.null == "n2":
             if args.column:
                 raise ValueError("n2 takes no --column")
-            out = n2_predictions(base_map, args.contrast, args.sign_beyond_crossing, settings)
+            out = n2_predictions(base_map, args.contrast, args.sign_beyond_crossing, settings, args.max_sigma)
         else:
             if not args.column:
                 raise ValueError("n1 needs one --column per setting")
             columns = [json.loads(p.read_text(encoding="utf-8")) for p in args.column]
-            out = n1_predictions(base_map, columns, args.contrast, args.sign_beyond_crossing, settings)
+            out = n1_predictions(base_map, columns, args.contrast, args.sign_beyond_crossing, settings, args.max_sigma)
     except (KeyError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(out, indent=2))

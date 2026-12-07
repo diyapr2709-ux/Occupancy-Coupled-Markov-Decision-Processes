@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "feasibility check on seen cells; not evidence",
+  "written": "2026-12-07T01:49:43-0500",
+  "fresh_report": "runs/sampling/claim_s_fresh_20261207_010400_28742.json",
+  "fresh_report_sha256": "05ed6e959108fc1f30db134c7898f237f6fb4098c2a54870bfd1c904d1178ff1",
+  "script_sha256": "2558b6fb72ed3574da4ded90547615de3136d14c4bd403224cafbc9821f0c29c",
+  "git": {
+    "commit": "788de3fcaf1cebc8438b86289c98c11e7aba2d18",
+    "dirty": true,
+    "code_diff_sha256": "37b1047ef226c199030fe2071fe079c6be47f280de73b1d37dabfc3d32e7d803",
+    "untracked_code": [
+      "experiments/audit_comparator_report.py",
+      "experiments/cells/2026-12-07-claim-s-certify-cells.json",
+      "experiments/check_crossed_coverage.py",
+      "experiments/claim_a_acc_draw.py",
+      "experiments/claim_a_acc_prefix_gate.py",
+      "experiments/claim_s_certify.py",
+      "experiments/crossed_design.py",
+      "experiments/diagnose_noise_gap.py",
+      "experiments/evaluate_critic_greedy.py",
+      "experiments/plain_mdp.py",
+      "experiments/power_claim_b_noise.py",
+      "experiments/read_value_of_coupling.py",
+      "experiments/reanalyse_noise_gap_stage1.py",
+      "experiments/size_from_dev.py",
+      "experiments/sweep_value_of_coupling.py",
+      "experiments/train_mdp_ablation.py"
+    ]
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "lam": 0.50855,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": -9.443728305302823e-06,
+        "G_hi": -9.42811108917141e-06,
+        "G_mid": -9.435914888944463e-06,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          -9.44373597916437e-06,
+          -9.428103415309863e-06
+        ],
+        "mixed_failure": 0.3995237764275462
+      },
+      "monte_carlo_interval": [
+        -9.578808119253444e-06,
+        -9.298310983923244e-06
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": 

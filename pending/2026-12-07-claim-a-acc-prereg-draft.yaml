@@ -1,0 +1,562 @@
+# DRAFT, not a preregistration. Freezes nothing, licenses no run. Written 2026-12-07 from the arena outcome
+# arena/2026-12-07-claim-a-next-outcome.md, on top of pending/2026-12-05-claim-a-acc-prereg-draft.yaml (which stays as
+# it is and is not edited). It becomes a preregistration only when the owner has settled the OPEN items at the end, the
+# deciding gate has run on the E5 dev base map, every pin below is filled, and the owner commits a
+# dated file under preregistrations/. The scripts it names exist under experiments/ and predictions/claim-a-acc-2026-12-07/
+# with tests (tests/test_claim_a_acc.py, tests/test_claim_a_acc_prefix_gate.py); the design-time outputs are under
+# runs/claim_a_acc_design/.
+#
+# This is a NEW CLAIM about the accuracy of the blind closure, named A-acc. It is not a third attempt at Claim A's
+# sentence: the two Claim A tests stand as recorded (test 1 inconclusive, test 2 pass against the kappa-blind
+# carry-over null), are never pooled with this one, and this file changes no reading of them.
+#
+# What changed from the 2026-12-05 draft, each from the arena outcome: no per-setting skip (the settings are a prefix of
+# a beacon-seeded permutation, its size fixed by a planning gate before any seed exists; the planning gate's design is
+# the census of all 14 unspent settings at 400 episodes, so nothing is drawn); seed 20261205 retired; the
+# test grid cut at 0.8 (owner's scope; the predictions run to 1.6 for either choice); the no-fold variant pure (unfolded
+# at every sigma) and in the rule only under a rule fixed in advance; N1-true and N2-true severity worlds; three noise
+# models and two anchorings of the nulls in the gate; a fixed calibration rule; an operating-characteristic curve; the
+# inference_scope sentence corrected.
+
+slug: DRAFT-2026-12-07-claim-a-acc
+status: DRAFT; adversarial review of 2026-12-07 says do not freeze as written (review_2026-12-07 at the end)
+supersedes: none (the 2026-12-05 draft is a draft; it stays as the record of the design-time gate under seed 20261205)
+written: 2026-12-07
+claim: A-acc (a new claim; not Claim A)
+rung: planner-only; no learned agent is trained or evaluated
+claims_ladder: >
+  CLAUDE.md: the planner-only claim's test-tier launch waits for rung 1's verdict. The report draft
+  (report/2026-12-06-results-report-draft.md, line 32) records that verdict as "not reproduced". OPEN: the owner
+  confirms it is final before any A-acc launch.
+
+hypothesis: >
+  A-acc: on the population lines of the 14 unspent settings of the committed whole-octave lattice (the planning
+  design is their census; see design), the blind stage-3 closure places the noise crossing of
+  planned_once_minus_greedy closer to the measured crossing than each rule comparator does: the same closure with its
+  noise gain scaled by 0.75 and by 1.25, the noise-free-gap scaling null N1 and the relaxation-time null N2 (and the
+  closure without its folded-variance correction, no_fold, only if the no-fold rule below admits it and the owner
+  agrees). Operationally: for every rule comparator c, is the 97.5th percentile of the bootstrap distribution of
+  D_c = median over the population of (e_theory - e_c) below 0, where e is |log(sigma_hat / sigma_pred)| on the
+  scorer's placement?
+
+disclosure_of_informed_design: >
+  (1) This design was written after the post hoc exploratory scores of Claim A's second test had been seen
+  (runs/claim_a/2026-11-29-claim-a-second-family-exploratory/, scored 2026-11-29; quoted in
+  pending/2026-11-30-claim-a-next-test-design.md, section 2). The comparators were chosen knowing that, on the spent
+  settings (0.8, 0.05) and (0.8, 0.1), the theory scored better than each of its gain variants. (2) The 2026-12-06
+  per-setting gate outcomes under seed 20261205 were seen (runs/claim_a_acc_design/power_20261206T233411Z.json): the
+  four settings that passed are the four with the smallest kappa + delta on the lattice, and exactly four passed, so
+  that seed had no effect on the draw; this is why the per-setting skip is removed and the seed retired. (3) The
+  7-sigma stage-3 predictions at the 14 settings were read by gate scripts on 2026-12-06; the E5-grid predictions of
+  2026-12-07 were read by the planning-gate script, which printed population sizes, distances to the theory and pass
+  shares, all seen by the session that wrote this file. (4) The committed no-fold variant was a hybrid (unfolded only
+  at sigma 0.2, 0.4, 0.8, folded elsewhere); the E5-grid no-fold is unfolded at every sigma, a change of definition
+  made before its curves existed (arena outcome, Q1). (5) No file under runs/claim_a/ was read for this design and no
+  value of runs/phase/phase_20261126_*; the 2026-12-05 draft's design-time gate used runs/phase/phase_20261126_184038_27744.json.
+  (6) The session that wrote this file also saw, through a text-extraction slip, the unquoted prose of the results
+  report draft's section 3.2 (report/2026-12-06-results-report-draft.md): test 2's D, E, E_null, censoring counts and
+  the exploratory variants' D and E intervals (decisions/2026-12-07-claim-a.md, Blindness). They are results at the
+  spent settings and duplicate the design proposal's section 2; nothing at an A-acc setting was seen.
+
+# ---------------------------------------------------------------- primary decision rule
+primary_quantity: >
+  For each rule comparator c: D_c = median over the population of e_theory,l - e_c,l, paired per line l, where e is
+  |log(sigma_hat_l / sigma_pred_l)| with both crossings placed by experiments/score_phase_predictions.py's rule, censored
+  to the test grid's [0.025, 0.8]. Computed by experiments/claim_a_acc_score.py (subcommand score), which takes the
+  measured placements from claim_a_power.placements on claim_a2_score.draws' resamples; tests hold these equal to the
+  pinned scorer's crossing and line_error on every resample.
+rule_comparators: >
+  R4 = {gain_x0.75, gain_x1.25, N1, N2}. no_fold joins (R5) only if the no-fold rule below admits it and the owner
+  agrees (adding a comparator is the owner's). The design-time planning outcome of that rule is under planning_gate.
+primary_test: >
+  An intersection-union test: the theory passes only if, for every rule comparator, the 97.5th percentile of D_c's
+  bootstrap distribution (field D_upper_one_sided) is below 0. Each comparison runs at the full one-sided level 0.025;
+  no multiplicity correction is applied inside the rule, because the rule passes only if all comparisons pass. The
+  percentile moves to 98.75 under the calibration rule below, and only there.
+primary_margin: 0
+alpha_one_sided: 0.025
+resamples: 10000
+seed: 0
+verdict_pass: every rule comparator is beaten (D_upper_one_sided below 0 for each)
+verdict_fail: >
+  any rule comparator is not beaten. A tie (D_c identically 0) is a fail. The rule has two outcomes, but a fail
+  licenses a statement about the closure only for comparators whose status is "lost" (claim_a_acc_score.py: the 2.5th
+  percentile of D_c at or above 0, so the comparator was shown closer). For a comparator not beaten but not lost
+  ("inconclusive") the only licensed sentence is that the closure was not shown to place the crossing closer than it
+  at this power (revised after the 2026-12-07 review, which showed the earlier failure sentences turned a
+  non-rejection into a claim with no equivalence margin). All are results.
+verdict_inconclusive: >
+  none as a rule outcome; per comparator the status (beaten, lost, inconclusive, from the 95% interval of D_c) decides
+  which failure sentence is licensed (verdict_fail).
+verdict_not_launched: >
+  If the census fails the deciding gate (no extension is possible at k = 14), or the owner's cost cap is below the
+  census, A-acc is not launched and the sentence_not_launched below is reported as a design-time finding about the test's resolution, not about the closure.
+population: >
+  E3 on the test grid. The primary population is the lines on which the theory and every R4 comparator place the
+  crossing strictly inside (0.025, 0.8), computed from the prediction files alone by `claim_a_acc_score.py population`
+  (N1's file depends on dev-tier sigma = 0 columns at the test settings, never on a test-tier value)
+  before any measurement and pinned by its content hash (population_sha256, OPEN until N1's sigma = 0 columns exist).
+  The population is the same whether or not no_fold is in the rule. A measured crossing censored on a population line
+  still scores. The counts of measured crossings censored below, inside and above are reported. Selection on the
+  measured crossing is not allowed.
+cap_invariance: >
+  On a population line both predictions lie inside (0.025, 0.8); a measured crossing at or above both gives the per-line
+  paired difference log(c/t) whatever its value, so cutting the test grid at 0.8 instead of 1.6 cannot move D on a line
+  whose curve does not change sign again above 0.8 (tests/test_claim_a_acc_prefix_gate.py,
+  test_the_paired_difference_is_the_same_with_the_grid_cut_at_0_8_or_run_to_1_6). A line that crosses inside and
+  changes sign again above 0.8 is not visible to the test; the E5 dev base map's 1.131 and 1.6 columns report how many
+  base lines do so.
+rule_comparator_definitions: >
+  gain_x0.75 and gain_x1.25: the stage-3 closure's preregistered sensitivity variants (stage3_predict.contrast with
+  scale 0.75 and 1.25: C(0) = -G0 kept, the noise gain scaled), evaluated on the half-octave grid by
+  predictions/claim-a-acc-2026-12-07/stage3e5_predict.py. no_fold: the closure with fold=False at every sigma.
+  N1: experiments/claim_a_acc_nulls.py n1, sigma*_new = sigma*_base sqrt(gap_new / gap_base), gap_base from the E5 dev
+  base map, gap_new from one dev-tier sigma = 0 column per setting (20 cells, all 14 unspent settings, run before the
+  draw). N2: claim_a_acc_nulls.py n2, sigma*_new = sigma*_base sqrt((kappa + delta) / (kappa_base + delta_base)), no
+  measurement at the new setting.
+reported_predictors: >
+  Reported with the same fields, entering no verdict: N0, the carry-over null (experiments/null_phase_predictions.py on
+  the E5 base map), for continuity with tests 1 and 2; no_fold if the no-fold rule leaves it out; gain x0.6 and gain x1.5
+  as weaker negative controls. Not tested: a fitted kappa-aware regression (N3, design E2); the paper says so.
+severity: >
+  A theory identical to any rule comparator gives D_c identically 0 and fails. A theory that leaves out a population
+  line has infinite error there and the scorer refuses a predictions file that lacks a measured line. The gate below
+  requires, from predictions and simulation alone, that the rule fails the theory on at least 0.80 of data sets when the
+  gain x0.75 curve, the gain x1.25 curve, the N1-true curve or the N2-true curve is the truth (the N-true curves are the
+  theory's curve moved in log sigma to that null's noise-free placement), under every noise model and both anchorings.
+
+# ---------------------------------------------------------------- the settings: a census (the draw rule applies only below k = 14)
+settings_draw: >
+  Moot at the census design (see design); kept because it is the arena outcome's rule and would govern any k < 14
+  under a new dated design. The 14 unspent settings are runs/claim_a_acc_design/lattice_seed20261205.json's `unspent_ascending` (the lattice kappa
+  in {0.05, 0.1, 0.2, 0.4, 0.8} x delta in {0.0125, 0.025, 0.05, 0.1, 0.2} at horizon 40 minus every setting any file
+  under runs/phase/ or runs/claim_a/ names, and their sqrt-2 neighbours), pinned by its SHA-256 (81e7d404...). Seed
+  20261205 is retired. The draw: experiments/claim_a_acc_draw.py permutes the list with numpy.random.default_rng(seed),
+  seed = SHA-256(drand randomness of round R || SHA-256 of the committed pre-draw SHA256SUMS) read as an integer, where R
+  is the first drand round at or after a UTC time at least 24 hours after the owner's pre-draw commit and written into
+  it; the NIST beacon pulse at that time if drand is unavailable. The owner fetches the value. The pre-draw commit holds
+  the E5 stage-3 predictions, the planning gate's design (n, k), the no-fold rule's outcome and this rule. The test
+  takes the first k settings of the permutation. No setting is skipped. If the deciding gate fails on that prefix, the
+  prefix is extended by the next setting in permutation order, up to k_max (OPEN, owner's cost cap); never shrunk.
+design: >
+  The planning gate below gives (n, k) = (400, 14): the census of all 14 unspent settings at 400 episodes, which passed
+  the power bar under the corner model at its point estimate only (see planning_gate). With k = 14 there is nothing to
+  draw: every unspent setting is tested and the beacon step is moot. The draw mechanism stays written for the case the
+  owner caps k below 14, in which case the pre-committed ladder has no passing rung and the rule is
+  sentence_not_launched, not a smaller test.
+setting: the 14 unspent settings (census), if the owner accepts k = 14
+k_max: OPEN (owner); the design needs 14
+episodes: 400 (the planning design)
+first_episode: OPEN (a new seeds.yaml evaluation-episode range of 400 episodes; the test tier [1000, 1299] is exhausted by Claim A)
+training_seeds: None, because no agent is trained. This file has no `seeds:` line.
+episode_seeds: >
+  OPEN. Claim A's two tests used every evaluation episode of the test tier. A-acc needs 400 fresh test-tier episodes,
+  a new range in seeds.yaml, an edit only the owner makes. Shared by every policy, cell and setting. The base map and
+  the sigma = 0 columns run on dev episodes.
+entropy_target_rule: not applicable; no entropy-regularised agent takes part (planner and heuristics only)
+entropy_constant_c: not applicable
+
+# ---------------------------------------------------------------- instance grid (Q2 is the owner's scope)
+instance_grid: >
+  One instance family at the 14 unspent settings (k = 14, the design), each 240 cells (6 policies), 3 360 cells in all:
+  - K = 4 drugs, M = 2 mechanisms, class sizes [2, 2], imbalance KL = 0 nats; horizon 40 quarters;
+  - delays {0, 1, 2, 4, 8}; lams {0.0, 0.5, 0.8, 0.95};
+  - test sigmas {0, 0.025, 0.035, 0.05, 0.071, 0.1, 0.141, 0.2, 0.283, 0.4, 0.566, 0.8} (0 and 0.025 x 2^(k/2),
+    k = 0..10, three decimals). Recommended scope (OPEN, owner): sigma beyond 0.8 is not in the instance family; 1.131
+    and 1.6 run on the E5 dev base map only, descriptively. If the owner keeps them in scope: the test grid runs to 1.6
+    (280 cells), the population is interior to (0.025, 1.6), and the (0.025, 0.8) sub-population is reported as a
+    pre-specified descriptive figure; the predictions for that grid are in predictions/claim-a-acc-2026-12-07/grid_1.6/.
+    The planning gate below was simulated on the grid to 0.8 only.
+
+# ---------------------------------------------------------------- stage-3 predictions on the half-octave grid
+predictions: >
+  predictions/claim-a-acc-2026-12-07/ (README.md, SHA256SUMS). The committed closure, imported by hash and unchanged,
+  evaluated folded and unfolded at the 13 positive half-octave sigmas to 1.6 for the base and the 14 unspent settings
+  (ascending order, independent of any permutation); computed 2026-12-07 in a copy with no runs/ tree, after the import
+  route reproduced all 19 committed 2026-11-29 stage-3 outputs byte for byte. Files per grid (grid_0.8/, grid_1.6/):
+  theory, gain_x0.6, gain_x0.75, gain_x1.25, gain_x1.5, no_fold and the grid's settings file; stage3e5_table.json holds
+  every variant's curve. Verification by a third party: recompute from the owner's commit (no random draw) and compare
+  SHA256SUMS; that commit precedes the beacon round, the seeds.yaml range, the approvals and the launch records.
+  Recommended (owner, leaves the machine): an external timestamp of SHA256SUMS.
+predictions_sha256: SEE predictions/claim-a-acc-2026-12-07/SHA256SUMS (its own SHA-256 is recorded in decisions/2026-12-07-claim-a.md)
+
+# ---------------------------------------------------------------- the gate: planning now, deciding at freeze
+gate_rule: >
+  Bars, each required under every noise model and both anchorings: power, the R4 pass share with the theory's curve
+  true, at least 0.80; severity, the R4 pass share at most 0.20 with the gain x0.75, gain x1.25, N1-true and N2-true
+  curves true. Noise models: "gauss" (Gaussian at the base map's per-line SDs, interpolated linearly in log sigma, with a
+  common per-episode component of correlation rho, the map's mean off-diagonal residual correlation, floored at 0);
+  "corner" (SDs x 1.5 and rho x 2; at freeze the SDs are the larger of x 1.5 and the setting-rescaled SDs from the
+  sigma = 0 columns; cross-setting correlation of the same line is rho only, which the review calls optimistic for
+  settings sharing episodes); "empirical" (whole episodes of the map's residual vectors resampled, the same episodes for every
+  line, which keeps the map's cross-cell correlation and tails, and gives the same line at different settings the same
+  residuals, a cross-setting correlation of 1, at SDs x 1). Anchorings of N1 and N2: "measured" (the dev base map's
+  crossings and gaps) and "coherent" (a base map simulated per data set from the closure's own base curve with 40
+  episodes of the same noise). Each (prefix, world, model, anchoring) runs 25 data sets at a time up to 200, 1 000 inner
+  resamples, and stops when the exact 95% interval of the tracked share lies on one side of its bar; an unresolved share
+  is read at its point. A prefix stops at its first failed bar.
+planning_gate: >
+  experiments/claim_a_acc_prefix_gate.py plan, run 2026-12-07 on the E5 predictions (grid to 0.8) and the dev map
+  runs/phase/phase_20261128_225704_2057779.json (dev tier, base setting, 7 sigmas to 0.8, 40 episodes, Claim A test 2's
+  pinned dev map; opened by the script only). 200 permutations of the 14 settings, numpy.random.default_rng(0) (not the
+  draw seed); for each rung (n, k) of the ladder (200, 4), (300, 4), (400, 4), (400, 5), (400, 6), then (400, k) for
+  k = 7..14, the joint gate on every distinct k-prefix; the design is the first rung at which at least 0.9 of the
+  prefixes pass; a rung is abandoned once more than 0.1 of its prefixes have failed. No-fold rule, fixed before its
+  computation (arena outcome, Q1): at the design, no_fold enters the rule only if R5's pass share with the theory true is
+  at least 0.80 and with the pure no-fold curve true at most 0.20, under every model and anchoring, in at least 0.9 of
+  the prefixes; neither n nor k grows for no-fold. Results (shares, counts, from the file; prediction-space figures are
+  from predictions only):
+  output runs/claim_a_acc_design/prefix_gate_20261207T082701Z.json (SHA-256 c834cabb498712671bf07f462a05247bc5f3fa0605e5773b9e2d8dbaa29bc467); base map runs/phase/phase_20261128_225704_2057779.json (SHA-256 e21a49c7ed4cf58b930388007d58d6b314ca4f2658465a4492b1b7a8dbfa29bf);
+  table SHA-256 05d400ac14f28d1dc61d7822367c067f33e77bb03756cde41781f44724b389a3; settings SHA-256 391c3fe3e6aa2e1bd718593c0c7aea734cb35c685fd65cd0cca00ce71030506d; code SHA-256 c70ac5bd22ad3be43370bdf2df30fcfdea7b3e05a0b363e07dc4730e47db847a;
+  rho 0.0651; grid [0.0, 0.025, 0.035, 0.05, 0.071, 0.1, 0.141, 0.2, 0.283, 0.4, 0.566, 0.8].
+  Prediction space (predictions only; N1 at the true noise-free gap), all 14 settings:
+    measured: population 219 of 280 lines; median |log ratio| to the theory: gain_x0.75 0.181, gain_x1.25 0.132, no_fold 0.000, N1 (measured) 0.268, N2 (measured) 0.329
+    coherent: population 219 of 280 lines; median |log ratio| to the theory: gain_x0.75 0.181, gain_x1.25 0.132, no_fold 0.000, N1 (coherent) 0.256, N2 (coherent) 0.331
+  Per setting (population measured / coherent; median |log ratio| of gain_x0.75, gain_x1.25, no_fold, N1, N2, measured anchoring):
+    (0.05, 0.0125): 19 / 19 of 20; 0.184, 0.134, 0.000, 0.171, 0.266
+    (0.05, 0.025): 19 / 19 of 20; 0.173, 0.129, 0.000, 0.137, 0.135
+    (0.05, 0.05): 19 / 19 of 20; 0.173, 0.126, 0.000, 0.079, 0.076
+    (0.05, 0.1): 19 / 19 of 20; 0.164, 0.124, 0.000, 0.097, 0.294
+    (0.05, 0.2): 18 / 18 of 20; 0.145, 0.108, 0.000, 0.332, 0.556
+    (0.1, 0.0125): 19 / 19 of 20; 0.200, 0.145, 0.000, 0.092, 0.374
+    (0.1, 0.2): 19 / 19 of 20; 0.142, 0.109, 0.000, 0.398, 0.272
+    (0.2, 0.0125): 17 / 17 of 20; 0.289, 0.178, 0.023, 0.472, 0.444
+    (0.2, 0.2): 19 / 19 of 20; 0.153, 0.115, 0.000, 0.494, 0.282
+    (0.4, 0.0125): 9 / 9 of 20; 0.265, 0.199, 0.000, 0.514, 0.369
+    (0.4, 0.2): 18 / 18 of 20; 0.156, 0.106, 0.000, 0.572, 0.383
+    (0.8, 0.0125): 5 / 5 of 20; 0.252, 0.169, 0.007, 0.665, 0.928
+    (0.8, 0.025): 5 / 5 of 20; 0.240, 0.168, 0.001, 0.583, 0.759
+    (0.8, 0.2): 14 / 14 of 20; 0.169, 0.119, 0.000, 0.698, 0.384
+  Ladder:
+    (n 200, k 4): 0 of 19 evaluated of 185 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 18, 'theory / corner / coherent': 1}
+      theory world, corner / measured: mean beat share gain_x0.75 0.557, gain_x1.25 0.666, N1 0.992, N2 1.000, no_fold 0.061; mean R4 pass share at 0.0125 0.155
+      theory world, corner / coherent: mean beat share gain_x0.75 0.945, gain_x1.25 0.840, N1 1.000, N2 1.000, no_fold 0.030; mean R4 pass share at 0.0125 0.655
+    (n 300, k 4): 6 of 25 evaluated of 185 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 19}
+      theory world, corner / measured: mean beat share gain_x0.75 0.734, gain_x1.25 0.784, N1 1.000, N2 1.000, no_fold 0.054; mean R4 pass share at 0.0125 0.417
+      theory world, corner / coherent: mean beat share gain_x0.75 0.962, gain_x1.25 0.920, N1 1.000, N2 1.000, no_fold 0.042; mean R4 pass share at 0.0125 0.805
+      theory world, empirical / measured: mean beat share gain_x0.75 1.000, gain_x1.25 0.990, N1 1.000, N2 1.000, no_fold 0.030; mean R4 pass share at 0.0125 0.963
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.997, gain_x1.25 0.997, N1 1.000, N2 1.000, no_fold 0.023; mean R4 pass share at 0.0125 0.960
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.060; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.040; mean R4 pass share at 0.0125 1.000
+    (n 400, k 4): 14 of 33 evaluated of 185 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 17, 'theory / corner / coherent': 2}
+      theory world, corner / measured: mean beat share gain_x0.75 0.853, gain_x1.25 0.844, N1 1.000, N2 1.000, no_fold 0.045; mean R4 pass share at 0.0125 0.593
+      theory world, corner / coherent: mean beat share gain_x0.75 0.982, gain_x1.25 0.938, N1 1.000, N2 1.000, no_fold 0.029; mean R4 pass share at 0.0125 0.849
+      theory world, empirical / measured: mean beat share gain_x0.75 1.000, gain_x1.25 0.989, N1 1.000, N2 1.000, no_fold 0.026; mean R4 pass share at 0.0125 0.976
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.999, gain_x1.25 0.987, N1 1.000, N2 1.000, no_fold 0.021; mean R4 pass share at 0.0125 0.973
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.023; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.043; mean R4 pass share at 0.0125 1.000
+    (n 400, k 5): 19 of 38 evaluated of 189 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 19}
+      theory world, corner / measured: mean beat share gain_x0.75 0.889, gain_x1.25 0.845, N1 1.000, N2 1.000, no_fold 0.031; mean R4 pass share at 0.0125 0.629
+      theory world, corner / coherent: mean beat share gain_x0.75 0.975, gain_x1.25 0.948, N1 1.000, N2 1.000, no_fold 0.034; mean R4 pass share at 0.0125 0.853
+      theory world, empirical / measured: mean beat share gain_x0.75 0.998, gain_x1.25 0.984, N1 1.000, N2 1.000, no_fold 0.022; mean R4 pass share at 0.0125 0.952
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.998, gain_x1.25 0.981, N1 1.000, N2 1.000, no_fold 0.021; mean R4 pass share at 0.0125 0.959
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.042; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.038; mean R4 pass share at 0.0125 1.000
+    (n 400, k 6): 18 of 38 evaluated of 193 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 19, 'theory / corner / coherent': 1}
+      theory world, corner / measured: mean beat share gain_x0.75 0.875, gain_x1.25 0.854, N1 1.000, N2 1.000, no_fold 0.037; mean R4 pass share at 0.0125 0.610
+      theory world, corner / coherent: mean beat share gain_x0.75 0.969, gain_x1.25 0.935, N1 1.000, N2 1.000, no_fold 0.040; mean R4 pass share at 0.0125 0.843
+      theory world, empirical / measured: mean beat share gain_x0.75 0.998, gain_x1.25 0.983, N1 1.000, N2 1.000, no_fold 0.032; mean R4 pass share at 0.0125 0.963
+      theory world, empirical / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 0.990, N1 1.000, N2 1.000, no_fold 0.031; mean R4 pass share at 0.0125 0.964
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.049; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.051; mean R4 pass share at 0.0125 1.000
+    (n 400, k 7): 18 of 38 evaluated of 194 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 17, 'theory / corner / coherent': 3}
+      theory world, corner / measured: mean beat share gain_x0.75 0.887, gain_x1.25 0.852, N1 1.000, N2 1.000, no_fold 0.050; mean R4 pass share at 0.0125 0.630
+      theory world, corner / coherent: mean beat share gain_x0.75 0.963, gain_x1.25 0.926, N1 1.000, N2 1.000, no_fold 0.038; mean R4 pass share at 0.0125 0.809
+      theory world, empirical / measured: mean beat share gain_x0.75 0.998, gain_x1.25 0.981, N1 1.000, N2 1.000, no_fold 0.030; mean R4 pass share at 0.0125 0.948
+      theory world, empirical / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 0.991, N1 1.000, N2 1.000, no_fold 0.027; mean R4 pass share at 0.0125 0.969
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.024; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.027; mean R4 pass share at 0.0125 1.000
+    (n 400, k 8): 31 of 51 evaluated of 198 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 17, 'theory / corner / coherent': 3}
+      theory world, corner / measured: mean beat share gain_x0.75 0.912, gain_x1.25 0.882, N1 1.000, N2 1.000, no_fold 0.039; mean R4 pass share at 0.0125 0.692
+      theory world, corner / coherent: mean beat share gain_x0.75 0.966, gain_x1.25 0.922, N1 1.000, N2 1.000, no_fold 0.033; mean R4 pass share at 0.0125 0.807
+      theory world, empirical / measured: mean beat share gain_x0.75 0.999, gain_x1.25 0.982, N1 1.000, N2 1.000, no_fold 0.025; mean R4 pass share at 0.0125 0.951
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.997, gain_x1.25 0.978, N1 1.000, N2 1.000, no_fold 0.027; mean R4 pass share at 0.0125 0.934
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.030; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.036; mean R4 pass share at 0.0125 1.000
+    (n 400, k 9): 27 of 47 evaluated of 192 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 19, 'theory / corner / coherent': 1}
+      theory world, corner / measured: mean beat share gain_x0.75 0.910, gain_x1.25 0.881, N1 1.000, N2 1.000, no_fold 0.044; mean R4 pass share at 0.0125 0.674
+      theory world, corner / coherent: mean beat share gain_x0.75 0.967, gain_x1.25 0.933, N1 1.000, N2 1.000, no_fold 0.038; mean R4 pass share at 0.0125 0.818
+      theory world, empirical / measured: mean beat share gain_x0.75 0.997, gain_x1.25 0.967, N1 1.000, N2 1.000, no_fold 0.023; mean R4 pass share at 0.0125 0.930
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.997, gain_x1.25 0.968, N1 1.000, N2 1.000, no_fold 0.036; mean R4 pass share at 0.0125 0.935
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.055; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.036; mean R4 pass share at 0.0125 1.000
+    (n 400, k 10): 19 of 37 evaluated of 180 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 15, 'theory / corner / coherent': 3}
+      theory world, corner / measured: mean beat share gain_x0.75 0.913, gain_x1.25 0.875, N1 1.000, N2 1.000, no_fold 0.043; mean R4 pass share at 0.0125 0.686
+      theory world, corner / coherent: mean beat share gain_x0.75 0.959, gain_x1.25 0.907, N1 1.000, N2 1.000, no_fold 0.042; mean R4 pass share at 0.0125 0.776
+      theory world, empirical / measured: mean beat share gain_x0.75 0.998, gain_x1.25 0.983, N1 1.000, N2 1.000, no_fold 0.028; mean R4 pass share at 0.0125 0.946
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.995, gain_x1.25 0.972, N1 1.000, N2 1.000, no_fold 0.029; mean R4 pass share at 0.0125 0.927
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.046; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.038; mean R4 pass share at 0.0125 1.000
+    (n 400, k 11): 15 of 30 evaluated of 147 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 13, 'theory / corner / coherent': 2}
+      theory world, corner / measured: mean beat share gain_x0.75 0.921, gain_x1.25 0.886, N1 1.000, N2 1.000, no_fold 0.044; mean R4 pass share at 0.0125 0.705
+      theory world, corner / coherent: mean beat share gain_x0.75 0.965, gain_x1.25 0.917, N1 1.000, N2 1.000, no_fold 0.038; mean R4 pass share at 0.0125 0.792
+      theory world, empirical / measured: mean beat share gain_x0.75 1.000, gain_x1.25 0.973, N1 1.000, N2 1.000, no_fold 0.023; mean R4 pass share at 0.0125 0.940
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.997, gain_x1.25 0.972, N1 1.000, N2 1.000, no_fold 0.025; mean R4 pass share at 0.0125 0.948
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.037; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.048; mean R4 pass share at 0.0125 1.000
+    (n 400, k 12): 6 of 15 evaluated of 84 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 9}
+      theory world, corner / measured: mean beat share gain_x0.75 0.921, gain_x1.25 0.880, N1 1.000, N2 1.000, no_fold 0.046; mean R4 pass share at 0.0125 0.685
+      theory world, corner / coherent: mean beat share gain_x0.75 0.947, gain_x1.25 0.903, N1 1.000, N2 1.000, no_fold 0.043; mean R4 pass share at 0.0125 0.769
+      theory world, empirical / measured: mean beat share gain_x0.75 0.993, gain_x1.25 0.973, N1 1.000, N2 1.000, no_fold 0.047; mean R4 pass share at 0.0125 0.907
+      theory world, empirical / coherent: mean beat share gain_x0.75 0.993, gain_x1.25 0.959, N1 1.000, N2 1.000, no_fold 0.022; mean R4 pass share at 0.0125 0.921
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.060; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.047; mean R4 pass share at 0.0125 1.000
+    (n 400, k 13): 0 of 2 evaluated of 14 distinct prefixes pass; abandoned; FAIL; first failed bar by count {'theory / corner / measured': 2}
+      theory world, corner / measured: mean beat share gain_x0.75 0.870, gain_x1.25 0.873, N1 1.000, N2 1.000, no_fold 0.038; mean R4 pass share at 0.0125 0.583
+    (n 400, k 14): 1 of 1 evaluated of 1 distinct prefixes pass; share 1.0000; PASS; first failed bar by count {}
+      theory world, corner / measured: mean beat share gain_x0.75 0.925, gain_x1.25 0.885, N1 1.000, N2 1.000, no_fold 0.065; mean R4 pass share at 0.0125 0.705
+      theory world, corner / coherent: mean beat share gain_x0.75 0.940, gain_x1.25 0.865, N1 1.000, N2 1.000, no_fold 0.045; mean R4 pass share at 0.0125 0.700
+      theory world, empirical / measured: mean beat share gain_x0.75 1.000, gain_x1.25 0.940, N1 1.000, N2 1.000, no_fold 0.040; mean R4 pass share at 0.0125 0.900
+      theory world, empirical / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.000; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / measured: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.040; mean R4 pass share at 0.0125 1.000
+      theory world, gauss / coherent: mean beat share gain_x0.75 1.000, gain_x1.25 1.000, N1 1.000, N2 1.000, no_fold 0.040; mean R4 pass share at 0.0125 1.000
+  Design: [400, 14]
+  No-fold rule at the design: 0 of 1 evaluated of 1 prefixes pass R5 power and no-fold severity; share 0.0000; stays reported; first failed bar by count {'theory / corner / measured': 1}
+  Reading. Every rung below the census failed on one bar, theory-true power under the corner model; under the gauss
+  and empirical models power was at or near 1 at every rung, and severity was never binding (0 of 25 passes in every
+  severity world at the census). The census passed the corner bar at its point estimate only: corner / measured share
+  0.810 and corner / coherent 0.805, each over 200 data sets, both unresolved against 0.80 (the file's shares and
+  data-set counts give 162 and 161 of 200; exact 95% intervals [0.7487, 0.8619] and [0.7432, 0.8575], and [0, 0.1372]
+  for 0 of 25, computed from those counts with claim_a_acc_power.clopper_pearson). The k = 13 prefixes read 0.775 (200
+  data sets, unresolved) and 0.710 (100): the same point-reading rule failed them. At k = 14 there is one distinct
+  prefix, so the 0.9-of-prefixes clause is a single draw. Honest reading: no rung resolved the corner power bar; the
+  design exists at the point estimate only. The binding comparators are the gain variants; N1 and N2 are beaten
+  in essentially every theory-true data set. At the census the corner model's R4 pass share at one-sided 0.0125 was
+  0.705 (measured) and 0.700 (coherent) over 200 data sets, below the bar (the gauss and empirical shares at 0.0125
+  rest on 25 to 50 data sets). This is planning on synthetic noise from one dev map at the base
+  setting; it is not evidence that the closure is right, and it is rerun as the deciding gate below.
+deciding_gate: >
+  At freeze: the same bars, models and anchorings on the census, with the E5 dev base map (after its run-1 bitwise
+  reproduction) in place of the 2026-11-28 map, the sigma = 0 columns' setting-rescaled SDs in the corner model (the
+  larger of those and x 1.5, cell by cell), 1 000 data sets per world without early stopping. At k = 14 no extension
+  is possible; if it fails, sentence_not_launched.
+
+# ---------------------------------------------------------------- known-effect bootstrap calibration
+bootstrap_calibration: >
+  experiments/claim_a_acc_prefix_gate.py calibrate on the planning design: the theory true; planted closure P = the
+  theory's placements x 1.25 (log 1.25 = 0.2231), Q = / 1.25; population = lines where T, P and Q are interior; at the
+  census design every planning prefix is the same 14 settings, so the 20 "prefixes" are 20 independent data streams
+  of 50 data sets each (1 000 per model), 2 000 inner resamples, under every noise model.
+  output runs/claim_a_acc_design/prefix_calibration_20261207T144036Z.json (SHA-256 c6a738a11cb52ed76e8d96eeea023b9278a24c841a387e6b04d0ecc2135903b8); design [400, 14]; 20 prefixes x 50 data sets, 2000 resamples.
+  - corner: population 233 to 233 lines; coverage of log 1.25 by E_P's 95% interval 0.9430 (943 of 1000; exact 95% [0.9268, 0.9565]) (nominal 0.95); one-sided coverage of D 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]) (nominal 0.975); size P against Q 0.0420 (42 of 1000; exact 95% [0.0304, 0.0564]), Q against P 0.0090 (9 of 1000; exact 95% [0.0041, 0.0170]) (nominal 0.025); known-effect rejection T against P 0.9860 (986 of 1000; exact 95% [0.9766, 0.9923]); bias of the point E_P mean 0.0024, SD 0.0212.
+  - empirical: population 233 to 233 lines; coverage of log 1.25 by E_P's 95% interval 0.9480 (948 of 1000; exact 95% [0.9324, 0.9609]) (nominal 0.95); one-sided coverage of D 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]) (nominal 0.975); size P against Q 0.0240 (24 of 1000; exact 95% [0.0154, 0.0355]), Q against P 0.0220 (22 of 1000; exact 95% [0.0138, 0.0331]) (nominal 0.025); known-effect rejection T against P 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]); bias of the point E_P mean 0.0017, SD 0.0205.
+  - gauss: population 233 to 233 lines; coverage of log 1.25 by E_P's 95% interval 0.9550 (955 of 1000; exact 95% [0.9402, 0.9670]) (nominal 0.95); one-sided coverage of D 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]) (nominal 0.975); size P against Q 0.0380 (38 of 1000; exact 95% [0.0270, 0.0518]), Q against P 0.0100 (10 of 1000; exact 95% [0.0048, 0.0183]) (nominal 0.025); known-effect rejection T against P 1.0000 (1000 of 1000; exact 95% [0.9963, 1.0000]); bias of the point E_P mean 0.0008, SD 0.0104.
+calibration_rule: >
+  Fixed before the deciding calibration (arena outcome, Q4): rerun at freeze on the census with 2 000 data sets
+  under every noise model. If the size of P against Q has an exact 95% lower bound above 0.025 under any model, the
+  rule's percentile moves to 98.75 (one-sided 0.0125); if the size at 98.75 still has its exact lower bound above
+  0.025, work stops for the owner. No other percentile is tried. The deciding gate is evaluated at the percentile this
+  rule selects (a gate must hold at the level used); this sentence was written after the planning calibration below
+  was seen, and follows from the rule rather than from that result.
+  Reading of the planning calibration. Under the corner and gauss models the size of P against Q exceeded nominal with
+  its exact lower bound above 0.025 (0.0420, [0.0304, 0.0564]; 0.0380, [0.0270, 0.0518]); under the empirical model it
+  did not (0.0240, [0.0154, 0.0355]). The excess is one-directional (Q against P 0.0090 and 0.0100, below nominal).
+  Its mechanism is not identified: an upward bias of the measured placement would make the point E_P's bias negative,
+  and the file reports it positive under every model (corner +0.0024, empirical +0.0017, gauss +0.0008); a shifted
+  percentile bootstrap fits as well, and a uniform move to 98.75 would not correct a shift. (An earlier version of this
+  paragraph read the asymmetry as an upward placement bias; the 2026-12-07 review showed the file contradicts it.) The
+  nominal 0.025 of each comparison, in particular against gain_x1.25, is therefore not established by this design. If the deciding
+  calibration repeats this, the rule moves to 98.75, and at 98.75 the planning gate's corner-model power at the census
+  was 0.705 and 0.700: the deciding gate would then be expected to fail and A-acc not to launch
+  (sentence_not_launched). The owner sees this before spending the dev base map and the sigma = 0 columns.
+operating_characteristic: >
+  Descriptive, not a bar: experiments/claim_a_acc_prefix_gate.py oc, the R4 pass share at the planning design when the
+  truth is the closure with its noise gain x s, and when each line's true crossing is the theory's moved by an
+  independent normal log error of SD tau (20 data streams of 25 data sets on the census, model gauss, anchoring
+  measured; the gauss model is the least adverse of the three, so this curve is optimistic beside the corner model):
+  output runs/claim_a_acc_design/prefix_oc_20261207T144641Z.json (SHA-256 bec7c3b94e7417c0297f56d6b24ad85b0c40151ba751d1c73602af1296015ba8); design [400, 14]; 20 prefixes; model gauss, anchoring measured.
+  gain 0.75: 0.000; gain 0.8: 0.000; gain 0.85: 0.002; gain 0.9: 0.514; gain 0.95: 0.998; gain 1.0: 1.000; gain 1.05: 0.942; gain 1.1: 0.134; gain 1.15: 0.000; gain 1.2: 0.000; gain 1.25: 0.000; tau 0.05: 0.998; tau 0.1: 0.986; tau 0.2: 0.940
+  Reading: under the gauss model the test fails a closure whose noise gain is off by a factor 0.85 or less, or 1.15 or
+  more, in at least 0.998 of data sets, passes it about half the time at 0.9 (0.514) and fails it mostly at 1.1 (pass
+  0.134); a closure whose per-line crossings scatter around the truth with log SD 0.2 still passes in 0.940. So the
+  rule tests a systematic gain error of about 10 to 15%, not per-line accuracy; per-line accuracy is the secondary E
+  against the quarter octave, descriptive only. At freeze it is recomputed on the census under every model and the pass
+  sentence states the gain errors the test fails at 0.80 or more.
+
+# ---------------------------------------------------------------- exclusions, multiplicity, shared episodes
+floor_exclusion: none; no line, cell or episode is excluded
+ceiling_exclusion: none
+censoring: >
+  The scorer censors measured and predicted crossings to [0.025, 0.8]: a line positive at every positive sigma crosses
+  "below" and is placed at 0.025; a line not positive at 0.8 crosses "above" and is placed at 0.8. The population
+  excludes lines any R4 predictor places at either bound, from predictions alone; measured crossings censored on
+  population lines still score (cap_invariance). Reported: the counts censored below, inside and above for the measured
+  crossings on the population, and every predictor's placements.
+multiplicity: >
+  Recommended (OPEN, owner): A-acc is its own family at one-sided 0.025; the intersection-union rule needs no split.
+  Programme ledger, stated beside every A-acc sentence: Claim A test 1 at 0.025, test 2 at 0.0125, familywise 0.0375 as
+  run (the frozen file's text says 0.025; the arena file of 2026-11-29 says "Bonferroni 0.0125 + 0.0125"; R-43 lists
+  the inconsistency); A-acc at 0.025; never pooled. The planning gate reports the theory-true pass share at one-sided
+  0.0125 as well, so the cost of the stricter account is visible. After scoring, the smallest one-sided level at which
+  the rule would pass is reported descriptively.
+shared_episodes: >
+  Every cell of the 14 reports uses the same 400 test episodes. The bootstrap resamples episodes jointly, so the
+  replication unit is 400 episodes, not the population's lines, and the paper says so in those words. Lines share
+  episodes within and across settings and, within a setting, the instance.
+
+# ---------------------------------------------------------------- metrics
+primary_metric: the rule comparators' D_c with their one-sided bounds and the verdict (claim_a_acc_score.py, fields comparators, verdict, failure_modes)
+secondary_quantities: >
+  All descriptive, none with a verdict: each predictor's E on the population (theory, rule comparators, N0, no_fold if
+  reported, gain x0.6, gain x1.5); the theory's E_ci95 against the quarter-octave log(2) / 4, which was not chosen blind
+  (design E6); the 95% intervals and status of every D_c; the censoring counts; per-setting D and a two-level bootstrap
+  (settings, then episodes) as a descriptive statement about the lattice, the primary inference staying on the
+  population lines; the matched comparison against N0; the count of E5 base-map lines that change sign above 0.8. If the primary
+  verdict is fail, nothing secondary is worded as the theory against a comparator or as agreement with a prediction.
+
+# ---------------------------------------------------------------- licensing
+sentence_pass: >
+  "On the P population lines (every rule prediction strictly inside (0.025, 0.8)) of all 14 unspent settings of a
+  committed whole-octave lattice (the census, the first rung of the pre-committed ladder to pass, at its point
+  estimate), the blind closure placed the noise crossing of planned_once_minus_greedy closer
+  to the measured crossing than the same closure with its noise gain off by 25% in either direction (D = [d1, d2],
+  one-sided bounds [u1, u2]) and closer than the two kappa-aware nulls, the noise-free-gap scaling N1 and the
+  relaxation-time N2 (D = [d3, d4], bounds [u3, u4]), at one-sided [0.025, or 0.0125 if the calibration rule moved the
+  percentile] each; inference over episodes, not settings. On every scored line the closure's crossing coincides with
+  that of its unfolded variant, so the folded-variance correction is not what was tested. In
+  simulation at this design the test passes a closure whose true noise gain is off by a factor s with probability
+  OC(s) [values]. [If no_fold is not in the rule:] The test cannot tell the folded-variance correction from its absence.
+  It was not tested against a fitted kappa-aware regression. A-acc is a claim about accuracy, its own family, and not a
+  third Claim A test."
+sentence_fail_gain: >
+  Status "lost" (95% interval of D_c above 0): "On the P population lines of the 14 unspent settings, the same closure
+  with its noise gain scaled by [0.75 / 1.25] placed the crossing closer than the closure (D = d, 95% interval [lo, hi]
+  above 0): at these settings the closure's noise gain is off in that direction by more than the test resolves (in
+  simulation the test fails a closure whose gain is off by [s from the operating characteristic] in at least 0.80 of
+  data sets)." Status "inconclusive": "On the P population lines of the 14 unspent settings, the closure was not shown
+  to place the crossing closer than the same closure with its noise gain scaled by [0.75 / 1.25] (D = d, one-sided
+  bound u at or above 0); this is a non-rejection at the test's power, not a finding about the gain." [Beaten
+  comparators listed descriptively.]
+sentence_fail_null: >
+  Status "lost": "On the P population lines of the 14 unspent settings, [N1 / N2] placed the crossing closer than the
+  closure (D = d, 95% interval [lo, hi] above 0)." Status "inconclusive": "the closure was not shown to place the
+  crossing closer than [N1 / N2] (D = d, bound u at or above 0); this is a non-rejection, not evidence that the closure
+  adds nothing over the noise-free gap and a generic noise law." No equivalence margin was set, so no sentence says
+  the closure and a null are equivalent. [Beaten comparators listed descriptively.]
+sentence_fail_no_fold: >
+  Only if no_fold is in the rule, and only with status "lost": "the closure without the folded-variance correction
+  placed the crossing closer (D = d, interval [lo, hi])"; otherwise the inconclusive form above.
+sentence_fail_both: When comparators of more than one kind are not beaten, each failure sentence is stated, in the order above.
+sentence_not_launched: >
+  "A-acc was not launched: the pre-committed design, the census of the 14 unspent settings at 400 episodes, did not
+  reach power 0.80 and severity 0.80 under every noise model and anchoring in the deciding gate [or: exceeded the
+  owner's cost cap]; the binding bar was [world / model / anchoring], and [comparators] lie within the test's
+  resolution of the closure there." A design-time finding, not an accuracy result.
+sentence_not_completed: >
+  "The test did not complete." Stated, with no verdict, when a report is missing or not of the test tier; a report was
+  not launched under the committed preregistration that names its setting; a report has other than 1 440 results
+  (240 cells x 6 policies), other than 400 evaluation episodes, or episodes other than the pinned range; a report has any
+  non-finite value; a sigma = 0 column or the E5 base map is missing or not of the dev tier; the run-1 reproduction of
+  the base map did not print PASS on every line; the deciding gate did not pass before the launch; a scoring pin
+  (predictions, any comparator file, the population hash, the draw file) does not match; claim_a_acc_score.py refuses
+  its inputs; or any D_c or bound is not finite. No report deadline.
+inference_scope: >
+  The bootstrap resamples episodes, not lines or settings. Every sentence holds for the population lines of the 14
+  unspent settings. The settings are the census of the unspent lattice, so nothing was selected among them; the
+  population (lines every rule prediction places inside the grid) is chosen from predictions alone and excludes lines a
+  comparator places at a bound, which the sentence states. Per-setting results and the two-level bootstrap are
+  descriptive. The 11 spent lattice settings are not covered. Nothing is licensed about sigma above 0.8, about realistic sigma, other horizons
+  or other class sizes.
+
+# ---------------------------------------------------------------- pinned inputs (OPEN until they exist)
+dev_map: OPEN; the E5-grid base map at (0.1, 0.05, 40) on the full grid to 1.6, dev episodes (40, or 200 if the owner chooses stronger nulls), pinned with its SHA-256 after its run-1 bitwise reproduction
+sigma0_columns: OPEN; one dev-tier sigma = 0 report at each of the 14 unspent settings, run before the draw, pinned by SHA-256, read only by claim_a_acc_nulls.py n1 and the deciding gate
+planning_map: runs/phase/phase_20261128_225704_2057779.json (SHA-256 in the planning gate's output); planning only
+lattice_file: runs/claim_a_acc_design/lattice_seed20261205.json (SHA-256 81e7d4047b535b65aed34073e0194fafe20a83778528b259d39b7a8773b66f2e); its unspent_ascending list only
+draw_file: none at the census design; experiments/claim_a_acc_draw.py's output after the beacon round only if k < 14 under a new dated design
+population_sha256: OPEN; claim_a_acc_score.py population from the theory and the R4 files on the grid to 0.8
+comparator_files_sha256: OPEN for N1, N2 and N0 (they need the E5 base map and the columns); the closure variants' files are in predictions/claim-a-acc-2026-12-07/SHA256SUMS
+code_sha256: >
+  OPEN at freeze: experiments/claim_a_acc_prefix_gate.py, claim_a_acc_draw.py, claim_a_acc_nulls.py,
+  claim_a_acc_score.py, claim_a_acc_power.py (imported helpers), claim_a_power.py, claim_a2_score.py,
+  score_phase_predictions.py, null_phase_predictions.py, sweep_phase_diagram.py, sweep_phase_offset.py,
+  tools/compare_phase_reports.py; predictions/claim-a-acc-2026-12-07/stage3e5_compute.py and stage3e5_predict.py (their
+  hashes are in that directory's SHA256SUMS).
+
+# ---------------------------------------------------------------- platform and launches
+platform: OPEN (hpc-a as for test 2, or Zaratan; one node per setting)
+run_order: |
+  0. Owner: settle the OPEN items; confirm rung 1's verdict as the launch condition; commit predictions/claim-a-acc-2026-12-07/,
+     the new scripts and tests, this design and the planning outputs (the pre-draw commit), with the drand round R
+     written in it only if k < 14; add an evaluation-episode range of 400 to seeds.yaml.
+  1. Dev (owner submits; cells sent to the cluster session): the E5 base map at (0.1, 0.05, 40) on the grid to 1.6,
+     then its run-1 rerun (tools/compare_phase_reports.py, bitwise); the 14 sigma = 0 columns (20 cells each).
+  2. Only if k < 14: the owner fetches drand round R and experiments/claim_a_acc_draw.py writes the permutation. At the
+     census design there is no draw.
+  3. Mac: N1, N2, N0 from the base map and the columns; the population hash on the 14 settings; the deciding gate on
+     the census (no extension is possible); the deciding calibration and the operating characteristic; the
+     adversarial-reviewer on the design before the freeze.
+  4. Owner: freeze a dated preregistration with every pin filled; create approvals/<slug>.ok for each test launch.
+  5. Test: one launch per setting, 14 launches, 240 cells, 400 episodes each, on the pinned range (about 8 node-hours
+     per setting and about 113 in all by scaling the design file's planning estimate; not measured).
+  6. Mac: claim_a_acc_score.py score on the 14 reports, writing under runs/claim_a_acc/<slug>/ (a new directory; nothing
+     rewritten); run-auditor and adversarial-reviewer before any sentence is written.
+
+# ---------------------------------------------------------------- open owner items
+open_items: >
+  1. The third-attempt bar (preregistrations/2026-11-29-claim-a-second-family-k08-d005-2.yaml, episode_seeds; R-44):
+     whether it covers A-acc, a new claim about accuracy, never pooled with tests 1 and 2.
+  2. A new seeds.yaml evaluation-episode range of 400 test-tier episodes.
+  3. Platform and Slurm limits (14 settings x 240 cells x 6 policies x 400 episodes; about 113 node-hours, an estimate).
+  4. Whether no_fold enters the rule (a comparator change), given the no-fold rule's planning outcome.
+  5. Seed 20261205 retired. At the census design no draw is needed; the drand mechanism applies only if the owner
+     overrules the ladder, which the rule does not allow without a new dated design.
+  6. Whether sigma beyond 0.8 belongs in the instance family (recommended: no; 1.131 and 1.6 on the dev base map only).
+  7. Whether A-acc is its own alpha family (recommended) and the R-43 wording of Claim A's spending.
+  8. The cost cap: the design needs all 14 settings at 400 episodes; below that the pre-committed outcome is
+     sentence_not_launched. The base-map episode count (40, or 200 for stronger nulls).
+  8a. The planning design passed the corner-model power bar at its point estimate only (exact 95% intervals straddle
+     0.80); the deciding gate can fail. Whether to spend the dev base map and the 14 sigma = 0 columns knowing that.
+  9. Rung 1's verdict ("not reproduced") as the claims-ladder launch condition.
+  10. The planning map read: runs/phase/phase_20261128_225704_2057779.json was opened by script in a deciding session
+      (arena outcome, Q7); overrule if a dev map should not be read here.
+  11. N3 (a fitted kappa-aware regression): out as drafted, the pass sentence says so; the review (W3) asks for it as
+      the strongest honest null. Adding a comparator is the owner's.
+  12. An external timestamp of predictions/claim-a-acc-2026-12-07/SHA256SUMS (leaves the machine); the review (W7)
+      recommends it as a launch condition, since at the census no beacon round anchors the order.
+  13. Every commit, and the freeze.
+
+# ---------------------------------------------------------------- adversarial review, 2026-12-07
+review_2026-12-07: >
+  An adversarial-reviewer agent read this draft, its arena, decision log, scripts and design-time outputs (no file
+  under runs/claim_a/, no value under runs/phase/, no per-line prediction). Verdict: do not freeze as written; the
+  design's own files predict it will not launch. Applied in this file: failure sentences licensed by comparator status
+  (I1); the calibration paragraph's upward-bias reading retracted (W2, the file's E_P bias is positive under every
+  model); disclosure (6) added (W9); the empirical model's cross-setting correlation stated (P5); derived intervals
+  labelled with their computation (P1); the level in the pass sentence and the census wording (P2, P3); the 0.0125
+  shares' data-set counts (P6); N1's dev dependence in the population (P7); the honest reading of the design (I3).
+  Open before any freeze, each a change to the design that needs a new dated draft and, where it adds or drops a
+  comparator or a bar, the owner:
+  I2. The severity bar cannot fail: each severity world puts the truth at a comparator's own curve, the point farthest
+      from the theory, and every severity share was 0 here and 1.0000 on 2026-12-06. Replace or add a midpoint check:
+      truth halfway in log sigma between the theory and each rule comparator, where D_c's true value is 0, and require
+      the rule's pass share there at most the nominal level (plus Monte Carlo error) under every model.
+  I3. No rung resolved the corner power bar; the census passed at its point estimate, and the planning calibration
+      already trips the calibration rule, at whose 98.75 level the census's corner power was 0.705 and 0.700. The
+      deciding gate's reading of its bar (point estimate at 1 000 data sets, or the exact lower bound) is not fixed:
+      OPEN, owner. The rungs beyond (400, 6) were treated as design candidates subject to the owner's cost cap; the
+      arena outcome's wording ("computed and reported for the owner's cost cap") allows either reading, and the review
+      flags it as a departure.
+  W1. The corner model keeps cross-setting correlation at rho; with every setting on the same episodes the adverse
+      case is SDs x 1.5 with high cross-setting correlation (for example the empirical model at x 1.5), never simulated.
+      The corner's rho x 2 (0.130) is close to a value already measured on another dev map at the base setting. A dev
+      check of same-line residual correlation across two settings on shared episodes would settle it; the 14 sigma = 0
+      columns give it at sigma 0.
+  W2. The calibration's planted errors (log 1.25) sit at a different geometry from the rule's nulls (about half the
+      theory-comparator separations, 0.066 to 0.09) and on a different population; the rule tests P against Q only.
+      The deciding calibration should plant at the rule's own geometry, in both directions.
+  W3. N1 and N2 are beaten in essentially every theory-true data set and carry 40-episode base-map noise the closure
+      does not; they add little severity. N3 and a 200-episode base map are the remedies (owner).
+  W4. The population uses the theory's own placements, so a closure can drop a line from scoring by predicting no
+      crossing; the 36 lines the theory places above 0.8 are where folding acts, so the scored closure is in effect the
+      unfolded one. Remedy: a pre-specified secondary on the union population (lines any rule predictor places inside),
+      the theory's censored placement scored, and the count of lines the theory alone excludes.
+  W5. Every simulated truth is the closure's curve, a gain rescaling or a log shift of it; flatter curves at the
+      crossing are covered only through the corner's spread factor.
+  W6. The deciding gate and calibration as specified here (setting-rescaled SDs, 1 000 data sets without early
+      stopping, the bar at the selected percentile, 2 000-data-set calibration) have no code yet; write and hash it
+      before the dev runs.
+  W8. A fresh alpha family for a third test of the same closure will be read as family shopping; disclosed, owner.
+  The reviewer's single weakest point: the claim that (400, 14) has power at least 0.80 under adverse noise, falsified
+  if the deciding gate returns a corner share below 0.80 at the selected percentile, or if the dev columns show
+  same-line cross-setting residual correlation well above 0.13.

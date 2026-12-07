@@ -1,0 +1,10 @@
+OC-SAC strengthening, table reading (rule: decisions/2026-12-06-oc-sac-improvement.md); dev diagnostic, not a result
+runs/train/train_20261206_152843_3251627.json sha256 a00634722efd9ee3e532460c83b2023673e60cad83f178376f7f1417841fd6ba
+runs/train/comparators_20261206_205655_164379.json sha256 fe1bd9d7cd800662b8e72d8336ce0e820966a1a21b7507975fd88362d7be08c2
+noise 0.2; check (a) oc-sac reproduces the --off report: True
+  uniform 0.2623, replanner 0.0889
+  oc-sac           sampled 0.0911 [+0.0894, +0.0927] IQM 0.0908 learned 40/40 diverged 0; argmax 0.0910 [+0.0892, +0.0929] learned 40
+  sac (from L1)    sampled 0.0933 [+0.0921, +0.0945] IQM 0.0935 learned 40/40 diverged 0; argmax 0.0931 [+0.0914, +0.0948] learned 40; minus oc-sac +0.0022 [-0.0002, +0.0046] IQM +0.0024 P(fails less) 0.34, argmax +0.0020 [-0.0005, +0.0046]
+  hybrid-sac       sampled 0.0921 [+0.0898, +0.0944] IQM 0.0914 learned 40/40 diverged 0; argmax 0.0924 [+0.0899, +0.0948] learned 40; minus oc-sac +0.0010 [-0.0014, +0.0035] IQM +0.0001 P(fails less) 0.47, argmax +0.0013 [-0.0018, +0.0044]
+  state-sac        sampled 0.0928 [+0.0914, +0.0941] IQM 0.0926 learned 40/40 diverged 0; argmax 0.0917 [+0.0904, +0.0930] learned 40; minus oc-sac +0.0017 [-0.0015, +0.0049] IQM +0.0022 P(fails less) 0.38, argmax +0.0007 [-0.0024, +0.0038]
+  state-sac minus sac (L1), same action temperature: -0.0005 [-0.0032, +0.0022] IQM -0.0003, argmax -0.0013 [-0.0039, +0.0012]

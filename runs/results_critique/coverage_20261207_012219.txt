@@ -1,0 +1,15 @@
+Coverage of 95% intervals on a 40 x 10 crossed array (experiments/check_crossed_coverage.py); design check of interval methods, not a result
+script sha256 14326c23e65911f6e211bcc2b74a21621098f687e70723ba5a2037e20cc10ea6
+reps 1000 per setting, generator seed 0, bootstrap 2000 resamples; Monte Carlo SE of a coverage near 0.95 is about 0.007
+residual-dominated (noise 0.2): variances seed/episode/residual 1e-05/1e-05/4e-04, true 95% width 0.005880
+  t over seeds: coverage 0.841, mean width 0.004498
+  crossed (moments): coverage 0.950, mean width 0.006534
+  two-level bootstrap: coverage 0.989, mean width 0.007696
+episode-dominated (alpha 1, noise 0): variances seed/episode/residual 1e-07/5e-05/6e-06, true 95% width 0.008781
+  t over seeds: coverage 0.080, mean width 0.000528
+  crossed (moments): coverage 0.940, mean width 0.009749
+  two-level bootstrap: coverage 0.893, mean width 0.007986
+seed-dominated: variances seed/episode/residual 3e-05/1e-07/3e-06, true 95% width 0.003434
+  t over seeds: coverage 0.947, mean width 0.003487
+  crossed (moments): coverage 0.949, mean width 0.003508
+  two-level bootstrap: coverage 0.940, mean width 0.003379

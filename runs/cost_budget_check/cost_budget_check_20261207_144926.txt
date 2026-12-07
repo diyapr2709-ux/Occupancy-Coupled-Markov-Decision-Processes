@@ -1,0 +1,23 @@
+Design 1 pre-training check (rule: decisions/2026-12-06-oc-sac-improvement.md); mean field, not a result
+code: worktree commit 8d78c0892700a02a825cfc50a0a2e302cdf894b1, uncommitted diff sha256 54a1c01305e5e7c3bdbd6fe290140314929027c10348f15f6fdba00aa09f1152, script sha256 f06cba54d4cb9748a63be94f5e93540595cf0a990bc00378ae7b0a255704706f
+arm L: class costs [2.0, 1.25, 1.0, 0.5, 0.25], budget 1.0000
+  alpha 0.0: mechanism space failure 0.22440 (excess 0.0e+00, H_mech 1.342); drug space failure 0.22440 (excess 0.0e+00, H_mech 1.342); drug minus mechanism +0.00000
+  alpha 0.01: mechanism space failure 0.22440 (excess 0.0e+00, H_mech 1.342); drug space failure 0.22440 (excess 0.0e+00, H_mech 1.342); drug minus mechanism +0.00001
+  alpha 0.03: mechanism space failure 0.22439 (excess 0.0e+00, H_mech 1.342); drug space failure 0.22441 (excess 0.0e+00, H_mech 1.342); drug minus mechanism +0.00002
+  alpha 0.1: mechanism space failure 0.22437 (excess 0.0e+00, H_mech 1.343); drug space failure 0.22443 (excess 0.0e+00, H_mech 1.343); drug minus mechanism +0.00006
+  alpha 0.3: mechanism space failure 0.22431 (excess 0.0e+00, H_mech 1.345); drug space failure 0.23040 (excess 0.0e+00, H_mech 1.485); drug minus mechanism +0.00610
+  alpha 1.0: mechanism space failure 0.22990 (excess 0.0e+00, H_mech 1.487); drug space failure 0.23011 (excess 0.0e+00, H_mech 1.486); drug minus mechanism +0.00021
+arm S: class costs [0.301, 0.482, 0.602, 1.205, 2.41], budget 1.0000
+  alpha 0.0: mechanism space failure 0.19334 (excess 0.0e+00, H_mech 1.217); drug space failure 0.19334 (excess 0.0e+00, H_mech 1.217); drug minus mechanism +0.00000
+  alpha 0.01: mechanism space failure 0.19662 (excess 0.0e+00, H_mech 1.257); drug space failure 0.19678 (excess 0.0e+00, H_mech 1.256); drug minus mechanism +0.00016
+  alpha 0.03: mechanism space failure 0.19706 (excess 0.0e+00, H_mech 1.284); drug space failure 0.19688 (excess 1.0e-04, H_mech 1.252); drug minus mechanism -0.00018
+  alpha 0.1: mechanism space failure 0.19980 (excess 0.0e+00, H_mech 1.348); drug space failure 0.19551 (excess 0.0e+00, H_mech 1.271); drug minus mechanism -0.00429
+  alpha 0.3: mechanism space failure 0.20229 (excess 6.6e-05, H_mech 1.421); drug space failure 0.20690 (excess 0.0e+00, H_mech 1.577); drug minus mechanism +0.00461
+  alpha 1.0: mechanism space failure 0.20692 (excess 0.0e+00, H_mech 1.600); drug space failure 0.21019 (excess 0.0e+00, H_mech 1.578); drug minus mechanism +0.00327
+arm E: class costs [1.0, 1.0, 1.0, 1.0, 1.0], budget 1.0000
+  alpha 0.0: mechanism space failure 0.13088 (excess 2.2e-16, H_mech 0.003); drug space failure 0.13088 (excess 2.2e-16, H_mech 0.003); drug minus mechanism +0.00000
+  alpha 0.01: mechanism space failure 0.13088 (excess 2.2e-16, H_mech 0.004); drug space failure 0.13088 (excess 2.2e-16, H_mech 0.004); drug minus mechanism +0.00000
+  alpha 0.03: mechanism space failure 0.12983 (excess 2.2e-16, H_mech 0.004); drug space failure 0.13051 (excess 2.2e-16, H_mech 0.011); drug minus mechanism +0.00067
+  alpha 0.1: mechanism space failure 0.12793 (excess 4.4e-16, H_mech 0.036); drug space failure 0.12778 (excess 4.4e-16, H_mech 0.034); drug minus mechanism -0.00016
+  alpha 0.3: mechanism space failure 0.13271 (excess 4.4e-16, H_mech 0.275); drug space failure 0.13285 (excess 4.4e-16, H_mech 0.255); drug minus mechanism +0.00014
+  alpha 1.0: mechanism space failure 0.20409 (excess 2.2e-16, H_mech 1.601); drug space failure 0.21019 (excess 4.4e-16, H_mech 1.578); drug minus mechanism +0.00610

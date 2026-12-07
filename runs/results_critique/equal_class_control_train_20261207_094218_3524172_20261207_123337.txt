@@ -1,0 +1,10 @@
+Equal-class critic control read under the pre-fixed rules (experiments/read_equal_class_control.py); dev diagnostic, not a result; no rule is chosen after the outcome
+script sha256 a1a7069187695f63da731352b99204926dbbb1ebce194942cdecd1abc8c55874
+train_20261207_094218_3524172.json sha256 7443663bb02afcb73170967cb3411d527353f7471916111c80e101bbdfa41529
+class sizes [4, 4, 4, 4, 4], settings temperature=fixed alpha=0.3 critic_entropy=0, decisions 24000
+noise 0.0: d = OC-SAC minus SAC -0.00240 over 40 seeds; t95 [-0.00582, +0.00102], crossed95 [-0.00579, +0.00100], crossed90 [-0.00522, +0.00043]; runs learned OC-SAC 26/40, SAC 25/40 (learned by one agent only: OC-SAC 2, SAC 1; exact McNemar p 1); share of the replanner's gain quantiles oc-sac 0.044 0.348 0.695 0.793 0.875; sac -0.002 0.311 0.639 0.773 0.844
+  governing rule (C-14, adopted about 10:05): identity holds: ZB's gap is carried by the critic's entropy term
+  superseded 09:40 rule, for the record: the offset explains ZB
+noise 0.2: d = OC-SAC minus SAC -0.00011 over 40 seeds; t95 [-0.00203, +0.00181], crossed95 [-0.00214, +0.00192], crossed90 [-0.00178, +0.00155]; runs learned OC-SAC 40/40, SAC 40/40 (learned by one agent only: OC-SAC 0, SAC 0; exact McNemar p 1); share of the replanner's gain quantiles oc-sac 0.862 0.923 0.953 0.979 1.032; sac 0.871 0.933 0.948 0.981 1.003
+  governing rule (C-14, adopted about 10:05): identity holds: ZB's gap is carried by the critic's entropy term
+  superseded 09:40 rule, for the record (it read noise 0 only; descriptive here): the offset explains ZB

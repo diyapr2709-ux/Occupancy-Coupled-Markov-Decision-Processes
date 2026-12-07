@@ -37,8 +37,19 @@ Relative to standard discrete SAC:
 Shared machinery, off by default and the same for every agent of a comparison, since it
 cannot separate the entropy spaces: n-step soft targets for the reward critics (`n_step`,
 the transitions that follow in the replay are read when a batch is sampled, so adding
-and sampling are unchanged) and LayerNorm in every critic's hidden layers
-(`critic_norm="layer"`). `state_entropy` > 0 adds the comparator's replay novelty reward
+and sampling are unchanged), uncorrected or corrected by tree-backup
+(`n_step_correction="tree_backup"`, which weights each later reward by the current
+policy's probability of the drug the buffer recorded and backs up the rest of the
+policy's mass from the target critics, so stale behaviour cannot bias the target) and LayerNorm in every critic's hidden layers
+(`critic_norm="layer"`); and, for the diagnosis of the SAC family under noise, the pieces of
+the critic and actor updates in which it differs from double DQN: the critic's loss
+(`critic_loss="huber"`), hard target copies every `target_copy_every` decisions in place of
+Polyak averaging, a double-Q target (`critic_target="double_q"`: the target critics' value
+at the online critics' greedy drug, plus the entropy bonus, in place of the expectation
+under the actor), one critic in place of the twin minimum (`critics="single"`), and
+`actor_updates` actor steps per decision; and `explore_epsilon`, a uniformly random drug in
+place of the policy's draw with that probability each training quarter (the value-based
+agents' exploration floor), which changes only what the replay holds. `state_entropy` > 0 adds the comparator's replay novelty reward
 (ocmdp.objectives.state_entropy), after the state-entropy regulariser of arXiv 2506.07085,
 over the occupancy features of the next state, on top of whichever policy entropy the
 agent pays.
@@ -46,7 +57,11 @@ agent pays.
 Each drug enters the networks through an embedding: its row of the cross-resistance
 matrix C (`drug_embedding="mechanism"`, the default), or a one-hot vector
 (`drug_embedding="one_hot"`), for an agent that is not given C. The drug -> mechanism
-assignment that the pushforward entropy uses is the same either way.
+assignment that the pushforward entropy uses is the same either way: the row-normalised
+C by default, which on a C with off-block entries credits a single drug whose row spreads
+over mechanisms with entropy, as if it were diversity of prescribing; with `class_map`
+(the class sizes of a measured instance, in row order) it is instead the hard map from
+each drug to its own class, the data source's partition.
 """
 
 import hashlib
@@ -78,7 +93,9 @@ TRAIN_SEED_BASE = 1_000_000  # training episodes never share a seed with evaluat
 CHECKPOINT_FORMAT = 1
 # fields added after format 1 was fixed; a checkpoint records them only when they differ from the defaults, so an agent on the
 # original code path is saved byte for byte as before and a checkpoint written before they existed still loads
-LATER_FIELDS = ("entropy_of", "similarity_bandwidth", "hybrid_within_ratio", "actor", "n_step", "critic_norm", "state_entropy", "state_entropy_k")
+LATER_FIELDS = ("entropy_of", "similarity_bandwidth", "hybrid_within_ratio", "actor", "n_step", "n_step_correction", "critic_norm", "state_entropy",
+                "state_entropy_k",
+                "critic_loss", "target_copy_every", "critic_target", "critics", "actor_updates", "explore_epsilon", "class_map")
 
 
 @dataclass(frozen=True)
@@ -112,9 +129,17 @@ class SACConfig:
     max_grad_norm: float = 10.0
     log_alpha_range: tuple[float, float] = (-12.0, 2.0)  # alpha in about [6e-6, 7.4]
     n_step: int = 1  # reward critics' target: n soft rewards read from the replay, then a bootstrap; 1 is SAC as published
+    n_step_correction: str = "none"  # "tree_backup": the multi-step target is cut by the current policy's probability of each recorded drug
     critic_norm: str = "none"  # "layer": LayerNorm after every hidden linear layer of the reward and reserve critics
     state_entropy: float = 0.0  # beta of the state-entropy reward beta log(1 + d_k(s')) over occupancy features; 0 is off
     state_entropy_k: int = 3  # the neighbour whose distance the state-entropy reward reads
+    critic_loss: str = "mse"  # "huber": the reward critics regress with the Huber loss (beta 1), as DQN does
+    target_copy_every: int = 0  # > 0: every critic's target is a hard copy taken every this many decisions; 0: Polyak with tau
+    critic_target: str = "expected"  # "double_q": bootstrap from the target critics at the online critics' greedy drug
+    critics: str = "twin"  # "single": q1 alone serves targets and actor, q2 is not trained
+    actor_updates: int = 1  # actor (and temperature) steps per decision, each on the same batch
+    explore_epsilon: float = 0.0  # probability of a uniformly random drug in place of the policy's draw, training quarters only
+    class_map: str = ""  # "": row-normalised C; "n1,n2,...": a hard drug -> class map, classes of these sizes in row order
 
     def __post_init__(self):
         if self.entropy not in ("pushforward", "action", "similarity", "hybrid"):
@@ -147,6 +172,20 @@ class SACConfig:
             raise ValueError(f"state_entropy_k must lie in [1, batch_size - 1], got {self.state_entropy_k}")
         if self.state_entropy > 0 and self.n_step != 1:
             raise ValueError("the state-entropy reward is defined on one-step targets; use n_step=1 with it")
+        if self.critic_loss not in ("mse", "huber") or self.critic_target not in ("expected", "double_q") or self.critics not in ("twin", "single"):
+            raise ValueError("critic_loss must be 'mse' or 'huber', critic_target 'expected' or 'double_q', critics 'twin' or 'single'")
+        for name in ("target_copy_every", "actor_updates"):
+            value = getattr(self, name)
+            if isinstance(value, bool) or not isinstance(value, int) or value < (0 if name == "target_copy_every" else 1):
+                raise ValueError(f"{name} must be an integer >= {0 if name == 'target_copy_every' else 1}, got {value!r}")
+        if self.n_step_correction not in ("none", "tree_backup"):
+            raise ValueError(f"n_step_correction must be 'none' or 'tree_backup', got {self.n_step_correction!r}")
+        if self.class_map and not all(part.strip().isdigit() and int(part) > 0 for part in self.class_map.split(",")):
+            raise ValueError(f"class_map must be comma-separated positive class sizes, got {self.class_map!r}")
+        if not 0.0 <= self.explore_epsilon <= 1.0:
+            raise ValueError(f"explore_epsilon must lie in [0, 1], got {self.explore_epsilon}")
+        if self.critic_target == "double_q" and self.n_step != 1:
+            raise ValueError("the double-Q target is defined on one-step targets; use n_step=1 with it")
         if self.alpha_lr is None:
             updates = self.total_quarters - self.learning_starts + 1
             object.__setattr__(self, "alpha_lr", alpha_lr_for(updates, self.alpha_init, self.log_alpha_range))
@@ -262,6 +301,8 @@ class Agent(nn.Module):
 
     def q(self, obs: torch.Tensor, target: bool = False) -> torch.Tensor:
         q1, q2 = (self.q1_target, self.q2_target) if target else (self.q1, self.q2)
+        if self.cfg.critics == "single":
+            return q1(obs, self.embeddings)[0]
         return torch.minimum(q1(obs, self.embeddings)[0], q2(obs, self.embeddings)[0])
 
     def probs(self, obs: np.ndarray) -> np.ndarray:
@@ -406,6 +447,7 @@ class _Replay:
         batch.update(
             seq_included=torch.as_tensor(included.astype(np.float32)),
             seq_reward=torch.as_tensor(self.reward[steps]),
+            seq_action=torch.as_tensor(self.action[steps[:, 1:]]),
             seq_obs=torch.as_tensor(self.obs[steps[:, 1:]]),
             seq_base=torch.as_tensor(self.base[steps[:, 1:]]),
             last_next_obs=torch.as_tensor(self.next_obs[last]),
@@ -413,6 +455,31 @@ class _Replay:
             last_done=torch.as_tensor(self.done[last]),
         )
         return batch
+
+
+def hard_class_map(class_map: str, n_drugs: int) -> np.ndarray:
+    """(A, K) one-hot drug -> class map from class sizes in row order: drug i belongs to the class whose block holds row i."""
+    sizes = [int(part) for part in class_map.split(",")]
+    if sum(sizes) != n_drugs:
+        raise ValueError(f"class_map sizes {sizes} do not partition {n_drugs} drugs")
+    return np.repeat(np.eye(len(sizes)), sizes, axis=0)
+
+
+def behaviour(agent: Agent, n_drugs: int) -> Callable[[np.ndarray, np.random.Generator], int]:
+    """The training quarters' drug choice: the policy's draw, or with probability explore_epsilon a uniformly random drug.
+
+    At the default 0 it is the policy's own choose, so the random stream is drawn exactly as before.
+    """
+    epsilon = agent.cfg.explore_epsilon
+    if epsilon == 0.0:
+        return agent.choose
+
+    def choose(obs: np.ndarray, rng: np.random.Generator) -> int:
+        if rng.random() < epsilon:
+            return int(rng.integers(n_drugs))
+        return agent.choose(obs, rng)
+
+    return choose
 
 
 def train(env: gym.Env, cfg: SACConfig, seed: int, checkpoint_every: int | None = None) -> TrainResult:
@@ -433,7 +500,7 @@ def train(env: gym.Env, cfg: SACConfig, seed: int, checkpoint_every: int | None 
     agent = Agent(
         env.observation_space.shape[0],
         torch.tensor(embeddings, dtype=torch.float32),
-        torch.tensor(toy.coupling.mechanism_assignment(), dtype=torch.float32),
+        torch.tensor(hard_class_map(cfg.class_map, toy.coupling.n_drugs) if cfg.class_map else toy.coupling.mechanism_assignment(), dtype=torch.float32),
         n_mech,
         cfg,
         toy.config.lam,
@@ -446,7 +513,7 @@ def train(env: gym.Env, cfg: SACConfig, seed: int, checkpoint_every: int | None 
     rng, sample_rng = policy_rng(seed), np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(3,)))
     result = TrainResult(agent)
     result.parameter_sha256["initial"] = parameter_sha256(agent)
-    chooser = QuarterlyChoicePolicy(agent.choose, toy.action_space.n, "oc-sac")
+    chooser = QuarterlyChoicePolicy(behaviour(agent, toy.action_space.n), toy.action_space.n, "oc-sac")
 
     episode, decisions, alphas, entropies = 0, 0, [], []
     while decisions < cfg.total_quarters:
@@ -483,6 +550,8 @@ def train(env: gym.Env, cfg: SACConfig, seed: int, checkpoint_every: int | None 
                     alphas, entropies = [], []
                     if len(result.alpha) == 1:
                         result.parameter_sha256["after_first_window"] = parameter_sha256(agent)
+                if cfg.target_copy_every and decisions % cfg.target_copy_every == 0:
+                    _copy_targets(agent)
             if checkpoint_every and decisions % checkpoint_every == 0 and decisions < cfg.total_quarters:
                 result.checkpoints.append((decisions, checkpoint_bytes(agent, decisions)))
         result.episode_failure.append(failure_sum / max(steps, 1))
@@ -513,6 +582,34 @@ def _n_step_target(agent: Agent, batch: dict[str, torch.Tensor], alpha: torch.Te
     return total + cfg.gamma ** included.sum(-1) * (1.0 - batch["last_done"]) * soft_last
 
 
+def _tree_backup_target(agent: Agent, batch: dict[str, torch.Tensor], alpha: torch.Tensor) -> torch.Tensor:
+    """The soft tree-backup target over the transitions _Replay.sample lets each sample sum.
+
+    Backwards from the bootstrap V_m = (1 - done) (sum_a pi(a | s_m) Qbar(s_m, a) + w H(s_m)): at each later state s_k
+    with recorded drug a_k and p_k = pi(a_k | s_k) under the current policy,
+        T_k = w H(s_k) + sum_a pi(a | s_k) Qbar(s_k, a) - p_k Qbar(s_k, a_k) + p_k (r_k + gamma T_{k+1}),
+    and the target is r_0 + gamma T_1 (r_0 + gamma V_m when no later transition is summed); w is the critic's entropy
+    weight. With p_k = 1 it is the uncorrected n-step target; with p_k = 0 it is the one-step target at s_1.
+    """
+    cfg = agent.cfg
+    included = batch["seq_included"]
+    weight = cfg.critic_entropy * alpha
+    last_obs = batch["last_next_obs"]
+    last_probs = agent.policy(last_obs)
+    tail = (1.0 - batch["last_done"]) * ((last_probs * agent.q(last_obs, target=True)).sum(-1) + weight * agent.entropy(last_probs, batch["last_next_base"]))
+    following = tail  # T_{k+1} for the step being backed up; the bootstrap beyond the last summed transition
+    for k in range(included.shape[1] - 1, 0, -1):
+        obs_k = batch["seq_obs"][:, k - 1]
+        probs = agent.policy(obs_k)
+        q_k = agent.q(obs_k, target=True)
+        taken = batch["seq_action"][:, k - 1 : k]
+        p_k, q_taken = probs.gather(1, taken).squeeze(1), q_k.gather(1, taken).squeeze(1)
+        step = weight * agent.entropy(probs, batch["seq_base"][:, k - 1]) + (probs * q_k).sum(-1) - p_k * q_taken
+        step = step + p_k * (batch["seq_reward"][:, k] + cfg.gamma * following)
+        following = torch.where(included[:, k] > 0, step, tail)
+    return batch["seq_reward"][:, 0] + cfg.gamma * following
+
+
 def _check_finite(name: str, value: torch.Tensor) -> None:
     if not torch.isfinite(value):
         raise FloatingPointError(f"{name} is not finite ({value.item()}); training diverged")
@@ -529,11 +626,17 @@ def _update(agent: Agent, actor_opt, critic_opt, alpha_opt, dual: DualVariable, 
             bonus = alpha * agent.entropy(next_probs, batch["next_base"])
             if cfg.critic_entropy != 1.0:  # the published weight leaves the target unchanged, bit for bit
                 bonus = cfg.critic_entropy * bonus
-            soft_next = (next_probs * agent.q(next_obs, target=True)).sum(-1) + bonus
+            if cfg.critic_target == "double_q":
+                greedy = agent.q(next_obs).argmax(-1, keepdim=True)
+                soft_next = agent.q(next_obs, target=True).gather(1, greedy).squeeze(1) + bonus
+            else:
+                soft_next = (next_probs * agent.q(next_obs, target=True)).sum(-1) + bonus
             reward = batch["reward"]
             if cfg.state_entropy > 0:
                 reward = reward + cfg.state_entropy * knn_log_distance(next_obs[:, agent.occupancy_features], cfg.state_entropy_k)
             q_target = reward + cfg.gamma * (1.0 - batch["done"]) * soft_next
+        elif cfg.n_step_correction == "tree_backup":
+            q_target = _tree_backup_target(agent, batch, alpha)
         else:
             q_target = _n_step_target(agent, batch, alpha)
         reserve_target = reserve_td_target(
@@ -543,32 +646,46 @@ def _update(agent: Agent, actor_opt, critic_opt, alpha_opt, dual: DualVariable, 
     q1 = agent.q1(obs, agent.embeddings)[0].gather(1, taken).squeeze(1)
     q2 = agent.q2(obs, agent.embeddings)[0].gather(1, taken).squeeze(1)
     reserve = agent.reserve(obs, agent.embeddings).gather(1, taken).squeeze(1)
-    critic_loss = ((q1 - q_target) ** 2).mean() + ((q2 - q_target) ** 2).mean() + ((reserve - reserve_target) ** 2).mean()
+    if cfg.critic_loss == "mse" and cfg.critics == "twin":  # the published update, unchanged
+        critic_loss = ((q1 - q_target) ** 2).mean() + ((q2 - q_target) ** 2).mean() + ((reserve - reserve_target) ** 2).mean()
+    else:
+        regress = nn.functional.smooth_l1_loss if cfg.critic_loss == "huber" else nn.functional.mse_loss
+        critic_loss = regress(q1, q_target) + ((reserve - reserve_target) ** 2).mean()
+        if cfg.critics == "twin":
+            critic_loss = critic_loss + regress(q2, q_target)
     _check_finite("critic loss", critic_loss)
     critic_opt.zero_grad()
     critic_loss.backward()
     nn.utils.clip_grad_norm_([p for group in critic_opt.param_groups for p in group["params"]], cfg.max_grad_norm)
     critic_opt.step()
 
-    probs = agent.policy(obs)
-    entropy = agent.entropy(probs, batch["base"])
     with torch.no_grad():
         q_values = agent.q(obs)
         reserve_q = agent.reserve(obs, agent.embeddings)
-    loss = actor_loss(probs, q_values, reserve_q, alpha.expand(len(probs)), dual.value, entropy)
-    _check_finite("actor loss", loss)
-    actor_opt.zero_grad()
-    loss.backward()
-    nn.utils.clip_grad_norm_(agent.actor.parameters(), cfg.max_grad_norm)
-    actor_opt.step()
-    if alpha_opt is not None:
-        alpha_opt.zero_grad()
-        temperature_loss(agent.log_alpha, entropy.detach().mean(), agent.entropy_target, cfg.log_alpha_range).backward()
-        alpha_opt.step()
+    for _ in range(cfg.actor_updates):
+        probs = agent.policy(obs)
+        entropy = agent.entropy(probs, batch["base"])
+        loss = actor_loss(probs, q_values, reserve_q, alpha.expand(len(probs)), dual.value, entropy)
+        _check_finite("actor loss", loss)
+        actor_opt.zero_grad()
+        loss.backward()
+        nn.utils.clip_grad_norm_(agent.actor.parameters(), cfg.max_grad_norm)
+        actor_opt.step()
+        if alpha_opt is not None:
+            alpha_opt.zero_grad()
+            temperature_loss(agent.log_alpha, entropy.detach().mean(), agent.entropy_target, cfg.log_alpha_range).backward()
+            alpha_opt.step()
     dual.observe(float((probs.detach() * reserve_q).sum(-1).mean()) * (1.0 - cfg.gamma))  # per-quarter expected cost
 
-    with torch.no_grad():
-        for target_net, net in ((agent.q1_target, agent.q1), (agent.q2_target, agent.q2), (agent.reserve_target, agent.reserve)):
-            for tp, p in zip(target_net.parameters(), net.parameters()):
-                tp.lerp_(p, cfg.tau)
+    if not cfg.target_copy_every:
+        with torch.no_grad():
+            for target_net, net in ((agent.q1_target, agent.q1), (agent.q2_target, agent.q2), (agent.reserve_target, agent.reserve)):
+                for tp, p in zip(target_net.parameters(), net.parameters()):
+                    tp.lerp_(p, cfg.tau)
     return float(alpha), float(entropy.detach().mean())
+
+
+def _copy_targets(agent: Agent) -> None:
+    """Hard target update: every critic's target takes its online critic's weights."""
+    for target_net, net in ((agent.q1_target, agent.q1), (agent.q2_target, agent.q2), (agent.reserve_target, agent.reserve)):
+        target_net.load_state_dict(net.state_dict())

@@ -1,0 +1,16 @@
+ablation_20261207_125421_2695834  dev tier, class sizes [8, 5, 4, 2, 1], condition c-given, 12000 decisions, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 10 episodes; plain-mdp is the labelled ablation, full is the method's observation
+pairing defects: none
+
+noise 0.0, oc-sac at fixed alpha 0.03  (no control cell)
+  cell 0.8:1   full 0.1427 [0.1328, 0.1525] learned 10/10 diverged 0   plain-mdp 0.1799 [0.1624, 0.1974] learned 6/10 diverged 0   plain-mdp-native 0.1628 [0.1594, 0.1662] learned 10/10 diverged 0
+           plain minus full (paired by seed) +0.0372 [+0.0157, +0.0588] IQM +0.0351 P(full fails less) 0.94 full lower on 9/10 -> larger;  argmax +0.0345 [+0.0130, +0.0559] larger
+           plain-mdp-native minus full (paired by seed) +0.0201 [+0.0100, +0.0302] IQM +0.0244 P(full fails less) 0.90 full lower on 9/10 -> larger;  argmax +0.0177 [+0.0077, +0.0277] larger
+           plain-mdp-native minus plain-mdp (paired by seed) -0.0171 [-0.0346, +0.0003] IQM -0.0117 P(plain-mdp fails less) 0.26 plain-mdp lower on 2/10 -> no evidence;  argmax -0.0168 [-0.0348, +0.0013] no evidence
+           references: uniform 0.2508   greedy 0.1665   oracle[replans every quarter] 0.1263   memoryless replanner 0.1410
+
+noise 0.0, sac at fixed alpha 0.1  (no control cell)
+  cell 0.8:1   full 0.1404 [0.1365, 0.1442] learned 10/10 diverged 0   plain-mdp 0.1709 [0.1691, 0.1728] learned 10/10 diverged 0   plain-mdp-native 0.1705 [0.1699, 0.1711] learned 10/10 diverged 0
+           plain minus full (paired by seed) +0.0306 [+0.0264, +0.0348] IQM +0.0309 P(full fails less) 1.00 full lower on 10/10 -> larger;  argmax +0.0260 [+0.0236, +0.0283] larger
+           plain-mdp-native minus full (paired by seed) +0.0301 [+0.0260, +0.0342] IQM +0.0304 P(full fails less) 1.00 full lower on 10/10 -> larger;  argmax +0.0257 [+0.0217, +0.0297] larger
+           plain-mdp-native minus plain-mdp (paired by seed) -0.0005 [-0.0026, +0.0016] IQM -0.0002 P(plain-mdp fails less) 0.44 plain-mdp lower on 5/10 -> no evidence;  argmax -0.0003 [-0.0024, +0.0018] no evidence
+           references: uniform 0.2508   greedy 0.1665   oracle[replans every quarter] 0.1263   memoryless replanner 0.1410

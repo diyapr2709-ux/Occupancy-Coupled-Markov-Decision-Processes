@@ -1,0 +1,24 @@
+{
+ "schema": 1,
+ "written": "2026-12-07",
+ "purpose": "Cells for the Claim S adaptive extension (experiments/claim_s_adaptive.py; design in pending/2026-12-07-claim-s-future-work.md, part 2): a resistance-feedback policy that draws one drug per quarter from its state-dependent mix, against the same policy executed as its mix (the mean execution, whose long run applies the mix of its fixed point as a fixed share). Fixed before any prediction, fixed point or simulation was computed on them; a changed cell is a new dated file.",
+ "policy": "q_a(r) = p_a exp(-beta F_a(r)) / sum_b p_b exp(-beta F_b(r)), with r the resistance at the start of the quarter and F_a the toy's failure law. beta = 0 is the open-loop mix p; beta > 0 prefers drugs that currently fail less (use-when-low); beta < 0 prefers drugs that fail more, a control in the other direction.",
+ "freshness_note": "No closed-loop gap (beta != 0) has been computed in this project, so every beta != 0 cell is new whatever its rates. The beta = 0 cells reproduce the open-loop object and are controls with no evidential weight. kappa 0.07 and delta 0.035 equal no seen rate (nearest seen kappa 0.06 and 0.08, delta 0.03 and 0.04).",
+ "kappa": 0.07,
+ "delta": 0.035,
+ "delay": 1,
+ "betas": [0.0, 3.0, 10.0, -3.0],
+ "lams": [0.0, 0.5, 0.85],
+ "instances": [
+  {"id": "O2", "label": "one-hot, classes of sizes (2, 1)", "C": [[1.0, 0.0], [1.0, 0.0], [0.0, 1.0]], "p": [0.35, 0.35, 0.3]},
+  {"id": "O3", "label": "one-hot, three classes", "C": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], "p": [0.5, 0.3, 0.2]},
+  {"id": "TD", "label": "two_drug(0.35), cross-resistant", "C": [[1.0, 0.35], [0.35, 1.0]], "p": [0.65, 0.35]}
+ ],
+ "seeds": "dev tier, the first 100 seeds; uniforms from SeedSequence(seed, spawn_key=(3, instance_index)), one sequence per (seed, instance), shared by every beta and lam of the instance (common random numbers); the drug of quarter t is the inverse of q(r_t)'s cumulative distribution at the quarter's uniform",
+ "burn_in": 2000,
+ "windows": [40000, 200000],
+ "window_rule": "40000 quarters when |G2_cl| is at least 3 predicted Bonferroni half-widths at 40000 with 100 seeds, else 200000; a cell below 3 at 200000 is sign-unpowered and its sign is not scored.",
+ "accuracy_rule": "A beta != 0 cell is accuracy-powered when its predicted half-width at its window is at most |G2_cl| / 20; its relative error (mean gap - G2_cl) / |G2_cl| is then scored against the band 0.15, the frozen Claim S cell guard's band.",
+ "family_alpha": 0.05,
+ "resolved_share": 0.75
+}

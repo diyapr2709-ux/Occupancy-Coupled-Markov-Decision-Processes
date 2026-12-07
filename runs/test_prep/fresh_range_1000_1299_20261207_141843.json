@@ -1,0 +1,976 @@
+{
+  "script_sha256": "5234bd1d77c6016bfd9ff7e0f6be3d6d23627fae6653bac5e9f1b8f85057b2b8",
+  "candidate": {
+    "first": 1000,
+    "last": 1299,
+    "training_seeds": [
+      1000,
+      1299
+    ],
+    "evaluation_indices": [
+      1000,
+      1299
+    ],
+    "evaluation_episode_seeds": [
+      11000,
+      11299
+    ]
+  },
+  "seeds_yaml_now": {
+    "dev": [
+      0,
+      99
+    ],
+    "val": [
+      100,
+      199
+    ],
+    "test": [
+      1000,
+      1299
+    ]
+  },
+  "tier_starts_in_history": {
+    "dev": [
+      0
+    ],
+    "val": [
+      100
+    ],
+    "test": [
+      1000
+    ]
+  },
+  "seeds_yaml_commits": [
+    "026d097f1bd4728c29729f9948cfd47aff47cee7",
+    "6a6b6ada0d08124bb9b7e53289adbda6f9451938"
+  ],
+  "overlaps_other_tiers": [],
+  "json_files_read": 416,
+  "json_hits": [
+    {
+      "file": "runs/phase/phase_20261127_212929_35524.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/phase/phase_20261128_005336_31040.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/phase/phase_20261129_155927_104299.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/phase/phase_20261129_155943_1100543.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/sampling/sampling_20261129_204935_1498815.json",
+      "where": "$.policy_seeds",
+      "key": "policy_seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/launches/train_20261130_102133_2588700.json",
+      "where": "$.args.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/launches/train_20261130_102152_1697314.json",
+      "where": "$.args.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/launches/train_20261130_102232_4114525.json",
+      "where": "$.args.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.args.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[0].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[1].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[2].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[3].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[4].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[5].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[6].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[7].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[8].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[9].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[10].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[11].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[12].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[13].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[14].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[15].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[16].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[17].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[18].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[19].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[20].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[21].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[22].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[23].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[24].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[25].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[26].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[27].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[28].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[29].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[30].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[31].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[32].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[33].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[34].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[35].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[36].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[37].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[38].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.runs[39].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.summary.0.0.paired comparison.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102133_2588700.json",
+      "where": "$.summary.0.2.paired comparison.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.args.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[0].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[1].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[2].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[3].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[4].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[5].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[6].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[7].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[8].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[9].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[10].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[11].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[12].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[13].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[14].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[15].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[16].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[17].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[18].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[19].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[20].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[21].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[22].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[23].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[24].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[25].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[26].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[27].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[28].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[29].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[30].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[31].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[32].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[33].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[34].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[35].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[36].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[37].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[38].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.runs[39].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.summary.0.0.paired comparison.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102152_1697314.json",
+      "where": "$.summary.0.2.paired comparison.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.args.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.evaluation_episode_seeds",
+      "key": "evaluation_episode_seeds",
+      "kind": "evaluation episode seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[0].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[1].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[2].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[3].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[4].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[5].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[6].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[7].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[8].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[9].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[10].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[11].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[12].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[13].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[14].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[15].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[16].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[17].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[18].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[19].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[20].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[21].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[22].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[23].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[24].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[25].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[26].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[27].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[28].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[29].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[30].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[31].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[32].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[33].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[34].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[35].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[36].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[37].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[38].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.runs[39].seed",
+      "key": "seed",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.summary.0.0.paired comparison.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    },
+    {
+      "file": "runs/train/train_20261130_102232_4114525.json",
+      "where": "$.summary.0.2.paired comparison.seeds",
+      "key": "seeds",
+      "kind": "training seed"
+    }
+  ],
+  "unreadable_json": [
+    {
+      "file": "runs/sampling/claim_s_certify_check_20261207_014943_56653.json",
+      "error": "JSONDecodeError",
+      "bytes": 1911,
+      "integers_in_range": 0
+    },
+    {
+      "file": "runs/sampling/score_sampling_20261129_204935_1498815.json",
+      "error": "JSONDecodeError",
+      "bytes": 0,
+      "integers_in_range": 0
+    }
+  ],
+  "blind_paths_not_opened": 47,
+  "declarations": [
+    {
+      "file": "preregistrations/2026-11-29-claim-a-second-family-k08-d005-2.yaml",
+      "line": "first_episode: 1100"
+    },
+    {
+      "file": "preregistrations/2026-11-29-claim-a-second-family-k08-d005.yaml",
+      "line": "first_episode: 1100"
+    },
+    {
+      "file": "preregistrations/2026-11-29-claim-a-second-family-k08-d01-2.yaml",
+      "line": "first_episode: 1100"
+    },
+    {
+      "file": "preregistrations/2026-11-29-claim-a-second-family-k08-d01.yaml",
+      "line": "first_episode: 1100"
+    },
+    {
+      "file": "preregistrations/2026-11-29-line-b-matched-oc-sac.yaml",
+      "line": "seeds: 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019"
+    },
+    {
+      "file": "preregistrations/2026-11-29-line-b-matched-sac.yaml",
+      "line": "seeds: 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029"
+    },
+    {
+      "file": "preregistrations/2026-11-29-line-b-primary.yaml",
+      "line": "seeds: 1000 1001 1002 1003 1004 1005 1006 1007 1008 1009"
+    },
+    {
+      "file": "pending/2026-11-30-b1-matched-temperature-draft.yaml",
+      "line": "seeds: 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019   # line B used 1000-1009; no other run has used these"
+    },
+    {
+      "file": "pending/2026-12-05-claim-a-acc-prereg-draft.yaml",
+      "line": "first_episode: OPEN (a new seeds.yaml evaluation-episode range; the test tier [1000, 1299] is exhausted by Claim A)"
+    },
+    {
+      "file": "pending/2026-12-07-claim-a-acc-prereg-draft.yaml",
+      "line": "first_episode: OPEN (a new seeds.yaml evaluation-episode range of 400 episodes; the test tier [1000, 1299] is exhausted by Claim A)"
+    }
+  ],
+  "ledger_test_slugs": [
+    "2026-11-27-claim-a-boundary-delta-3",
+    "2026-11-27-claim-a-boundary-kappa-2",
+    "2026-11-27-claim-a-boundary-kappa-3",
+    "2026-11-29-claim-a-second-family-k08-d005-2",
+    "2026-11-29-claim-a-second-family-k08-d01-2",
+    "2026-11-29-line-b-matched-oc-sac",
+    "2026-11-29-line-b-matched-sac",
+    "2026-11-29-line-b-primary",
+    "2026-11-29-sampling-closed-form"
+  ],
+  "ledger_hits": [
+    {
+      "slug": "2026-11-29-line-b-matched-oc-sac",
+      "problem": "its seeds line meets the range"
+    },
+    {
+      "slug": "2026-11-29-line-b-matched-sac",
+      "problem": "its seeds line meets the range"
+    },
+    {
+      "slug": "2026-11-29-line-b-primary",
+      "problem": "its seeds line meets the range"
+    }
+  ],
+  "excluded_drafts": [],
+  "fresh": false
+}

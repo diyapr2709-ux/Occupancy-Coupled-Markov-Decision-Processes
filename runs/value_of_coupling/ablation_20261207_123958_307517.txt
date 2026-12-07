@@ -1,0 +1,54 @@
+ablation_20261207_123958_307517  dev tier, class sizes [8, 5, 4, 2, 1], condition c-given, 12000 decisions, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 10 episodes; plain-mdp is the labelled ablation, full is the method's observation
+pairing defects: none
+
+noise 0.0, oc-sac at fixed alpha 0.1  (control 0.0:0 d +0.0005 [-0.0002, +0.0012] no evidence)
+  cell 0.8:1   full 0.1391 [0.1342, 0.1440] learned 10/10 diverged 0   plain-mdp 0.1737 [0.1675, 0.1799] learned 9/10 diverged 0
+           plain - full +0.0346 [+0.0253, +0.0440] IQM +0.0327 P(full fails less) 1.00 full lower on 10/10 -> larger;  argmax +0.0287 [+0.0197, +0.0377] larger
+           references: uniform 0.2508   greedy 0.1665   oracle[replans every quarter] 0.1263   memoryless replanner 0.1410
+  cell 0.9:3   full 0.1340 [0.1273, 0.1408] learned 10/10 diverged 0   plain-mdp 0.1591 [0.1535, 0.1647] learned 10/10 diverged 0
+           plain - full +0.0250 [+0.0146, +0.0355] IQM +0.0257 P(full fails less) 0.99 full lower on 10/10 -> larger;  argmax +0.0197 [+0.0105, +0.0288] larger
+           references: uniform 0.2508   greedy 0.1358   oracle[replans every quarter] 0.1040   memoryless replanner 0.1330
+  cell 0.0:0   full 0.1824 [0.1820, 0.1828] learned 10/10 diverged 0   plain-mdp 0.1829 [0.1825, 0.1833] learned 10/10 diverged 0
+           plain - full +0.0005 [-0.0002, +0.0012] IQM +0.0006 P(full fails less) 0.75 full lower on 8/10 -> no evidence;  argmax +0.0012 [+0.0001, +0.0023] larger
+           references: uniform 0.2511   greedy 0.1795   oracle[replans every quarter] 0.1797   memoryless replanner 0.1797
+  change of the gap 0.8:1 minus 0.0:0: +0.0341 [+0.0248, +0.0435] -> larger
+  change of the gap 0.9:3 minus 0.8:1: -0.0096 [-0.0226, +0.0034] -> no evidence
+
+noise 0.0, sac at fixed alpha 0.1  (control 0.0:0 d +0.0002 [-0.0002, +0.0005] no evidence)
+  cell 0.8:1   full 0.1404 [0.1365, 0.1442] learned 10/10 diverged 0   plain-mdp 0.1709 [0.1691, 0.1728] learned 10/10 diverged 0
+           plain - full +0.0306 [+0.0264, +0.0348] IQM +0.0309 P(full fails less) 1.00 full lower on 10/10 -> larger;  argmax +0.0260 [+0.0236, +0.0283] larger
+           references: uniform 0.2508   greedy 0.1665   oracle[replans every quarter] 0.1263   memoryless replanner 0.1410
+  cell 0.9:3   full 0.1355 [0.1282, 0.1428] learned 10/10 diverged 0   plain-mdp 0.1570 [0.1512, 0.1628] learned 10/10 diverged 0
+           plain - full +0.0215 [+0.0148, +0.0282] IQM +0.0211 P(full fails less) 0.94 full lower on 10/10 -> larger;  argmax +0.0124 [+0.0037, +0.0212] larger
+           references: uniform 0.2508   greedy 0.1358   oracle[replans every quarter] 0.1040   memoryless replanner 0.1330
+  cell 0.0:0   full 0.1825 [0.1821, 0.1828] learned 10/10 diverged 0   plain-mdp 0.1827 [0.1823, 0.1830] learned 10/10 diverged 0
+           plain - full +0.0002 [-0.0002, +0.0005] IQM +0.0001 P(full fails less) 0.64 full lower on 6/10 -> no evidence;  argmax +0.0001 [-0.0003, +0.0006] no evidence
+           references: uniform 0.2511   greedy 0.1795   oracle[replans every quarter] 0.1797   memoryless replanner 0.1797
+  change of the gap 0.8:1 minus 0.0:0: +0.0304 [+0.0262, +0.0346] -> larger
+  change of the gap 0.9:3 minus 0.8:1: -0.0091 [-0.0165, -0.0016] -> smaller
+
+noise 0.2, oc-sac at fixed alpha 0.1  (control 0.0:0 d -0.0005 [-0.0048, +0.0037] no evidence)
+  cell 0.8:1   full 0.0847 [0.0812, 0.0882] learned 10/10 diverged 0   plain-mdp 0.0749 [0.0727, 0.0771] learned 10/10 diverged 0
+           plain - full -0.0098 [-0.0138, -0.0059] IQM -0.0087 P(full fails less) 0.02 full lower on 0/10 -> smaller;  argmax -0.0092 [-0.0135, -0.0049] smaller
+           references: uniform 0.2623   greedy 0.0716   oracle[replans every quarter] 0.0889   memoryless replanner 0.1003
+  cell 0.9:3   full 0.0915 [0.0829, 0.1000] learned 10/10 diverged 0   plain-mdp 0.0646 [0.0630, 0.0662] learned 10/10 diverged 0
+           plain - full -0.0268 [-0.0362, -0.0175] IQM -0.0255 P(full fails less) 0.00 full lower on 0/10 -> smaller;  argmax -0.0262 [-0.0365, -0.0159] smaller
+           references: uniform 0.2606   greedy 0.0556   oracle[replans every quarter] 0.0650   memoryless replanner 0.1060
+  cell 0.0:0   full 0.1169 [0.1143, 0.1195] learned 10/10 diverged 0   plain-mdp 0.1164 [0.1133, 0.1195] learned 10/10 diverged 0
+           plain - full -0.0005 [-0.0048, +0.0037] IQM +0.0002 P(full fails less) 0.47 full lower on 5/10 -> no evidence;  argmax -0.0009 [-0.0041, +0.0023] no evidence
+           references: uniform 0.2618   greedy 0.1061   oracle[replans every quarter] 0.1380   memoryless replanner 0.1380
+  change of the gap 0.8:1 minus 0.0:0: -0.0093 [-0.0147, -0.0039] -> smaller
+  change of the gap 0.9:3 minus 0.8:1: -0.0170 [-0.0268, -0.0072] -> smaller
+
+noise 0.2, sac at fixed alpha 0.1  (control 0.0:0 d -0.0021 [-0.0059, +0.0018] no evidence)
+  cell 0.8:1   full 0.0871 [0.0849, 0.0894] learned 10/10 diverged 0   plain-mdp 0.0748 [0.0721, 0.0775] learned 10/10 diverged 0
+           plain - full -0.0124 [-0.0153, -0.0094] IQM -0.0121 P(full fails less) 0.00 full lower on 0/10 -> smaller;  argmax -0.0091 [-0.0123, -0.0058] smaller
+           references: uniform 0.2623   greedy 0.0716   oracle[replans every quarter] 0.0889   memoryless replanner 0.1003
+  cell 0.9:3   full 0.0880 [0.0792, 0.0968] learned 10/10 diverged 0   plain-mdp 0.0646 [0.0621, 0.0672] learned 10/10 diverged 0
+           plain - full -0.0234 [-0.0317, -0.0150] IQM -0.0235 P(full fails less) 0.01 full lower on 0/10 -> smaller;  argmax -0.0240 [-0.0324, -0.0157] smaller
+           references: uniform 0.2606   greedy 0.0556   oracle[replans every quarter] 0.0650   memoryless replanner 0.1060
+  cell 0.0:0   full 0.1174 [0.1156, 0.1193] learned 10/10 diverged 0   plain-mdp 0.1154 [0.1129, 0.1179] learned 10/10 diverged 0
+           plain - full -0.0021 [-0.0059, +0.0018] IQM -0.0016 P(full fails less) 0.25 full lower on 4/10 -> no evidence;  argmax -0.0025 [-0.0056, +0.0007] no evidence
+           references: uniform 0.2618   greedy 0.1061   oracle[replans every quarter] 0.1380   memoryless replanner 0.1380
+  change of the gap 0.8:1 minus 0.0:0: -0.0103 [-0.0148, -0.0058] -> smaller
+  change of the gap 0.9:3 minus 0.8:1: -0.0110 [-0.0196, -0.0024] -> smaller

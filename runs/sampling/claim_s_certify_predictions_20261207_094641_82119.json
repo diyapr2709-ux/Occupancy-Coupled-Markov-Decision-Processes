@@ -1,0 +1,773 @@
+{
+  "predictions_schema": 1,
+  "written": "2026-12-07T09:46:39-0500",
+  "cells_file": "experiments/cells/2026-12-07-claim-s-certify-cells.json",
+  "cells_sha256": "03e5f82339cdaadfb12091d615de48cfcd697e13baa10d73a1d05b51eedc46c6",
+  "script": "experiments/claim_s_certify.py",
+  "script_sha256": "380dd7bd26937e17d84f230aed094e794540daa0fe4d6823f319c7bd00b4f5c8",
+  "git": {
+    "commit": "788de3fcaf1cebc8438b86289c98c11e7aba2d18",
+    "dirty": true,
+    "code_diff_sha256": "21b7b05e8efa4a595f91301a462982b64938afeb9d767d9a40fa8579e859f8d7",
+    "untracked_code": [
+      "experiments/audit_comparator_report.py",
+      "experiments/cells/2026-12-07-claim-s-certify-cells.json",
+      "experiments/check_crossed_coverage.py",
+      "experiments/claim_a_acc_draw.py",
+      "experiments/claim_a_acc_prefix_gate.py",
+      "experiments/claim_s_certify.py",
+      "experiments/crossed_design.py",
+      "experiments/diagnose_noise_gap.py",
+      "experiments/evaluate_critic_greedy.py",
+      "experiments/per_seed_tails.py",
+      "experiments/plain_mdp.py",
+      "experiments/power_claim_b_noise.py",
+      "experiments/read_equal_class_control.py",
+      "experiments/read_value_of_coupling.py",
+      "experiments/reanalyse_noise_gap_stage1.py",
+      "experiments/size_from_dev.py",
+      "experiments/sweep_value_of_coupling.py",
+      "experiments/train_mdp_ablation.py"
+    ]
+  },
+  "max_leaves": 16777216,
+  "resolution_target": 20.0,
+  "h1_min_pass": 4,
+  "bisect_tolerance": 0.005,
+  "bisect_max_steps": 10,
+  "instances": [
+    {
+      "id": "T1",
+      "family": "two_drug",
+      "C": [
+        [
+          1.0,
+          0.15
+        ],
+        [
+          0.15,
+          1.0
+        ]
+      ],
+      "p": [
+        0.65,
+        0.35
+      ],
+      "kappa": [
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.3,
+        0.3
+      ],
+      "delta_rule": "ladder",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.045799363785945915,
+          "resolution_ratios": [
+            2.216022346538715,
+            3.668413071769222
+          ],
+          "powered": false
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.05838603593965143,
+          "resolution_ratios": [
+            102.26447533719687,
+            154.25125533730474
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.0793474329785924,
+          "resolution_ratios": [
+            1291511.4798672225,
+            1427316.4740975266
+          ],
+          "powered": true
+        }
+      ],
+      "support_class": "opposite-M2",
+      "n": 24,
+      "lam_root": 0.05838603593965143,
+      "points": [
+        {
+          "role": "consistency",
+          "lam": 0.0,
+          "n": 24,
+          "G2": 0.001798945473872999,
+          "apriori_width": 8.046085516724158e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": 0,
+          "exact_lam0": 0.001727821720561784
+        },
+        {
+          "role": "low",
+          "lam": 0.029193017969825714,
+          "n": 24,
+          "G2": 0.0008594092983542495,
+          "apriori_width": 8.403788563563298e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 102.26447533719687,
+          "powered": true,
+          "predicted_sign": 1
+        },
+        {
+          "role": "root",
+          "lam": 0.05838603593965143,
+          "n": 24,
+          "G2": 4.336808689942018e-19,
+          "apriori_width": 8.797869166525208e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": -1
+        },
+        {
+          "role": "high",
+          "lam": 0.11677207187930286,
+          "n": 24,
+          "G2": -0.0014993030288047026,
+          "apriori_width": 9.719873061547702e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 154.25125533730474,
+          "powered": true,
+          "predicted_sign": -1
+        }
+      ],
+      "bracket": true
+    },
+    {
+      "id": "T2",
+      "family": "two_drug",
+      "C": [
+        [
+          1.0,
+          0.15
+        ],
+        [
+          0.15,
+          1.0
+        ]
+      ],
+      "p": [
+        0.75,
+        0.25
+      ],
+      "kappa": [
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.3,
+        0.3
+      ],
+      "delta_rule": "ladder",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.048950712622779044,
+          "resolution_ratios": [
+            1.855995571418163,
+            3.0295999534162044
+          ],
+          "powered": false
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.06192766246576925,
+          "resolution_ratios": [
+            84.80331790932964,
+            125.45455688710273
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.08312581307702738,
+          "resolution_ratios": [
+            1059171.2455545408,
+            1129018.152480787
+          ],
+          "powered": true
+        }
+      ],
+      "support_class": "opposite-M2",
+      "n": 24,
+      "lam_root": 0.06192766246576925,
+      "points": [
+        {
+          "role": "consistency",
+          "lam": 0.0,
+          "n": 24,
+          "G2": 0.0015004188968617662,
+          "apriori_width": 8.046085516724158e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": 0,
+          "exact_lam0": 0.0014515278807751331
+        },
+        {
+          "role": "low",
+          "lam": 0.030963831232884625,
+          "n": 24,
+          "G2": 0.000714604141330065,
+          "apriori_width": 8.426603286303651e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 84.80331790932964,
+          "powered": true,
+          "predicted_sign": 1
+        },
+        {
+          "role": "root",
+          "lam": 0.06192766246576925,
+          "n": 24,
+          "G2": 0.0,
+          "apriori_width": 8.848420948020541e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": -1
+        },
+        {
+          "role": "high",
+          "lam": 0.1238553249315385,
+          "n": 24,
+          "G2": -0.0012352416559367786,
+          "apriori_width": 9.846125603488837e-06,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 125.45455688710273,
+          "powered": true,
+          "predicted_sign": -1
+        }
+      ],
+      "bracket": true
+    },
+    {
+      "id": "T3",
+      "family": "two_drug",
+      "C": [
+        [
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          1.0
+        ]
+      ],
+      "p": [
+        0.65,
+        0.35
+      ],
+      "kappa": [
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.2,
+        0.2
+      ],
+      "delta_rule": "ladder",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.09186188262115505,
+          "resolution_ratios": [
+            31.078666438855862,
+            38.62511801065915
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.1149097821973524,
+          "resolution_ratios": [
+            2013.0042611169408,
+            1959.5705827135869
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.15235031078054373,
+          "resolution_ratios": [
+            73941834.08233277,
+            20780974.804236345
+          ],
+          "powered": true
+        }
+      ],
+      "support_class": "opposite-M2",
+      "n": 24,
+      "lam_root": 0.09186188262115505,
+      "points": [
+        {
+          "role": "consistency",
+          "lam": 0.0,
+          "n": 24,
+          "G2": 0.0015136296832736827,
+          "apriori_width": 2.1039975286228276e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": 0,
+          "exact_lam0": 0.001469096345429507
+        },
+        {
+          "role": "low",
+          "lam": 0.045930941310577525,
+          "n": 24,
+          "G2": 0.0007067148960767555,
+          "apriori_width": 2.273954757343305e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 31.078666438855862,
+          "powered": true,
+          "predicted_sign": 1
+        },
+        {
+          "role": "root",
+          "lam": 0.09186188262115505,
+          "n": 24,
+          "G2": 0.0,
+          "apriori_width": 2.4711525246389156e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": -1
+        },
+        {
+          "role": "high",
+          "lam": 0.1837237652423101,
+          "n": 24,
+          "G2": -0.001150436232268275,
+          "apriori_width": 2.9784663180856444e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 38.62511801065915,
+          "powered": true,
+          "predicted_sign": -1
+        }
+      ],
+      "bracket": true
+    },
+    {
+      "id": "T4",
+      "family": "two_drug",
+      "C": [
+        [
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          1.0
+        ]
+      ],
+      "p": [
+        0.75,
+        0.25
+      ],
+      "kappa": [
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.2,
+        0.2
+      ],
+      "delta_rule": "ladder",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.09651302756847874,
+          "resolution_ratios": [
+            25.70308898054119,
+            31.052881086039072
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.1197347826474364,
+          "resolution_ratios": [
+            1654.4447845607951,
+            1548.4519887978859
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.15711002179694578,
+          "resolution_ratios": [
+            60279432.722864114,
+            14336689.709846796
+          ],
+          "powered": true
+        }
+      ],
+      "support_class": "opposite-M2",
+      "n": 24,
+      "lam_root": 0.09651302756847874,
+      "points": [
+        {
+          "role": "consistency",
+          "lam": 0.0,
+          "n": 24,
+          "G2": 0.001261720897337511,
+          "apriori_width": 2.1039975286228272e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": 0,
+          "exact_lam0": 0.001231126015607717
+        },
+        {
+          "role": "low",
+          "lam": 0.04825651378423937,
+          "n": 24,
+          "G2": 0.0005868615627278123,
+          "apriori_width": 2.283233331589902e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 25.70308898054119,
+          "powered": true,
+          "predicted_sign": 1
+        },
+        {
+          "role": "root",
+          "lam": 0.09651302756847874,
+          "n": 24,
+          "G2": 4.336808689942018e-19,
+          "apriori_width": 2.492898310302255e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": -1
+        },
+        {
+          "role": "high",
+          "lam": 0.19302605513695748,
+          "n": 24,
+          "G2": -0.0009442716817990669,
+          "apriori_width": 3.0408502102568362e-05,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 31.052881086039072,
+          "powered": true,
+          "predicted_sign": -1
+        }
+      ],
+      "bracket": true
+    },
+    {
+      "id": "T5",
+      "family": "two_drug",
+      "C": [
+        [
+          1.0,
+          0.75
+        ],
+        [
+          0.75,
+          1.0
+        ]
+      ],
+      "p": [
+        0.65,
+        0.35
+      ],
+      "kappa": [
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.2,
+        0.2
+      ],
+      "delta_rule": "ladder",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.2646432422851944,
+          "resolution_ratios": [
+            67496.50880161212,
+            327.4492504532948
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.3029243281012505,
+          "resolution_ratios": [
+            17823488.585668534,
+            45.792291409255704
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.36244187477453615,
+          "resolution_ratios": [
+            91466781.07340175,
+            1.0501892528231682
+          ],
+          "powered": false
+        }
+      ],
+      "support_class": "opposite-M2",
+      "n": 24,
+      "lam_root": 0.2646432422851944,
+      "points": [
+        {
+          "role": "consistency",
+          "lam": 0.0,
+          "n": 24,
+          "G2": 0.0002935872230185688,
+          "apriori_width": 1.0342140450392555e-09,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": 0,
+          "exact_lam0": 0.00029257863268445825
+        },
+        {
+          "role": "low",
+          "lam": 0.1323216211425972,
+          "n": 24,
+          "G2": 0.00011885333888474479,
+          "apriori_width": 1.7582405134418467e-09,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 67496.50880161212,
+          "powered": true,
+          "predicted_sign": 1
+        },
+        {
+          "role": "root",
+          "lam": 0.2646432422851944,
+          "n": 24,
+          "G2": 0.0,
+          "apriori_width": 3.4506846830584264e-09,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": -1
+        },
+        {
+          "role": "high",
+          "lam": 0.5292864845703888,
+          "n": 24,
+          "G2": -0.000115026929329228,
+          "apriori_width": 3.512790591293835e-07,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 327.4492504532948,
+          "powered": true,
+          "predicted_sign": -1
+        }
+      ],
+      "bracket": true
+    },
+    {
+      "id": "T6",
+      "family": "two_drug",
+      "C": [
+        [
+          1.0,
+          0.75
+        ],
+        [
+          0.75,
+          1.0
+        ]
+      ],
+      "p": [
+        0.75,
+        0.25
+      ],
+      "kappa": [
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.2,
+        0.2
+      ],
+      "delta_rule": "ladder",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.2670647480378584,
+          "resolution_ratios": [
+            55255.61538519062,
+            226.11925867514336
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.30490217482304627,
+          "resolution_ratios": [
+            14603329.360433202,
+            32.21092743892088
+          ],
+          "powered": true
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.36393038210679396,
+          "resolution_ratios": [
+            75261680.41777794,
+            0.775114249806566
+          ],
+          "powered": false
+        }
+      ],
+      "support_class": "opposite-M2",
+      "n": 24,
+      "lam_root": 0.2670647480378584,
+      "points": [
+        {
+          "role": "consistency",
+          "lam": 0.0,
+          "n": 24,
+          "G2": 0.00024216896008405093,
+          "apriori_width": 1.0342140450392555e-09,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": 0,
+          "exact_lam0": 0.00024148328874153103
+        },
+        {
+          "role": "low",
+          "lam": 0.1335323740189292,
+          "n": 24,
+          "G2": 9.781323136273995e-05,
+          "apriori_width": 1.767554545231533e-09,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 55255.61538519062,
+          "powered": true,
+          "predicted_sign": 1
+        },
+        {
+          "role": "root",
+          "lam": 0.2670647480378584,
+          "n": 24,
+          "G2": 0.0,
+          "apriori_width": 3.5030094682950143e-09,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": null,
+          "powered": null,
+          "predicted_sign": -1
+        },
+        {
+          "role": "high",
+          "lam": 0.5341294960757168,
+          "n": 24,
+          "G2": -9.370442190818045e-05,
+          "apriori_width": 4.1440001762250586e-07,
+          "float_bound": 1.3203838022946e-12,
+          "resolution_ratio": 226.11925867514336,
+          "powered": true,
+          "predicted_sign": -1
+        }
+      ],
+      "bracket": true
+    },
+    {
+      "id": "B1",
+      "family": "broad_drug",
+      "C": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.7,
+          0.7,
+          0.7
+        ]
+      ],
+      "p": [
+        0.2,
+        0.2,
+        0.2,
+        0.4
+      ],
+      "kappa": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "delta": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "delta_rule": "fastest rung, nothing powered",
+      "ladder_trace": [
+        {
+          "delta": 0.2,
+          "lam_root": 0.025468476792952326,
+          "resolution_ratios": [
+            0.006487492785570587
+          ],
+          "powered": false
+        },
+        {
+          "delta": 0.3,
+          "lam_root": 0.03371423431995761,
+          "resolution_ratios": [
+            0.05115120015583787
+          ],
+          "powered": false
+        },
+        {
+          "delta": 0.5,
+          "lam_root": 0.04730264086241348,
+          "resolution_ratios": [
+            4.718675899901144
+          ],
+          "powered": false
+        }
+      ],
+      "support_class": "general",
+      "n": 12,
+      "lam_root": 0.04730264086241348,
+      "points": [
+        {
+          "role": "h3",
+          "lam": 0.0,
+          "n": null,
+          "predicted_sign": 1
+        },
+        {
+          "role": "h3b",
+          "lam": 0.02365132043120674,
+          "n": 12,
+          "G2": 0.0008228643799171706,
+          "apriori_width": 0.00017438459250901397,
+          "float_bound": 6.284395226430206e-13,
+          "resolution_ratio": 4.718675899901144,
+          "powered": false,
+          "predicted_sign": 1
+        }
+      ]
+    }
+  ]
+}

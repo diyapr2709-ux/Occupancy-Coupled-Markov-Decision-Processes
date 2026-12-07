@@ -1,0 +1,43 @@
+K: pass
+S: pass
+A: pass
+sign-powered cells 23, agreeing 23; accuracy-powered cells 19
+two-drug controls: [{'id': 'TD-b0-l0', 'status': 'agrees'}, {'id': 'TD-b0-l0.5', 'status': 'agrees'}, {'id': 'TD-b0-l0.85', 'status': 'agrees'}]
+reversals: [{'id': 'TD-b3-l0', 'status': 'agrees'}, {'id': 'TD-b10-l0', 'status': 'agrees'}]
+          O2-b0-l0 G2_cl +1.837e-09 gap [-1.436e-05, +1.128e-05] contains-0
+        O2-b0-l0.5 G2_cl -2.186e-03 gap [-2.243e-03, -2.180e-03] agrees
+       O2-b0-l0.85 G2_cl -2.314e-03 gap [-2.372e-03, -2.312e-03] agrees
+          O2-b3-l0 G2_cl -2.306e-03 gap [-2.306e-03, -2.185e-03] agrees error [+0.000, +0.053] accurate
+        O2-b3-l0.5 G2_cl -4.644e-03 gap [-4.654e-03, -4.531e-03] agrees error [-0.002, +0.024] accurate
+       O2-b3-l0.85 G2_cl -4.267e-03 gap [-4.305e-03, -4.186e-03] agrees error [-0.009, +0.019] accurate
+         O2-b10-l0 G2_cl -5.098e-03 gap [-4.532e-03, -4.441e-03] agrees error [+0.111, +0.129] accurate
+       O2-b10-l0.5 G2_cl -7.057e-03 gap [-6.530e-03, -6.427e-03] agrees error [+0.075, +0.089] accurate
+      O2-b10-l0.85 G2_cl -5.887e-03 gap [-5.609e-03, -5.508e-03] agrees error [+0.047, +0.064] accurate
+         O2-b-3-l0 G2_cl -3.944e-04 gap [-3.210e-04, -1.136e-04] agrees
+       O2-b-3-l0.5 G2_cl -4.479e-04 gap [-4.350e-04, -2.331e-04] agrees
+      O2-b-3-l0.85 G2_cl -2.786e-04 gap [-3.019e-04, -9.782e-05] agrees
+          O3-b0-l0 G2_cl +1.074e-08 gap [-2.074e-05, +1.914e-05] contains-0
+        O3-b0-l0.5 G2_cl -3.177e-03 gap [-3.219e-03, -3.128e-03] agrees
+       O3-b0-l0.85 G2_cl -3.463e-03 gap [-3.504e-03, -3.416e-03] agrees
+          O3-b3-l0 G2_cl -4.034e-03 gap [-4.025e-03, -3.908e-03] agrees error [+0.002, +0.031] accurate
+        O3-b3-l0.5 G2_cl -7.088e-03 gap [-7.087e-03, -6.967e-03] agrees error [+0.000, +0.017] accurate
+       O3-b3-l0.85 G2_cl -6.592e-03 gap [-6.601e-03, -6.488e-03] agrees error [-0.001, +0.016] accurate
+         O3-b10-l0 G2_cl -8.417e-03 gap [-7.772e-03, -7.672e-03] agrees error [+0.077, +0.089] accurate
+       O3-b10-l0.5 G2_cl -1.090e-02 gap [-1.026e-02, -1.016e-02] agrees error [+0.059, +0.068] accurate
+      O3-b10-l0.85 G2_cl -9.350e-03 gap [-8.954e-03, -8.854e-03] agrees error [+0.042, +0.053] accurate
+         O3-b-3-l0 G2_cl +2.059e-04 gap [+5.494e-04, +9.411e-04] agrees
+       O3-b-3-l0.5 G2_cl -3.184e-04 gap [-2.509e-04, +1.502e-04] unresolved
+      O3-b-3-l0.85 G2_cl -1.354e-04 gap [-2.379e-04, +1.778e-04] unresolved
+          TD-b0-l0 G2_cl +1.905e-04 gap [+1.811e-04, +2.077e-04] agrees
+        TD-b0-l0.5 G2_cl -5.286e-04 gap [-5.383e-04, -5.111e-04] agrees
+       TD-b0-l0.85 G2_cl -5.864e-04 gap [-5.963e-04, -5.695e-04] agrees
+          TD-b3-l0 G2_cl -2.076e-04 gap [-2.165e-04, -1.934e-04] agrees error [-0.043, +0.068] accurate
+        TD-b3-l0.5 G2_cl -9.126e-04 gap [-9.213e-04, -8.992e-04] agrees error [-0.010, +0.015] accurate
+       TD-b3-l0.85 G2_cl -8.736e-04 gap [-8.829e-04, -8.626e-04] agrees error [-0.011, +0.013] accurate
+         TD-b10-l0 G2_cl -8.717e-04 gap [-8.623e-04, -8.316e-04] agrees error [+0.011, +0.046] accurate
+       TD-b10-l0.5 G2_cl -1.516e-03 gap [-1.508e-03, -1.478e-03] agrees error [+0.005, +0.025] accurate
+      TD-b10-l0.85 G2_cl -1.305e-03 gap [-1.311e-03, -1.280e-03] agrees error [-0.005, +0.019] accurate
+         TD-b-3-l0 G2_cl +6.391e-04 gap [+6.237e-04, +6.806e-04] agrees error [-0.024, +0.065] accurate
+       TD-b-3-l0.5 G2_cl -6.362e-05 gap [-7.708e-05, -5.191e-05] agrees
+      TD-b-3-l0.85 G2_cl -2.247e-04 gap [-2.407e-04, -1.816e-04] agrees
+report 68ade5daca027edceec565d8238e7716cb6c312c743700a42425b924a0863a13, scorer 308a9e358f9869d43d9e0e518b1071906633db712a1dc86717ca2abf9a18ba31

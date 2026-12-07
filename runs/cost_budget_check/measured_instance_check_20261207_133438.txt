@@ -1,0 +1,7 @@
+Design 2 pre-training check on maltas-wood-2019-efaecalis-15drug, class sizes 1,3,1,3,1,1,1,2,1,1 (rule: decisions/2026-12-06-oc-sac-improvement.md); mean field, not a result; script sha256 5eb4fc8f76a0078dbbd8cea480ae02e4b79ee565490ef43d43edf442801f8930
+  alpha 0.0: mechanism space failure 0.10207 (H_mech 0.003, H_drug 0.003); drug space failure 0.10207 (H_mech 0.003, H_drug 0.003); drug minus mechanism +0.00000
+  alpha 0.01: mechanism space failure 0.10131 (H_mech 0.003, H_drug 0.004); drug space failure 0.10131 (H_mech 0.004, H_drug 0.004); drug minus mechanism +0.00000
+  alpha 0.03: mechanism space failure 0.09910 (H_mech 0.021, H_drug 0.022); drug space failure 0.09886 (H_mech 0.035, H_drug 0.067); drug minus mechanism -0.00024
+  alpha 0.1: mechanism space failure 0.09907 (H_mech 0.148, H_drug 0.150); drug space failure 0.09974 (H_mech 0.194, H_drug 0.291); drug minus mechanism +0.00067
+  alpha 0.3: mechanism space failure 0.11381 (H_mech 0.894, H_drug 0.899); drug space failure 0.11418 (H_mech 0.830, H_drug 1.019); drug minus mechanism +0.00037
+  alpha 1.0: mechanism space failure 0.17123 (H_mech 2.248, H_drug 2.256); drug space failure 0.17864 (H_mech 2.235, H_drug 2.533); drug minus mechanism +0.00741

@@ -1,0 +1,220 @@
+{
+ "schema": 1,
+ "written": "2026-12-07",
+ "purpose": "Instances for the Claim S certification (experiments/claim_s_certify.py; arena/2026-12-07-claim-s-next-outcome.md, proposal 2 with the judge's corrections, revised after the design review logged in decisions/2026-12-07-claim-s.md). Fixed before any prediction was read or any enclosure computed on these instances; a changed instance is a new dated file.",
+ "freshness_rule": "Every kappa and every delta differs by at least min_distance from every seen kappa and delta; every two-drug rho and every broad-drug entry b differs by at least min_distance from every seen value of that family's parameter. Seen values are every cell of every outcome report and prediction file under runs/sampling/ (sampling_*, score_sampling_*, claim_s_fresh_predictions_*), the seen lists of experiments/cells/2026-12-05-claim-s-fresh-cells.json and its excluded matrices. tests/test_claim_s_certify.py recomputes the seen sets from those files and checks every instance.",
+ "min_distance": 0.04,
+ "seen_kappas": [
+  0.015,
+  0.03,
+  0.05,
+  0.06,
+  0.08,
+  0.09,
+  0.1,
+  0.12,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4
+ ],
+ "seen_deltas": [
+  0.01,
+  0.012,
+  0.02,
+  0.024,
+  0.03,
+  0.04,
+  0.048,
+  0.05,
+  0.06,
+  0.07,
+  0.08,
+  0.1,
+  0.7,
+  0.72
+ ],
+ "seen_two_drug_rhos": [
+  0.25,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.6,
+  0.85,
+  0.9
+ ],
+ "seen_broad_drug_entries": [
+  0.45,
+  0.5
+ ],
+ "rates_reason": "kappa is 0.45 throughout, the smallest round kappa fresh by the rule. delta is not fixed by hand: each instance takes the slowest delta of delta_ladder at which predict's a priori resolution reaches the target at every signed point (resolution_rule), and the fastest rung otherwise. A slower delta is where the second-order form is less accurate (proof note Proposition 9.3 (iii) at lam = 0), so the rule moves each instance away from the regime that favours passing as far as the enumeration can resolve. The ladder's rungs are fresh and keep kappa + delta <= 1. Whatever rung is taken, the regime is a fast-relaxing corner relative to every earlier Claim S cell, stated wherever a result is read.",
+ "depth_rule": "n is the largest depth with A^n <= 2^24: 24 for two drugs, 12 for four.",
+ "points_rule": "For each two-drug instance: lam = 0 (consistency with the exact closure; a failure stops scoring), lam_low = 0.5 x lam_root, lam_root and lam_high = 2 x lam_root, where lam_root is claim_s_fresh.lam_root (the first sign change of G2 in lam on (0, 0.99), by bisection) at the chosen delta; then, when lam_low and lam_high are certified with opposite signs, certified bisection from the lam_root point until the bracket is at most bisect_tolerance x lam_root wide, a midpoint is unresolved, or bisect_max_steps is reached. For the broad-drug instance: lam = 0 by the exact rational closure (H3), and lam_low = 0.5 x lam_root if G2 has a root (H3b).",
+ "resolution_rule": "A signed point (lam_low, lam_high, H3b) is powered when |G2| / (apriori width + 2 x float bound) >= 20 at its depth. An unpowered point is declared in the predictions file and not scored. A powered point that comes back unresolved counts against the prediction: the exact gap is then smaller than G2 by more than the target factor. lam_root points carry no power guarantee, since G2 = 0 there.",
+ "instances": [
+  {
+   "id": "T1",
+   "family": "two_drug",
+   "rho": 0.15,
+   "C": [
+    [
+     1.0,
+     0.15
+    ],
+    [
+     0.15,
+     1.0
+    ]
+   ],
+   "p": [
+    0.65,
+    0.35
+   ],
+   "kappa": 0.45
+  },
+  {
+   "id": "T2",
+   "family": "two_drug",
+   "rho": 0.15,
+   "C": [
+    [
+     1.0,
+     0.15
+    ],
+    [
+     0.15,
+     1.0
+    ]
+   ],
+   "p": [
+    0.75,
+    0.25
+   ],
+   "kappa": 0.45
+  },
+  {
+   "id": "T3",
+   "family": "two_drug",
+   "rho": 0.3,
+   "C": [
+    [
+     1.0,
+     0.3
+    ],
+    [
+     0.3,
+     1.0
+    ]
+   ],
+   "p": [
+    0.65,
+    0.35
+   ],
+   "kappa": 0.45
+  },
+  {
+   "id": "T4",
+   "family": "two_drug",
+   "rho": 0.3,
+   "C": [
+    [
+     1.0,
+     0.3
+    ],
+    [
+     0.3,
+     1.0
+    ]
+   ],
+   "p": [
+    0.75,
+    0.25
+   ],
+   "kappa": 0.45
+  },
+  {
+   "id": "T5",
+   "family": "two_drug",
+   "rho": 0.75,
+   "C": [
+    [
+     1.0,
+     0.75
+    ],
+    [
+     0.75,
+     1.0
+    ]
+   ],
+   "p": [
+    0.65,
+    0.35
+   ],
+   "kappa": 0.45
+  },
+  {
+   "id": "T6",
+   "family": "two_drug",
+   "rho": 0.75,
+   "C": [
+    [
+     1.0,
+     0.75
+    ],
+    [
+     0.75,
+     1.0
+    ]
+   ],
+   "p": [
+    0.75,
+    0.25
+   ],
+   "kappa": 0.45
+  },
+  {
+   "id": "B1",
+   "family": "broad_drug",
+   "b": 0.7,
+   "C": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ],
+    [
+     0.7,
+     0.7,
+     0.7
+    ]
+   ],
+   "p": [
+    0.2,
+    0.2,
+    0.2,
+    0.4
+   ],
+   "kappa": 0.45
+  }
+ ],
+ "delta_ladder": [
+  0.2,
+  0.3,
+  0.5
+ ],
+ "bisect_tolerance": 0.005,
+ "bisect_max_steps": 10
+}

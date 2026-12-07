@@ -1,0 +1,13 @@
+grid_0.8 theory: 280 lines; crossing inside 236, below 8, above 36
+grid_0.8 gain_x0.6: 280 lines; crossing inside 218, below 8, above 54
+grid_0.8 gain_x0.75: 280 lines; crossing inside 226, below 8, above 46
+grid_0.8 gain_x1.25: 280 lines; crossing inside 243, below 8, above 29
+grid_0.8 gain_x1.5: 280 lines; crossing inside 251, below 8, above 21
+grid_0.8 no_fold: 280 lines; crossing inside 271, below 8, above 1
+grid_1.6 theory: 280 lines; crossing inside 236, below 8, above 36
+grid_1.6 gain_x0.6: 280 lines; crossing inside 218, below 8, above 54
+grid_1.6 gain_x0.75: 280 lines; crossing inside 226, below 8, above 46
+grid_1.6 gain_x1.25: 280 lines; crossing inside 243, below 8, above 29
+grid_1.6 gain_x1.5: 280 lines; crossing inside 251, below 8, above 21
+grid_1.6 no_fold: 280 lines; crossing inside 272, below 8, above 0
+wrote predictions/claim-a-acc-2026-12-07: table of 300 lines and 2 x 6 predictions files

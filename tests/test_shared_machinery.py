@@ -200,3 +200,117 @@ def test_the_state_entropy_reward_is_built_only_when_asked_for_and_changes_train
     assert parameter_sha256(default.agent) != parameter_sha256(state.agent)
     with pytest.raises(ValueError):
         occupancy_feature_index(10, 2, 4)
+
+
+# --- tree-backup correction --------------------------------------------------------------------------------------------------------
+
+
+def _tb_batch(seed=3):
+    gen = torch.Generator().manual_seed(seed)
+    included = torch.tensor([[1, 1, 1], [1, 1, 0], [1, 0, 0], [1, 1, 1]], dtype=torch.float32)
+    return {"seq_included": included, "seq_reward": -torch.rand(4, 3, generator=gen), "seq_obs": torch.rand(4, 2, 9, generator=gen),
+            "seq_base": torch.zeros(4, 2, 4), "seq_action": torch.randint(0, 4, (4, 2), generator=gen),
+            "last_next_obs": torch.rand(4, 9, generator=gen), "last_next_base": torch.zeros(4, 4), "last_done": torch.tensor([0.0, 1.0, 0.0, 0.0])}  # fmt: skip
+
+
+def _one_hot_policy(agent, pick):
+    """Replace the agent's policy by a point mass chosen per observation, so the recorded drug's probability is 0 or 1."""
+    agent.policy = lambda obs: torch.nn.functional.one_hot(pick(obs), 4).to(obs.dtype)
+
+
+def test_tree_backup_is_the_uncorrected_target_when_the_policy_takes_the_recorded_drugs():
+    from ocmdp.agents.oc_sac import _tree_backup_target
+
+    agent = _agent(n_step=3, n_step_correction="tree_backup")
+    batch = _tb_batch()
+    recorded = {tuple(batch["seq_obs"][b, k].tolist()): int(batch["seq_action"][b, k]) for b in range(4) for k in range(2)}
+    _one_hot_policy(agent, lambda obs: torch.tensor([recorded.get(tuple(o.tolist()), 0) for o in obs]))
+    with torch.no_grad():
+        torch.testing.assert_close(_tree_backup_target(agent, batch, torch.tensor(0.1)), _n_step_target(agent, batch, torch.tensor(0.1)))
+
+
+def test_tree_backup_is_the_one_step_target_at_the_next_state_when_the_policy_never_takes_the_recorded_drugs():
+    from ocmdp.agents.oc_sac import _tree_backup_target
+
+    agent = _agent(n_step=3, n_step_correction="tree_backup")
+    batch = _tb_batch()
+    batch["seq_action"] = torch.full((4, 2), 3)
+    _one_hot_policy(agent, lambda obs: torch.zeros(len(obs), dtype=torch.long))  # always drug 0, never the recorded drug 3
+    with torch.no_grad():
+        got = _tree_backup_target(agent, batch, torch.tensor(0.1))
+        for b in range(4):
+            if batch["seq_included"][b, 1] > 0:  # one step, then the expected value at s_1 under the policy
+                s1 = batch["seq_obs"][b, 0][None]
+                expected = batch["seq_reward"][b, 0] + agent.cfg.gamma * agent.q(s1, target=True)[0, 0]
+            else:
+                last = batch["last_next_obs"][b][None]
+                expected = batch["seq_reward"][b, 0] + agent.cfg.gamma * (1 - batch["last_done"][b]) * agent.q(last, target=True)[0, 0]
+            assert got[b].item() == pytest.approx(expected.item(), rel=1e-5, abs=1e-6)
+
+
+def test_tree_backup_training_runs_and_is_checked():
+    with pytest.raises(ValueError):
+        SACConfig(**{**TINY, "n_step_correction": "retrace"})
+    default, corrected = train(tiny_env(), SACConfig(**TINY, n_step=3), 0), train(tiny_env(), SACConfig(**TINY, n_step=3, n_step_correction="tree_backup"), 0)
+    assert default.parameter_sha256["initial"] == corrected.parameter_sha256["initial"]
+    assert parameter_sha256(default.agent) != parameter_sha256(corrected.agent)
+
+
+def test_on_equal_classes_without_the_critic_entropy_the_two_updates_agree_to_rounding():
+    """The ZB0 premise: with critic_entropy 0 and equal classes the critic step is bitwise the same for both agents and the
+    actor's gradients agree to rounding. (Adam's first step is about lr times the gradient's sign, so rounding in tiny
+    gradient entries can still move the parameters apart; the runs agree in distribution, not seed by seed.)"""
+    from ocmdp.agents.lagrangian import DualVariable
+    from ocmdp.agents.losses import actor_loss
+    from ocmdp.agents.oc_sac import _update
+
+    equal = torch.tensor([[1.0, 0.0], [1.0, 0.0], [0.0, 1.0], [0.0, 1.0]])  # two classes of two drugs
+    agents = {}
+    for space in ("pushforward", "action"):
+        torch.manual_seed(7)
+        agents[space] = Agent(9, equal, equal / equal.sum(1, keepdim=True), 2, SACConfig(**{**TINY, "alpha": 0.3, "critic_entropy": 0.0, "entropy": space}), 0.8)
+    gen = torch.Generator().manual_seed(8)
+    batch = {"obs": torch.rand(32, 9, generator=gen), "next_obs": torch.rand(32, 9, generator=gen), "base": torch.zeros(32, 4),
+             "next_base": torch.zeros(32, 4), "action": torch.randint(0, 4, (32,), generator=gen), "reward": -torch.rand(32, generator=gen),
+             "cost": torch.zeros(32), "done": torch.zeros(32)}  # fmt: skip
+    grads = {}
+    for space, agent in agents.items():
+        probs = agent.policy(batch["obs"])
+        with torch.no_grad():
+            q, reserve = agent.q(batch["obs"]), agent.reserve(batch["obs"], agent.embeddings)
+        agent.actor.zero_grad()
+        actor_loss(probs, q, reserve, torch.full((32,), 0.3), 0.0, agent.entropy(probs)).backward()
+        grads[space] = {n: p.grad.clone() for n, p in agent.actor.named_parameters()}
+        critic_opt = torch.optim.Adam([*agent.q1.parameters(), *agent.q2.parameters(), *agent.reserve.parameters()], lr=1e-3)
+        _update(agent, torch.optim.Adam(agent.actor.parameters(), lr=3e-4), critic_opt, None, DualVariable(0.05, 0.5, update_every=40), batch)
+    for name in grads["pushforward"]:
+        torch.testing.assert_close(grads["pushforward"][name], grads["action"][name], rtol=0, atol=1e-6, msg=name)
+    for critic in ("q1", "q2", "reserve"):
+        for a, b in zip(getattr(agents["pushforward"], critic).parameters(), getattr(agents["action"], critic).parameters()):
+            torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+# --- hard class map for measured instances -------------------------------------------------------------------------------------------
+
+
+def test_the_hard_class_map_removes_the_broad_spectrum_credit_and_is_checked():
+    from ocmdp.agents.oc_sac import hard_class_map
+    from ocmdp.objectives.pushforward_entropy import pushforward_entropy
+
+    row_normalised = torch.tensor([[1.0, 0.0], [0.5, 0.5], [0.0, 1.0]])  # the middle drug's row spreads over both mechanisms
+    hard = torch.tensor(hard_class_map("2,1", 3), dtype=torch.float32)
+    point = torch.tensor([[0.0, 1.0, 0.0]])
+    assert pushforward_entropy(point, row_normalised).item() > 0.69  # log 2 for one drug: the defect
+    assert pushforward_entropy(point, hard).item() == 0.0  # one drug is one class
+    np.testing.assert_array_equal(hard_class_map("1,3,1", 5), np.repeat(np.eye(3), [1, 3, 1], axis=0))
+    with pytest.raises(ValueError):
+        hard_class_map("2,2", 5)
+    with pytest.raises(ValueError):
+        SACConfig(**{**TINY, "class_map": "2,x"})
+
+
+def test_training_with_a_hard_class_map_uses_it_and_round_trips():
+    result = train(tiny_env(), SACConfig(**TINY, class_map="3,1"), 0)  # the tiny env's two classes of two, relabelled 3 + 1
+    np.testing.assert_array_equal(result.agent.assignment.numpy(), np.repeat(np.eye(2), [3, 1], axis=0))
+    loaded, _ = load_checkpoint(checkpoint_bytes(result.agent, 240))
+    assert loaded.cfg.class_map == "3,1" and parameter_sha256(loaded) == parameter_sha256(result.agent)

@@ -83,3 +83,47 @@ def test_the_table_pairs_state_sac_with_sac_and_keeps_a_row_whose_runs_all_diver
     assert result["rows"]["double-dqn"] == {"runs": 6, "diverged": 6, "runs_learned": 0, "minus_oc_sac": None}
     assert result["mech_sac_equivalence"] is None
     assert "every run diverged" in "\n".join(s.lines_for("table", result, []))
+
+
+def test_stage1_reads_the_critic_greedy_gap_with_the_crossed_interval():
+    import numpy as np
+
+    rng = np.random.default_rng(0)
+    runs, dqn_runs = [], []
+    for seed in range(8):
+        noise = rng.normal(0, 0.001, size=5)
+        sampled = list(0.09 + noise)
+        runs.append({"report": "z10", "variant": "oc-sac", "sigma": 0.2, "seed": seed, "recomputation_ok": True, "sampled": sampled,
+                     "argmax": sampled, "critic-greedy": list(0.078 + noise + rng.normal(0, 0.0005, size=5))})  # fmt: skip
+        dqn_runs.append({"variant": "double-dqn", "sigma": 0.2, "seed": seed, "expected_failure_rate": list(0.077 + noise)})
+    result = s.stage1({"runs": runs}, {"runs": dqn_runs})
+    (row,) = result.values()
+    assert row["reading"] == "actor-limited" and row["critic_greedy_minus_sampled"]["ci95"][1] < 0
+    flat = [dict(r, **{"critic-greedy": r["sampled"]}) for r in runs]  # the critic's choice is the actor's: no spread, critic-limited
+    assert next(iter(s.stage1({"runs": flat}, {"runs": dqn_runs}).values()))["reading"] == "critic-limited"
+    with pytest.raises(ValueError):
+        s.stage1({"runs": [dict(runs[0], recomputation_ok=False)]}, {"runs": dqn_runs})
+
+
+def test_stage2_adopts_a_switch_only_if_half_the_gap_is_closed_with_its_interval_and_noise_0_is_non_inferior():
+    import numpy as np
+
+    rng = np.random.default_rng(1)
+
+    def run2(variant, seed, sigma, level):
+        # a run-level effect larger than the episode noise, independent between runs, keeps the crossed interval's degrees
+        # of freedom near seeds - 1, as in the reports, where a paired difference's seed component dominates
+        spread = 0.001 if sigma == 0.2 else 0.0003  # noise 0's runs vary far less, as in the reports
+        rates = list(level + rng.normal(0, spread) + rng.normal(0, 0.0003, size=4))
+        return {"variant": variant, "seed": seed, "sigma": sigma, "expected_failure_rate": rates, "argmax": {"expected_failure_rate": rates}}
+
+    def rep(noisy, clean, variants=("oc-sac", "sac")):
+        return {"platform_fingerprint": "f", "runs": [run2(v, k, sg, noisy if sg == 0.2 else clean) for v in variants for k in range(10) for sg in (0.2, 0.0)]}
+
+    off, dqn = rep(0.093, 0.130), rep(0.077, 0.130, ("double-dqn",))
+    result = s.stage2(off, rep(0.080, 0.130), dqn, "critic_loss=huber")  # closes 13 of the gap's 16 thousandths
+    assert result["agents"]["oc-sac | noise 0.2"]["reading"] == "closes the gap" and result["adopt"] and result["seed_block"] == list(range(10))
+    assert not s.stage2(off, rep(0.080, 0.135), dqn, "critic_loss=huber")["adopt"]  # worse without noise
+    assert s.stage2(off, rep(0.080, 0.135), dqn, "critic_loss=huber")["agents"]["sac | noise 0.0"]["reading"] == "not shown non-inferior"
+    partial = s.stage2(off, rep(0.089, 0.130), dqn, "actor_updates=2")  # 4 of 16: helps, but half the gap is not closed
+    assert partial["agents"]["oc-sac | noise 0.2"]["reading"] == "helps, half not shown" and not partial["adopt"]

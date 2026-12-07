@@ -1,0 +1,160 @@
+# DRAFT, not frozen, not freezable as it stands. Claim B under resistance noise: OC-SAC against drug-entropy SAC, each
+# tuned at parity, on (8, 5, 4, 2, 1) at noise 0.2, with the equal-class control (4, 4, 4, 4, 4) at matched temperatures.
+#
+# Written 2026-12-07 by the dedicated OC-SAC session on the session's request (decisions/2026-12-06-oc-sac-improvement.md).
+# BLOCKED by the noise-gap diagnosis in that file: under noise 0.2 both SAC agents fail clearly more than untuned
+# Double-DQN, Munchausen-DQN and the myopic greedy heuristic (runs/oc_sac_improvement/noise_gap_stage0_20261207_010633.txt),
+# and the deficit grows with training length while the agents still improve at noise 0. A claim between two agents that
+# both under-perform the regime's simple baselines is not worth preregistering until that is explained or fixed; if a
+# stage-2 switch is adopted, both SAC agents carry it here, and this draft is revised as a new dated file before freezing.
+# Every number below is read from the file named beside it.
+
+slug: 2026-12-07-claim-b-noise-regime (draft)
+claim: B (OC-SAC against SAC; CLAUDE.md lines 3-5)
+written: 2026-12-07
+git_commit_at_writing: ee8dae0, with this file and the OC-SAC session's later working-tree changes uncommitted
+status: OPEN items listed at the end; the owner freezes, approves and seeds
+
+hypothesis: |
+  On class sizes (8, 5, 4, 2, 1) under resistance noise 0.2 at L* = 48 000 decisions, OC-SAC tuned at parity fails less
+  than drug-entropy SAC tuned at parity (the paired difference's 95% crossed seeds-and-episodes interval lies below 0),
+  and on equal classes (4, 4, 4, 4, 4) at the same temperatures the two are equivalent within m.
+
+prediction_written_before_any_test_seed: |
+  Not a win. On the val printout (runs/val_selection/selection_48000.txt, val seeds 100-109, seen; the coupled
+  nine-candidate set) the best noise-0.2 candidate is fixed 0.1 for both agents (OC-SAC 0.0956, SAC 0.0967), where the
+  40-seed dev difference at 48k is -0.00159 with paired SD 0.00562 (runs/oc_sac_improvement/power_claim_b_noise_20261207_010346.txt).
+  At 40 test seeds and 40 episodes that difference is below what the design resolves (m/4 = 0.0025 needs 15 seeds at
+  fixed 0.1 on the crossed sizing), so the predicted verdict is "equivalent within m", or "inconclusive". OC-SAC fails clearly less than SAC only at temperatures above both agents'
+  tuned optimum (fixed 0.3: -0.00345; fixed 1: -0.01115; same file), which a parity-tuned comparison does not select.
+  Nothing in any file predicts a practically meaningful (|d| >= m) advantage at the tuned optimum.
+
+primary_metric: >
+  The stochastic policy's expected failure rate on the test tier's evaluation episodes at noise 0.2 (line B's metric);
+  the most probable drug's rate secondary. Lower is better.
+
+primary_decision_rule: |
+  One quantity: mean d over the test seeds, d = OC-SAC minus SAC per seed and evaluation episode, paired, primary arm,
+  noise 0.2, each agent at its own val selection. A diverged run takes the pooled worst over both agents (line B's
+  imputation). On the 95% crossed seeds-and-episodes interval of mean d: "lower" if its upper end is below 0, "higher" if its lower end is
+  above 0; otherwise "equivalent" if the 90% crossed interval lies inside (-m, m); otherwise "inconclusive". The
+  crossed interval is the method-of-moments one with Satterthwaite df (experiments/crossed_design.py components), not
+  the two-level bootstrap, after the analyst's coverage check (runs/results_critique/coverage_20261207_012219.txt). "Lower" or
+  "higher" with the 90% interval inside the margin reads "by less than m". "Lower" or "higher" also needs the two-sided
+  paired sign-flip test of the per-seed d to reject at 0.05 (line B's rule); otherwise "inconclusive".
+
+margin: >
+  m = 0.01 in expected failure rate, line B's margin, fixed before any outcome of this design. On the Z10 baselines at
+  noise 0.2 (runs/train/train_20261206_152843_3251627.json) uniform fails 0.2623 and the every-quarter replanner 0.0889;
+  the scorer prints m as a share of U - R on the test baselines.
+
+seeds_and_power: |
+  40 test seeds per arm and 40 evaluation episodes per policy, the same seeds and episodes for both arms so the control is
+  paired with the primary by seed and episode. Sized on the crossed seeds-and-episodes design, since at noise 0.2 the
+  residual and, at large alpha, the episode term dominate the paired variance (runs/oc_sac_improvement/power_claim_b_noise_20261207_012553.txt,
+  experiments/crossed_design.py method-of-moments components with Satterthwaite df; the session's sizing file
+  runs/dev_protocol/sizing_20261207_011629.txt gives the same counts at 10 episodes). Seeds for 80% power on the four
+  noise-0.2 dev rows at 48k (dev seeds 0-39, 10 dev episodes):
+    fixed 0.1:            at m: 7 (10 episodes), 4 (40);  at m/2: 18, 6;   at m/4: 61, 15
+    fixed 0.3:            at m: 7, 5;                     at m/2: 25, 10;  at m/4: 445, 36
+    fixed 1:              at m: 30, 5;                    at m/2: none at 10 or 20 episodes, 27 at 40;  at m/4: none
+    noise-0 selections:   at m: 7, 4;                     at m/2: 20, 6;   at m/4: 69, 16
+  So 40 seeds x 40 episodes resolves m/2 on every row and m/4 on the rows near the tuned optimum; at 10 episodes the
+  episode term would leave m/2 unreachable at large alpha. The seed-only t-test figures (same power file) are kept for
+  scale only: at 40 seeds and 10 episodes the smallest detectable |d| is 0.0038 at 80% power. Detecting the dev
+  difference at fixed 0.1 (0.00159) is not a target of this design.
+  Block: OPEN, the owner's (seeds.yaml is an owner path). Test seeds 1000-1029 carry line B's launches; 1040-1299 have no
+  test training launch record (every report under runs/ searched, 2026-12-07). The test tier's evaluation episodes are
+  eval_seed(1000 + e); 40 of them include line B's first ten (open item 2).
+
+instances: |
+  K = 20 drugs, M = 5 mechanisms, one mechanism per class (experiments/train_agent.py cross_resistance), every other
+  parameter line B's (kappa 0.1, delta 0.05, lam 0.8, delay 1, horizon 40, 25 decisions a quarter, r0 0.05, r0_spread
+  0.04, mu0_spread 0.5), resistance noise 0.2:
+    primary  (8, 5, 4, 2, 1)  imbalance KL 0.1944 nats
+    control  (4, 4, 4, 4, 4)  imbalance KL 0.0000 nats
+  (KL values from the power file.)
+
+tuning_at_parity: |
+  CLAUDE.md's candidate set for each agent, coupled critic: fixed temperatures {0, 0.01, 0.03, 0.1, 0.3, 1, 3} in scaled
+  reward per nat, and learned scalar temperatures with target H_floor + c (H_max - H_floor), c in {0.77, 0.89}, H_floor
+  and H_max in each agent's own entropy space and policy class (ocmdp.agents.entropy_range). Selection on val seeds
+  110-119, never used by any launch (searched 2026-12-07), at (8, 5, 4, 2, 1), noise 0.2, 48 000 decisions, 40
+  evaluation episodes (as at test), both agents at each candidate in one launch (nine launches, which also give the matched-
+  temperature curve on fresh val seeds); each agent takes the candidate with the lowest mean primary metric, every run
+  counted, IQM and runs learned beside it; the full table and both choices go into the frozen file before any test run.
+  A learned temperature whose target leaves (H_floor, H_max) or whose gradient stops at a clamp is a bug. The val seeds
+  100-109's noise-0.2 rows were seen before this draft and are not used for the selection.
+
+control_equal_classes: |
+  Both agents at each selected temperature on (4, 4, 4, 4, 4), noise 0.2, the same 40 test seeds (one launch if the two
+  selections coincide, two if they differ). Why it is the control: with exactly interchangeable drugs and tied
+  embeddings the drug entropy is the class entropy plus sum_c q_c log n_c (decisions/2026-11-23.md); on equal classes
+  that term is the constant log 4, which shifts every soft value by a state-dependent amount the same for every drug,
+  so the two agents' actor gradients and, at a learned temperature, their targets coincide: a tie is predicted.
+  Reading: d_ctrl on the control as the primary rule computes it; "tie as predicted" if its 90% crossed interval lies
+  inside (-m, m) and its 95% interval contains 0. The class-size explanation of any primary "lower" is falsified if
+  d_ctrl's 95% interval lies below 0 (OC-SAC lower even where the class-size term is constant), or if the paired
+  contrast d_primary - d_ctrl, by seed and episode, has a 95% interval containing 0 while the primary reads "lower".
+
+comparators_beside: |
+  Run on the same test seeds, instance, noise and evaluation episodes, reported with intervals, never in the primary
+  rule: Double-DQN and Munchausen-DQN (ocmdp/agents/dqn.py, each tuned at parity over a nine-value grid of its own
+  temperature-like hyperparameter fixed in the frozen file, on the same val seeds and cells), the myopic greedy heuristic
+  and the every-quarter replanner (no tuning). Licensing rule: if any of them fails less than both SAC agents by more
+  than m, every OC-SAC sentence says "in a regime where both entropy-regularised SAC agents under-perform <name>".
+
+floor_ceiling_exclusions: |
+  Floor: U - R at noise 0.2 on the test baselines at least 2m, or the claim is "not tested". No ceiling: under noise the
+  planner is not a bound (CLAUDE.md); it is the replanning reference, and the noise-free planner is named as such. No
+  seed or run is excluded; diverged runs take the pooled worst and are counted.
+
+secondary_metrics: |
+  The most probable drug's failure rate; d at noise 0 from the same launches (line B's regime, descriptive); runs learned
+  per agent (Clopper-Pearson); each agent's evaluation class entropy; IQM of d and the probability of improvement.
+
+closest_prior_work_and_what_this_adds: |
+  Every source below is gathered and unpromoted; none is cited in a draft until the owner promotes it. Named by title.
+  - "Equivalent Optima, Different Policies" (AI Engineering 2(2), 2026; eq. 22 and 28; inbox/2026-11-30-b1-preempts-recheck.md):
+    the one-shot identity that action entropy over tied actions equals class entropy plus a class-size bonus, and the
+    resulting pull toward large classes. It trains no agent and measures no task cost. A pass adds a measured task-level
+    consequence of that bonus in a sequential occupancy-coupled problem with trained agents tuned at parity, together
+    with the control where the identity predicts a tie; a fail establishes that at the tuned optimum the bonus has no
+    task-level consequence beyond m under noise.
+  - Action redundancy in RL (MinRed, UAI 2021): maximum action entropy is a poor proxy for state entropy when actions are
+    redundant; shown qualitatively for SAC with duplicated actions. A pass adds the size of the effect at parity on a
+    stewardship-shaped task, with a control that isolates the class-size term; a fail shows parity tuning absorbs it here.
+  - State entropy regularisation for robust RL (arXiv 2506.07085, NeurIPS 2025): structured (state) entropy helps under
+    structured kernel perturbations and no entropy regulariser solves kernel-robust RL exactly (its Theorem 4.1). Noise
+    0.2 here is stochastic dynamics in training and test alike, not misspecification, so a pass would not be a robustness
+    result; it adds entropy over an action abstraction under stochastic dynamics at parity; a fail says nothing against
+    that paper.
+  - Hybrid SAC (arXiv 1912.11077): the chain-rule split with separate temperatures, of which OC-SAC is the endpoint with
+    no within-class term. A pass shows the endpoint choice matters at the tuned optimum against the other endpoint; it does
+    not show OC-SAC beats Hybrid SAC tuned over its ratio, which this design does not run.
+  - abx_amr_simulator (arXiv 2603.11369; inbox/2026-12-05-abx-amr-simulator-recheck.md): a prescribing environment with
+    history-dependent resistance and a PPO agent, no entropy-space comparison. This design runs on the project's own toy,
+    not on that simulator; a pass adds the entropy-space comparison in an occupancy-coupled kernel with a delay and the
+    pending occupancy observed, not a claim about that environment.
+  What a pass would establish: on one self-built instance under noise, at the tuned optimum, mechanism entropy fails less
+  than drug entropy, and the equal-class control says whether the class-size term is why. What a fail ("equivalent" or
+  "inconclusive") establishes: line B's tie extends to noise 0.2 at the tuned optimum; any OC-SAC advantage under noise is
+  confined to temperatures above both agents' optimum (the matched curve, reported beside it).
+
+open_items: |
+  1. The noise-gap diagnosis (decisions/2026-12-06-oc-sac-improvement.md): stage 1 and, if it applies, stage 2; any
+     adopted switch enters both SAC agents' configuration here.
+  2. Test seed block and evaluation episodes (owner; seeds.yaml). The test tier evaluates on eval_seed(1000 + e), the
+     episodes line B already used.
+  3. A scorer under experiments/ implementing the primary rule, the control reading and the comparator rows, tested on
+     synthetic reports and pinned by SHA-256; none exists yet.
+  4. val_commit and platform_fingerprint: the val selection on seeds 110-119 must run from the committed code the test
+     will run, on hpc-a.
+  5. The DQN-family parity grids (their own hyperparameter, nine values each) and whether the comparators beside the
+     primary are run at all (scope: owner).
+  6. The DAC PRE-EMPTS ruling and the unread OpenReview item (decisions/2026-12-06.md) before any novelty sentence.
+
+compute: |
+  Val: nine launches x 2 agents x 10 seeds at 48 000 decisions (180 runs). Test: primary 2 x 40, control 2 x 40 (or 4 x 40
+  if the selections differ), comparators 2 x 40 plus their val grids. Line B's 48k arms took 3-4 h per node; the budget
+  is the owner's.

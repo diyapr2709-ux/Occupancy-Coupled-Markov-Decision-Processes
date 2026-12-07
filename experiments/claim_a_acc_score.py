@@ -50,11 +50,13 @@ UPPER = 100.0 * (1.0 - ALPHA)
 RESAMPLES = 10_000
 SEED = 0
 RULE = ("gain_x0.75", "gain_x1.25", "N1", "N2")
+RULE_WITH_N3 = (*RULE, "N3")  # the fitted kappa-aware null, in the rule only if the owner admits it
 FAILURE_MODES = {
     "gain_x0.75": "the closure's noise gain is not identified to within 25% at these settings",
     "gain_x1.25": "the closure's noise gain is not identified to within 25% at these settings",
     "N1": "the closure adds nothing over the noise-free gap and a generic noise law",
     "N2": "the closure adds nothing over the noise-free gap and a generic noise law",
+    "N3": "the closure adds nothing over a kappa-aware regression fitted on dev maps",
 }
 KEY = ("kappa", "delta", "horizon", "delay", "lam")
 
@@ -65,10 +67,23 @@ def interior(grid: np.ndarray, prediction: tuple[float | None, int], beyond: int
     return low < placed_prediction(grid, prediction, beyond) < high
 
 
-def population(grid: np.ndarray, predictors: dict[str, dict[tuple, tuple]], beyond: int) -> list[tuple]:
-    """The lines every predictor predicts and places strictly inside the grid, sorted by key."""
+POPULATIONS = ("all", "comparators")
+
+
+def population(grid: np.ndarray, predictors: dict[str, dict[tuple, tuple]], beyond: int, mode: str = "all") -> list[tuple]:
+    """The lines every predictor predicts, sorted by key, that are in the population.
+
+    mode "all": every predictor, the theory included, places the line strictly inside the grid. mode "comparators": at
+    least one predictor other than the theory does, so the theory's own placements neither add nor remove a line and
+    its censored placement is scored on every line a comparator places inside.
+    """
+    if mode not in POPULATIONS:
+        raise ValueError(f"unknown population mode {mode!r}")
     common = set.intersection(*(set(p) for p in predictors.values()))
-    return sorted(k for k in common if all(interior(grid, p[k], beyond) for p in predictors.values()))
+    if mode == "all":
+        return sorted(k for k in common if all(interior(grid, p[k], beyond) for p in predictors.values()))
+    others = [p for name, p in predictors.items() if name != "theory"]
+    return sorted(k for k in common if any(interior(grid, p[k], beyond) for p in others))
 
 
 def paired_d(e_theory: np.ndarray, e_other: np.ndarray, mask: np.ndarray) -> np.ndarray:
@@ -81,18 +96,19 @@ def errors(placed_measured: np.ndarray, placed_predicted: np.ndarray) -> np.ndar
     return np.abs(np.log(placed_measured / placed_predicted.reshape(-1, *([1] * (placed_measured.ndim - 1)))))
 
 
-def comparison(d_point: float, d_boot: np.ndarray) -> dict:
-    """One comparator's fields: the point D, its 95% interval, the one-sided bound and whether it is beaten."""
+def comparison(d_point: float, d_boot: np.ndarray, alpha: float = ALPHA) -> dict:
+    """One comparator's fields: the point D, its 95% interval, the one-sided bound at alpha and whether it is beaten;
+    status "lost" when the alpha-percentile is at or above 0, so the comparator was shown closer."""
     lo, hi = _percentiles(d_boot, [2.5, 97.5])
-    upper = _percentiles(d_boot, [UPPER])[0]
+    upper = _percentiles(d_boot, [100.0 * (1.0 - alpha)])[0]
     beaten = upper < 0
-    return {"D": d_point, "D_ci95": [lo, hi], "D_upper_one_sided": upper, "beaten": beaten,
-            "status": "beaten" if beaten else "lost" if _percentiles(d_boot, [100.0 * ALPHA])[0] >= 0 else "inconclusive"}  # fmt: skip
+    return {"D": d_point, "D_ci95": [lo, hi], "D_upper_one_sided": upper, "beaten": beaten, "alpha_one_sided": alpha,
+            "status": "beaten" if beaten else "lost" if _percentiles(d_boot, [100.0 * alpha])[0] >= 0 else "inconclusive"}  # fmt: skip
 
 
-def verdict(comparisons: dict[str, dict]) -> tuple[str, list[str]]:
-    """pass if every rule comparator is beaten; otherwise fail with the failure modes of those not beaten, deduplicated in RULE order."""
-    not_beaten = [name for name in RULE if not comparisons[name]["beaten"]]
+def verdict(comparisons: dict[str, dict], rule: tuple[str, ...] = RULE) -> tuple[str, list[str]]:
+    """pass if every rule comparator is beaten; otherwise fail with the failure modes of those not beaten, deduplicated in rule order."""
+    not_beaten = [name for name in rule if not comparisons[name]["beaten"]]
     modes = []
     for name in not_beaten:
         if FAILURE_MODES[name] not in modes:
@@ -101,11 +117,11 @@ def verdict(comparisons: dict[str, dict]) -> tuple[str, list[str]]:
 
 
 def score(lines: dict, episodes: int, grid: np.ndarray, theory: dict, comparators: dict[str, dict], reported: dict[str, dict],
-          beyond: int, resamples: int = RESAMPLES, seed: int = SEED) -> dict:  # fmt: skip
+          beyond: int, resamples: int = RESAMPLES, seed: int = SEED, mode: str = "all", alpha: float = ALPHA) -> dict:  # fmt: skip
     """The full A-acc scoring of measured lines against the theory, the rule comparators and the reported predictors."""
-    pop = population(grid, {"theory": theory, **comparators}, beyond)
+    pop = population(grid, {"theory": theory, **comparators}, beyond, mode)
     if not pop:
-        raise ValueError("the population is empty: no line is placed inside the grid by the theory and every comparator")
+        raise ValueError(f"the population is empty (mode {mode})")
     keys = sorted(lines)
     mask = np.array([k in set(pop) for k in keys])
     for key in keys:
@@ -120,10 +136,14 @@ def score(lines: dict, episodes: int, grid: np.ndarray, theory: dict, comparator
                  for name, p in {"theory": theory, **comparators, **reported}.items()}  # fmt: skip
     e_boot = {name: errors(placed_boot, pred) for name, pred in predicted.items()}
     e_point = {name: errors(placed_point, pred) for name, pred in predicted.items()}
-    comparisons = {name: comparison(float(paired_d(e_point["theory"], e_point[name], mask)), paired_d(e_boot["theory"], e_boot[name], mask))
+    comparisons = {name: comparison(float(paired_d(e_point["theory"], e_point[name], mask)), paired_d(e_boot["theory"], e_boot[name], mask), alpha)
                    for name in list(comparators) + list(reported)}  # fmt: skip
-    outcome, modes = verdict(comparisons)
+    outcome, modes = verdict(comparisons, tuple(comparators))
     low, high = float(grid[grid > 0].min()), float(grid.max())
+    shared = mask & (((placed_point <= low) & (predicted["theory"] <= low)) | ((placed_point >= high) & (predicted["theory"] >= high)))
+    rest = mask & ~shared  # descriptive: the comparisons without the lines where the measurement and the theory share a bound
+    without_shared = {name: comparison(float(paired_d(e_point["theory"], e_point[name], rest)), paired_d(e_boot["theory"], e_boot[name], rest), alpha)
+                      for name in comparators} if rest.any() else None  # fmt: skip
     e_theory_point = float(np.median(e_point["theory"][mask]))
     return {
         "population": [dict(zip(KEY, k)) for k in pop],
@@ -138,9 +158,12 @@ def score(lines: dict, episodes: int, grid: np.ndarray, theory: dict, comparator
         "E_theory_ci95": _percentiles(np.median(e_boot["theory"][mask], axis=0), [2.5, 97.5]),
         "secondary_margin": SECONDARY_MARGIN,
         "E_theory_within_margin": e_theory_point < SECONDARY_MARGIN,
+        "shared_bound_lines": int(shared.sum()),
+        "comparators_without_shared_bound": without_shared,
         "censoring_measured_on_population": {"below": int((placed_point[mask] <= low).sum()), "inside": int(((placed_point[mask] > low) & (placed_point[mask] < high)).sum()),
                                              "above": int((placed_point[mask] >= high).sum())},  # fmt: skip
-        "alpha_one_sided": ALPHA,
+        "alpha_one_sided": alpha,
+        "population_mode": mode,
         "resamples": resamples,
         "seed": seed,
         "rule": "pass only if the one-sided upper bound of D_c is below 0 for every rule comparator; a tie fails",
@@ -188,10 +211,13 @@ def main() -> int:
     parser.add_argument("--reported", action="append", default=[], help="name=path for predictors reported beside the rule, such as N0")
     parser.add_argument("--resamples", type=int, default=RESAMPLES)
     parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--population", choices=POPULATIONS, default="all", help="all: every predictor inside; comparators: any rule comparator inside")
+    parser.add_argument("--alpha", type=float, choices=(0.025, 0.0125), default=ALPHA, help="one-sided level of each comparison (the calibration rule's choice)")
+    parser.add_argument("--with-n3", action="store_true", help="the rule comparators include N3")
     args = parser.parse_args()
     try:
         grid = _grid(args.settings)
-        comparator_paths = _parse_predictors(args.comparator, RULE)
+        comparator_paths = _parse_predictors(args.comparator, RULE_WITH_N3 if args.with_n3 else RULE)
         reported_paths = _parse_predictors(args.reported, None)
         if args.command == "population":
             if args.reports:
@@ -202,8 +228,8 @@ def main() -> int:
                 other_contrast, other_beyond, comparators[name] = _predictions_only(path)
                 if (other_contrast, other_beyond) != (contrast, beyond):
                     raise ValueError(f"{name} predicts {other_contrast!r} with sign {other_beyond}, not {contrast!r} with sign {beyond}")
-            pop = population(grid, {"theory": theory, **comparators}, beyond)
-            out = {"population": [dict(zip(KEY, k)) for k in pop], "population_sha256": content_hash([list(k) for k in pop]),
+            pop = population(grid, {"theory": theory, **comparators}, beyond, args.population)
+            out = {"population_mode": args.population, "population": [dict(zip(KEY, k)) for k in pop], "population_sha256": content_hash([list(k) for k in pop]),
                    "population_size": len(pop), "lines_predicted_by_theory": len(theory), "grid": grid.tolist(),
                    "interior_by_predictor": {name: sum(interior(grid, v, beyond) for v in p.values()) for name, p in {"theory": theory, **comparators}.items()}}  # fmt: skip
             print(json.dumps(out, indent=2))
@@ -220,7 +246,7 @@ def main() -> int:
             if (other_contrast, other_beyond) != (contrast, beyond):
                 raise ValueError(f"{name} predicts {other_contrast!r} with sign {other_beyond}, not {contrast!r} with sign {beyond}")
         result = score(lines, episodes, grid, theory, {n: loaded[n] for n in comparator_paths}, {n: loaded[n] for n in reported_paths},
-                       beyond, args.resamples, args.seed)  # fmt: skip
+                       beyond, args.resamples, args.seed, args.population, args.alpha)  # fmt: skip
     except (KeyError, ValueError) as exc:
         parser.error(str(exc))
     result.update(contrast=contrast, reports=[str(p) for p in args.reports], theory=str(args.theory),

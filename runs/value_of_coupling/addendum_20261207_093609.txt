@@ -1,0 +1,166 @@
+Addendum reading (decisions/2026-12-07-value-of-coupling.md, addenda 1-3); dev diagnostics, never a result.
+Reports read: runs/value_of_coupling/planner_20261207_011747_38658.json sha256 6b29b96620f8
+
+Arm 1: the cost of planning on a memoryless model (calibrated: primary; uncalibrated: beside), against the aware replanner
+  calibration check C4' at the noise-free control: {'cells': 0, 'max_abs_error': None, 'passed': None}
+  merge problems: none
+
+class sizes [2, 2], noise 0.0
+  lam|delay 0.0|0   aware gain 0.0096 m 0.0005  EXCLUDED (below floor)
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0000 [+0.0000, +0.0000] no evidence                  aware less 0/20 tied 20  IQM +0.0000  share of aware gain 1.000 [+1.0000, +1.0000]
+  lam|delay 0.0|1   aware gain 0.0268 m 0.0013
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0068 [+0.0057, +0.0079] larger, material             aware less 20/20 tied 0  IQM +0.0062  share of aware gain 0.747 [+0.7064, +0.7700]
+  lam|delay 0.0|3   aware gain 0.0564 m 0.0028
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0147 [+0.0140, +0.0155] larger, material             aware less 20/20 tied 0  IQM +0.0147  share of aware gain 0.738 [+0.7266, +0.7507]
+  lam|delay 0.5|0   aware gain 0.0190 m 0.0010
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0116 [+0.0110, +0.0122] larger, material             aware less 20/20 tied 0  IQM +0.0111  share of aware gain 0.389 [+0.3574, +0.4159]
+  lam|delay 0.5|1   aware gain 0.0363 m 0.0018
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0160 [+0.0156, +0.0163] larger, material             aware less 20/20 tied 0  IQM +0.0158  share of aware gain 0.561 [+0.5535, +0.5673]
+  lam|delay 0.5|3   aware gain 0.0634 m 0.0032
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0188 [+0.0172, +0.0204] larger, material             aware less 20/20 tied 0  IQM +0.0185  share of aware gain 0.704 [+0.6803, +0.7259]
+  lam|delay 0.8|0   aware gain 0.0322 m 0.0016
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0277 [+0.0270, +0.0284] larger, material             aware less 20/20 tied 0  IQM +0.0277  share of aware gain 0.140 [+0.1256, +0.1540]
+  lam|delay 0.8|1   aware gain 0.0443 m 0.0022
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0273 [+0.0262, +0.0283] larger, material             aware less 20/20 tied 0  IQM +0.0271  share of aware gain 0.385 [+0.3631, +0.4065]
+  lam|delay 0.8|3   aware gain 0.0646 m 0.0032
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0264 [+0.0256, +0.0273] larger, material             aware less 20/20 tied 0  IQM +0.0262  share of aware gain 0.591 [+0.5790, +0.6029]
+  lam|delay 0.9|0   aware gain 0.0348 m 0.0017
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0310 [+0.0297, +0.0323] larger, material             aware less 20/20 tied 0  IQM +0.0304  share of aware gain 0.108 [+0.0930, +0.1235]
+  lam|delay 0.9|1   aware gain 0.0433 m 0.0022
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0297 [+0.0285, +0.0310] larger, material             aware less 20/20 tied 0  IQM +0.0299  share of aware gain 0.313 [+0.2954, +0.3311]
+  lam|delay 0.9|3   aware gain 0.0553 m 0.0028
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0256 [+0.0241, +0.0272] larger, material             aware less 20/20 tied 0  IQM +0.0257  share of aware gain 0.536 [+0.5190, +0.5543]
+  growth of memoryless replanner along lam by delay: {'0': 'incomplete', '1': 'grows', '3': 'grows'}; all grow: False
+  growth of memoryless replanner along delay by lam: {'0.0': 'incomplete', '0.5': 'grows', '0.8': 'shrinks', '0.9': 'shrinks'}; all grow: False
+
+class sizes [2, 2], noise 0.2
+  lam|delay 0.0|0   aware gain 0.0467 m 0.0023
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0000 [+0.0000, +0.0000] no evidence                  aware less 0/20 tied 20  IQM +0.0000  share of aware gain 1.000 [+1.0000, +1.0000]
+  lam|delay 0.0|1   aware gain 0.0623 m 0.0031
+    calibrated memoryless replanner  not available
+    memoryless replanner             d -0.0008 [-0.0047, +0.0031] no evidence                  aware less 10/20 tied 0  IQM -0.0009  share of aware gain 1.013 [+0.9575, +1.0710]
+  lam|delay 0.0|3   aware gain 0.0900 m 0.0045
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0096 [-0.0016, +0.0208] no evidence                  aware less 12/20 tied 0  IQM +0.0071  share of aware gain 0.893 [+0.7897, +1.0005]
+  lam|delay 0.5|0   aware gain 0.0570 m 0.0028
+    calibrated memoryless replanner  not available
+    memoryless replanner             d -0.0010 [-0.0058, +0.0038] no evidence                  aware less 10/20 tied 0  IQM -0.0004  share of aware gain 1.018 [+0.9480, +1.1090]
+  lam|delay 0.5|1   aware gain 0.0716 m 0.0036
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0018 [-0.0042, +0.0078] no evidence                  aware less 10/20 tied 0  IQM +0.0009  share of aware gain 0.975 [+0.9005, +1.0520]
+  lam|delay 0.5|3   aware gain 0.0962 m 0.0048
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0071 [-0.0021, +0.0162] no evidence                  aware less 12/20 tied 0  IQM +0.0063  share of aware gain 0.927 [+0.8444, +1.0131]
+  lam|delay 0.8|0   aware gain 0.0719 m 0.0036
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0013 [-0.0052, +0.0077] no evidence                  aware less 11/20 tied 0  IQM +0.0031  share of aware gain 0.982 [+0.9086, +1.0711]
+  lam|delay 0.8|1   aware gain 0.0857 m 0.0043
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0053 [-0.0008, +0.0115] no evidence                  aware less 14/20 tied 0  IQM +0.0055  share of aware gain 0.938 [+0.8810, +1.0032]
+  lam|delay 0.8|3   aware gain 0.0931 m 0.0047
+    calibrated memoryless replanner  not available
+    memoryless replanner             d -0.0007 [-0.0082, +0.0069] no evidence                  aware less 10/20 tied 0  IQM -0.0017  share of aware gain 1.007 [+0.9357, +1.0839]
+  lam|delay 0.9|0   aware gain 0.0818 m 0.0041
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0003 [-0.0085, +0.0090] no evidence                  aware less 13/20 tied 0  IQM +0.0032  share of aware gain 0.997 [+0.9153, +1.1159]
+  lam|delay 0.9|1   aware gain 0.0873 m 0.0044
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0005 [-0.0084, +0.0095] no evidence                  aware less 11/20 tied 0  IQM +0.0023  share of aware gain 0.994 [+0.9107, +1.1028]
+  lam|delay 0.9|3   aware gain 0.0958 m 0.0048
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0026 [-0.0094, +0.0145] no evidence                  aware less 12/20 tied 0  IQM +0.0009  share of aware gain 0.973 [+0.8727, +1.1027]
+  growth of memoryless replanner along lam by delay: {'0': 'no evidence', '1': 'no evidence', '3': 'no evidence'}; all grow: False
+  growth of memoryless replanner along delay by lam: {'0.0': 'no evidence', '0.5': 'no evidence', '0.8': 'no evidence', '0.9': 'no evidence'}; all grow: False
+
+class sizes [8, 5, 4, 2, 1], noise 0.0
+  lam|delay 0.0|0   aware gain 0.0729 m 0.0036  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0000 [+0.0000, +0.0000] no evidence                  aware less 0/20 tied 20  IQM +0.0000  share of aware gain 1.000 [+1.0000, +1.0000]
+  lam|delay 0.0|1   aware gain 0.1026 m 0.0051
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0026 [+0.0017, +0.0034] larger, below material size  aware less 20/20 tied 0  IQM +0.0021  share of aware gain 0.975 [+0.9665, +0.9813]
+  lam|delay 0.0|3   aware gain 0.1468 m 0.0073
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0097 [+0.0063, +0.0132] larger, below material size  aware less 20/20 tied 0  IQM +0.0083  share of aware gain 0.934 [+0.9117, +0.9544]
+  lam|delay 0.5|0   aware gain 0.0838 m 0.0042
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0112 [+0.0096, +0.0128] larger, material             aware less 20/20 tied 0  IQM +0.0110  share of aware gain 0.867 [+0.8473, +0.8850]
+  lam|delay 0.5|1   aware gain 0.1138 m 0.0057
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0057 [+0.0041, +0.0073] larger, below material size  aware less 20/20 tied 0  IQM +0.0049  share of aware gain 0.950 [+0.9364, +0.9614]
+  lam|delay 0.5|3   aware gain 0.1530 m 0.0077
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0128 [+0.0075, +0.0180] larger, below material size  aware less 20/20 tied 0  IQM +0.0085  share of aware gain 0.917 [+0.8822, +0.9448]
+  lam|delay 0.8|0   aware gain 0.1045 m 0.0052
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0222 [+0.0191, +0.0253] larger, material             aware less 20/20 tied 0  IQM +0.0218  share of aware gain 0.788 [+0.7604, +0.8153]
+  lam|delay 0.8|1   aware gain 0.1257 m 0.0063
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0160 [+0.0134, +0.0185] larger, material             aware less 20/20 tied 0  IQM +0.0160  share of aware gain 0.873 [+0.8543, +0.8907]
+  lam|delay 0.8|3   aware gain 0.1543 m 0.0077
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0217 [+0.0149, +0.0285] larger, material             aware less 20/20 tied 0  IQM +0.0167  share of aware gain 0.859 [+0.8167, +0.8965]
+  lam|delay 0.9|0   aware gain 0.1121 m 0.0056
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0305 [+0.0269, +0.0341] larger, material             aware less 20/20 tied 0  IQM +0.0310  share of aware gain 0.728 [+0.6987, +0.7577]
+  lam|delay 0.9|1   aware gain 0.1268 m 0.0063
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0261 [+0.0209, +0.0313] larger, material             aware less 20/20 tied 0  IQM +0.0240  share of aware gain 0.794 [+0.7564, +0.8304]
+  lam|delay 0.9|3   aware gain 0.1478 m 0.0074
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0284 [+0.0212, +0.0356] larger, material             aware less 20/20 tied 0  IQM +0.0255  share of aware gain 0.808 [+0.7614, +0.8497]
+  growth of memoryless replanner along lam by delay: {'0': 'grows', '1': 'grows', '3': 'grows'}; all grow: True
+  growth of memoryless replanner along delay by lam: {'0.0': 'grows', '0.5': 'non-monotone', '0.8': 'non-monotone', '0.9': 'no evidence'}; all grow: False
+
+class sizes [8, 5, 4, 2, 1], noise 0.2
+  lam|delay 0.0|0   aware gain 0.1235 m 0.0062  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0000 [+0.0000, +0.0000] no evidence                  aware less 0/20 tied 20  IQM +0.0000  share of aware gain 1.000 [+1.0000, +1.0000]
+  lam|delay 0.0|1   aware gain 0.1491 m 0.0075  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0026 [-0.0042, +0.0093] no evidence                  aware less 12/20 tied 0  IQM +0.0041  share of aware gain 0.983 [+0.9429, +1.0251]
+  lam|delay 0.0|3   aware gain 0.1931 m 0.0097  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0114 [+0.0024, +0.0204] larger, below material size  aware less 15/20 tied 0  IQM +0.0113  share of aware gain 0.941 [+0.8948, +0.9835]
+  lam|delay 0.5|0   aware gain 0.1353 m 0.0068  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d -0.0019 [-0.0106, +0.0068] no evidence                  aware less 12/20 tied 0  IQM +0.0007  share of aware gain 1.014 [+0.9600, +1.0779]
+  lam|delay 0.5|1   aware gain 0.1660 m 0.0083  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0115 [+0.0062, +0.0167] larger, below material size  aware less 16/20 tied 0  IQM +0.0120  share of aware gain 0.931 [+0.9022, +0.9593]
+  lam|delay 0.5|3   aware gain 0.1967 m 0.0098  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0163 [+0.0063, +0.0264] larger, below material size  aware less 16/20 tied 0  IQM +0.0159  share of aware gain 0.917 [+0.8730, +0.9625]
+  lam|delay 0.8|0   aware gain 0.1585 m 0.0079  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0058 [-0.0046, +0.0161] no evidence                  aware less 10/20 tied 0  IQM +0.0022  share of aware gain 0.963 [+0.9005, +1.0202]
+  lam|delay 0.8|1   aware gain 0.1728 m 0.0086  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0071 [-0.0031, +0.0172] no evidence                  aware less 12/20 tied 0  IQM +0.0031  share of aware gain 0.959 [+0.9012, +1.0086]
+  lam|delay 0.8|3   aware gain 0.1948 m 0.0097  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0247 [+0.0134, +0.0361] larger, material             aware less 18/20 tied 0  IQM +0.0180  share of aware gain 0.873 [+0.8183, +0.9224]
+  lam|delay 0.9|0   aware gain 0.1635 m 0.0082  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0087 [-0.0052, +0.0226] no evidence                  aware less 11/20 tied 0  IQM -0.0003  share of aware gain 0.947 [+0.8685, +1.0195]
+  lam|delay 0.9|1   aware gain 0.1755 m 0.0088  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0167 [+0.0025, +0.0310] larger, below material size  aware less 13/20 tied 0  IQM +0.0107  share of aware gain 0.905 [+0.8290, +0.9717]
+  lam|delay 0.9|3   aware gain 0.1908 m 0.0095  GREEDY BEATS AWARE: not read as a value of the coupling
+    calibrated memoryless replanner  not available
+    memoryless replanner             d +0.0289 [+0.0153, +0.0425] larger, material             aware less 17/20 tied 0  IQM +0.0258  share of aware gain 0.849 [+0.7758, +0.9023]
+  growth of memoryless replanner along lam by delay: {'0': 'no evidence', '1': 'no evidence', '3': 'grows'}; all grow: False
+  growth of memoryless replanner along delay by lam: {'0.0': 'grows', '0.5': 'grows', '0.8': 'grows', '0.9': 'grows'}; all grow: True

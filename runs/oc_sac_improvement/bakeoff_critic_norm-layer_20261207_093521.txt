@@ -1,0 +1,9 @@
+OC-SAC strengthening, bakeoff reading (rule: decisions/2026-12-06-oc-sac-improvement.md); dev diagnostic, not a result
+runs/oc_sac_vs_sac/train_20261205_155023_44580.json sha256 b55b1d23847ca3c11f2ef68f7d65d15ad1e6a671340180004deb063f98299942
+runs/oc_sac_improvement/comparators_20261207_004258_18713.json sha256 00018304e6f4f6cb6a3fa4f945bf8e5d552d80fae798fa403e23197b49bd0df0
+option critic_norm=layer; platform fingerprints equal: True
+  oc-sac: off 0.1428, on 0.1332; d_final -0.0096 [-0.0178, -0.0014] IQM -0.0074 -> better; d_early -0.0821 [-0.0951, -0.0690] -> faster; P(on fails less) 0.87; learned off 10 on 10/10; diverged on 0; initial weights equal False
+  sac: off 0.1420, on 0.1326; d_final -0.0095 [-0.0163, -0.0027] IQM -0.0081 -> better; d_early -0.0414 [-0.0468, -0.0360] -> faster; P(on fails less) 0.90; learned off 10 on 10/10; diverged on 0; initial weights equal False
+  oc-sac minus sac, option off: +0.0007 [-0.0060, +0.0075] IQM -0.0004 (n 10)
+  oc-sac minus sac, option on: +0.0006 [-0.0003, +0.0015] IQM +0.0005 (n 10)
+  keep: True

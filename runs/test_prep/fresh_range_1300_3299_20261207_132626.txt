@@ -1,0 +1,14 @@
+Freshness of a candidate test-tier range (experiments/check_test_range_fresh.py)
+script sha256 f0eb8b31bc1583d0627572ff07f8836de9ca819813d31b1bfeaedf70c050b02d
+candidate test tier [1300, 3299]: training seeds [1300, 3299], evaluation episode seeds [11300, 13299] (eval_seed = index + 10000)
+seeds.yaml now: {'dev': (0, 99), 'val': (100, 199), 'test': (1000, 1299)}; tier starts over its git history (2 commits): {'dev': [0], 'val': [100], 'test': [1000]}
+overlap with another current tier: none
+JSON files under runs/ read: 416; unreadable: 2; not opened (Claim A blindness rule): 47
+hits in runs/: 2
+  runs/test_prep/fresh_range_1300_2299_20261207_131526.json $.candidate.training_seeds (training seed)
+  runs/test_prep/fresh_range_1300_2299_20261207_131526.json $.candidate.evaluation_episode_seeds (evaluation episode seed)
+  unreadable: runs/sampling/claim_s_certify_check_20261207_014943_56653.json (JSONDecodeError, 1911 bytes; numbers of the range outside strings: 0)
+  unreadable: runs/sampling/score_sampling_20261129_204935_1498815.json (JSONDecodeError, 0 bytes; numbers of the range outside strings: 0)
+declarations in preregistrations/ and pending/ naming the range: 0
+ledger test slugs: 2026-11-27-claim-a-boundary-delta-3, 2026-11-27-claim-a-boundary-kappa-2, 2026-11-27-claim-a-boundary-kappa-3, 2026-11-29-claim-a-second-family-k08-d005-2, 2026-11-29-claim-a-second-family-k08-d01-2, 2026-11-29-line-b-matched-oc-sac, 2026-11-29-line-b-matched-sac, 2026-11-29-line-b-primary, 2026-11-29-sampling-closed-form; problems: none
+FRESH: no

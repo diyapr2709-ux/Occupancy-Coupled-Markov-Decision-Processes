@@ -1,0 +1,28 @@
+{
+  "launch_id": "claim_s_adaptive_20261207_125413_50170",
+  "started": "2026-12-07T12:54:13-0500",
+  "tier": "dev",
+  "platform": "local",
+  "backend": "local",
+  "prereg_slug": null,
+  "prereg_sha256": null,
+  "git": {
+    "commit": "ee8dae0a10fa7141d52b485860c25f87c08f2336",
+    "dirty": true,
+    "code_diff_sha256": "5e434fe803d5b329782f1013f1e2c11e1e351d6f4b6cd0852151fcd427abf2a8",
+    "untracked_code": [
+      "experiments/cells/2026-12-07-claim-s-adaptive-cells.json",
+      "experiments/claim_s_adaptive.py"
+    ]
+  },
+  "args": {
+    "mode": "simulate",
+    "predictions": "runs/sampling/claim_s_adaptive_predictions_20261207_125326_49706.json",
+    "tier": "dev",
+    "platform": "local",
+    "replicates": 100,
+    "seeds_file": "seeds.yaml",
+    "allow_dirty": true,
+    "out": "runs/sampling"
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "class_sizes": [
+    8,
+    5,
+    4,
+    2,
+    1
+  ],
+  "alphas": [
+    0.0,
+    0.01,
+    0.03,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "rho": 1000.0,
+  "steps": 1500,
+  "starts": [
+    "uniform",
+    0,
+    1,
+    2
+  ],
+  "arms": {
+    "L": {
+      "class_costs": [
+        2.0,
+        1.25,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "budget": 1.0,
+      "cells": {
+        "mechanism alpha 0.0": {
+          "failure_rate": 0.2244009421853284,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.3417848703840818,
+          "drug_entropy": 2.2686621097687394,
+          "objective": 0.2244009421853284
+        },
+        "mechanism alpha 0.01": {
+          "failure_rate": 0.2243974664167483,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.3418985717333247,
+          "drug_entropy": 2.268796944885296,
+          "objective": 0.22305556784501496
+        },
+        "mechanism alpha 0.03": {
+          "failure_rate": 0.2243905756295675,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.342126068441751,
+          "drug_entropy": 2.269066874452973,
+          "objective": 0.22036419742424224
+        },
+        "mechanism alpha 0.1": {
+          "failure_rate": 0.22436710238843052,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.342923257685782,
+          "drug_entropy": 2.2700143233944603,
+          "objective": 0.2109378698115727
+        },
+        "mechanism alpha 0.3": {
+          "failure_rate": 0.22430571266108493,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.3452078893979942,
+          "drug_entropy": 2.272743388178479,
+          "objective": 0.1839494759791451
+        },
+        "mechanism alpha 1.0": {
+          "failure_rate": 0.2298979260086375,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.487217700554584,
+          "drug_entropy": 2.636314990320816,
+          "objective": 0.08117615595317912
+        },
+        "drug alpha 0.0": {
+          "failure_rate": 0.2244009421853284,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.3417848703840818,
+          "drug_entropy": 2.2686621097687394,
+          "objective": 0.2244009421853284
+        },
+        "drug alpha 0.01": {
+          "failure_rate": 0.22440324418015684,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.341926700750052,
+          "drug_entropy": 2.268955040061896,
+          "objective": 0.22213428914009495
+        },
+        "drug alpha 0.03": {
+          "failure_rate": 0.2244079701229305,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.3422107503400649,
+          "drug_entropy": 2.2695418712473794,
+          "objective": 0.21759934450918839
+        },
+        "drug alpha 0.1": {
+          "failure_rate": 0.22442583688941292,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.3432091109368063,
+          "drug_entropy": 2.27160626789506,
+          "objective": 0.20170977421046232
+        },
+        "drug alpha 0.3": {
+          "failure_rate": 0.2304025647484731,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.4850325916524254,
+          "drug_entropy": 2.6355020136094107,
+          "objective": 0.15133750434019078
+        },
+        "drug alpha 1.0": {
+          "failure_rate": 0.23010913250510395,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.486467682860302,
+          "drug_entropy": 2.638369473137973,
+          "objective": -0.03372781480869336
+        }
+      }
+    },
+    "S": {
+      "class_costs": [
+        0.3012048192771084,
+        0.4819277108433735,
+        0.6024096385542168,
+        1.2048192771084336,
+        2.4096385542168672
+      ],
+      "budget": 1.0,
+      "cells": {
+        "mechanism alpha 0.0": {
+          "failure_rate": 0.19334228484730281,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.217050887904885,
+          "drug_entropy": 2.223060354941638,
+          "objective": 0.19334228484730281
+        },
+        "mechanism alpha 0.01": {
+          "failure_rate": 0.1966171032871459,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.2569362242908972,
+          "drug_entropy": 2.268056933254839,
+          "objective": 0.195360167062855
+        },
+        "mechanism alpha 0.03": {
+          "failure_rate": 0.19706291419105165,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.2836223667270765,
+          "drug_entropy": 2.292958980342324,
+          "objective": 0.19321204709087042
+        },
+        "mechanism alpha 0.1": {
+          "failure_rate": 0.1997992760853009,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.348266202510707,
+          "drug_entropy": 2.358376043348161,
+          "objective": 0.18631661406019384
+        },
+        "mechanism alpha 0.3": {
+          "failure_rate": 0.20229014017569674,
+          "max_budget_excess": 6.57812784834455e-05,
+          "mechanism_entropy": 1.4208096926407052,
+          "drug_entropy": 2.4384780546488907,
+          "objective": 0.15967017657307453
+        },
+        "mechanism alpha 1.0": {
+          "failure_rate": 0.20692292672898058,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.6001048291232016,
+          "drug_entropy": 2.8049672083999058,
+          "objective": 0.046912443816660404
+        },
+        "drug alpha 0.0": {
+          "failure_rate": 0.19334228484730281,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.217050887904885,
+          "drug_entropy": 2.223060354941638,
+          "objective": 0.19334228484730281
+        },
+        "drug alpha 0.01": {
+          "failure_rate": 0.1967754169388973,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.2556759599919887,
+          "drug_entropy": 2.2863716536699954,
+          "objective": 0.1944890452852273
+        },
+        "drug alpha 0.03": {
+          "failure_rate": 0.1968783449865289,
+          "max_budget_excess": 0.00010191376072521408,
+          "mechanism_entropy": 1.2517864542425148,
+          "drug_entropy": 2.3192504301359484,
+          "objective": 0.18993098011074622
+        },
+        "drug alpha 0.1": {
+          "failure_rate": 0.19550697620822302,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.2705589138165145,
+          "drug_entropy": 2.3977853917221394,
+          "objective": 0.17152912229100162
+        },
+        "drug alpha 0.3": {
+          "failure_rate": 0.20690182780669267,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.5768531893389706,
+          "drug_entropy": 2.8152970941352997,
+          "objective": 0.12244291498263368
+        },
+        "drug alpha 1.0": {
+          "failure_rate": 0.21018868609366193,
+          "max_budget_excess": 0.0,
+          "mechanism_entropy": 1.5781054584207719,
+          "drug_entropy": 2.869911185323631,
+          "objective": -0.07680243243870122
+        }
+      }
+    },
+    "E": {
+      "class_costs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "budget": 1.0,
+      "cells": {
+        "mechanism alpha 0.0": {
+          "failure_rate": 0.13087503169412257,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 0.0028676849081594805,
+          "drug_entropy": 0.8283398307905792,
+          "objective": 0.13087503169412257
+        },
+        "mechanism alpha 0.01": {
+          "failure_rate": 0.13087670757912936,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 0.004048929653530103,
+          "drug_entropy": 0.8298000187594988,
+          "objective": 0.13087265864947584
+        },
+        "mechanism alpha 0.03": {
+          "failure_rate": 0.1298341498173916,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 0.0037449372516200293,
+          "drug_entropy": 1.1171215193495532,
+          "objective": 0.12982291500563675
+        },
+        "mechanism alpha 0.1": {
+          "failure_rate": 0.12793328371226537,
+          "max_budget_excess": 4.440892098500626e-16,
+          "mechanism_entropy": 0.03560234355164815,
+          "drug_entropy": 1.1171077118022628,
+          "objective": 0.12757726027674887
+        },
+        "mechanism alpha 0.3": {
+          "failure_rate": 0.13271441435455505,
+          "max_budget_excess": 4.440892098500626e-16,
+          "mechanism_entropy": 0.2752195842685533,
+          "drug_entropy": 1.3731294063116048,
+          "objective": 0.12445782682649846
+        },
+        "mechanism alpha 1.0": {
+          "failure_rate": 0.20408790801822824,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 1.600689315469119,
+          "drug_entropy": 2.723064762836231,
+          "objective": 0.04401897647131631
+        },
+        "drug alpha 0.0": {
+          "failure_rate": 0.13087503169412257,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 0.0028676849081594805,
+          "drug_entropy": 0.8283398307905792,
+          "objective": 0.13087503169412257
+        },
+        "drug alpha 0.01": {
+          "failure_rate": 0.1308780844682925,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 0.003904036806997885,
+          "drug_entropy": 1.0934071526294376,
+          "objective": 0.12978467731566307
+        },
+        "drug alpha 0.03": {
+          "failure_rate": 0.1305073928995737,
+          "max_budget_excess": 2.220446049250313e-16,
+          "mechanism_entropy": 0.010537520322615372,
+          "drug_entropy": 1.1020482071000313,
+          "objective": 0.1272012482782736
+        },
+        "drug alpha 0.1": {
+          "failure_rate": 0.12777664609889045,
+          "max_budget_excess": 4.440892098500626e-16,
+          "mechanism_entropy": 0.03388855736325429,
+          "drug_entropy": 1.1812200340732868,
+          "objective": 0.11596444575815758
+        },
+        "drug alpha 0.3": {
+          "failure_rate": 0.13285083819852722,
+          "max_budget_excess": 4.440892098500626e-16,
+          "mechanism_entropy": 0.2551492966242079,
+          "drug_entropy": 1.4383505970575112,
+          "objective": 0.08970032028680189
+        },
+        "drug alpha 1.0": {
+          "failure_rate": 0.21018868609366193,
+          "max_budget_excess": 4.440892098500626e-16,
+          "mechanism_entropy": 1.5781054584207719,
+          "drug_entropy": 2.869911185323631,
+          "objective": -0.07680243243870122
+        }
+      }
+    }
+  },
+  "code": {
+    "tree_commit": "8d78c0892700a02a825cfc50a0a2e302cdf894b1",
+    "uncommitted_diff_sha256": "54a1c01305e5e7c3bdbd6fe290140314929027c10348f15f6fdba00aa09f1152",
+    "script_sha256": "f06cba54d4cb9748a63be94f5e93540595cf0a990bc00378ae7b0a255704706f"
+  }
+}

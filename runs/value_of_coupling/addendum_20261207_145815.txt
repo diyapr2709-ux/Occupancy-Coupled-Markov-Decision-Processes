@@ -1,0 +1,32 @@
+Addendum reading (decisions/2026-12-07-value-of-coupling.md, addenda 1-3); dev diagnostics, never a result.
+Reports read: runs/value_of_coupling/ablation_20261207_123930_615161.json sha256 666f60d7e106
+
+Arm 2: what observing the visible and pending occupancy is worth to a model-free agent at matched temperature (B1, B4)
+
+noise 0.0, oc-sac: control holds; prediction (B10) holds: True
+  cell 0.9:3   plain-mdp minus full +0.0277 [+0.0142, +0.0412] larger, material; full lower on 9/10; diverged at uniform: larger, material; learned {'full': '9 of 10', 'plain-mdp': '5 of 10'} (counts differ)
+  cell 0.8:1   plain-mdp minus full +0.0372 [+0.0157, +0.0588] larger, material; full lower on 9/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '6 of 10'} (counts differ)
+  cell 0.0:0   plain-mdp minus full +0.0009 [-0.0002, +0.0020] no evidence control 90% [+0.0000, +0.0018] vs +/-0.0036; full lower on 8/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  d(0.9:3) - d(control): +0.0268 [+0.0133, +0.0403] -> larger, material
+  d(0.8:1) - d(control): +0.0363 [+0.0148, +0.0579] -> larger, material
+
+noise 0.0, sac: control inconclusive; prediction (B10) holds: False
+  cell 0.9:3   plain-mdp minus full +0.0303 [+0.0134, +0.0473] larger, material; full lower on 9/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '6 of 10'} (counts differ)
+  cell 0.8:1   plain-mdp minus full +0.0331 [+0.0214, +0.0448] larger, material; full lower on 10/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '7 of 10'} (counts differ)
+  cell 0.0:0   plain-mdp minus full +0.0028 [-0.0004, +0.0060] no evidence control 90% [+0.0002, +0.0054] vs +/-0.0036; full lower on 9/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  d(0.9:3) - d(control): +0.0275 [+0.0105, +0.0446] -> larger, material
+  d(0.8:1) - d(control): +0.0303 [+0.0184, +0.0422] -> larger, material
+
+noise 0.2, oc-sac: control inconclusive; prediction (B10) holds: False
+  cell 0.9:3   plain-mdp minus full -0.0238 [-0.0475, -0.0002] smaller, below material size; full lower on 1/10; diverged at uniform: smaller, below material size; learned {'full': '9 of 10', 'plain-mdp': '10 of 10'} (counts differ); BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.0:0   plain-mdp minus full +0.0001 [-0.0101, +0.0103] no evidence control 90% [-0.0082, +0.0083] vs +/-0.0062; full lower on 3/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.8:1   plain-mdp minus full +0.0054 [-0.0081, +0.0188] no evidence; full lower on 4/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  d(0.9:3) - d(control): -0.0239 [-0.0487, +0.0009] -> no evidence
+  d(0.8:1) - d(control): +0.0053 [-0.0104, +0.0211] -> no evidence
+
+noise 0.2, sac: control holds (nonzero but within the margin, subtracted below); prediction (B10) holds: False
+  cell 0.9:3   plain-mdp minus full -0.0189 [-0.0357, -0.0021] smaller, below material size; full lower on 1/10; diverged at uniform: smaller, below material size; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.0:0   plain-mdp minus full -0.0036 [-0.0064, -0.0008] smaller, below material size control 90% [-0.0059, -0.0013] vs +/-0.0062; full lower on 1/10; diverged at uniform: smaller, below material size; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.8:1   plain-mdp minus full -0.0032 [-0.0098, +0.0035] no evidence; full lower on 3/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  d(0.9:3) - d(control): -0.0153 [-0.0322, +0.0016] -> no evidence
+  d(0.8:1) - d(control): +0.0004 [-0.0065, +0.0074] -> no evidence

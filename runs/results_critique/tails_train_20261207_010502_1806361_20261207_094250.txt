@@ -1,0 +1,13 @@
+Per-seed tails (experiments/per_seed_tails.py); dev diagnostic, not a result
+script sha256 1e5b38b94ccf059c399b2fcf14aa8b8505205b2ba3ae0c3dc5097d932df72f2e
+train_20261207_010502_1806361.json sha256 83e0beda093cf6f67f6f6f4dd35a773d28cbffd6095c8ffe13a2b389e230f8e9
+noise 0.0: uniform 0.2055, replanner 0.1309
+  oc-sac: 40 runs, share of the replanner's gain quantiles -0.019 0.379 0.500 0.611 0.673; runs above 0.5 (learned): 20
+  sac: 40 runs, share of the replanner's gain quantiles 0.516 0.587 0.613 0.633 0.679; runs above 0.5 (learned): 40
+  sac minus oc-sac: n 40, mean -0.00973, median -0.00804, IQM -0.00755; beyond 3 MAD of the median: seed 4 -0.0407, seed 14 -0.0313
+    sorted: -0.0407 -0.0313 -0.0267 -0.0266 -0.0266 -0.0265 -0.0260 -0.0257 -0.0186 -0.0173 -0.0147 -0.0129 -0.0126 -0.0116 -0.0114 -0.0103 -0.0100 -0.0100 -0.0089 -0.0082 -0.0079 -0.0068 -0.0048 -0.0044 -0.0042 -0.0041 -0.0030 -0.0023 -0.0016 -0.0013 -0.0005 -0.0000 +0.0004 +0.0022 +0.0022 +0.0024 +0.0025 +0.0030 +0.0074 +0.0080
+noise 0.2: uniform 0.2159, replanner 0.0884
+  oc-sac: 40 runs, share of the replanner's gain quantiles 0.863 0.925 0.945 0.960 1.022; runs above 0.5 (learned): 40
+  sac: 40 runs, share of the replanner's gain quantiles 0.866 0.926 0.952 0.972 1.028; runs above 0.5 (learned): 40
+  sac minus oc-sac: n 40, mean -0.00067, median -0.00115, IQM -0.00075; beyond 3 MAD of the median: seed 25 +0.0098
+    sorted: -0.0113 -0.0098 -0.0095 -0.0094 -0.0066 -0.0062 -0.0059 -0.0056 -0.0051 -0.0045 -0.0038 -0.0035 -0.0034 -0.0033 -0.0027 -0.0024 -0.0023 -0.0022 -0.0016 -0.0015 -0.0008 -0.0006 -0.0000 +0.0008 +0.0014 +0.0018 +0.0019 +0.0021 +0.0025 +0.0026 +0.0027 +0.0039 +0.0050 +0.0051 +0.0060 +0.0062 +0.0063 +0.0075 +0.0097 +0.0098

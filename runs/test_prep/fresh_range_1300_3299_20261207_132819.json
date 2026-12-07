@@ -1,0 +1,77 @@
+{
+  "script_sha256": "59567243516a5853eb7010c8a25bc7ded9feb25871f10b0e62d6decaba89328d",
+  "candidate": {
+    "first": 1300,
+    "last": 3299,
+    "training_seeds": [
+      1300,
+      3299
+    ],
+    "evaluation_episode_seeds": [
+      11300,
+      13299
+    ]
+  },
+  "seeds_yaml_now": {
+    "dev": [
+      0,
+      99
+    ],
+    "val": [
+      100,
+      199
+    ],
+    "test": [
+      1000,
+      1299
+    ]
+  },
+  "tier_starts_in_history": {
+    "dev": [
+      0
+    ],
+    "val": [
+      100
+    ],
+    "test": [
+      1000
+    ]
+  },
+  "seeds_yaml_commits": [
+    "026d097f1bd4728c29729f9948cfd47aff47cee7",
+    "6a6b6ada0d08124bb9b7e53289adbda6f9451938"
+  ],
+  "overlaps_other_tiers": [],
+  "json_files_read": 415,
+  "json_hits": [],
+  "unreadable_json": [
+    {
+      "file": "runs/sampling/claim_s_certify_check_20261207_014943_56653.json",
+      "error": "JSONDecodeError",
+      "bytes": 1911,
+      "integers_in_range": 0
+    },
+    {
+      "file": "runs/sampling/score_sampling_20261129_204935_1498815.json",
+      "error": "JSONDecodeError",
+      "bytes": 0,
+      "integers_in_range": 0
+    }
+  ],
+  "blind_paths_not_opened": 47,
+  "declarations": [],
+  "ledger_test_slugs": [
+    "2026-11-27-claim-a-boundary-delta-3",
+    "2026-11-27-claim-a-boundary-kappa-2",
+    "2026-11-27-claim-a-boundary-kappa-3",
+    "2026-11-29-claim-a-second-family-k08-d005-2",
+    "2026-11-29-claim-a-second-family-k08-d01-2",
+    "2026-11-29-line-b-matched-oc-sac",
+    "2026-11-29-line-b-matched-sac",
+    "2026-11-29-line-b-primary",
+    "2026-11-29-sampling-closed-form"
+  ],
+  "ledger_hits": [],
+  "excluded_drafts": [],
+  "fresh": true
+}

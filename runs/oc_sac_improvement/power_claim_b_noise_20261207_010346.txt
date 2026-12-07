@@ -1,0 +1,33 @@
+Claim B noise-regime sizing from dev reports (a planning computation, not a result); d = OC-SAC minus SAC
+runs/train/train_20261206_152840_161085.json sha256 75d5bf74088c2ad9620727ae50b0c32a9444228338c153be47b3a43705d13a58
+  noise 0.0, 48000 decisions, temperature=fixed alpha=0: n 40, mean d +0.00000, SD 0.00000, rho 1.000, diverged 0
+  noise 0.2, 48000 decisions, temperature=fixed alpha=0: n 40, mean d +0.00000, SD 0.00000, rho 1.000, diverged 0
+runs/train/train_20261206_152835_235341.json sha256 008d936b2211b44a3f9b490bf196b5e82b0b5eae57ed3f8c125664ac82844222
+  noise 0.0, 48000 decisions, temperature=fixed alpha=0.1: n 40, mean d +0.00010, SD 0.00097, rho 0.225, diverged 0
+  noise 0.2, 48000 decisions, temperature=fixed alpha=0.1: n 40, mean d -0.00159, SD 0.00562, rho 0.196, diverged 0
+runs/train/train_20261206_152837_1184658.json sha256 b59cba6fc0f091b01456ba70df2319edd73d40d12a19864a9de89672764d83ed
+  noise 0.0, 48000 decisions, temperature=fixed alpha=0.3: n 40, mean d -0.00220, SD 0.00227, rho -0.032, diverged 0
+  noise 0.2, 48000 decisions, temperature=fixed alpha=0.3: n 40, mean d -0.00345, SD 0.00710, rho 0.216, diverged 0
+runs/train/train_20261206_152842_655758.json sha256 1378743e37055703ecaf5a852b4a10083009090569c724ee90f1798d66cfa4f6
+  noise 0.0, 48000 decisions, temperature=fixed alpha=1: n 40, mean d -0.00393, SD 0.00079, rho 0.017, diverged 0
+  noise 0.2, 48000 decisions, temperature=fixed alpha=1: n 40, mean d -0.01115, SD 0.00846, rho 0.063, diverged 0
+runs/train/train_20261206_152843_3251627.json sha256 a00634722efd9ee3e532460c83b2023673e60cad83f178376f7f1417841fd6ba
+  noise 0.0, 48000 decisions, temperature=fixed | oc-sac alpha=0.03 | sac alpha=0.1: n 40, mean d +0.00051, SD 0.00112, rho 0.148, diverged 0
+  noise 0.2, 48000 decisions, temperature=fixed | oc-sac alpha=0.03 | sac alpha=0.1: n 40, mean d -0.00220, SD 0.00526, rho 0.329, diverged 0
+planning SD: the largest paired SD among train_20261206_152835_235341.json:0.2, train_20261206_152837_1184658.json:0.2, train_20261206_152842_655758.json:0.2, train_20261206_152843_3251627.json:0.2 = 0.00846
+  n 10: smallest detectable |d| at 80% power 0.00831 (0.83 m), at 90% 0.00948 (0.95 m); 90% half-width 0.00491 (0.49 m)
+  n 20: smallest detectable |d| at 80% power 0.00555 (0.56 m), at 90% 0.00638 (0.64 m); 90% half-width 0.00327 (0.33 m)
+  n 30: smallest detectable |d| at 80% power 0.00446 (0.45 m), at 90% 0.00514 (0.51 m); 90% half-width 0.00262 (0.26 m)
+  n 40: smallest detectable |d| at 80% power 0.00383 (0.38 m), at 90% 0.00442 (0.44 m); 90% half-width 0.00225 (0.23 m)
+  n 60: smallest detectable |d| at 80% power 0.00311 (0.31 m), at 90% 0.00359 (0.36 m); 90% half-width 0.00183 (0.18 m)
+  n 80: smallest detectable |d| at 80% power 0.00268 (0.27 m), at 90% 0.00310 (0.31 m); 90% half-width 0.00157 (0.16 m)
+  n 100: smallest detectable |d| at 80% power 0.00239 (0.24 m), at 90% 0.00276 (0.28 m); 90% half-width 0.00140 (0.14 m)
+  true |d| = m/4 = 0.0025: seeds needed 92 (80%), 122 (90%)
+  true |d| = m/2 = 0.0050: seeds needed 25 (80%), 32 (90%)
+  true |d| = m = 0.0100: seeds needed 8 (80%), 10 (90%)
+  if the true |d| were a planning row's dev mean 0.00159 (temperature=fixed alpha=0.1): seeds needed 225 (80%), 300 (90%); dev means are biased by the regime's choice
+  if the true |d| were a planning row's dev mean 0.00345 (temperature=fixed alpha=0.3): seeds needed 49 (80%), 65 (90%); dev means are biased by the regime's choice
+  if the true |d| were a planning row's dev mean 0.01115 (temperature=fixed alpha=1): seeds needed 7 (80%), 8 (90%); dev means are biased by the regime's choice
+  if the true |d| were a planning row's dev mean 0.00220 (temperature=fixed | oc-sac alpha=0.03 | sac alpha=0.1): seeds needed 119 (80%), 158 (90%); dev means are biased by the regime's choice
+  instance K 20, M 5, class sizes (8, 5, 4, 2, 1): imbalance KL 0.1944 nats
+  instance K 20, M 5, class sizes (4, 4, 4, 4, 4): imbalance KL -0.0000 nats

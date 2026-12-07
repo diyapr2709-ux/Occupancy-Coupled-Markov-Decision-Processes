@@ -1,0 +1,1362 @@
+{
+  "verdicts": {
+    "V1_comonotone_sign": "supported",
+    "V3_second_order_sign": "pass",
+    "V4_mild_accuracy": "inconclusive",
+    "V4_exact_lam0_accuracy": "inconclusive",
+    "V5_bound_for_exact_gap": "consistent",
+    "root_brackets": [
+      {
+        "instance": 3,
+        "low": "C01",
+        "high": "C02",
+        "status": "located"
+      },
+      {
+        "instance": 4,
+        "low": "C08",
+        "high": "C09",
+        "status": "located"
+      },
+      {
+        "instance": 5,
+        "low": "C11",
+        "high": "C12",
+        "status": "located"
+      },
+      {
+        "instance": 6,
+        "low": "C14",
+        "high": "C15",
+        "status": "located"
+      },
+      {
+        "instance": 7,
+        "low": "C17",
+        "high": "C18",
+        "status": "located"
+      },
+      {
+        "instance": 9,
+        "low": "C23",
+        "high": "C24",
+        "status": "located"
+      }
+    ]
+  },
+  "refutations": {
+    "R1_comonotone_sign_refuted": false,
+    "R3_second_order_sign_disagrees": false,
+    "R4_root_missed": false,
+    "R5_bound_fails_for_exact_gap": false,
+    "R6_no_predicted_harm_observed": false
+  },
+  "seeds": 100,
+  "family_levels": {
+    "A": 0.99375,
+    "C": 0.998,
+    "D": 0.9916666666666667
+  },
+  "cells": 39,
+  "sign_cells": 27,
+  "resolved_sign_cells": 27,
+  "predicted_positive_cells": [
+    "C01",
+    "C05",
+    "C08",
+    "C11",
+    "C14",
+    "C17",
+    "C23",
+    "D03",
+    "D06"
+  ],
+  "predicted_positive_agreeing": [
+    "C01",
+    "C05",
+    "C08",
+    "C11",
+    "C14",
+    "C17",
+    "C23",
+    "D03",
+    "D06"
+  ],
+  "stress_cells": [
+    {
+      "id": "A02",
+      "gap_interval": [
+        -0.0011114250491714682,
+        -0.0008789494374630371
+      ],
+      "G2": -0.0010509727641949717,
+      "sign": "agrees"
+    },
+    {
+      "id": "A03",
+      "gap_interval": [
+        -0.0010495812021914719,
+        -0.0008173200158032713
+      ],
+      "G2": -0.0009878444825286326,
+      "sign": "agrees"
+    },
+    {
+      "id": "A04",
+      "gap_interval": [
+        -0.0007439430070915762,
+        -0.0006776752299613811
+      ],
+      "G2": -0.0007053324289017344,
+      "sign": "agrees"
+    },
+    {
+      "id": "A05",
+      "gap_interval": [
+        -0.0010359326623304416,
+        -0.0009691194358265771
+      ],
+      "G2": -0.0009834782674325822,
+      "sign": "agrees"
+    },
+    {
+      "id": "A06",
+      "gap_interval": [
+        -0.0012100272564853798,
+        -0.0010839197062497252
+      ],
+      "G2": -0.0011517121532286514,
+      "sign": "agrees"
+    },
+    {
+      "id": "A08",
+      "gap_interval": [
+        -0.005372954866877692,
+        -0.00516520773494142
+      ],
+      "G2": -0.005171095120789881,
+      "sign": "agrees"
+    },
+    {
+      "id": "C11",
+      "gap_interval": [
+        6.570641658600455e-05,
+        7.811968718587345e-05
+      ],
+      "G2": 7.371712577132277e-05,
+      "sign": "agrees"
+    },
+    {
+      "id": "C12",
+      "gap_interval": [
+        -0.00014002503503691112,
+        -0.0001280553044279112
+      ],
+      "G2": -0.00013262980661474954,
+      "sign": "agrees"
+    },
+    {
+      "id": "C13",
+      "gap_interval": [
+        -0.0005312363654993517,
+        -0.0005225327409292631
+      ],
+      "G2": -0.0005217572984025838,
+      "sign": "agrees"
+    },
+    {
+      "id": "D01",
+      "gap_interval": [
+        -9.578808119253444e-06,
+        -9.298310983923244e-06
+      ],
+      "G2": -9.431770651974281e-06,
+      "sign": "agrees"
+    },
+    {
+      "id": "D02",
+      "gap_interval": [
+        -1.2440649633629847e-05,
+        -1.2164112742874595e-05
+      ],
+      "G2": -1.2296245917730771e-05,
+      "sign": "agrees"
+    },
+    {
+      "id": "D03",
+      "gap_interval": [
+        3.2002939195285084e-05,
+        3.2331137637998315e-05
+      ],
+      "G2": 3.2186138216862156e-05,
+      "sign": "agrees"
+    },
+    {
+      "id": "D04",
+      "gap_interval": [
+        -0.00015707033477400142,
+        -0.00015389706485131454
+      ],
+      "G2": -0.00015510240153207257,
+      "sign": "agrees"
+    },
+    {
+      "id": "D05",
+      "gap_interval": [
+        -0.00017057075843603827,
+        -0.00016741751920184458
+      ],
+      "G2": -0.0001686193129737114,
+      "sign": "agrees"
+    },
+    {
+      "id": "D06",
+      "gap_interval": [
+        7.482658017423831e-05,
+        7.818178461683352e-05
+      ],
+      "G2": 7.701545171682106e-05,
+      "sign": "agrees"
+    }
+  ],
+  "per_cell": [
+    {
+      "id": "A01",
+      "family": "A",
+      "instance": 0,
+      "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+      "lam": 0.0,
+      "lam_rule": null,
+      "kappa": [
+        0.12,
+        0.12
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.00027554827400329106,
+      "gap_interval": [
+        -0.00039069793849618096,
+        -0.00016039860951040115
+      ],
+      "G2": -0.0003379979188745571,
+      "exact_lam0": -0.0003401025039634726,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "unresolved",
+      "error_interval": [
+        -0.14876525148471817,
+        0.5283815683767263
+      ],
+      "error_mean": 0.1898081584460041
+    },
+    {
+      "id": "A02",
+      "family": "A",
+      "instance": 0,
+      "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+      "lam": 0.4,
+      "lam_rule": null,
+      "kappa": [
+        0.12,
+        0.12
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.0009951872433172527,
+      "gap_interval": [
+        -0.0011114250491714682,
+        -0.0008789494374630371
+      ],
+      "G2": -0.0010509727641949717,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "A03",
+      "family": "A",
+      "instance": 0,
+      "label": "CM-A: 3 drugs, M = 2, globally comonotone, skewed p",
+      "lam": 0.85,
+      "lam_rule": null,
+      "kappa": [
+        0.12,
+        0.12
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.0009334506089973716,
+      "gap_interval": [
+        -0.0010495812021914719,
+        -0.0008173200158032713
+      ],
+      "G2": -0.0009878444825286326,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "A04",
+      "family": "A",
+      "instance": 1,
+      "label": "CM-B: M = 3 globally comonotone, strong saturation (kappa 0.35)",
+      "lam": 0.2,
+      "lam_rule": null,
+      "kappa": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.0007108091185264786,
+      "gap_interval": [
+        -0.0007439430070915762,
+        -0.0006776752299613811
+      ],
+      "G2": -0.0007053324289017344,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "A05",
+      "family": "A",
+      "instance": 1,
+      "label": "CM-B: M = 3 globally comonotone, strong saturation (kappa 0.35)",
+      "lam": 0.6,
+      "lam_rule": null,
+      "kappa": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.0010025260490785094,
+      "gap_interval": [
+        -0.0010359326623304416,
+        -0.0009691194358265771
+      ],
+      "G2": -0.0009834782674325822,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "A06",
+      "family": "A",
+      "instance": 1,
+      "label": "CM-B: M = 3 globally comonotone, heterogeneous rates",
+      "lam": 0.45,
+      "lam_rule": null,
+      "kappa": [
+        0.25,
+        0.12,
+        0.06
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.0011469734813675525,
+      "gap_interval": [
+        -0.0012100272564853798,
+        -0.0010839197062497252
+      ],
+      "G2": -0.0011517121532286514,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "A07",
+      "family": "A",
+      "instance": 2,
+      "label": "CM-C: per-drug comonotone, not globally (columns 1 and 3 opposite, never in one support)",
+      "lam": 0.0,
+      "lam_rule": null,
+      "kappa": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.0006933233235780468,
+      "gap_interval": [
+        -0.0007974922854043713,
+        -0.0005891543617517223
+      ],
+      "G2": -0.0006475311987528137,
+      "exact_lam0": -0.0006543488820386512,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "unresolved",
+      "error_interval": [
+        -0.218757007606937,
+        0.09963266091906924
+      ],
+      "error_mean": -0.05956217334393389
+    },
+    {
+      "id": "A08",
+      "family": "A",
+      "instance": 2,
+      "label": "CM-C: per-drug comonotone, not globally (columns 1 and 3 opposite, never in one support)",
+      "lam": 0.5,
+      "lam_rule": null,
+      "kappa": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.99375,
+      "gap_mean": -0.005269081300909556,
+      "gap_interval": [
+        -0.005372954866877692,
+        -0.00516520773494142
+      ],
+      "G2": -0.005171095120789881,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "C01",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), mild, 0.5 x lam_root",
+      "lam": 0.05334,
+      "lam_rule": "low",
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": 0.0001019381162421884,
+      "gap_interval": [
+        8.837623454028815e-05,
+        0.00011549999794408865
+      ],
+      "G2": 0.00010512076854634632,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.049856982673697814,
+        0.030904237768716133
+      ],
+      "error_mean": -0.00947637245249084
+    },
+    {
+      "id": "C02",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), mild, 2 x lam_root",
+      "lam": 0.21334,
+      "lam_rule": "high",
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0001823331445663623,
+      "gap_interval": [
+        -0.00019591731111116714,
+        -0.00016874897802155744
+      ],
+      "G2": -0.00017913252252941053,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.027647461213625248,
+        0.017103500746672835
+      ],
+      "error_mean": -0.005271980233476207
+    },
+    {
+      "id": "C03",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), mild, lam 0.8",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0005969455819806868,
+      "gap_interval": [
+        -0.000610392329394403,
+        -0.0005834988345669707
+      ],
+      "G2": -0.0005932195893659933,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.018889521927860406,
+        0.010692551720210046
+      ],
+      "error_mean": -0.00409848510382518
+    },
+    {
+      "id": "C04",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1",
+      "lam": 0.3,
+      "lam_rule": null,
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0003022478248345628,
+      "gap_interval": [
+        -0.00031584900635473634,
+        -0.00028864664331438927
+      ],
+      "G2": -0.00029894292607788144,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.02351058648730438,
+        0.014318614512923485
+      ],
+      "error_mean": -0.004595985987190448
+    },
+    {
+      "id": "C05",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), delay 2 at 0.5 x lam_root (same G2 as delay 1)",
+      "lam": 0.05334,
+      "lam_rule": "low",
+      "kappa": [
+        0.06,
+        0.06
+      ],
+      "delay": 2,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": 0.00010193617642510034,
+      "gap_interval": [
+        8.837665562765232e-05,
+        0.00011549569722254836
+      ],
+      "G2": 0.00010512076854634632,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.04985572888273465,
+        0.0308914323362543
+      ],
+      "error_mean": -0.009482148273240175
+    },
+    {
+      "id": "C06",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1/2",
+      "lam": 0.3,
+      "lam_rule": null,
+      "kappa": [
+        0.03,
+        0.03
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.00015713022036905832,
+      "gap_interval": [
+        -0.00016951548363372,
+        -0.00014474495710439664
+      ],
+      "G2": -0.00015359022839033204,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.043640625695915376,
+        0.024239057237629112
+      ],
+      "error_mean": -0.009700784229143134
+    },
+    {
+      "id": "C07",
+      "family": "C",
+      "instance": 3,
+      "label": "TD(0.35), p (0.6, 0.4), eps sweep eps = 1/4",
+      "lam": 0.3,
+      "lam_rule": null,
+      "kappa": [
+        0.015,
+        0.015
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -8.236956124843097e-05,
+      "gap_interval": [
+        -9.391368432957754e-05,
+        -7.082543816728441e-05
+      ],
+      "G2": -7.784271621899795e-05,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.08741234410094155,
+        0.03816800080043499
+      ],
+      "error_mean": -0.024622171650253277
+    },
+    {
+      "id": "C08",
+      "family": "C",
+      "instance": 4,
+      "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, 0.5 x lam_root",
+      "lam": 0.0841,
+      "lam_rule": "low",
+      "kappa": [
+        0.09,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": 3.859524324790531e-05,
+      "gap_interval": [
+        3.0810595013929774e-05,
+        4.637989148188085e-05
+      ],
+      "G2": 3.5672226886964233e-05,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.04135381472342799,
+        0.09108109979178845
+      ],
+      "error_mean": 0.024863642534180233
+    },
+    {
+      "id": "C09",
+      "family": "C",
+      "instance": 4,
+      "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, 2 x lam_root",
+      "lam": 0.33641,
+      "lam_rule": "high",
+      "kappa": [
+        0.09,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -5.2197995587564e-05,
+      "gap_interval": [
+        -6.007729962985504e-05,
+        -4.4318691545272955e-05
+      ],
+      "G2": -5.510576323231521e-05,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.025119244200911193,
+        0.05450288728724503
+      ],
+      "error_mean": 0.014691821543166918
+    },
+    {
+      "id": "C10",
+      "family": "C",
+      "instance": 4,
+      "label": "TD(0.6), p (0.8, 0.2), heterogeneous mild rates, lam 0.8",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.06
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -9.704532844579395e-05,
+      "gap_interval": [
+        -0.00011576929852917045,
+        -7.832135836241744e-05
+      ],
+      "G2": -0.00010955484699651058,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.02972805295352677,
+        0.14941154487374075
+      ],
+      "error_mean": 0.05984174596010699
+    },
+    {
+      "id": "C11",
+      "family": "C",
+      "instance": 5,
+      "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), 0.5 x lam_root",
+      "lam": 0.02784,
+      "lam_rule": "low",
+      "kappa": [
+        0.35,
+        0.35
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.998,
+      "gap_mean": 7.1913051885939e-05,
+      "gap_interval": [
+        6.570641658600455e-05,
+        7.811968718587345e-05
+      ],
+      "G2": 7.371712577132277e-05,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "C12",
+      "family": "C",
+      "instance": 5,
+      "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), 2 x lam_root",
+      "lam": 0.11136,
+      "lam_rule": "high",
+      "kappa": [
+        0.35,
+        0.35
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.998,
+      "gap_mean": -0.00013404016973241116,
+      "gap_interval": [
+        -0.00014002503503691112,
+        -0.0001280553044279112
+      ],
+      "G2": -0.00013262980661474954,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "C13",
+      "family": "C",
+      "instance": 5,
+      "label": "TD(0.45), p (0.55, 0.45), stress (kappa 0.35, delta 0.04), lam 0.8",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.35,
+        0.35
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.998,
+      "gap_mean": -0.0005268845532143074,
+      "gap_interval": [
+        -0.0005312363654993517,
+        -0.0005225327409292631
+      ],
+      "G2": -0.0005217572984025838,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "C14",
+      "family": "C",
+      "instance": 6,
+      "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), 0.5 x lam_root",
+      "lam": 0.01514,
+      "lam_rule": "low",
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": 0.00012791656477443902,
+      "gap_interval": [
+        0.00010433654275219723,
+        0.0001514965867966808
+      ],
+      "G2": 0.00012796838985611165,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.06048244361557046,
+        0.06021716536065002
+      ],
+      "error_mean": -0.0001326391274602201
+    },
+    {
+      "id": "C15",
+      "family": "C",
+      "instance": 6,
+      "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), 2 x lam_root",
+      "lam": 0.06057,
+      "lam_rule": "high",
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0002465915246532707,
+      "gap_interval": [
+        -0.00029674055257013085,
+        -0.00019644249673641054
+      ],
+      "G2": -0.00024380785190073557,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.06986174830380676,
+        0.06251384265234941
+      ],
+      "error_mean": -0.00367395282572868
+    },
+    {
+      "id": "C16",
+      "family": "C",
+      "instance": 6,
+      "label": "BM3(0.4): broad mechanism, M = 3, p (0.3, 0.4, 0.3), lam 0.8",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0026741974383038096,
+      "gap_interval": [
+        -0.0027240125521992946,
+        -0.0026243823244083246
+      ],
+      "G2": -0.002664556370526342,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.01970505768267483,
+        0.013314543144671733
+      ],
+      "error_mean": -0.0031952572690015484
+    },
+    {
+      "id": "C17",
+      "family": "C",
+      "instance": 7,
+      "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), 0.5 x lam_root",
+      "lam": 0.01355,
+      "lam_rule": "low",
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": 9.245663237926249e-05,
+      "gap_interval": [
+        6.517937128897262e-05,
+        0.00011973389346955236
+      ],
+      "G2": 9.692214354997377e-05,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.10740039298568718,
+        0.07718263817379281
+      ],
+      "error_mean": -0.01510887740594718
+    },
+    {
+      "id": "C18",
+      "family": "C",
+      "instance": 7,
+      "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), 2 x lam_root",
+      "lam": 0.05421,
+      "lam_rule": "high",
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.00018728963788453902,
+      "gap_interval": [
+        -0.00024249126176524195,
+        -0.00013208801400383608
+      ],
+      "G2": -0.00018572967322025123,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.0985741035800323,
+        0.09315592828436348
+      ],
+      "error_mean": -0.0027090876478344113
+    },
+    {
+      "id": "C19",
+      "family": "C",
+      "instance": 7,
+      "label": "BD3(0.45): broad drug, M = 3, p (0.15, 0.2, 0.25, 0.4), lam 0.8",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0024082042906501643,
+      "gap_interval": [
+        -0.0024659898294409196,
+        -0.002350418751859409
+      ],
+      "G2": -0.0023993791920474024,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.02474100133744215,
+        0.018185238327876864
+      ],
+      "error_mean": -0.003277881504782644
+    },
+    {
+      "id": "C20",
+      "family": "C",
+      "instance": 8,
+      "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+      "lam": 0.15,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.0017272730240631962,
+      "gap_interval": [
+        -0.0017704851604093451,
+        -0.0016840608877170473
+      ],
+      "G2": -0.0017209438283163202,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.02878730338426767,
+        0.02143180968048061
+      ],
+      "error_mean": -0.00367774685189353
+    },
+    {
+      "id": "C21",
+      "family": "C",
+      "instance": 8,
+      "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+      "lam": 0.4,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.003467995351805776,
+      "gap_interval": [
+        -0.0035113745780815243,
+        -0.003424616125530028
+      ],
+      "G2": -0.0034590558218321626,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.015125155228529943,
+        0.009956386388668668
+      ],
+      "error_mean": -0.0025843844199306375
+    },
+    {
+      "id": "C22",
+      "family": "C",
+      "instance": 8,
+      "label": "EP4(0.3) under the uniform mix: Sigma_12 > 0, no root, sampling predicted to help",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.004176812094653252,
+      "gap_interval": [
+        -0.00421967249329868,
+        -0.004133951696007823
+      ],
+      "G2": -0.004177771478284082,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.010029513397848277,
+        0.010488793488115095
+      ],
+      "error_mean": 0.00022964004513340854
+    },
+    {
+      "id": "C23",
+      "family": "C",
+      "instance": 9,
+      "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, 0.5 x lam_root",
+      "lam": 0.01889,
+      "lam_rule": "low",
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": 0.00011903768022941408,
+      "gap_interval": [
+        7.276230054506855e-05,
+        0.0001653130599137596
+      ],
+      "G2": 0.00010319429012888542,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": "unresolved",
+      "error_interval": [
+        -0.09613964091569091,
+        0.1962433709696755
+      ],
+      "error_mean": 0.0500518650269923
+    },
+    {
+      "id": "C24",
+      "family": "C",
+      "instance": 9,
+      "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, 2 x lam_root",
+      "lam": 0.07555,
+      "lam_rule": "high",
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.00017889180557189633,
+      "gap_interval": [
+        -0.0002253861554949763,
+        -0.00013239745564881637
+      ],
+      "G2": -0.0001942688684080207,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.05112567639222869,
+        0.10165467888693659
+      ],
+      "error_mean": 0.02526450124735395
+    },
+    {
+      "id": "C25",
+      "family": "C",
+      "instance": 9,
+      "label": "EP4(0.3) concentrated on the pair, p (0.45, 0.45, 0.05, 0.05): Sigma_12 < 0, lam 0.8",
+      "lam": 0.8,
+      "lam_rule": null,
+      "kappa": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "delay": 1,
+      "mild": true,
+      "level": 0.998,
+      "gap_mean": -0.001653815558409723,
+      "gap_interval": [
+        -0.0017540696318974632,
+        -0.001553561484921983
+      ],
+      "G2": -0.0016545367624724973,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": "accurate",
+      "error_interval": [
+        -0.0515560918567954,
+        0.05230323123141002
+      ],
+      "error_mean": 0.00037356968730731493
+    },
+    {
+      "id": "D01",
+      "family": "D",
+      "instance": 10,
+      "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound + 0.02",
+      "lam": 0.50855,
+      "lam_rule": "above_bound",
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.9916666666666667,
+      "gap_mean": -9.438559551588344e-06,
+      "gap_interval": [
+        -9.578808119253444e-06,
+        -9.298310983923244e-06
+      ],
+      "G2": -9.431770651974281e-06,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "D02",
+      "family": "D",
+      "instance": 10,
+      "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound + 0.05",
+      "lam": 0.53855,
+      "lam_rule": "above_bound",
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.9916666666666667,
+      "gap_mean": -1.2302381188252221e-05,
+      "gap_interval": [
+        -1.2440649633629847e-05,
+        -1.2164112742874595e-05
+      ],
+      "G2": -1.2296245917730771e-05,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "D03",
+      "family": "D",
+      "instance": 10,
+      "label": "TD(0.85), p (0.55, 0.45), kappa 0.25, delta 0.72, lam = bound - 0.2",
+      "lam": 0.28855,
+      "lam_rule": "below_bound",
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.9916666666666667,
+      "gap_mean": 3.21670384166417e-05,
+      "gap_interval": [
+        3.2002939195285084e-05,
+        3.2331137637998315e-05
+      ],
+      "G2": 3.2186138216862156e-05,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "D04",
+      "family": "D",
+      "instance": 11,
+      "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound + 0.02",
+      "lam": 0.50309,
+      "lam_rule": "above_bound",
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.9916666666666667,
+      "gap_mean": -0.00015548369981265798,
+      "gap_interval": [
+        -0.00015707033477400142,
+        -0.00015389706485131454
+      ],
+      "G2": -0.00015510240153207257,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "D05",
+      "family": "D",
+      "instance": 11,
+      "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound + 0.05",
+      "lam": 0.53309,
+      "lam_rule": "above_bound",
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.9916666666666667,
+      "gap_mean": -0.00016899413881894142,
+      "gap_interval": [
+        -0.00017057075843603827,
+        -0.00016741751920184458
+      ],
+      "G2": -0.0001686193129737114,
+      "exact_lam0": null,
+      "predicted_sign": -1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    },
+    {
+      "id": "D06",
+      "family": "D",
+      "instance": 11,
+      "label": "TD(0.6), p (0.6, 0.4), kappa 0.25, delta 0.72, lam = bound - 0.2",
+      "lam": 0.28309,
+      "lam_rule": "below_bound",
+      "kappa": [
+        0.25,
+        0.25
+      ],
+      "delay": 1,
+      "mild": false,
+      "level": 0.9916666666666667,
+      "gap_mean": 7.650418239553592e-05,
+      "gap_interval": [
+        7.482658017423831e-05,
+        7.818178461683352e-05
+      ],
+      "G2": 7.701545171682106e-05,
+      "exact_lam0": null,
+      "predicted_sign": 1,
+      "sign": "agrees",
+      "accuracy": null,
+      "error_interval": null
+    }
+  ],
+  "report": "runs/sampling/claim_s_fresh_20261207_010400_28742.json",
+  "report_sha256": "05ed6e959108fc1f30db134c7898f237f6fb4098c2a54870bfd1c904d1178ff1",
+  "predictions_sha256": "4c8d8ff5e34ceb68cb7d902364ca41bfb056c1b19798bc1149d34b188bdb0b70",
+  "scorer_sha256": "8183230d0aea7f4b7d24e355480ad87a23cc1a231f435ac0ee506487ae34f23d",
+  "tier": "dev"
+}

@@ -1,0 +1,12 @@
+OC-SAC strengthening, stage2 reading (rule: decisions/2026-12-06-oc-sac-improvement.md); dev diagnostic, not a result
+runs/train/train_20261206_152843_3251627.json sha256 a00634722efd9ee3e532460c83b2023673e60cad83f178376f7f1417841fd6ba
+runs/train/train_20261207_020152_1592343.json sha256 1f565872f106e8c2a06268389e1515b354c397f32dcd6576497d0670cced7188
+runs/train/comparators_20261206_205900_94911.json sha256 0333da0064ed4b4a399defca37d1b42095a8af19f32cdb9add5e9447a5888f76
+option actor_lr=0.001; platform fingerprints equal: True
+  oc-sac | noise 0.2: off 0.09149, on 0.09842 (20 seeds, diverged on 0); d +0.00693 [+0.0006, +0.0132]; gap to Double-DQN +0.01450 [+0.0089, +0.0201]; h +0.01418 [+0.0080, +0.0203] -> worse
+  oc-sac | noise 0.0: off 0.13082, on 0.13304 (20 seeds, diverged on 0); d +0.00222 [-0.0003, +0.0048]; gap to Double-DQN +0.00007 [-0.0007, +0.0008]; h +0.00226 [-0.0004, +0.0049] -> not shown non-inferior
+  sac | noise 0.2: off 0.09380, on 0.09256 (20 seeds, diverged on 0); d -0.00124 [-0.0047, +0.0023]; gap to Double-DQN +0.01681 [+0.0127, +0.0210]; h +0.00716 [+0.0035, +0.0108] -> no evidence
+  sac | noise 0.0: off 0.13026, on 0.13122 (20 seeds, diverged on 0); d +0.00096 [+0.0003, +0.0016]; gap to Double-DQN -0.00049 [-0.0011, +0.0001]; h +0.00072 [+0.0000, +0.0014] -> not shown non-inferior
+  oc-sac minus sac with the switch on, noise 0.2: +0.00586 [-0.0016, +0.0133]
+  oc-sac minus sac with the switch on, noise 0.0: +0.00182 [-0.0009, +0.0046]
+  adopt on seeds 0-19: False (an adoption on seeds 0-19 enters a draft only if seeds 20-39 adopt it too)

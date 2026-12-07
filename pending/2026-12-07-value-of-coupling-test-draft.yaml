@@ -1,0 +1,254 @@
+# STATUS, 2026-12-07 about 13:40: NOT FOR FREEZING. Withdrawn from the launch package after the round-2 adversarial
+# review (decisions/2026-12-07-test-preparation.md, round 2): on V1's own references a memoryless policy the plain view
+# can represent matches the full view (greedy 0.1358 against full-view SAC 0.1355 at (0.9, 3), noise 0;
+# runs/value_of_coupling/ablation_20261207_093554_2835319.txt), so at that cell the measured gap is the plain learner's
+# failure to reach an in-class policy, not the value of the occupancy (at (0.8, 1) greedy, 0.1665, does not match the
+# full view; no rule separates the two readings yet); and the test has no history-aware comparator, which only the owner
+# can add. Every line below is kept as the review read it; a successor is a new dated draft.
+#
+# DRAFT, not frozen. Value of the occupancy coupling for a model-free agent: each agent, tuned at parity on each view,
+# on the full OC-MDP observation against the plain memoryless-MDP view (resistance and elapsed time only), on paired
+# test seeds and fresh test episodes, with a control cell where the views carry the same Markov information.
+#
+# Written 2026-12-07 by the test-launch preparation session (decisions/2026-12-07-test-preparation.md), from arm 2 of
+# decisions/2026-12-07-value-of-coupling.md, whose cells, views, material size (A2, B2) and noise rule (B7) were fixed
+# there before any arm-2 cell ran. Written before either 48 000-decision dev cell (VC-s0.0, VC-s0.2, cluster jobs
+# 24446393 and 24446394) has landed on this machine; the only arm-2 outcome read is V1 (12 000 decisions, dev seeds 0-9).
+# Every number below is read from the runs/ file named beside it. The owner freezes, commits, seeds and approves.
+
+slug: 2026-12-07-value-of-coupling (draft; the frozen file takes the slug of its own name)
+claim: value of the occupancy coupling (the OC-MDP premise), arm 2 of decisions/2026-12-07-value-of-coupling.md
+written: 2026-12-07
+git_commit_at_writing: 788de3f, with this file and the preparation session's scripts uncommitted
+status: OPEN items at the end; not freezable until each is closed
+
+seeds: OPEN. One block of N consecutive integers from the new test tier (owner package, seeds patch), N by the
+  seeds_and_power rule below. Proposed block 1400 to 1400 + N - 1 (the package's allocation); a frozen descendant carries
+  one `seeds:` line.
+platform: hpc-a
+platform_fingerprint: OPEN (the val reports' fingerprint; every arm-2 dev report so far carries 1ccf434951e6de502fc9ea705c2d195804ef3c4c1b316186b296de5b1157ffb0)
+val_commit: OPEN (the commit the val selection runs from; ocmdp, experiments/train_agent.py and experiments/stats.py must
+  not differ between it and the launching commit)
+
+hypothesis: |
+  On class sizes (8, 5, 4, 2, 1), condition c-given, resistance noise 0, 48 000 training decisions, at each of two
+  coupled cells, (lam 0.8, delay 1) (line B's defaults) and (lam 0.9, delay 3): for each of OC-SAC and drug-entropy SAC,
+  each view tuned at parity on val, the agent on the plain memoryless view fails more than the same agent on the full
+  OC-MDP observation by more than the material size m_c (four hypotheses H[agent, cell]). At the control cell (lam 0,
+  delay 0), where the next transition depends on resistance and the current drug only, the two views are equivalent
+  within m_ctrl for each agent.
+
+why_this_test: |
+  The OC-MDP's premise is that resistance responds to an exponentially weighted, delayed occupancy of past prescribing,
+  so the state includes that occupancy and the prescribing still pending. Prior drug-cycling RL models a memoryless
+  kernel over resistance (see closest_prior_work). This test asks what a model-free agent loses when it is given only
+  the memoryless MDP's state (resistance and elapsed time) on a kernel that has the memory, at parity, at two strengths
+  of memory and delay, with a cell where it should lose nothing. Time-indexed open-loop schedules stay in the plain
+  view's policy class, so a loss is the value of feedback on the occupancy beyond what time indexing gives.
+
+prediction_written_before_any_48k_cell_was_read: |
+  From V1 only (runs/value_of_coupling/ablation_20261207_093554_2835319.json; 12 000 decisions, dev seeds 0-9, 10
+  episodes; agents at the full view's val selections on both views, no plain-view tuning): at noise 0, d = plain minus
+  full was +0.03722 [+0.01568, +0.05877] (OC-SAC) and +0.03057 [+0.02628, +0.03486] (SAC) at (0.8, 1), +0.02771
+  [+0.01417, +0.04124] and +0.02150 [+0.01483, +0.02817] at (0.9, 3), against m_c of 0.00623 and 0.00734; the control
+  gave +0.00090 [-0.00016, +0.00195] and +0.00018 [-0.00020, +0.00056] against m_ctrl 0.00357 (crossed 95% intervals,
+  runs/test_prep/vc_sizing_20261207_131403.txt). OC-SAC's plain view learned on 6 and 5 of 10 runs in the coupled cells
+  (decisions/2026-12-07-value-of-coupling.md, V1 read). Predicted: SAC "material" at both cells; OC-SAC "material" at
+  (0.9, 3); OC-SAC at (0.8, 1) "material" or "larger, not shown material" (its V1 spread puts it past the power cap);
+  both controls hold. What could make it fail: at 48 000 decisions and with the plain view tuned, the plain view's
+  time-indexed policies close the gap to below m_c; parity tuning helps the plain view more than V1's untuned
+  temperatures did (V1's bias was toward "larger", the value-of-coupling log, B4).
+
+primary_metric: >
+  The stochastic policy's expected failure rate per decision on the test tier's evaluation episodes
+  (ocmdp.eval.metrics.expected_failure_rate, line B's metric). Lower is better.
+
+views:
+  full: the method's observation (experiments/train_agent.py make_env, which asserts the pending occupancy)
+  plain-mdp: experiments/plain_mdp.py PlainMDPView, the visible occupancy, this quarter's counts and the pending
+    occupancy zeroed, resistance and the elapsed fraction kept; a labelled comparator and the owner-approved exception to
+    the pending-occupancy assertion (decisions/2026-12-07-value-of-coupling.md, owner item (d), decided 01:40)
+  pairing: both views of an agent, cell, noise level and seed train in one process, one after the other, from the same
+    seed: same initial network weights (checked by hash), training reset sequence, replay sampling stream and evaluation
+    episodes; a pair breaking any of these is a pairing defect and nothing is scored
+
+instance: |
+  K = 20 drugs, M = 5 mechanisms, class sizes (8, 5, 4, 2, 1), one mechanism per class, condition c-given; every other
+  parameter line B's (ToyConfig with experiments/train_agent.py ENV_KWARGS: kappa 0.10, delta 0.05, r0 0.05, r0_spread
+  0.04, mu0_spread 0.5, 40 quarters of 25 decisions). Cells (lam, delay): (0.8, 1), (0.9, 3), control (0, 0).
+  Noise 0 is primary; noise 0.2 runs in the same launch as the pre-specified secondary below.
+
+primary_decision_rule: |
+  Fixed now, implemented by experiments/score_value_of_coupling.py (pinned by SHA-256 at freeze).
+  For agent a, cell c, test seed s and evaluation episode e: d[s, e] = plain minus full expected failure rate, paired by
+  seed and episode. A diverged run's per-episode value is the pooled worst: the largest of uniform's value and every
+  finished run of either view of that agent, cell and noise level on that episode. Every run is counted.
+  m_c = 0.05 x the mean over the test episodes of (uniform minus the every-quarter replanner) at cell c, noise 0, on the
+  launch's own references (the material size fixed before any arm-2 cell ran: value-of-coupling addendum 1, A2 and B2).
+  Mean of d, its standard error and Satterthwaite degrees of freedom from the method-of-moments seed-by-episode
+  components (experiments/crossed_design.py components; the crossed interval this project adopted after the coverage
+  check runs/results_critique/coverage_20261207_012219.txt).
+  1. Control gate, per agent: the control "holds" if the 90% crossed interval of d at (0, 0) lies inside
+     (-m_ctrl, m_ctrl), m_ctrl the control's m_c. Otherwise "does not hold".
+  2. H[a, c]: one-sided test of mean d <= m_c against mean d > m_c, statistic (mean - m_c) / SE with the Satterthwaite df;
+     Holm step-down over the four H at family level 0.025 (one-sided).
+  3. Verdict per (a, c), in this order:
+     - "material": H[a, c] rejected by Holm and a's control holds;
+     - "material, not attributed to the coupling": H[a, c] rejected and a's control does not hold;
+     - "larger, not shown material": not rejected, the 95% crossed interval of d lies above 0;
+     - "no evidence": the 95% crossed interval contains 0;
+     - "smaller": the 95% crossed interval lies below 0 (the plain view fails less).
+  4. Not tested: if a cell's (uniform minus replanner) mean on the test references is below 2 x 0.01 (line B's floor at
+     m = 0.01), that cell's hypotheses read "not tested" and drop out of Holm's count.
+  Beside each verdict (never in the rule): the 95% t-interval over seeds, IQM of the per-seed d, P(full fails less)
+  over all seed pairs, seeds where full fails less, each view's runs learned (more than half the replanner's gain over
+  uniform; diverged counts as not learned) with Clopper-Pearson intervals and diverged runs, d under argmax evaluation,
+  each view's evaluation class entropy, d(c) - d(control) with its Welch 95% interval, and each view's share of the
+  replanner's gain.
+
+margin_and_floor: |
+  m_c is relative, 5% of the replanner's gain over uniform at that cell, fixed in decisions/2026-12-07-value-of-coupling.md
+  addendum 1 (01:30) before any arm-2 cell ran. On V1's dev references it is 0.00623 at (0.8, 1), 0.00734 at (0.9, 3)
+  and 0.00357 at the control (runs/test_prep/vc_sizing_20261207_131403.txt); the test's own references decide. No
+  ceiling: at noise 0 the replanner is the reference, and on (8, 5, 4, 2, 1) at the control greedy fails less than it by
+  0.00014 [0.00010, 0.00017] on dev episodes (decisions/2026-12-07-value-of-coupling.md, P1 read), so it is not called an
+  exact bound. No seed, run or episode is excluded.
+
+secondary_noise_02: |
+  The same launch runs noise 0.2 (--sigmas 0.0 0.2), read by the same quantities with no confirmatory verdict and no
+  place in Holm. Rule B7 of the value-of-coupling log, fixed before V1: at a cell where, for both views, the 95% crossed
+  interval of (view minus greedy) lies above 0, the cell is flagged "both views trail greedy" and its d is not read as a
+  value of the occupancy observation. Prediction from V1 (dev, 12k): SAC's plain view fails less than its full view at
+  both coupled cells (V1: -0.01235 [-0.01935, -0.00536] and -0.02336 [-0.03214, -0.01457], crossed; sizing file) and
+  every noise-0.2 cell is flagged. Under noise the SAC family trails greedy and untuned Double-DQN
+  (pending/2026-12-07-claim-b-status.md, section 2); whatever noise 0.2 shows is reported beside the noise-0 verdicts as
+  the regime where they do not carry over, never left out.
+
+tuning_at_parity: |
+  Each (agent, view) pair is its own comparator and is tuned over CLAUDE.md's candidate set: fixed temperatures {0,
+  0.01, 0.03, 0.1, 0.3, 1, 3} in scaled reward per nat, and learned scalar temperatures with target
+  H_floor + c (H_max - H_floor), c in {0.77, 0.89}, H_floor and H_max in the agent's own entropy space and policy class
+  (the view does not change the policy class). Coupled critic (critic_entropy 1), the default and line B's
+  construction. Val seeds 110-119 (no launch has trained on them: searched by the preparation session, 2026-12-07; val
+  seeds 100-109 carry line B's selection), all three cells, noise 0 only, 48 000 decisions, 20 val evaluation episodes
+  (eval_seed(100 + e), e < 20), one val launch per candidate running both agents and both views, so the matched-
+  temperature curve of both views comes from the same launches.
+  Selection: each (agent, view) takes the candidate with the lowest mean noise-0 expected failure rate over its 10 val
+  seeds and 3 cells, every run counted (a diverged run at the pooled worst, as above); exact ties go to the earlier
+  candidate in the order listed. Printed beside every candidate: IQM, runs learned, diverged runs, realised entropy and
+  temperature, and, for a learned temperature, the target and whether it lies inside (H_floor, H_max) and whether the
+  gradient stopped at a clamp (either is a bug that stops the selection). The full table and the four choices go into
+  the frozen file before any test run. Implemented by experiments/select_value_of_coupling.py (pinned at freeze).
+
+seeds_and_power: |
+  Sized on the crossed seeds-and-episodes design (experiments/size_value_of_coupling.py; printout
+  runs/test_prep/vc_sizing_20261207_131403.txt from V1). Rule, fixed before either 48k cell was read: power 0.8 for each
+  H at the Bonferroni level 0.025 / 4 (Holm's least favourable step) at the design alternative d = 3 m_c, with the seed
+  and episode variances at their one-sided upper 80% bounds; N = the smallest multiple of ten at or above the largest
+  need at 20 episodes over the four hypotheses and over every dev report given (V1 now; VC-s0.0 when it lands, added by
+  rerunning the script on both), at least 20 and at most 60; a hypothesis whose need exceeds 60 is labelled
+  "underpowered at the cap" in the frozen file before any test run.
+  From V1 alone: needs at 20 episodes are 8 (SAC, 0.8:1), 11 (SAC, 0.9:3), 35 (OC-SAC, 0.9:3) and 114 (OC-SAC, 0.8:1,
+  over the cap), so N = 40 x 20 episodes with OC-SAC at (0.8, 1) underpowered at the cap; the control's equivalence
+  power at d = 0 is above 0.999 for both agents at 20 seeds (same file). V1 is 12 000 decisions with untuned plain
+  views; its OC-SAC spread comes from plain-view runs that did not learn, which the 48k cell and parity tuning may
+  change. N can only rise when VC-s0.0 is added, never fall below the V1 count.
+  Evaluation episodes: 20 per policy, the test tier's first 20 under the new range (eval_seed(1300 + e), e < 20), which
+  no earlier run has touched (runs/test_prep/fresh_range_1300_2299_20261207_131526.txt). At noise 0 the episode
+  component is small (upper-80% bounds 7.6e-06 and below in the coupled cells, same file); 20 episodes keep the episode
+  term out of the binding constraint at noise 0.2 for SAC.
+
+closest_prior_work: |
+  Gathered, unpromoted (inbox/); named by title, cited nowhere until the owner promotes them.
+  - Reinforcement learning with history-dependent dynamic contexts (DCMDP, ICML 2023;
+    inbox/2026-11-16-prior-art-occupancy-coupled-kernel.md, tagged PRE-EMPTS on the formulation): a kernel driven by an
+    exponentially weighted functional of the agent's own past actions. It studies learning regret, not what an agent
+    loses by ignoring that history; the OC-MDP formulation is a special case of it or an augmented-state MDP, and this
+    test claims nothing about the formulation's novelty.
+  - Prolonged-action-effect POMDP with state augmentation (PAE-POMDP, AAAI 2023; inbox/2026-11-26-existing-work-comparison.md,
+    row 9): augmenting the observation with a decaying action-effect state against a recurrent policy, on single-drug
+    dosing. The closest result in kind. This test adds the stewardship setting with cross-resistance classes, an explicit
+    delay with the pending occupancy, a control cell, and parity tuning of both views; it does NOT include a recurrent or
+    action-history agent (open item 4), so it cannot say that explicit occupancy beats a learned memory.
+  - DQN drug cycling on measured fitness landscapes (PNAS 2024; same file, row 6): a memoryless kernel, delay in the
+    observation only. This test measures, on a kernel with memory, what the memoryless state costs; it does not run on
+    that paper's landscapes or reproduce its numbers.
+  What a pass adds: on one self-built instance family, a model-free agent at parity given only the memoryless MDP's
+  state loses a material share of the replanner's gain when resistance has occupancy memory and delay, and loses
+  nothing at the memoryless control. What a fail adds: that loss, if any, is below 5% of the replanner's gain at 48 000
+  decisions once the plain view is tuned, so time-indexed policies recover the coupling's value on this family.
+
+outcome_licensing: |
+  Sentences fixed now; the owner words the final text at freeze.
+  - "material" on both cells for an agent: "On (8, 5, 4, 2, 1) at noise 0, <agent> tuned at parity on each view failed
+    more when given only resistance and elapsed time than when given the occupancy and pending prescribing, by more than
+    5% of the replanner's gain over uniform, at (lam 0.8, delay 1) and (0.9, 3); at lam 0, delay 0 the two views were
+    equivalent within 5% of that gain." Always with: one self-built instance family; no recurrent or history agent
+    compared; noise 0 only, with the noise-0.2 secondary beside it; each view's runs learned.
+  - "material" on one cell: the sentence for that cell only, with the other cell's verdict beside it.
+  - "larger, not shown material": "fails more, by an amount not shown to exceed 5% of the replanner's gain".
+  - "no evidence" or "smaller" (the null and the reverse are results): "at parity and 48 000 decisions, the plain
+    memoryless view did not fail materially more than the full observation for <agent> at <cell>", or "failed less";
+    reported as the result, with the V1 dev contrast beside it as the prior expectation that did not hold.
+  - control does not hold: no sentence attributes any coupled-cell difference to the coupling for that agent.
+  - "underpowered at the cap" hypotheses that do not reject read "not resolved at the preregistered power", never as
+    evidence of no loss.
+  Not licensed under any outcome: the value of the coupling at noise 0.2; anything about planners (arm 1 is not part of
+  this test); anything about OC-SAC against SAC (the two agents are not contrasted here); "the OC-MDP formulation is
+  novel".
+
+confounds_stated: |
+  - Fan-in (value-of-coupling B8): zeroing keeps the first layer's width, so the kept inputs start at the initial scale
+    of a wider layer. The native-width sensitivity (cell (c) of the value-of-coupling log) is a dev check, not part of
+    this test; if it reads "larger" or "smaller" before freeze, this draft is revised as a new dated file.
+  - Elapsed time is kept in the plain view, so time-indexed schedules are in its policy class (this makes the test
+    harder for the full view, not easier).
+  - The two views of an agent may select different temperatures; both are reported, and the matched-temperature curve
+    of both views comes from the val launches.
+  - Critic entropy term on (coupled critic): identical construction in both views of an agent, so it does not enter d;
+    it is a construction choice shared by every cell.
+
+floor_ceiling_exclusions: |
+  Fixed before any test outcome: the "not tested" floor in the rule (uniform minus replanner at least 0.02 at the cell);
+  no ceiling; no seed, run or episode excluded; diverged runs at the pooled worst and counted.
+
+launch: |
+  Val (owner launches; one launch per candidate, 9 launches; each from the val_commit, hpc-a, 62 or more workers):
+    .venv/bin/python experiments/train_mdp_ablation.py --tier val --platform hpc-a --condition c-given \
+      --class-sizes 8 5 4 2 1 --cells 0.8:1 0.9:3 0:0 --sigmas 0.0 --seeds 110 111 112 113 114 115 116 117 118 119 \
+      --quarters 48000 --episodes 20 --workers <W> --set <CANDIDATE> --out runs/value_of_coupling_val
+  with <CANDIDATE> in: temperature=fixed alpha=0 | 0.01 | 0.03 | 0.1 | 0.3 | 1 | 3; temperature=auto target_fraction=0.77
+  | 0.89. Then: .venv/bin/python experiments/select_value_of_coupling.py runs/value_of_coupling_val/ablation_*.json
+  Test (one launch, after the freeze, the seeds patch and approvals/<slug>.ok):
+    .venv/bin/python experiments/train_mdp_ablation.py --tier test --prereg preregistrations/<slug>.yaml --platform hpc-a \
+      --condition c-given --class-sizes 8 5 4 2 1 --cells 0.8:1 0.9:3 0:0 --sigmas 0.0 0.2 --seeds <the seeds line> \
+      --quarters 48000 --episodes 20 --workers <W> --set-oc-sac <full selection> --set-sac <full selection> \
+      --set-plain-oc-sac <plain selection> --set-plain-sac <plain selection> --out runs/value_of_coupling_test
+  Score (main checkout at the freeze commit, noclobber):
+    .venv/bin/python experiments/score_value_of_coupling.py --prereg preregistrations/<slug>.yaml <test report>
+
+compute: |
+  From V1 on hpc-a: 240 runs at 12 000 decisions took 1 h 43 on 62 CPUs (value-of-coupling log, "Proposed cluster
+  cells", median 1350 s per run). Scaled linearly to 48 000 decisions (an assumption until VC-s0.0's timings land):
+  about 1.5 core-hours per run.
+  - Val: 9 launches x 2 agents x 2 views x 3 cells x 10 seeds = 1 080 runs, about 1.6 kSU (up to about 2.3 kSU at the
+    2.1 core-hours per run of the 48k reports with the critic check).
+  - Test at N = 40: 2 agents x 2 views x 3 cells x 40 seeds x 2 noise levels = 960 runs, about 1.4-2.0 kSU; one node of
+    122 CPUs holds 480 view-pair jobs in four rounds of about 3-4 h, so the single launch needs a wall limit of about
+    16-18 h (or two nodes if the driver is split, which it is not).
+  - Total about 3-4.5 kSU of hpc-a time, the owner's budget.
+
+open_items: |
+  1. Code (written by the preparation session before freeze, tested, committed by the owner): val and test tier support
+     in experiments/train_mdp_ablation.py with train_agent's test guards (committed and unmodified preregistration,
+     approvals file, clean tree, seeds line, seeds unused by any earlier test launch of either driver, platform
+     fingerprint and val_commit, output under runs/); per-view temperature settings (--set-plain-oc-sac,
+     --set-plain-sac); experiments/select_value_of_coupling.py; experiments/score_value_of_coupling.py.
+  2. The seeds patch and the seed block (owner).
+  3. VC-s0.0 lands: rerun experiments/size_value_of_coupling.py on V1 and VC-s0.0 and close N by the rule (it can only
+     rise); the native-width check (c) read; any change of design after either is a new dated draft.
+  4. Scope (owner): a history-aware comparator (the last H quarters of the agent's own prescribing appended to the plain
+     view, or a recurrent agent) would make the test say whether explicit occupancy beats a learned memory; not in this
+     draft, adding it is the owner's call and its cost is about half again the val and test spend.
+  5. Wall time: the single test launch needs about 16-18 h on one node; the owner confirms the partition allows it.
+  6. Promotion of the prior-work sources before any sentence cites them.

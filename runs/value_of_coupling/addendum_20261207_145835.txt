@@ -1,0 +1,32 @@
+Addendum reading (decisions/2026-12-07-value-of-coupling.md, addenda 1-3); dev diagnostics, never a result.
+Reports read: runs/value_of_coupling/ablation_20261207_123958_307517.json sha256 15eaf989d87d
+
+Arm 2: what observing the visible and pending occupancy is worth to a model-free agent at matched temperature (B1, B4)
+
+noise 0.0, oc-sac: control holds; prediction (B10) holds: True
+  cell 0.9:3   plain-mdp minus full +0.0250 [+0.0146, +0.0355] larger, material; full lower on 10/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  cell 0.8:1   plain-mdp minus full +0.0346 [+0.0253, +0.0440] larger, material; full lower on 10/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '9 of 10'} (counts differ)
+  cell 0.0:0   plain-mdp minus full +0.0005 [-0.0002, +0.0012] no evidence control 90% [-0.0001, +0.0010] vs +/-0.0036; full lower on 8/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  d(0.9:3) - d(control): +0.0246 [+0.0141, +0.0350] -> larger, material
+  d(0.8:1) - d(control): +0.0341 [+0.0248, +0.0435] -> larger, material
+
+noise 0.0, sac: control holds; prediction (B10) holds: True
+  cell 0.9:3   plain-mdp minus full +0.0215 [+0.0148, +0.0282] larger, material; full lower on 10/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  cell 0.8:1   plain-mdp minus full +0.0306 [+0.0264, +0.0348] larger, material; full lower on 10/10; diverged at uniform: larger, material; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  cell 0.0:0   plain-mdp minus full +0.0002 [-0.0002, +0.0005] no evidence control 90% [-0.0001, +0.0005] vs +/-0.0036; full lower on 6/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}
+  d(0.9:3) - d(control): +0.0213 [+0.0146, +0.0281] -> larger, material
+  d(0.8:1) - d(control): +0.0304 [+0.0262, +0.0346] -> larger, material
+
+noise 0.2, oc-sac: control holds; prediction (B10) holds: False
+  cell 0.0:0   plain-mdp minus full -0.0005 [-0.0048, +0.0037] no evidence control 90% [-0.0040, +0.0029] vs +/-0.0062; full lower on 5/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.9:3   plain-mdp minus full -0.0268 [-0.0362, -0.0175] smaller, material; full lower on 0/10; diverged at uniform: smaller, material; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.8:1   plain-mdp minus full -0.0098 [-0.0138, -0.0059] smaller, below material size; full lower on 0/10; diverged at uniform: smaller, below material size; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  d(0.9:3) - d(control): -0.0263 [-0.0362, -0.0164] -> smaller, material
+  d(0.8:1) - d(control): -0.0093 [-0.0147, -0.0039] -> smaller, below material size
+
+noise 0.2, sac: control holds; prediction (B10) holds: False
+  cell 0.0:0   plain-mdp minus full -0.0021 [-0.0059, +0.0018] no evidence control 90% [-0.0052, +0.0010] vs +/-0.0062; full lower on 4/10; diverged at uniform: no evidence; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.9:3   plain-mdp minus full -0.0234 [-0.0317, -0.0150] smaller, material; full lower on 0/10; diverged at uniform: smaller, material; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.8:1   plain-mdp minus full -0.0124 [-0.0153, -0.0094] smaller, material; full lower on 0/10; diverged at uniform: smaller, material; learned {'full': '10 of 10', 'plain-mdp': '10 of 10'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  d(0.9:3) - d(control): -0.0213 [-0.0301, -0.0125] -> smaller, material
+  d(0.8:1) - d(control): -0.0103 [-0.0148, -0.0058] -> smaller, below material size

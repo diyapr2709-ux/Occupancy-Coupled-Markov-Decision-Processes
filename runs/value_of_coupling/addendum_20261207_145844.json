@@ -1,0 +1,357 @@
+{
+  "sources": [
+    {
+      "path": "runs/value_of_coupling/ablation_20261207_125421_2695834.json",
+      "sha256": "a4995c3e0f4aa26385398935fa9403a0485fc5aecc05da7dd7fd9d6d859612e1"
+    }
+  ],
+  "calibration_check": null,
+  "delay_aware_check": null,
+  "learner_check": null,
+  "merge_problems": [],
+  "planner": null,
+  "ablation": {
+    "noise 0.0, oc-sac": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            -0.01815019364561915,
+            0.050999538953121565,
+            0.029689835500778333,
+            0.05802367404175368,
+            0.027279430345690303,
+            0.04365962671236781,
+            0.021737994910893704,
+            0.029993057495886655,
+            0.0998020955164392,
+            0.029213691903875183
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.03722487517351873,
+          "ci95": [
+            0.015687398374771844,
+            0.05876235197226562
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 9,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.03722487517351873,
+            "ci95": [
+              0.015687398374771844,
+              0.05876235197226562
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "6 of 10"
+          },
+          "learned_counts_differ": true,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": null,
+      "attributable_d_minus_control": {},
+      "prediction_holds": null
+    },
+    "noise 0.0, oc-sac, plain-mdp-native minus full": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp-native minus full",
+          "d": [
+            -0.017458765517905983,
+            0.027507664230208256,
+            0.028956401188234865,
+            0.019909127892007855,
+            0.023757279345982873,
+            0.012872204789523195,
+            0.030255959177643316,
+            0.021716287820993607,
+            0.027918377500018104,
+            0.025541460660251813
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.02009759970869579,
+          "ci95": [
+            0.009963753627508539,
+            0.030231445789883044
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 9,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.02009759970869579,
+            "ci95": [
+              0.009963753627508539,
+              0.030231445789883044
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp-native": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": null,
+      "attributable_d_minus_control": {},
+      "prediction_holds": null
+    },
+    "noise 0.0, oc-sac, plain-mdp-native minus plain-mdp": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp-native minus plain-mdp",
+          "d": [
+            0.0006914281277131673,
+            -0.02349187472291331,
+            -0.0007334343125434684,
+            -0.038114546149745826,
+            -0.0035221509997074296,
+            -0.030787421922844616,
+            0.008517964266749611,
+            -0.008276769674893047,
+            -0.0718837180164211,
+            -0.0036722312436233695
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.017127275464822938,
+          "ci95": [
+            -0.03457548865435023,
+            0.00032093772470435586
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "no evidence",
+          "sign_count_second_fails_less": 2,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.017127275464822938,
+            "ci95": [
+              -0.03457548865435023,
+              0.00032093772470435586
+            ],
+            "reading": "no evidence"
+          },
+          "runs_learned": {
+            "plain-mdp": "6 of 10",
+            "plain-mdp-native": "10 of 10"
+          },
+          "learned_counts_differ": true,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": null,
+      "attributable_d_minus_control": {},
+      "prediction_holds": null
+    },
+    "noise 0.0, sac": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp minus full",
+          "d": [
+            0.02245232603822994,
+            0.02564766535745544,
+            0.023190652906107223,
+            0.033638708136694284,
+            0.03314897545668982,
+            0.03261275571281641,
+            0.03514503156734897,
+            0.03645581369064904,
+            0.025163193798705907,
+            0.03827045166358098
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.03057255743282781,
+          "ci95": [
+            0.026381451316850463,
+            0.034763663548805154
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 10,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.03057255743282781,
+            "ci95": [
+              0.026381451316850463,
+              0.034763663548805154
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": null,
+      "attributable_d_minus_control": {},
+      "prediction_holds": null
+    },
+    "noise 0.0, sac, plain-mdp-native minus full": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp-native minus full",
+          "d": [
+            0.024447048406542105,
+            0.022422371016483394,
+            0.026498069264877522,
+            0.0360035525687154,
+            0.035058370641044556,
+            0.027061203472058593,
+            0.034352245252049274,
+            0.03687795992234266,
+            0.02348519228240256,
+            0.03478859129091616
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": 0.030099460411743224,
+          "ci95": [
+            0.025953486546866605,
+            0.03424543427661984
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "larger, material",
+          "sign_count_second_fails_less": 10,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": 0.030099460411743224,
+            "ci95": [
+              0.025953486546866605,
+              0.03424543427661984
+            ],
+            "reading": "larger, material"
+          },
+          "runs_learned": {
+            "full": "10 of 10",
+            "plain-mdp-native": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": null,
+      "attributable_d_minus_control": {},
+      "prediction_holds": null
+    },
+    "noise 0.0, sac, plain-mdp-native minus plain-mdp": {
+      "cells": {
+        "0.8:1": {
+          "contrast": "plain-mdp-native minus plain-mdp",
+          "d": [
+            0.001994722368312163,
+            -0.003225294340972046,
+            0.0033074163587702987,
+            0.002364844432021118,
+            0.001909395184354734,
+            -0.005551552240757818,
+            -0.0007927863152996928,
+            0.00042214623169362087,
+            -0.0016780015163033457,
+            -0.003481860372664819
+          ],
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "mean": -0.00047309702108457865,
+          "ci95": [
+            -0.0025909777704839782,
+            0.0016447837283148211
+          ],
+          "material_size": 0.006227640819454042,
+          "reading": "no evidence",
+          "sign_count_second_fails_less": 5,
+          "n": 10,
+          "diverged_scored_at_uniform": {
+            "mean": -0.00047309702108457865,
+            "ci95": [
+              -0.0025909777704839782,
+              0.0016447837283148211
+            ],
+            "reading": "no evidence"
+          },
+          "runs_learned": {
+            "plain-mdp": "10 of 10",
+            "plain-mdp-native": "10 of 10"
+          },
+          "learned_counts_differ": false,
+          "both_views_trail_greedy": false
+        }
+      },
+      "control": null,
+      "attributable_d_minus_control": {},
+      "prediction_holds": null
+    }
+  }
+}

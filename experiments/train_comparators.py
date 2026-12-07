@@ -30,6 +30,8 @@ pairs do.
                  form, beta = state_entropy, 0.1 unless set), after the state-entropy regulariser of arXiv 2506.07085
                  but not its estimator: the neighbours come from a replay batch of the whole run, not from the current
                  policy's states; the configuration is this project's
+    sim-sac      OC-SAC's entropy in the similarity-sensitive form over the drug embeddings (the rows of C), the
+                 sensitivity analysis beside the hard class map on a measured instance
     double-dqn   Double DQN, m-dqn Munchausen DQN: RL Baselines3 Zoo's tuned small-task DQN block (ocmdp/agents/dqn.py)
     ppo          PPO with an entropy bonus over drugs: RL Baselines3 Zoo's CartPole-v1 block (ocmdp/agents/ppo.py)
 
@@ -66,6 +68,7 @@ COMPARATORS = {
     "mech-sac": {"entropy": "pushforward", "actor": "class"},
     "hybrid-sac": {"entropy": "hybrid"},
     "state-sac": {"entropy": "action"},
+    "sim-sac": {"entropy": "similarity"},
     "double-dqn": {"target": "double"},
     "m-dqn": {"target": "munchausen"},
     "ppo": {},
@@ -90,20 +93,20 @@ def agent_config(variant: str, quarters: int, overrides: dict, condition: str):
 
 
 def train_one(variant: str, sigma: float, seed: int, quarters: int, episodes: int, overrides: dict, first_episode: int, sizes: tuple,
-              condition: str) -> dict:  # fmt: skip
+              condition: str, matrix: tuple | None = None) -> dict:  # fmt: skip
     import torch
 
     from ocmdp.agents import dqn, oc_sac, ppo
     from ocmdp.agents.oc_sac import QuarterlyChoicePolicy, parameter_sha256
 
     torch.set_num_threads(JOB_THREADS)
-    env = make_env(sigma, class_sizes=sizes, condition=condition)
+    env = make_env(sigma, class_sizes=sizes, matrix=matrix, condition=condition)
     cfg = agent_config(variant, quarters, overrides, condition)
     module = {"sac": oc_sac, "dqn": dqn, "ppo": ppo}[family(variant)]
     start = time.time()
     try:
         # PPO steps several environments at once, each built as this one is
-        result = module.train(env if module is not ppo else (lambda: make_env(sigma, class_sizes=sizes, condition=condition)), cfg, seed)
+        result = module.train(env if module is not ppo else (lambda: make_env(sigma, class_sizes=sizes, matrix=matrix, condition=condition)), cfg, seed)
     except FloatingPointError as exc:
         return {"variant": variant, "sigma": sigma, "seed": seed, "host": host(), "diverged": str(exc), "diverged_at_decision": exc.decisions}
     agent = result.agent
@@ -134,8 +137,8 @@ def train_one(variant: str, sigma: float, seed: int, quarters: int, episodes: in
 
 def train_pair(job: tuple) -> list[dict]:
     pin_interop_threads()
-    variants, sigma, seed, quarters, episodes, overrides, first_episode, sizes, condition = job
-    return [train_one(v, sigma, seed, quarters, episodes, overrides[v], first_episode, sizes, condition) for v in variants]
+    variants, sigma, seed, quarters, episodes, overrides, first_episode, sizes, condition, matrix = job
+    return [train_one(v, sigma, seed, quarters, episodes, overrides[v], first_episode, sizes, condition, matrix) for v in variants]
 
 
 def evaluate_references(job: tuple) -> dict:
@@ -144,9 +147,9 @@ def evaluate_references(job: tuple) -> dict:
     from ocmdp.baselines.heuristics import uniform_mixing
     from ocmdp.baselines.oracle import FullInformationOracle
 
-    sigma, episodes, first_episode, sizes, gamma = job
+    sigma, episodes, first_episode, sizes, gamma, matrix = job
     torch.set_num_threads(JOB_THREADS)
-    env = make_env(sigma, class_sizes=sizes)
+    env = make_env(sigma, class_sizes=sizes, matrix=matrix)
     classes = env.unwrapped.coupling.identical_row_classes()
     policies = [uniform_mixing(env.action_space.n), uniform_over_mechanisms(classes, env.action_space.n),
                 FullInformationOracle(env, replan_every=1, name=REPLANNER)]  # fmt: skip
@@ -264,6 +267,7 @@ def main() -> int:
     parser.add_argument("--seeds", type=int, nargs="+")
     parser.add_argument("--sigmas", type=float, nargs="+", default=[0.0])
     parser.add_argument("--class-sizes", type=int, nargs="+", default=[8, 5, 4, 2, 1], metavar="N")
+    parser.add_argument("--instance", help="a measured instance under data/instances/ (experiments/instances.py), in place of --class-sizes")
     parser.add_argument("--quarters", type=int, default=12_000)
     parser.add_argument("--episodes", type=int, default=10)
     parser.add_argument("--workers", type=int, default=os.cpu_count())
@@ -295,17 +299,23 @@ def main() -> int:
             parser.error(f"{v}: {exc}")
     args.out.mkdir(parents=True, exist_ok=True)
     git, fields = git_state(), platform_fields()
+    matrix = None
+    if args.instance:  # the instance's own class sizes and measured C, as train_agent.py's --instance gives them
+        from instances import load
+
+        data = load(args.instance)
+        args.class_sizes, matrix = list(data.class_sizes), tuple(tuple(float(v) for v in row) for row in data.cross_resistance)
     sizes = tuple(args.class_sizes)
     launch_id = f"comparators_{time.strftime('%Y%m%d_%H%M%S')}_{os.getpid()}"
-    jobs = [(variants, s, seed, args.quarters, args.episodes, overrides, tier.start, sizes, args.condition) for s in args.sigmas for seed in args.seeds]
+    jobs = [(variants, s, seed, args.quarters, args.episodes, overrides, tier.start, sizes, args.condition, matrix) for s in args.sigmas for seed in args.seeds]
     gamma = SACConfig(**{"total_quarters": args.quarters, **shared}).gamma
     with ProcessPoolExecutor(args.workers) as pool:
-        reference_futures = [pool.submit(evaluate_references, (s, args.episodes, tier.start, sizes, gamma)) for s in args.sigmas]
+        reference_futures = [pool.submit(evaluate_references, (s, args.episodes, tier.start, sizes, gamma, matrix)) for s in args.sigmas]
         runs = [run for pair in pool.map(train_pair, jobs) for run in pair]
         baselines = {r["sigma"]: r["baselines"] for r in (f.result() for f in reference_futures)}
     for run in runs:
         run["checkpoints"] = write_checkpoints(args.out, "dev", launch_id, run)
-    toy = make_env(0.0, class_sizes=sizes).unwrapped
+    toy = make_env(0.0, class_sizes=sizes, matrix=matrix).unwrapped
     report = {
         "launch_id": launch_id, "tier": "dev", "condition": args.condition, "variants": {v: COMPARATORS[v] for v in variants},
         "families": {v: family(v) for v in variants},
@@ -313,7 +323,7 @@ def main() -> int:
         "platform_fingerprint": fields["platform_fingerprint"], "backend": {"name": "local", "platform": platform.platform(), "workers": args.workers},
         "evaluation_episode_seeds": [tier.start + e + 10_000 for e in range(args.episodes)],
         "instance": {k: v for k, v in asdict(toy.config).items() if k != "resistance_noise"},
-        "class_structure": {"class_sizes": list(sizes), "imbalance_kl_nats": imbalance_kl(sizes)},
+        "class_structure": {"class_sizes": list(sizes), "imbalance_kl_nats": imbalance_kl(sizes), "data_instance": args.instance},
         "sac_config": {v: asdict(configs[v]) for v in variants if family(v) == "sac"},
         "agent_config": {v: asdict(configs[v]) for v in variants},
         "runs": runs,

@@ -1,0 +1,22 @@
+Actor-space and critic-side split of a matched-temperature gap (experiments/read_critic_split.py; rule: C-27); dev diagnostic, not a result
+script sha256 dbc5f18ed32eba75dbd9c2a14cb6150cc54c689035d60da651b49d06f0a2c024
+train_20261205_182559_425888.json sha256 4c5c56df0ed7ddba9a1c6cfa1230ffcb691f4aba89729ca2de1271cf6d5bbd4f set temperature=fixed alpha=0.3
+train_20261207_123958_3882700.json sha256 ba6d1162afda7a199111a4aeb3673c076b83852c1998db5f817740b7dad3d305 set temperature=fixed alpha=0.3 critic_entropy=0
+evaluation episodes and platform fingerprint equal: True
+noise 0.0: 40 seeds; initial hashes equal {'oc-sac': 40, 'sac': 40}; runs learned oc-sac Z 40/40, sac Z 40/40, oc-sac ZK 40/40, sac ZK 40/40
+  share of the replanner's gain quantiles: oc-sac Z 0.75 0.79 0.80 0.81 0.86; sac Z 0.75 0.79 0.80 0.81 0.83; oc-sac ZK 0.60 0.88 0.91 0.92 0.95; sac ZK 0.62 0.86 0.89 0.91 0.93
+  d_Z (critic term on) -0.00020 crossed95 [-0.00155, +0.00114] (t95 [-0.00129, +0.00088])
+  A = d_ZK (critic term off) -0.00315 crossed95 [-0.00564, -0.00066] (t95 [-0.00547, -0.00082]) -> actor-space effect, OC-SAC lower
+  C = d_Z - d_ZK +0.00294 crossed95 [+0.00033, +0.00556] (t95 [+0.00025, +0.00564]) -> critic-side effect raises it
+  oc-sac, ZK minus Z: -0.01129 crossed95 [-0.01512, -0.00747] (t95 [-0.01362, -0.00897])
+  sac, ZK minus Z: -0.00835 crossed95 [-0.01286, -0.00384] (t95 [-0.01125, -0.00545])
+  joint: both the actor's entropy space and the critic's entropy term contribute
+noise 0.2: 40 seeds; initial hashes equal {'oc-sac': 40, 'sac': 40}; runs learned oc-sac Z 40/40, sac Z 40/40, oc-sac ZK 40/40, sac ZK 40/40
+  share of the replanner's gain quantiles: oc-sac Z 0.93 0.96 0.97 0.98 1.04; sac Z 0.87 0.93 0.95 0.98 1.04; oc-sac ZK 0.92 0.97 0.99 1.01 1.04; sac ZK 0.88 0.93 0.96 0.98 1.03
+  d_Z (critic term on) -0.00332 crossed95 [-0.00560, -0.00103] (t95 [-0.00549, -0.00114])
+  A = d_ZK (critic term off) -0.00574 crossed95 [-0.00766, -0.00382] (t95 [-0.00784, -0.00364]) -> actor-space effect, OC-SAC lower
+  C = d_Z - d_ZK +0.00242 crossed95 [-0.00008, +0.00493] (t95 [-0.00020, +0.00505]) -> no critic-side effect shown
+  oc-sac, ZK minus Z: -0.00252 crossed95 [-0.00479, -0.00024] (t95 [-0.00419, -0.00084])
+  sac, ZK minus Z: -0.00009 crossed95 [-0.00209, +0.00190] (t95 [-0.00257, +0.00239])
+  joint: actor-space
+separated intervals among the attributed quantities: 3 (unadjusted)

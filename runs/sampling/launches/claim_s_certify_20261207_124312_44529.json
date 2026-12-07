@@ -1,0 +1,26 @@
+{
+  "launch_id": "claim_s_certify_20261207_124312_44529",
+  "started": "2026-12-07T12:43:12-0500",
+  "tier": "none",
+  "platform": "local",
+  "backend": "local",
+  "prereg_slug": null,
+  "prereg_sha256": null,
+  "git": {
+    "commit": "ee8dae0a10fa7141d52b485860c25f87c08f2336",
+    "dirty": true,
+    "code_diff_sha256": "99dee64f949bcedc3d9f26c8583dbe9f49d15b0eac9c5b744d8cb585e2d234ca",
+    "untracked_code": [
+      "experiments/cells/2026-12-07-claim-s-certify-cells.json",
+      "experiments/claim_s_certify.py"
+    ]
+  },
+  "args": {
+    "mode": "certify",
+    "predictions": "runs/sampling/claim_s_certify_predictions_20261207_094641_82119.json",
+    "platform": "local",
+    "allow_dirty": true,
+    "out": "runs/sampling",
+    "tier": "none"
+  }
+}

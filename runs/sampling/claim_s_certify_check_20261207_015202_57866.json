@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "kind": "feasibility check on seen cells; not evidence",
+  "written": "2026-12-07T01:52:02-0500",
+  "fresh_report": "runs/sampling/claim_s_fresh_20261207_010400_28742.json",
+  "fresh_report_sha256": "05ed6e959108fc1f30db134c7898f237f6fb4098c2a54870bfd1c904d1178ff1",
+  "script_sha256": "10ac9784d90fdc5638a03648b857dda224990ae28057899b53b50f048e9b74ce",
+  "git": {
+    "commit": "788de3fcaf1cebc8438b86289c98c11e7aba2d18",
+    "dirty": true,
+    "code_diff_sha256": "55e329a6eb23c75470259ea3906d80c7b50ac3184a940d2b3a3ed05c849e517d",
+    "untracked_code": [
+      "experiments/audit_comparator_report.py",
+      "experiments/cells/2026-12-07-claim-s-certify-cells.json",
+      "experiments/check_crossed_coverage.py",
+      "experiments/claim_a_acc_draw.py",
+      "experiments/claim_a_acc_prefix_gate.py",
+      "experiments/claim_s_certify.py",
+      "experiments/crossed_design.py",
+      "experiments/diagnose_noise_gap.py",
+      "experiments/evaluate_critic_greedy.py",
+      "experiments/plain_mdp.py",
+      "experiments/power_claim_b_noise.py",
+      "experiments/read_value_of_coupling.py",
+      "experiments/reanalyse_noise_gap_stage1.py",
+      "experiments/size_from_dev.py",
+      "experiments/sweep_value_of_coupling.py",
+      "experiments/train_mdp_ablation.py"
+    ]
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "lam": 0.50855,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": -9.443728305302823e-06,
+        "G_hi": -9.42811108917141e-06,
+        "G_mid": -9.435914888944463e-06,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          -9.44373597916437e-06,
+          -9.428103415309863e-06
+        ],
+        "mixed_failure": 0.3995237764275462
+      },
+      "monte_carlo_interval": [
+        -9.578808119253444e-06,
+        -9.298310983923244e-06
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": true,
+      "resolution_ratio": 340.3794250001666,
+      "seconds": 5.098567008972168
+    },
+    {
+      "id": "D02",
+      "lam": 0.53855,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": -1.2327487220686884e-05,
+        "G_hi": -1.2272700641413614e-05,
+        "G_mid": -1.2300076376925428e-05,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          -1.232749489454843e-05,
+          -1.2272692967552068e-05
+        ],
+        "mixed_failure": 0.3995237764275462
+      },
+      "monte_carlo_interval": [
+        -1.2440649633629847e-05,
+        -1.2164112742874595e-05
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": true,
+      "resolution_ratio": 126.8729615241565,
+      "seconds": 5.208782196044922
+    },
+    {
+      "id": "D03",
+      "lam": 0.28855,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": 3.2175642701970375e-05,
+        "G_hi": 3.2175642767529045e-05,
+        "G_mid": 3.2175642734944e-05,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          3.217563502810883e-05,
+          3.217565044139059e-05
+        ],
+        "mixed_failure": 0.3995237764275462
+      },
+      "monte_carlo_interval": [
+        3.2002939195285084e-05,
+        3.2331137637998315e-05
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": true,
+      "resolution_ratio": 2080760.6544058244,
+      "seconds": 5.381770133972168
+    },
+    {
+      "id": "D04",
+      "lam": 0.50309,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": -0.00015537094213402547,
+        "G_hi": -0.0001553369053416409,
+        "G_mid": -0.00015535381162540274,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          -0.00015537094980788702,
+          -0.00015533689766777936
+        ],
+        "mixed_failure": 0.32007089684509044
+      },
+      "monte_carlo_interval": [
+        -0.00015707033477400142,
+        -0.00015389706485131454
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": true,
+      "resolution_ratio": 2632.3780253555638,
+      "seconds": 5.437411069869995
+    },
+    {
+      "id": "D05",
+      "lam": 0.53309,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": -0.0001689210406831121,
+        "G_hi": -0.00016880061918267408,
+        "G_mid": -0.00016886041441521726,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          -0.00016892104835697364,
+          -0.00016880061150881254
+        ],
+        "mixed_failure": 0.32007089684509044
+      },
+      "monte_carlo_interval": [
+        -0.00017057075843603827,
+        -0.00016741751920184458
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": true,
+      "resolution_ratio": 816.1026175844487,
+      "seconds": 5.287731885910034
+    },
+    {
+      "id": "D06",
+      "lam": 0.28309,
+      "depth": 22,
+      "enclosure": {
+        "n": 22,
+        "G_lo": 7.657738286914739e-05,
+        "G_hi": 7.657738299754469e-05,
+        "G_mid": 7.657738293359584e-05,
+        "float_bound": 7.673861546209082e-12,
+        "interval": [
+          7.657737519528585e-05,
+          7.657739067140623e-05
+        ],
+        "mixed_failure": 0.32007089684509044
+      },
+      "monte_carlo_interval": [
+        7.482658017423831e-05,
+        7.818178461683352e-05
+      ],
+      "monte_carlo_level": 0.9916666666666667,
+      "inside": true,
+      "resolution_ratio": 4934735.269208191,
+      "seconds": 5.292351961135864
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "launch_id": "claim_s_fresh_20261207_010400_28742",
+  "started": "2026-12-07T01:04:00-0500",
+  "tier": "dev",
+  "platform": "local",
+  "backend": "local",
+  "prereg_slug": null,
+  "prereg_sha256": null,
+  "git": {
+    "commit": "ee8dae0a10fa7141d52b485860c25f87c08f2336",
+    "dirty": false,
+    "code_diff_sha256": null,
+    "untracked_code": []
+  },
+  "args": {
+    "mode": "simulate",
+    "predictions": "runs/sampling/claim_s_fresh_predictions_20261206_151904_43428.json",
+    "tier": "dev",
+    "platform": "local",
+    "replicates": 100,
+    "burn_in": 2000,
+    "seeds_file": "seeds.yaml",
+    "allow_dirty": false,
+    "out": "runs/sampling"
+  }
+}

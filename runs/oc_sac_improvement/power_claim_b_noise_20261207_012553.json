@@ -1,0 +1,401 @@
+{
+  "rows": {
+    "train_20261206_152840_161085.json:0.0": {
+      "settings": "temperature=fixed alpha=0",
+      "quarters": 48000,
+      "n": 40,
+      "mean": 0.0,
+      "sd": 0.0,
+      "rho": 1.0,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": 0.0,
+        "ms_seed": 0.0,
+        "ms_episode": 0.0,
+        "ms_residual": 0.0,
+        "var_seed": 0.0,
+        "var_episode": 0.0,
+        "var_residual": 0.0,
+        "seed_only_se": 0.0,
+        "crossed_se": 0.0,
+        "df": null,
+        "half_width": null,
+        "interval": null
+      }
+    },
+    "train_20261206_152840_161085.json:0.2": {
+      "settings": "temperature=fixed alpha=0",
+      "quarters": 48000,
+      "n": 40,
+      "mean": 0.0,
+      "sd": 0.0,
+      "rho": 1.0,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": 0.0,
+        "ms_seed": 0.0,
+        "ms_episode": 0.0,
+        "ms_residual": 0.0,
+        "var_seed": 0.0,
+        "var_episode": 0.0,
+        "var_residual": 0.0,
+        "seed_only_se": 0.0,
+        "crossed_se": 0.0,
+        "df": null,
+        "half_width": null,
+        "interval": null
+      }
+    },
+    "train_20261206_152835_235341.json:0.0": {
+      "settings": "temperature=fixed alpha=0.1",
+      "quarters": 48000,
+      "n": 40,
+      "mean": 9.984782169808748e-05,
+      "sd": 0.0009712875831825782,
+      "rho": 0.22452065604646285,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": 9.98478216980839e-05,
+        "ms_seed": 9.433995692446615e-06,
+        "ms_episode": 5.289943016909889e-06,
+        "ms_residual": 4.458530970839709e-06,
+        "var_seed": 4.975464721606906e-07,
+        "var_episode": 2.0785301151754503e-08,
+        "var_residual": 4.458530970839709e-06,
+        "seed_only_se": 0.0001535740512948608,
+        "crossed_se": 0.00016019837498018507,
+        "df": 19.34272805669482,
+        "half_width": 0.0003348973973736685,
+        "interval": [
+          -0.0002350495756755846,
+          0.0004347452190717524
+        ]
+      }
+    },
+    "train_20261206_152835_235341.json:0.2": {
+      "settings": "temperature=fixed alpha=0.1",
+      "quarters": 48000,
+      "n": 40,
+      "mean": -0.0015879889281433467,
+      "sd": 0.005624972427716012,
+      "rho": 0.19596521417751672,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": -0.0015879889281433456,
+        "ms_seed": 0.00031640314812565366,
+        "ms_episode": 0.0001958709569700834,
+        "ms_residual": 0.00036428588490519903,
+        "var_seed": -4.788273677954537e-06,
+        "var_episode": -4.210373198377891e-06,
+        "var_residual": 0.00036428588490519903,
+        "seed_only_se": 0.0008893862323614718,
+        "crossed_se": 0.0006082520451887894,
+        "df": 3.0384261158574892,
+        "half_width": 0.0019219536924720054,
+        "interval": [
+          -0.003509942620615351,
+          0.0003339647643286598
+        ]
+      }
+    },
+    "train_20261206_152837_1184658.json:0.0": {
+      "settings": "temperature=fixed alpha=0.3",
+      "quarters": 48000,
+      "n": 40,
+      "mean": -0.0021970867803250437,
+      "sd": 0.0022664267437228335,
+      "rho": -0.032277936587253475,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": -0.002197086780325051,
+        "ms_seed": 5.136690184662092e-05,
+        "ms_episode": 0.0003205173871976017,
+        "ms_residual": 4.7569833342998453e-05,
+        "var_seed": 3.7970685036224636e-07,
+        "var_episode": 6.823688846365081e-06,
+        "var_residual": 4.7569833342998453e-05,
+        "seed_only_se": 0.00035835353300414424,
+        "crossed_se": 0.0009004366381112335,
+        "df": 9.155069717373612,
+        "half_width": 0.0020316820078070297,
+        "interval": [
+          -0.004228768788132081,
+          -0.0001654047725180214
+        ]
+      }
+    },
+    "train_20261206_152837_1184658.json:0.2": {
+      "settings": "temperature=fixed alpha=0.3",
+      "quarters": 48000,
+      "n": 40,
+      "mean": -0.0034486326165105658,
+      "sd": 0.007095688557133101,
+      "rho": 0.21553356647281274,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": -0.003448632616510564,
+        "ms_seed": 0.0005034879609982965,
+        "ms_episode": 0.0005863149801904359,
+        "ms_residual": 0.00037389092039936435,
+        "var_seed": 1.2959704059893217e-05,
+        "var_episode": 5.310601494776788e-06,
+        "var_residual": 0.00037389092039936435,
+        "seed_only_se": 0.001121926870386721,
+        "crossed_se": 0.0013378266150639328,
+        "df": 11.365708879523206,
+        "half_width": 0.0029330182155817646,
+        "interval": [
+          -0.006381650832092328,
+          -0.0005156144009287995
+        ]
+      }
+    },
+    "train_20261206_152842_655758.json:0.0": {
+      "settings": "temperature=fixed alpha=1",
+      "quarters": 48000,
+      "n": 40,
+      "mean": -0.003932302963326533,
+      "sd": 0.0007860889185214567,
+      "rho": 0.016548680743181932,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": -0.003932302963326518,
+        "ms_seed": 6.179357878222283e-06,
+        "ms_episode": 0.0019875074524593225,
+        "ms_residual": 6.392721109720357e-06,
+        "var_seed": -2.1336323149807366e-08,
+        "var_episode": 4.952786828374006e-05,
+        "var_residual": 6.392721109720357e-06,
+        "seed_only_se": 0.00012429157129731567,
+        "crossed_se": 0.0022289538404977258,
+        "df": 8.998045305587844,
+        "half_width": 0.005042410871631589,
+        "interval": [
+          -0.008974713834958107,
+          0.0011101079083050708
+        ]
+      }
+    },
+    "train_20261206_152842_655758.json:0.2": {
+      "settings": "temperature=fixed alpha=1",
+      "quarters": 48000,
+      "n": 40,
+      "mean": -0.011149290593752945,
+      "sd": 0.008461633985662907,
+      "rho": 0.06251867584956937,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": -0.011149290593752947,
+        "ms_seed": 0.0007159924970732546,
+        "ms_episode": 0.003704513580717584,
+        "ms_residual": 0.0005697194188144243,
+        "var_seed": 1.4627307825883023e-05,
+        "var_episode": 7.836985404757899e-05,
+        "var_residual": 0.0005697194188144243,
+        "seed_only_se": 0.0013379018060691661,
+        "crossed_se": 0.0031027353492428314,
+        "df": 9.63585385917176,
+        "half_width": 0.006948902728606685,
+        "interval": [
+          -0.01809819332235963,
+          -0.004200387865146262
+        ]
+      }
+    },
+    "train_20261206_152843_3251627.json:0.0": {
+      "settings": "temperature=fixed | oc-sac alpha=0.03 | sac alpha=0.1",
+      "quarters": 48000,
+      "n": 40,
+      "mean": 0.0005137468148672955,
+      "sd": 0.0011227430996682117,
+      "rho": 0.14831071947003516,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": 0.0005137468148672916,
+        "ms_seed": 1.2605520678525857e-05,
+        "ms_episode": 1.5043265002791837e-05,
+        "ms_residual": 4.29242696739873e-06,
+        "var_seed": 8.313093711127129e-07,
+        "var_episode": 2.687709508848277e-07,
+        "var_residual": 4.29242696739873e-06,
+        "seed_only_se": 0.00017752127110944943,
+        "crossed_se": 0.00024164208405159357,
+        "df": 18.63669667190767,
+        "half_width": 0.0005064308296271078,
+        "interval": [
+          7.315985240183851e-06,
+          0.0010201776444943994
+        ]
+      }
+    },
+    "train_20261206_152843_3251627.json:0.2": {
+      "settings": "temperature=fixed | oc-sac alpha=0.03 | sac alpha=0.1",
+      "quarters": 48000,
+      "n": 40,
+      "mean": -0.0021975319584600587,
+      "sd": 0.00526226870240191,
+      "rho": 0.3289011585761916,
+      "diverged": 0,
+      "components": {
+        "seeds": 40,
+        "episodes": 10,
+        "mean": -0.0021975319584600574,
+        "ms_seed": 0.00027691471896278645,
+        "ms_episode": 0.00040474205902254085,
+        "ms_residual": 0.0004136140763088764,
+        "var_seed": -1.3669935734608995e-05,
+        "var_episode": -2.2180043215838875e-07,
+        "var_residual": 0.0004136140763088764,
+        "seed_only_se": 0.0008320377379704395,
+        "crossed_se": 0.0008186004850909431,
+        "df": 3.4783604583655126,
+        "half_width": 0.0024137440321084914,
+        "interval": [
+          -0.004611275990568549,
+          0.00021621207364843405
+        ]
+      }
+    }
+  },
+  "design": {
+    "planning_sd": 0.008461633985662907,
+    "margin": 0.01,
+    "detectable": {
+      "10": {
+        "power_0.8": 0.00830510144428676,
+        "power_0.9": 0.009482268615665814
+      },
+      "20": {
+        "power_0.8": 0.00555258036752815,
+        "power_0.9": 0.006384963257000465
+      },
+      "30": {
+        "power_0.8": 0.004459826448024457,
+        "power_0.9": 0.005139464231301344
+      },
+      "40": {
+        "power_0.8": 0.0038321684034602456,
+        "power_0.9": 0.004420751989149773
+      },
+      "60": {
+        "power_0.8": 0.0031052523570745515,
+        "power_0.9": 0.003585828842380231
+      },
+      "80": {
+        "power_0.8": 0.002679251281696727,
+        "power_0.9": 0.0030954427264328847
+      },
+      "100": {
+        "power_0.8": 0.0023911208425528153,
+        "power_0.9": 0.002763373787386374
+      }
+    },
+    "seeds_needed": {
+      "m/4": {
+        "power_0.8": 92,
+        "power_0.9": 122
+      },
+      "m/2": {
+        "power_0.8": 25,
+        "power_0.9": 32
+      },
+      "m": {
+        "power_0.8": 8,
+        "power_0.9": 10
+      }
+    },
+    "equivalence_half_width_90": {
+      "10": 0.004905050206659045,
+      "20": 0.003271655672126234,
+      "30": 0.002624940455102321,
+      "40": 0.002254197468338477,
+      "60": 0.0018254890777547705,
+      "80": 0.0015745609952411282,
+      "100": 0.0014049622235248293
+    },
+    "crossed": {
+      "train_20261206_152835_235341.json:0.2": {
+        "var_seed": -4.788273677954537e-06,
+        "var_episode": -4.210373198377891e-06,
+        "var_residual": 0.00036428588490519903,
+        "seeds_needed_80": {
+          "m at 10 episodes": 7,
+          "m at 20 episodes": 5,
+          "m at 40 episodes": 4,
+          "m/2 at 10 episodes": 18,
+          "m/2 at 20 episodes": 9,
+          "m/2 at 40 episodes": 6,
+          "m/4 at 10 episodes": 61,
+          "m/4 at 20 episodes": 28,
+          "m/4 at 40 episodes": 15
+        }
+      },
+      "train_20261206_152837_1184658.json:0.2": {
+        "var_seed": 1.2959704059893217e-05,
+        "var_episode": 5.310601494776788e-06,
+        "var_residual": 0.00037389092039936435,
+        "seeds_needed_80": {
+          "m at 10 episodes": 7,
+          "m at 20 episodes": 5,
+          "m at 40 episodes": 5,
+          "m/2 at 10 episodes": 25,
+          "m/2 at 20 episodes": 14,
+          "m/2 at 40 episodes": 10,
+          "m/4 at 10 episodes": 445,
+          "m/4 at 20 episodes": 67,
+          "m/4 at 40 episodes": 36
+        }
+      },
+      "train_20261206_152842_655758.json:0.2": {
+        "var_seed": 1.4627307825883023e-05,
+        "var_episode": 7.836985404757899e-05,
+        "var_residual": 0.0005697194188144243,
+        "seeds_needed_80": {
+          "m at 10 episodes": 30,
+          "m at 20 episodes": 7,
+          "m at 40 episodes": 5,
+          "m/2 at 10 episodes": null,
+          "m/2 at 20 episodes": null,
+          "m/2 at 40 episodes": 27,
+          "m/4 at 10 episodes": null,
+          "m/4 at 20 episodes": null,
+          "m/4 at 40 episodes": null
+        }
+      },
+      "train_20261206_152843_3251627.json:0.2": {
+        "var_seed": -1.3669935734608995e-05,
+        "var_episode": -2.2180043215838875e-07,
+        "var_residual": 0.0004136140763088764,
+        "seeds_needed_80": {
+          "m at 10 episodes": 7,
+          "m at 20 episodes": 5,
+          "m at 40 episodes": 4,
+          "m/2 at 10 episodes": 20,
+          "m/2 at 20 episodes": 10,
+          "m/2 at 40 episodes": 6,
+          "m/4 at 10 episodes": 69,
+          "m/4 at 20 episodes": 32,
+          "m/4 at 40 episodes": 16
+        }
+      }
+    }
+  }
+}

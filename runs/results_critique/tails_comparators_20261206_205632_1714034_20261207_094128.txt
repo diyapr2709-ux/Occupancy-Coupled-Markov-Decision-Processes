@@ -1,0 +1,19 @@
+Per-seed tails (experiments/per_seed_tails.py); dev diagnostic, not a result
+script sha256 a4bfd06c1f5b3c002ce162de31d20c23c0c84697d25a50cf035a0010858c86bc
+comparators_20261206_205632_1714034.json sha256 47b25b128490063780d2cf8dfc806b157c698d0e8904ea30c37b54f4d056abf2
+noise 0.0: uniform 0.2508, replanner 0.1263
+  oc-sac: 40 runs, share of the replanner's gain quantiles 0.944 0.960 0.967 0.970 0.975; runs at or above 0.5: 40
+  sac: 40 runs, share of the replanner's gain quantiles 0.955 0.965 0.968 0.972 0.980; runs at or above 0.5: 40
+  mech-sac: 40 runs, share of the replanner's gain quantiles 0.518 0.960 0.966 0.970 0.978; runs at or above 0.5: 40
+  sac minus oc-sac: n 40, mean -0.00051, median -0.00041, IQM -0.00044; beyond 3 MAD of the median: seed 15 -0.0031
+    sorted: -0.0031 -0.0027 -0.0025 -0.0019 -0.0019 -0.0019 -0.0018 -0.0015 -0.0015 -0.0014 -0.0013 -0.0013 -0.0013 -0.0011 -0.0011 -0.0007 -0.0006 -0.0005 -0.0005 -0.0004 -0.0004 -0.0002 -0.0002 -0.0001 -0.0000 -0.0000 +0.0000 +0.0001 +0.0003 +0.0003 +0.0005 +0.0005 +0.0007 +0.0007 +0.0007 +0.0008 +0.0009 +0.0011 +0.0012 +0.0013
+  mech-sac minus oc-sac: n 40, mean +0.00495, median +0.00018, IQM +0.00002; beyond 3 MAD of the median: seed 5 +0.0561, seed 20 +0.0290, seed 24 +0.0116, seed 30 +0.0541, seed 34 +0.0554, seed 39 +0.0035
+    sorted: -0.0029 -0.0026 -0.0026 -0.0020 -0.0018 -0.0015 -0.0014 -0.0010 -0.0009 -0.0009 -0.0009 -0.0009 -0.0008 -0.0007 -0.0003 -0.0003 -0.0002 +0.0000 +0.0000 +0.0002 +0.0002 +0.0002 +0.0002 +0.0003 +0.0004 +0.0004 +0.0006 +0.0006 +0.0006 +0.0007 +0.0009 +0.0012 +0.0013 +0.0021 +0.0035 +0.0116 +0.0290 +0.0541 +0.0554 +0.0561
+noise 0.2: uniform 0.2623, replanner 0.0889
+  oc-sac: 40 runs, share of the replanner's gain quantiles 0.905 0.970 0.991 1.007 1.044; runs at or above 0.5: 40
+  sac: 40 runs, share of the replanner's gain quantiles 0.933 0.957 0.973 0.991 1.021; runs at or above 0.5: 40
+  mech-sac: 40 runs, share of the replanner's gain quantiles 0.937 0.977 0.994 1.013 1.044; runs at or above 0.5: 40
+  sac minus oc-sac: n 40, mean +0.00220, median +0.00256, IQM +0.00240; beyond 3 MAD of the median: seed 12 -0.0086, seed 20 +0.0134, seed 30 -0.0129
+    sorted: -0.0129 -0.0086 -0.0054 -0.0032 -0.0030 -0.0028 -0.0024 -0.0020 -0.0019 -0.0019 -0.0017 -0.0005 +0.0001 +0.0003 +0.0012 +0.0014 +0.0017 +0.0019 +0.0022 +0.0024 +0.0027 +0.0030 +0.0031 +0.0031 +0.0033 +0.0036 +0.0046 +0.0051 +0.0052 +0.0054 +0.0054 +0.0056 +0.0059 +0.0069 +0.0079 +0.0079 +0.0088 +0.0109 +0.0114 +0.0134
+  mech-sac minus oc-sac: n 40, mean -0.00108, median -0.00161, IQM -0.00117; beyond 3 MAD of the median: seed 8 +0.0088, seed 14 +0.0124, seed 19 -0.0131, seed 23 +0.0098, seed 29 +0.0120, seed 30 -0.0144
+    sorted: -0.0144 -0.0131 -0.0108 -0.0097 -0.0093 -0.0089 -0.0075 -0.0053 -0.0046 -0.0045 -0.0045 -0.0041 -0.0040 -0.0032 -0.0029 -0.0027 -0.0026 -0.0025 -0.0021 -0.0018 -0.0014 -0.0006 -0.0000 +0.0006 +0.0006 +0.0011 +0.0014 +0.0014 +0.0019 +0.0020 +0.0022 +0.0029 +0.0037 +0.0046 +0.0051 +0.0066 +0.0088 +0.0098 +0.0120 +0.0124
