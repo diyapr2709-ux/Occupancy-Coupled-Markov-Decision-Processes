@@ -1,0 +1,28 @@
+ablation_20261207_093545_2399737  dev tier, class sizes [8, 5, 4, 2, 1], condition c-given, 48000 decisions, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], 10 episodes; plain-mdp is the labelled ablation, full is the method's observation
+pairing defects: none
+
+noise 0.2, oc-sac at fixed alpha 0.03  (control 0.0:0 d -0.0019 [-0.0037, -0.0002] smaller)
+  cell 0.8:1   full 0.0911 [0.0894, 0.0927] learned 40/40 diverged 0   plain-mdp 0.0900 [0.0876, 0.0924] learned 40/40 diverged 0
+           plain - full -0.0011 [-0.0037, +0.0016] IQM -0.0012 P(full fails less) 0.42 full lower on 16/40 -> no evidence;  argmax -0.0011 [-0.0040, +0.0018] no evidence
+           references: uniform 0.2623   greedy 0.0716   oracle[replans every quarter] 0.0889   memoryless replanner 0.1003
+  cell 0.9:3   full 0.0938 [0.0904, 0.0972] learned 40/40 diverged 0   plain-mdp 0.0862 [0.0823, 0.0902] learned 40/40 diverged 0
+           plain - full -0.0076 [-0.0118, -0.0033] IQM -0.0085 P(full fails less) 0.29 full lower on 12/40 -> smaller;  argmax -0.0075 [-0.0122, -0.0028] smaller
+           references: uniform 0.2606   greedy 0.0556   oracle[replans every quarter] 0.0650   memoryless replanner 0.1060
+  cell 0.0:0   full 0.1239 [0.1226, 0.1252] learned 40/40 diverged 0   plain-mdp 0.1219 [0.1205, 0.1234] learned 40/40 diverged 0
+           plain - full -0.0019 [-0.0037, -0.0002] IQM -0.0017 P(full fails less) 0.37 full lower on 15/40 -> smaller;  argmax -0.0013 [-0.0034, +0.0008] no evidence
+           references: uniform 0.2618   greedy 0.1061   oracle[replans every quarter] 0.1380   memoryless replanner 0.1380
+  change of the gap 0.8:1 minus 0.0:0: +0.0009 [-0.0022, +0.0040] -> no evidence
+  change of the gap 0.9:3 minus 0.8:1: -0.0065 [-0.0115, -0.0016] -> smaller
+
+noise 0.2, sac at fixed alpha 0.1  (control 0.0:0 d -0.0023 [-0.0045, -0.0000] smaller)
+  cell 0.8:1   full 0.0933 [0.0921, 0.0945] learned 40/40 diverged 0   plain-mdp 0.0876 [0.0858, 0.0893] learned 40/40 diverged 0
+           plain - full -0.0057 [-0.0075, -0.0038] IQM -0.0059 P(full fails less) 0.19 full lower on 5/40 -> smaller;  argmax -0.0060 [-0.0084, -0.0037] smaller
+           references: uniform 0.2623   greedy 0.0716   oracle[replans every quarter] 0.0889   memoryless replanner 0.1003
+  cell 0.9:3   full 0.0879 [0.0854, 0.0904] learned 40/40 diverged 0   plain-mdp 0.0815 [0.0789, 0.0841] learned 40/40 diverged 0
+           plain - full -0.0064 [-0.0099, -0.0029] IQM -0.0066 P(full fails less) 0.27 full lower on 10/40 -> smaller;  argmax -0.0073 [-0.0105, -0.0040] smaller
+           references: uniform 0.2606   greedy 0.0556   oracle[replans every quarter] 0.0650   memoryless replanner 0.1060
+  cell 0.0:0   full 0.1239 [0.1222, 0.1255] learned 40/40 diverged 0   plain-mdp 0.1216 [0.1201, 0.1231] learned 40/40 diverged 0
+           plain - full -0.0023 [-0.0045, -0.0000] IQM -0.0021 P(full fails less) 0.36 full lower on 14/40 -> smaller;  argmax -0.0006 [-0.0026, +0.0014] no evidence
+           references: uniform 0.2618   greedy 0.1061   oracle[replans every quarter] 0.1380   memoryless replanner 0.1380
+  change of the gap 0.8:1 minus 0.0:0: -0.0034 [-0.0063, -0.0005] -> smaller
+  change of the gap 0.9:3 minus 0.8:1: -0.0007 [-0.0047, +0.0032] -> no evidence

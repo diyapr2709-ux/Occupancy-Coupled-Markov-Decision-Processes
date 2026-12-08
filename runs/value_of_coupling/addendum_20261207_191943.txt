@@ -1,0 +1,18 @@
+Addendum reading (decisions/2026-12-07-value-of-coupling.md, addenda 1-3); dev diagnostics, never a result.
+Reports read: runs/value_of_coupling/ablation_20261207_093545_2399737.json sha256 ca2f354849e7
+
+Arm 2: what observing the visible and pending occupancy is worth to a model-free agent at matched temperature (B1, B4)
+
+noise 0.2, oc-sac: control holds (nonzero but within the margin, subtracted below); prediction (B10) holds: False
+  cell 0.9:3   plain-mdp minus full -0.0076 [-0.0118, -0.0033] smaller, below material size; full lower on 12/40; diverged at uniform: smaller, below material size; learned {'full': '40 of 40', 'plain-mdp': '40 of 40'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.0:0   plain-mdp minus full -0.0019 [-0.0037, -0.0002] smaller, below material size control 90% [-0.0034, -0.0005] vs +/-0.0062; full lower on 15/40; diverged at uniform: smaller, below material size; learned {'full': '40 of 40', 'plain-mdp': '40 of 40'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.8:1   plain-mdp minus full -0.0011 [-0.0037, +0.0016] no evidence; full lower on 16/40; diverged at uniform: no evidence; learned {'full': '40 of 40', 'plain-mdp': '40 of 40'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  d(0.9:3) - d(control): -0.0056 [-0.0102, -0.0010] -> smaller, below material size
+  d(0.8:1) - d(control): +0.0009 [-0.0022, +0.0040] -> no evidence
+
+noise 0.2, sac: control holds (nonzero but within the margin, subtracted below); prediction (B10) holds: False
+  cell 0.9:3   plain-mdp minus full -0.0064 [-0.0099, -0.0029] smaller, below material size; full lower on 10/40; diverged at uniform: smaller, below material size; learned {'full': '40 of 40', 'plain-mdp': '40 of 40'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.0:0   plain-mdp minus full -0.0023 [-0.0045, -0.0000] smaller, below material size control 90% [-0.0042, -0.0004] vs +/-0.0062; full lower on 14/40; diverged at uniform: smaller, below material size; learned {'full': '40 of 40', 'plain-mdp': '40 of 40'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  cell 0.8:1   plain-mdp minus full -0.0057 [-0.0075, -0.0038] smaller, below material size; full lower on 5/40; diverged at uniform: smaller, below material size; learned {'full': '40 of 40', 'plain-mdp': '40 of 40'}; BOTH VIEWS TRAIL GREEDY: not read as value
+  d(0.9:3) - d(control): -0.0041 [-0.0083, -0.0000] -> smaller, below material size
+  d(0.8:1) - d(control): -0.0034 [-0.0063, -0.0005] -> smaller, below material size
