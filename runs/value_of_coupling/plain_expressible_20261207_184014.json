@@ -1,0 +1,530 @@
+{
+  "addendum": 6,
+  "reports": [
+    "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+    "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+    "runs/value_of_coupling/ablation_20261207_123957_3020363.json"
+  ],
+  "cells": {
+    "0.8:1": {
+      "p_star": [
+        0.1508642331339709,
+        0.15112199645824917,
+        0.14421262351225753,
+        0.15647213992982514,
+        0.15928572756760673,
+        0.14213237020921426,
+        0.14073479579315565,
+        0.14414841379025284,
+        0.16774942399678916,
+        0.15705949893889987
+      ],
+      "fresh_mixing": [
+        0.15092985060254807,
+        0.15120494785405353,
+        0.14421262351225753,
+        0.15647213992982517,
+        0.1594121854547685,
+        0.1420814283393513,
+        0.1406506501313466,
+        0.1443567444255822,
+        0.16774942399678916,
+        0.15705949893889987
+      ],
+      "greedy_reproduced": false,
+      "rows": [
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+          "alpha": "0.03",
+          "variant": "oc-sac",
+          "read": true,
+          "g_plain": {
+            "mean": 0.02853822378272164,
+            "ci95": [
+              0.023250524719401807,
+              0.03382592284604147
+            ],
+            "learner_mean": 0.17991634611574375,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.008686651390797096,
+            "ci95": [
+              -0.013517886342995871,
+              -0.003855416438598322
+            ],
+            "learner_mean": 0.14269147094222506,
+            "reading": "the full-view learners beat this plain-expressible reference"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+          "alpha": "0.03",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.02435571203106749,
+            "ci95": [
+              0.020065566938822388,
+              0.028645857123312593
+            ],
+            "learner_mean": 0.17573383436408965,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.008759585020095892,
+            "ci95": [
+              -0.013833641403254212,
+              -0.0036855286369375717
+            ],
+            "learner_mean": 0.14261853731292623,
+            "reading": "the full-view learners beat this plain-expressible reference"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+          "alpha": "0.1",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.022341888842737714,
+            "ci95": [
+              0.017451649909494948,
+              0.02723212777598048
+            ],
+            "learner_mean": 0.17372001117575983,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.012274537879513043,
+            "ci95": [
+              -0.017229462704711606,
+              -0.00731961305431448
+            ],
+            "learner_mean": 0.13910358445350907,
+            "reading": "the full-view learners beat this plain-expressible reference"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+          "alpha": "0.1",
+          "variant": "sac",
+          "read": true,
+          "g_plain": {
+            "mean": 0.019559227304153933,
+            "ci95": [
+              0.014445400604660253,
+              0.024673054003647613
+            ],
+            "learner_mean": 0.17093734963717608,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.011013330128673868,
+            "ci95": [
+              -0.01571895218970406,
+              -0.006307708067643678
+            ],
+            "learner_mean": 0.14036479220434825,
+            "reading": "the full-view learners beat this plain-expressible reference"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+          "alpha": "0.3",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.02937497070143382,
+            "ci95": [
+              0.024510251289452965,
+              0.03423969011341468
+            ],
+            "learner_mean": 0.18075309303445594,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.013978582487337837,
+            "ci95": [
+              0.00707225114933507,
+              0.020884913825340603
+            ],
+            "learner_mean": 0.16535670482035997,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+          "alpha": "0.3",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.030207676037146542,
+            "ci95": [
+              0.02503853817492376,
+              0.03537681389936932
+            ],
+            "learner_mean": 0.1815857983701687,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.012174220820228843,
+            "ci95": [
+              0.004582901922292685,
+              0.019765539718165
+            ],
+            "learner_mean": 0.16355234315325096,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        }
+      ]
+    },
+    "0.9:3": {
+      "p_star": [
+        0.1313216362644427,
+        0.1437859464276487,
+        0.12959144163097505,
+        0.13536248681993293,
+        0.15550329419438616,
+        0.14936148669279264,
+        0.13937116078558195,
+        0.1414472087788866,
+        0.17269035317094733,
+        0.15812421716492575
+      ],
+      "fresh_mixing": [
+        0.1313216362644427,
+        0.14373118624907646,
+        0.12959144163097505,
+        0.13536248681993293,
+        0.15560548560552998,
+        0.14901122266445463,
+        0.13937116078558193,
+        0.14169398914727147,
+        0.17269035317094733,
+        0.15812421716492575
+      ],
+      "greedy_reproduced": false,
+      "rows": [
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+          "alpha": "0.03",
+          "variant": "oc-sac",
+          "read": true,
+          "g_plain": {
+            "mean": 0.030656431866431688,
+            "ci95": [
+              0.02103780290010593,
+              0.04027506083275745
+            ],
+            "learner_mean": 0.1763123550594837,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.0029498220072641883,
+            "ci95": [
+              -0.004812953005879212,
+              0.010712597020407588
+            ],
+            "learner_mean": 0.14860574520031616,
+            "reading": "not separated at n = 10"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+          "alpha": "0.03",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.023991435507100645,
+            "ci95": [
+              0.013627217521716506,
+              0.03435565349248478
+            ],
+            "learner_mean": 0.16964735870015263,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.006347953273812548,
+            "ci95": [
+              -0.014803612002464404,
+              0.002107705454839309
+            ],
+            "learner_mean": 0.13930796991923944,
+            "reading": "not separated at n = 10"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+          "alpha": "0.1",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.013429173822942227,
+            "ci95": [
+              0.0021074163682262576,
+              0.0247509312776582
+            ],
+            "learner_mean": 0.15908509701599421,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.011612299801707773,
+            "ci95": [
+              -0.020401094896918194,
+              -0.002823504706497353
+            ],
+            "learner_mean": 0.13404362339134418,
+            "reading": "the full-view learners beat this plain-expressible reference"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+          "alpha": "0.1",
+          "variant": "sac",
+          "read": true,
+          "g_plain": {
+            "mean": 0.011354113568318985,
+            "ci95": [
+              0.0007652888181927664,
+              0.021942938318445203
+            ],
+            "learner_mean": 0.15701003676137096,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": -0.010147501601216236,
+            "ci95": [
+              -0.019115594261709327,
+              -0.0011794089407231468
+            ],
+            "learner_mean": 0.13550842159183576,
+            "reading": "the full-view learners beat this plain-expressible reference"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+          "alpha": "0.3",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.03178104047669221,
+            "ci95": [
+              0.020052878110722348,
+              0.043509202842662076
+            ],
+            "learner_mean": 0.17743696366974418,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.015503335948053107,
+            "ci95": [
+              0.0031894007560849934,
+              0.02781727114002122
+            ],
+            "learner_mean": 0.1611592591411051,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+          "alpha": "0.3",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.03231226317189928,
+            "ci95": [
+              0.0212180656269879,
+              0.04340646071681066
+            ],
+            "learner_mean": 0.17796818636495126,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.012785198405696307,
+            "ci95": [
+              0.0021060125781255535,
+              0.023464384233267063
+            ],
+            "learner_mean": 0.1584411215987483,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        }
+      ]
+    },
+    "0.0:0": {
+      "p_star": [
+        0.17588684928063725,
+        0.17764560616501968,
+        0.18069769320716414,
+        0.18127030555792817,
+        0.18166977843959092,
+        0.1751263287619426,
+        0.17837131549934845,
+        0.1798146331392482,
+        0.1868929159674246,
+        0.17917861618269149
+      ],
+      "fresh_mixing": [
+        0.17588684928063725,
+        0.17764560616501968,
+        0.18069769320716414,
+        0.18127030555792817,
+        0.18166977843959092,
+        0.1751263287619426,
+        0.17837131549934845,
+        0.1798146331392482,
+        0.1868929159674246,
+        0.17917861618269149
+      ],
+      "greedy_reproduced": true,
+      "rows": [
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+          "alpha": "0.03",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.0028109300743966196,
+            "ci95": [
+              0.0026264722830797275,
+              0.0029953878657135117
+            ],
+            "learner_mean": 0.18246633429449616,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.0019158962460952389,
+            "ci95": [
+              0.0017200096258191185,
+              0.002111782866371359
+            ],
+            "learner_mean": 0.18157130046619477,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123930_615161.json",
+          "alpha": "0.03",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.004556095623148471,
+            "ci95": [
+              0.004280834617544289,
+              0.0048313566287526526
+            ],
+            "learner_mean": 0.18421149984324803,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.0017377380247653395,
+            "ci95": [
+              0.0015162426326110806,
+              0.001959233416919598
+            ],
+            "learner_mean": 0.18139314224486489,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+          "alpha": "0.1",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.0032359705977330123,
+            "ci95": [
+              0.002876606793407905,
+              0.0035953344020581194
+            ],
+            "learner_mean": 0.18289137481783257,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.0027658739633917794,
+            "ci95": [
+              0.002430364755643296,
+              0.0031013831711402626
+            ],
+            "learner_mean": 0.18242127818349135,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123958_307517.json",
+          "alpha": "0.1",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.0029961031646061954,
+            "ci95": [
+              0.002572415081330627,
+              0.003419791247881764
+            ],
+            "learner_mean": 0.18265150738470576,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.002816687315645569,
+            "ci95": [
+              0.0024800242542128573,
+              0.003153350377078281
+            ],
+            "learner_mean": 0.18247209153574512,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+          "alpha": "0.3",
+          "variant": "oc-sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.00498476474401989,
+            "ci95": [
+              0.0044043531002415925,
+              0.0055651763877981875
+            ],
+            "learner_mean": 0.18464016896411944,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.0052064306462928315,
+            "ci95": [
+              0.0046079323800607835,
+              0.0058049289125248794
+            ],
+            "learner_mean": 0.18486183486639235,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        },
+        {
+          "report": "runs/value_of_coupling/ablation_20261207_123957_3020363.json",
+          "alpha": "0.3",
+          "variant": "sac",
+          "read": false,
+          "g_plain": {
+            "mean": 0.0057063457997310555,
+            "ci95": [
+              0.004878718334385029,
+              0.006533973265077082
+            ],
+            "learner_mean": 0.1853617500198306,
+            "reading": "the plain view admits a policy that fails less than the plain learners"
+          },
+          "g_full": {
+            "mean": 0.005630436838635605,
+            "ci95": [
+              0.004745916496762449,
+              0.006514957180508762
+            ],
+            "learner_mean": 0.18528584105873516,
+            "reading": "a plain-expressible policy fails less than the full-view learners"
+          }
+        }
+      ]
+    }
+  },
+  "episodes_reproduced": false
+}

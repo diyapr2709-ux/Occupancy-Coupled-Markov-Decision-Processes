@@ -776,3 +776,38 @@ arm-1 comparator.
   - Cell (b) was submitted as jobs 24452264-24452266.
   - The freeze on plain_mdp.py, train_mdp_ablation.py and their test is lifted. The planner CLI test's expected policy
     set gains the learner.
+
+## Addendum 6 (session, 2026-12-07 18:3x): a plain-view-expressible memoryless planner, fixed before its code exists or runs
+
+Why: the adversarial review of report/2026-12-07-results-update-draft.md showed that the memoryless replanner is not a
+policy the plain-view agents can express (it mixes drugs within a quarter and warm-starts each replan from its previous
+plan), so it cannot separate information value from learning shortfall in arm 2. This addendum adds a reference that
+the plain view can express.
+- F1. Policy P* = one drug per quarter (train_agent.committed_per_quarter, the argmax of the plan's first quarter) of
+  FreshMemorylessReplanner. FreshMemorylessReplanner is MemorylessReplanner with every replan started from scratch: the
+  previous plan is discarded and the random-start generator is reseeded to the planner's seed. Its action at a quarter
+  is therefore a function of the true resistance and the quarter index only. The memoryless model replaces the
+  occupancy by the current share (lam 0, delay 0) and has no pending quarters. Resistance and elapsed time are both in
+  the plain view, so P* is expressible by a plain-view agent. It is a reference for that class, not its optimum.
+  Descriptive beside it: FreshMemorylessReplanner without the one-drug wrapper.
+- F2. Cells and episodes: (8, 5, 4, 2, 1) at (0.8, 1), (0.9, 3) and the control (0, 0); noise 0; the cell (b) reports'
+  10 evaluation episodes, built exactly as train_mdp_ablation.evaluate_references builds them (make_env, _rollouts at
+  the dev tier's start, _episode_stats). Planner settings at their defaults.
+- F3. Quantities, per cell and per learned configuration, paired by evaluation episode, 95% t-interval over the 10
+  episodes:
+  - g_plain = (the plain-view learner's mean over its 10 seeds on episode e) - P*(e);
+  - g_full = (the full-view learner's mean over its seeds on episode e) - P*(e).
+  Read for the val-selection configurations (OC-SAC at alpha 0.03, report ablation_20261207_123930_615161; SAC at alpha
+  0.1, report ablation_20261207_123958_307517). The other alpha rows are descriptive.
+- F4. Reading, fixed now:
+  - g_plain's interval above 0: "the plain view admits a policy that fails less than the plain learners". At least
+    that much of the plain-minus-full gap is learning shortfall.
+  - g_full's interval above 0: "a plain-expressible policy fails less than the full-view learners". The 12k
+    learned-agent gap at that cell is not evidence of information value.
+  - g_full's interval below 0: "the full-view learners beat this plain-expressible reference". Consistent with
+    information value, not proof, since P* is not the plain class's optimum.
+  - Otherwise: "not separated at n = 10".
+  - The control cell is a check: P*'s mean there is printed beside the aware replanner's.
+- F5. No prediction is recorded; this is a check of an interpretation, and its outcome is reported whichever way it
+  falls. Output: a new file under runs/value_of_coupling/. Script: experiments/check_plain_expressible_planner.py, with
+  a test that a used and a fresh instance give identical probabilities at the same environment state.

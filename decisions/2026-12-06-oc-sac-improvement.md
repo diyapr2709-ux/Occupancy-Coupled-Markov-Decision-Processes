@@ -801,3 +801,36 @@ noise 0.2 descriptive in both; sim-sac minus OC-SAC descriptive (does the soft s
 noise levels x 3 agents = 240 runs at 24k, about 240 core-hours. Neither cell is a test of OC-SAC's superiority; D2-a is
 the identity's predicted consequence on a measured C, D2-b the predicted tie.
 - 14:2x design-2 cells sent to the session: 82 tests passed (bit-identity included) on oc_sac.py SHA-256 5118a06bc3ae1239b0603dcc1db1fab03ee17d93c324a67c3d5f13123ae4bf9d and train_comparators.py 57fd7d2e88a08f1532c6e337bdbb708c9de0def8d7621feb7d775d30cf8197c7.
+
+## 2026-12-07 evening: design 1 read, S3 read, E1d read (results that landed while this session was stopped)
+
+- **Design 1 check** (runs/cost_budget_check/cost_budget_check_20261207_144926.txt, script SHA-256 f06cba54..., worktree
+  8d78c08 plus the v3 diff 54a1c013...), read under the rule fixed before computing. The session's reading is confirmed:
+  (i) the constrained optimum randomises in L (alpha-0 mechanism entropy 1.342 nats, no excess) and S (1.217), and not in
+  the control E (0.003), as required; (ii) the tilt's price is at least m/2 in L only (drug minus mechanism +0.00610 at
+  alpha 0.3, no excess; +0.00006 at 0.1); in S it is -0.00429 at alpha 0.1 (the opposite sign, below m/2) and +0.00461 at
+  0.3; (iii) fails: in the control E the difference is +0.00610 at alpha 1 (above m/4), although it is -0.00016 and
+  +0.00014 at 0.1 and 0.3. Under the rule the check is in doubt and **design 1 does not go forward**. Stated for the owner,
+  not acted on: rule (iii) was written over every alpha, while the price that fails it at alpha 1 is the class-size
+  identity's large-temperature price, which exists without any budget (the same effect as the toy's matched curve);
+  restricted to the alphas (ii) reads, the control would have tied. That is an observation after the outcome, so it
+  licenses no re-reading; a corrected design would need a new dated rule, fresh cost arms and a fresh check, and would
+  still carry the knowledge of this one.
+- **S3** (explore_epsilon 0.1; runs/oc_sac_improvement/stage2_explore_epsilon-0.1_20261207_145744.txt, read by the session
+  with this file's stage2 reader under C-13): not adopted. At noise 0.2, h is +0.00813 [+0.0044, +0.0119] (oc-sac) and
+  +0.00888 [+0.0035, +0.0143] (sac), "no evidence" for d; at noise 0 both non-inferior (oc-sac d -0.00094 [-0.0017,
+  -0.0002]). The stopping rule of 10:00 applies: the SAC family's noise deficit is reported as a limitation of the SAC
+  family on this task, no further switch is screened on dev seeds 0-39, and design 3 (the noise arm) is not started.
+- **E1d** (hidden_dim 256; runs/oc_sac_improvement/comparators_20261207_130246_53084.json, launched 12:59, ledger
+  2026-12-07T12:59:18; reading runs/oc_sac_improvement/bakeoff_hidden_dim-256_20261207_172357.txt, written by the session
+  with this file's bakeoff reader): fingerprints equal to L1's. oc-sac d_F -0.0081 [-0.0149, -0.0013] better, d_S -0.0165
+  [-0.0328, -0.0002] faster; sac d_F -0.0054 [-0.0129, +0.0020] neutral, d_S -0.0113 [-0.0181, -0.0046] faster; no
+  divergence -> **kept** under the rule (each agent better or faster, neither worse nor slower). OC-SAC minus SAC with it
+  -0.0019 [-0.0052, +0.0013], unresolved. What keeping it implies: it is a dev finding at 12k and noise 0 only, like
+  LayerNorm (E1b); the two were not tested together; any tuned comparison run with either changes both agents and needs
+  its temperatures selected again on val at the new width (a val-tier decision for the owner, as the session says). The
+  cells already specified (D2-a, D2-b) stay at the default width, as submitted.
+- ZK1 and ZK3 were read by the analyst under C-27 (runs/results_critique/critic_split_train_20261207_123958_3882700_20261207_145722.txt
+  and ..._124003_789114_20261207_145731.txt): the actor-space effect (OC-SAC lower) shows at alpha 0.3 at both noises and
+  at alpha 1 under noise 0.2, partly offset by the critic term at noise 0. Not this session's reading; recorded by reference.
+- Nothing runs locally (the 17:20 restart killed no job of this session's; E1d had finished at 16:19).
